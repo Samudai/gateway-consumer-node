@@ -18,14 +18,14 @@ declare global {
 }
 
 export const verifyAuth = (req: Request, res: Response, next: NextFunction) => {
-  const jwt = req.cookies.jwt;
+  const jwtToken = req.cookies.jwt;
 
-  if (!jwt) {
+  if (!jwtToken) {
     return next();
   }
 
   try {
-    const payload = jwt.verify(jwt, process.env.JWT_KEY!) as UserPayload;
+    const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as UserPayload;
     req.currentMember = payload;
   } catch (err) {
     throw new NotAuthorisedError('Invalid token, User is not Authorized');

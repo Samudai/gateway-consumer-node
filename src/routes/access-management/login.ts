@@ -1,0 +1,97 @@
+import axios from 'axios';
+import express, { Request, Response } from 'express';
+import jwt from 'jsonwebtoken';
+import { generateNonce, SiweMessage } from 'siwe';
+
+const router = express.Router();
+router.get('/api/member/login/nonce', (req: Request, res: Response) => {
+  const nonce = generateNonce();
+  res.setHeader('Content-Type', 'text/plain');
+  res.cookie('siwe-nonce', nonce).status(200).send(nonce);
+});
+
+/**
+ * Login - API endpoint to login user.
+ * Request Body - wallet_address
+ */
+router.post('/api/member/login', async (req: Request, res: Response) => {
+  const wallet_address: string = req.body.wallet_address;
+
+  let existingMember: any;
+  let discord_data: any;
+  try {
+    // if (!req.body.message) {
+    //   res.status(422).json({
+    //     message: 'Expected prepareMessage object as body.',
+    //   });
+    //   return;
+    // }
+    // if (!req.body.signature) {
+    //   res.status(422).json({
+    //     message: 'Expected signature in body.',
+    //   });
+    //   return;
+    // }
+    // let message = new SiweMessage(req.body.message);
+    // const fields = await message.validate(req.body.signature);
+
+    // if (!('siwe-nonce' in req.cookies) || req.cookies['siwe-nonce'] !== fields.nonce) {
+    //   res.status(422).json({
+    //     message: `Invalid nonce.`,
+    //   });
+    //   return;
+    // }
+
+    try {
+      existingMember = await axios.get(`${process.env.SERVICE_MEMBER}/member/searchbywallet/${wallet_address}`);
+    } catch (err: any) {
+      if (err.response) {
+        return res.status(404).send({
+          message: 'Member with wallet address not found!',
+          error: err.response.data.error,
+        });
+      } else if (err.request) {
+        return res.status(500).send({
+          message: 'Error while requesting data',
+          error: JSON.stringify(err.request),
+        });
+      }
+    }
+
+    try {
+      discord_data = await axios.get(
+        `${process.env.SERVICE_DISCORD}/discord/guildformember/${existingMember!.data.member.discord.id}`
+      );
+    } catch (err: any) {
+      if (err.response) {
+        discord_data = null;
+      } else if (err.request) {
+        return res.status(500).send({
+          message: 'Error while requesting data',
+          error: JSON.stringify(err.request),
+        });
+      }
+    }
+   
+    
+    const memberJWT = jwt.sign(
+      {
+        wallet_address: existingMember!.data.member.wallet_address,
+        discord_id: existingMember!.data.member.discord.id,
+        //siwe: fields,
+      },
+      process.env.JWT_KEY!
+    );
+
+    res
+      .cookie('jwt', memberJWT, {
+        httpOnly: true,
+      })
+      .status(200)
+      .send({ member: existingMember.data, discordData: discord_data.data });
+  } catch (err: any) {
+    return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });
+  }
+});
+
+export { router as loginRouter };

@@ -1,9 +1,9 @@
 import express from 'express';
 import axios from 'axios';
-import { BadRequestError } from '../errors/badRequestError';
-import { requireAuth } from '../middlewares/requireAuth';
-import { verifyAuth } from '../middlewares/verifyAuth';
-import { Task } from '../utils/types';
+import { BadRequestError } from '../../errors/badRequestError';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
+import { Task } from '../../utils/types';
 
 const router = express.Router();
 

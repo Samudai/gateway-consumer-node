@@ -2,13 +2,19 @@ import express, { Express } from 'express';
 import cors from 'cors';
 import { json } from 'body-parser';
 import cookieParser from 'cookie-parser';
+import morgan from 'morgan';
 import { errorHandler } from './middlewares/errorHandler';
+
 import { body, validationResult } from 'express-validator';
 import { RequestValidationError } from './errors/requestValidationError';
 import { NotFoundError } from './errors/notFoundError';
-import { ProjectRouter } from './routes/projects';
-import { TaskRouter } from './routes/tasks';
-import { SubTaskRouter } from './routes/subtasks';
+import { ProjectRouter } from './routes/project-management/projects';
+import { TaskRouter } from './routes/project-management/tasks';
+import { SubTaskRouter } from './routes/project-management/subtasks';
+import { loginRouter } from './routes/access-management/login';
+import { logoutRouter } from './routes/access-management/logout';
+import { signupRouter } from './routes/access-management/signup';
+import { accessRouter } from './routes/access-management/accessRoles';
 
 require('dotenv').config();
 
@@ -18,17 +24,26 @@ const app: Express = express();
 app.use(json());
 app.set('trust proxy', true);
 app.use(cookieParser());
-
+app.use(
+  cors({
+    credentials: true,
+    origin: [process.env.FRONTEND_URL || 'http://localhost:3000'],
+  })
+);
+app.use(morgan('dev'));
 
 //Routes
-app.use(ProjectRouter)
-app.use(TaskRouter)
-app.use(SubTaskRouter)
+app.use(ProjectRouter);
+app.use(TaskRouter);
+app.use(SubTaskRouter);
+app.use(loginRouter);
+app.use(logoutRouter);
+app.use(signupRouter);
+app.use(accessRouter);
 
 app.get('*', (req, res) => {
   throw new NotFoundError();
 });
-
 
 //Error Handler
 app.use(errorHandler);

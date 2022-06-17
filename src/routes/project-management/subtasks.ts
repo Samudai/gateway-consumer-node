@@ -1,9 +1,9 @@
 import express from "express";
 import axios from "axios";
-import { BadRequestError } from '../errors/badRequestError';
-import { requireAuth } from '../middlewares/requireAuth';
-import { verifyAuth } from '../middlewares/verifyAuth';
-import { SubTask } from "../utils/types";
+import { BadRequestError } from '../../errors/badRequestError';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
+import { SubTask } from "../../utils/types";
 
 const router = express.Router();
 
@@ -12,7 +12,7 @@ router.post('/api/subtask/create', requireAuth, verifyAuth, async (req, res) => 
     let result;
   
     if (!subtask) {
-      throw new BadRequestError('subtask data is required');
+      return res.status(400).send({ message: 'No Subtask provided' });
     }
   
     try {
@@ -36,7 +36,7 @@ router.post('/api/subtask/create', requireAuth, verifyAuth, async (req, res) => 
     let result;
   
     if (!subtask && !req.params.subtaskId) {
-      throw new BadRequestError('subtask data is required');
+      return res.status(400).send({ message: 'No Subtask provided' });
     }
   
     try {
@@ -56,7 +56,7 @@ router.post('/api/subtask/create', requireAuth, verifyAuth, async (req, res) => 
     let result;
   
     if (!req.params.taskId) {
-        throw new BadRequestError('Task id is required');
+      return res.status(400).send({ message: 'No Task id provided' });
     }
       
     try {
@@ -75,7 +75,7 @@ router.post('/api/subtask/create', requireAuth, verifyAuth, async (req, res) => 
     let result;
   
     if (!subtaskId) {
-      throw new BadRequestError('subtask id is required');
+      return res.status(400).send({ message: 'No Subtask id provided' });
     }
   
     try {
@@ -94,7 +94,7 @@ router.post('/api/subtask/create', requireAuth, verifyAuth, async (req, res) => 
     let result;
   
     if (!subtaskId) {
-      throw new BadRequestError('subtask id is required');
+      return res.status(400).send({ message: 'No Subtask id provided' });
     }
   
     try {

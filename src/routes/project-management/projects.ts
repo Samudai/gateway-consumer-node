@@ -1,9 +1,9 @@
 import express from 'express';
 import axios from 'axios';
-import { BadRequestError } from '../errors/badRequestError';
-import { requireAuth } from '../middlewares/requireAuth';
-import { verifyAuth } from '../middlewares/verifyAuth';
-import { Project } from '../utils/types';
+import { BadRequestError } from '../../errors/badRequestError';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
+import { Project } from '../../utils/types';
 
 const router = express.Router();
 
@@ -19,7 +19,7 @@ router.post('/api/project/create', requireAuth, verifyAuth, async (req, res) => 
   let result;
 
   if (!project) {
-    throw new BadRequestError('Project data is required');
+    return res.status(400).send({ message: 'No project provided' });
   }
 
   try {
@@ -27,11 +27,14 @@ router.post('/api/project/create', requireAuth, verifyAuth, async (req, res) => 
       project: project,
     });
 
-    console.log(result);
 
-    res.status(201).send({ message: result });
+    res.status(201).send({ message: result.data });
   } catch (err: any) {
-    throw new BadRequestError('Error while creating project');
+    if(err.response){
+      return res.status(err.response.status).send({ message: err.response.data.message });
+    }else{
+      return res.status(500).send({ message: 'Internal server error' });
+    }
   }
 });
 
@@ -43,7 +46,7 @@ router.post('/api/project/update/:projectId', requireAuth, verifyAuth, async (re
   let result;
 
   if (!project) {
-    throw new BadRequestError('Project data is required');
+    return res.status(400).send({ message: 'No project provided' });
   }
 
   try {
@@ -78,7 +81,7 @@ router.get('/api/project/:projectId', requireAuth, verifyAuth, async (req, res) 
   let result;
 
   if (!projectId) {
-    throw new BadRequestError('Project id is required');
+    return res.status(400).send({ message: 'No project id provided' });
   }
 
   try {
@@ -97,7 +100,7 @@ router.delete('/api/project/:projectId', requireAuth, verifyAuth, async (req, re
   let result;
 
   if (!projectId) {
-    throw new BadRequestError('Project id is required');
+    return res.status(400).send({ message: 'No project id provided' });
   }
 
   try {
@@ -111,4 +114,4 @@ router.delete('/api/project/:projectId', requireAuth, verifyAuth, async (req, re
   }
 });
 
-export {router as ProjectRouter};
+export { router as ProjectRouter };

@@ -3,41 +3,44 @@ import express, { Request, Response } from 'express';
 import { body } from 'express-validator';
 import jwt from 'jsonwebtoken';
 import { SiweMessage } from 'siwe';
+import { mapRolesToUsers } from '../../lib/helpers';
 import { Member } from '../../utils/types';
 
 const router = express.Router();
 
 /**
- * Signup - API endpoint to signup user after Discord OAuth.
- * Request Body - Member Data
+ * @api {get} /api/member/signup Signup a user
+ * @apiName Signup
+ * @apiGroup AccessManagement
+ * @apiVersion 1.0.0
+ * @apiDescription Signup a user
  */
-
 router.post('/api/member/signup', async (req: Request, res: Response) => {
   const member: Member = req.body.member;
   let existingMember: any;
   let discord_data: any;
   try {
-    // if (!req.body.message) {
-    //   res.status(422).json({
-    //     message: 'Expected prepareMessage object as body.',
-    //   });
-    //   return;
-    // }
-    // if (!req.body.signature) {
-    //   res.status(422).json({
-    //     message: 'Expected signature in body.',
-    //   });
-    //   return;
-    // }
-    // const message = new SiweMessage(req.body.message);
-    // const fields = await message.validate(req.body.signature);
+    if (!req.body.message) {
+      res.status(422).json({
+        message: 'Expected prepareMessage object as body.',
+      });
+      return;
+    }
+    if (!req.body.signature) {
+      res.status(422).json({
+        message: 'Expected signature in body.',
+      });
+      return;
+    }
+    const message = new SiweMessage(req.body.message);
+    const fields = await message.validate(req.body.signature);
 
-    // if (fields.address !== member.wallet_address) {
-    //   res.status(422).json({
-    //     message: `Invalid wallet address.`,
-    //   });
-    //   return;
-    // }
+    if (fields.address !== member.wallet_address) {
+      res.status(422).json({
+        message: `Invalid wallet address.`,
+      });
+      return;
+    }
 
     const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
       member,
@@ -77,11 +80,16 @@ router.post('/api/member/signup', async (req: Request, res: Response) => {
         }
       }
 
+      if (discord_data) {
+        const result = await mapRolesToUsers(discord_data.data);
+        discord_data.data = result;
+      }
+
       const memberJWT = jwt.sign(
         {
           wallet_address: member.wallet_address,
           discord_id: member.discord.id,
-          //siwe: fields,
+          siwe: fields,
         },
         process.env.JWT_KEY!
       );
@@ -91,7 +99,10 @@ router.post('/api/member/signup', async (req: Request, res: Response) => {
           httpOnly: true,
         })
         .status(201)
-        .send({ member: existingMember.data.member, discordData: discord_data.data });
+        .send({
+          message: 'Created member successfully',
+          data: { member: existingMember.data.member, guildData: discord_data.data },
+        });
     } else {
       return res.status(500).send({ message: 'Error while creating member' });
     }

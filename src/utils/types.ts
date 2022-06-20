@@ -63,11 +63,10 @@ export type Discord = {
   verified: boolean;
 };
 
-
 export type Roles = {
   guild_id: string;
-  roles_id: string;
+  role_id: string;
   role_name: string;
   admin: boolean;
   view_access: boolean;
-}
+};

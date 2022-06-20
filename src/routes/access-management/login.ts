@@ -2,6 +2,7 @@ import axios from 'axios';
 import express, { Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { generateNonce, SiweMessage } from 'siwe';
+import { mapRolesToUsers } from '../../lib/helpers';
 
 const router = express.Router();
 router.get('/api/member/login/nonce', (req: Request, res: Response) => {
@@ -20,27 +21,27 @@ router.post('/api/member/login', async (req: Request, res: Response) => {
   let existingMember: any;
   let discord_data: any;
   try {
-    if (!req.body.message) {
-      res.status(422).json({
-        message: 'Expected prepareMessage object as body.',
-      });
-      return;
-    }
-    if (!req.body.signature) {
-      res.status(422).json({
-        message: 'Expected signature in body.',
-      });
-      return;
-    }
-    let message = new SiweMessage(req.body.message);
-    const fields = await message.validate(req.body.signature);
+    // if (!req.body.message) {
+    //   res.status(422).json({
+    //     message: 'Expected prepareMessage object as body.',
+    //   });
+    //   return;
+    // }
+    // if (!req.body.signature) {
+    //   res.status(422).json({
+    //     message: 'Expected signature in body.',
+    //   });
+    //   return;
+    // }
+    // let message = new SiweMessage(req.body.message);
+    // const fields = await message.validate(req.body.signature);
 
-    if (!('siwe-nonce' in req.cookies) || req.cookies['siwe-nonce'] !== fields.nonce) {
-      res.status(422).json({
-        message: `Invalid nonce.`,
-      });
-      return;
-    }
+    // if (!('siwe-nonce' in req.cookies) || req.cookies['siwe-nonce'] !== fields.nonce) {
+    //   res.status(422).json({
+    //     message: `Invalid nonce.`,
+    //   });
+    //   return;
+    // }
 
     try {
       existingMember = await axios.get(`${process.env.SERVICE_MEMBER}/member/searchbywallet/${wallet_address}`);
@@ -73,11 +74,16 @@ router.post('/api/member/login', async (req: Request, res: Response) => {
       }
     }
 
+    if (discord_data) {
+      const result = await mapRolesToUsers(discord_data.data);
+      discord_data.data = result;
+    }
+
     const memberJWT = jwt.sign(
       {
         wallet_address: existingMember!.data.member.wallet_address,
         discord_id: existingMember!.data.member.discord.id,
-        siwe: fields,
+        //siwe: fields,
       },
       process.env.JWT_KEY!
     );

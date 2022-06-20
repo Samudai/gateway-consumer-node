@@ -4,6 +4,7 @@ import { BadRequestError } from '../../errors/badRequestError';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 import { Project } from '../../utils/types';
+import { adminRoleAuth, memberRoleAuth } from '../../middlewares/roleAuth';
 
 const router = express.Router();
 
@@ -14,7 +15,7 @@ const router = express.Router();
  * @apiVersion 1.0.0
  * @apiDescription Create a new project
  */
-router.post('/api/project/create', requireAuth, verifyAuth, async (req, res) => {
+router.post('/api/project/create', adminRoleAuth, requireAuth, verifyAuth, async (req, res) => {
   const project: Project = req.body.project;
   let result;
 
@@ -58,11 +59,15 @@ router.post('/api/project/update/:projectId', requireAuth, verifyAuth, async (re
 
     res.status(201).send({ message: result });
   } catch (err: any) {
-    throw new BadRequestError('Error while updating project');
+    if(err.response){
+      return res.status(err.response.status).send({ message: err.response.data.message });
+    }else{
+      return res.status(500).send({ message: 'Internal server error' });
+    }
   }
 });
 
-router.get('/api/project/getall', requireAuth, verifyAuth, async (req, res) => {
+router.get('/api/project/getall', memberRoleAuth, requireAuth, verifyAuth, async (req, res) => {
   let result;
 
   try {
@@ -72,11 +77,15 @@ router.get('/api/project/getall', requireAuth, verifyAuth, async (req, res) => {
 
     res.status(201).send({ message: result });
   } catch (err: any) {
-    throw new BadRequestError('Error while getting all projects');
+    if(err.response){
+      return res.status(err.response.status).send({ message: err.response.data.message });
+    }else{
+      return res.status(500).send({ message: 'Internal server error' });
+    }
   }
 });
 
-router.get('/api/project/:projectId', requireAuth, verifyAuth, async (req, res) => {
+router.get('/api/project/:projectId', memberRoleAuth, requireAuth, verifyAuth, async (req, res) => {
   const projectId = req.params.projectId;
   let result;
 
@@ -91,11 +100,15 @@ router.get('/api/project/:projectId', requireAuth, verifyAuth, async (req, res) 
 
     res.status(201).send({ message: result });
   } catch (err: any) {
-    throw new BadRequestError('Error while getting project');
+    if(err.response){
+      return res.status(err.response.status).send({ message: err.response.data.message });
+    }else{
+      return res.status(500).send({ message: 'Internal server error' });
+    }
   }
 });
 
-router.delete('/api/project/:projectId', requireAuth, verifyAuth, async (req, res) => {
+router.delete('/api/project/:projectId', adminRoleAuth, requireAuth, verifyAuth, async (req, res) => {
   const projectId = req.params.projectId;
   let result;
 
@@ -110,7 +123,11 @@ router.delete('/api/project/:projectId', requireAuth, verifyAuth, async (req, re
 
     res.status(201).send({ message: result });
   } catch (err: any) {
-    throw new BadRequestError('Error while deleting project');
+    if(err.response){
+      return res.status(err.response.status).send({ message: err.response.data.message });
+    }else{
+      return res.status(500).send({ message: 'Internal server error' });
+    }
   }
 });
 

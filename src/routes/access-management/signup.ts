@@ -17,27 +17,27 @@ router.post('/api/member/signup', async (req: Request, res: Response) => {
   let existingMember: any;
   let discord_data: any;
   try {
-    if (!req.body.message) {
-      res.status(422).json({
-        message: 'Expected prepareMessage object as body.',
-      });
-      return;
-    }
-    if (!req.body.signature) {
-      res.status(422).json({
-        message: 'Expected signature in body.',
-      });
-      return;
-    }
-    const message = new SiweMessage(req.body.message);
-    const fields = await message.validate(req.body.signature);
+    // if (!req.body.message) {
+    //   res.status(422).json({
+    //     message: 'Expected prepareMessage object as body.',
+    //   });
+    //   return;
+    // }
+    // if (!req.body.signature) {
+    //   res.status(422).json({
+    //     message: 'Expected signature in body.',
+    //   });
+    //   return;
+    // }
+    // const message = new SiweMessage(req.body.message);
+    // const fields = await message.validate(req.body.signature);
 
-    if (fields.address !== member.wallet_address) {
-      res.status(422).json({
-        message: `Invalid wallet address.`,
-      });
-      return;
-    }
+    // if (fields.address !== member.wallet_address) {
+    //   res.status(422).json({
+    //     message: `Invalid wallet address.`,
+    //   });
+    //   return;
+    // }
 
     const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
       member,
@@ -81,7 +81,7 @@ router.post('/api/member/signup', async (req: Request, res: Response) => {
         {
           wallet_address: member.wallet_address,
           discord_id: member.discord.id,
-          siwe: fields,
+          //siwe: fields,
         },
         process.env.JWT_KEY!
       );

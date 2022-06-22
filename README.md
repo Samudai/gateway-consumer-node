@@ -1,6 +1,7 @@
-## Gateway consumer node 
+# Gateway consumer node
 
-Dependency services 
+## Dependency services
+
 1. Service-ams
 2. Service-discord
 3. Service-member

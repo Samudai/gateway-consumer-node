@@ -35,7 +35,7 @@ spec:
     spec:
       containers:
       - name: gateway-consumer-node
-        image: registry.digitalocean.com/samudai-container/gateway-consumer-node
+        image: <IMAGE>
         imagePullPolicy: Always
         ports:
           - containerPort: 5001

@@ -51,5 +51,5 @@ app.get('*', (req, res) => {
 app.use(errorHandler);
 
 app.listen(process.env.PORT, () => {
-  console.log(`Project Management Service is running on port ${process.env.PORT}`);
+  console.log(`Gateway-consumer-node is running on port ${process.env.PORT}`);
 });

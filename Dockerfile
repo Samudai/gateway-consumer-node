@@ -12,8 +12,8 @@ FROM node:18-alpine
 
 WORKDIR /app
 
-ENV PORT 3001
-EXPOSE 3001
+ENV PORT 5001
+EXPOSE 5001
 
 # copy from build image
 COPY --from=BUILD_IMAGE /app .

@@ -1,0 +1,55 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway-consumer-node
+  labels:
+    app: gateway-consumer-node
+spec:
+  type: LoadBalancer
+  ports:
+  - name: http
+    protocol: TCP
+    port: 80
+    targetPort: 5001
+  selector:
+    app: gateway-consumer-node
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway-consumer-node
+spec:
+  selector:
+    matchLabels:
+      app: gateway-consumer-node
+  revisionHistoryLimit: 1
+  replicas: 1
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        app: gateway-consumer-node
+    spec:
+      containers:
+      - name: gateway-consumer-node
+        image: <IMAGE>
+        imagePullPolicy: Always
+        ports:
+          - containerPort: 5001
+        resources:
+          limits:
+            cpu: 50m
+        env:
+        - name: SERVICE_PROJECT
+          value: http://139.59.55.137:80
+        - name: SERVICE_DISCORD
+          value: http://139.59.52.147:80
+        - name: SERVICE_MEMBER
+          value: http://144.126.252.245:80
+        - name: SERVICE_AMS
+          value: http://64.225.86.245:80
+        - name: JWT_KEY
+          value: 1EQXTzwkVvNr9l8r5WI3

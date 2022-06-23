@@ -8,7 +8,13 @@ const router = express.Router();
 router.get('/api/member/login/nonce', (req: Request, res: Response) => {
   const nonce = generateNonce();
   res.setHeader('Content-Type', 'text/plain');
-  res.cookie('siwe-nonce', nonce).status(200).send(nonce);
+  res
+    .cookie('siwe-nonce', nonce, {
+      sameSite: 'strict',
+      secure: true,
+    })
+    .status(200)
+    .send(nonce);
 });
 
 /**

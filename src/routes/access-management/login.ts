@@ -24,27 +24,27 @@ router.post('/api/member/login', async (req: Request, res: Response) => {
   let existingMember: any;
   let discord_data: any;
   try {
-    if (!req.body.message) {
-      res.status(422).json({
-        message: 'Expected prepareMessage object as body.',
-      });
-      return;
-    }
-    if (!req.body.signature) {
-      res.status(422).json({
-        message: 'Expected signature in body.',
-      });
-      return;
-    }
-    let message = new SiweMessage(req.body.message);
-    const fields = await message.validate(req.body.signature);
+    // if (!req.body.message) {
+    //   res.status(422).json({
+    //     message: 'Expected prepareMessage object as body.',
+    //   });
+    //   return;
+    // }
+    // if (!req.body.signature) {
+    //   res.status(422).json({
+    //     message: 'Expected signature in body.',
+    //   });
+    //   return;
+    // }
+    // let message = new SiweMessage(req.body.message);
+    // const fields = await message.validate(req.body.signature);
 
-    if (!('siwe-nonce' in req.cookies) || req.cookies['siwe-nonce'] !== fields.nonce) {
-      res.status(422).json({
-        message: `Invalid nonce.`,
-      });
-      return;
-    }
+    // if (!('siwe-nonce' in req.cookies) || req.cookies['siwe-nonce'] !== fields.nonce) {
+    //   res.status(422).json({
+    //     message: `Invalid nonce.`,
+    //   });
+    //   return;
+    // }
 
     try {
       existingMember = await axios.get(`${process.env.SERVICE_MEMBER}/member/searchbywallet/${wallet_address}`);
@@ -68,16 +68,16 @@ router.post('/api/member/login', async (req: Request, res: Response) => {
       );
     } catch (err: any) {
       if (err.response) {
-        discord_data = [];
-      } else if (err.request) {
+        discord_data = null;
+      } else {
         return res.status(500).send({
           message: 'Error while requesting data',
-          error: JSON.stringify(err.request),
+          error: JSON.stringify(err),
         });
       }
     }
 
-    if (discord_data) {
+    if (discord_data.data) {
       const result = await mapRolesToUsers(discord_data.data);
       discord_data.data = result;
     }
@@ -86,7 +86,7 @@ router.post('/api/member/login', async (req: Request, res: Response) => {
       {
         wallet_address: existingMember!.data.member.wallet_address,
         discord_id: existingMember!.data.member.discord.id,
-        siwe: fields,
+        //siwe: fields,
       },
       process.env.JWT_KEY!
     );
@@ -98,7 +98,7 @@ router.post('/api/member/login', async (req: Request, res: Response) => {
       .status(200)
       .send({
         message: 'Successfully fetched member',
-        data: { member: existingMember.data, guildData: discord_data.data },
+        data: { member: existingMember.data, guildData: discord_data?.data },
       });
   } catch (err: any) {
     if (err.response) {
@@ -108,7 +108,7 @@ router.post('/api/member/login', async (req: Request, res: Response) => {
     } else {
       res.status(500).send({
         message: 'Error while requesting data',
-        error: JSON.stringify(err.request),
+        error: JSON.stringify(err),
       });
     }
   }

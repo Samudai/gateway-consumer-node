@@ -100,11 +100,12 @@ router.get('/api/access/:roleId', requireAuth, verifyAuth, async (req, res) => {
  * @apiDescription Update access for roles
  * @apiParam {String} roleId Role id
  */
-router.post('/api/access/update', requireAuth, verifyAuth, async (req, res) => {
+router.post('/api/access/update/:guildId', requireAuth, verifyAuth, async (req, res) => {
   try {
     const accessRoles = req.body.accessRoles;
 
-    const result = await axios.post(`${process.env.SERVICE_AMS}/access/update`, { accessRoles });
+    console.log(accessRoles);
+    const result = await axios.post(`${process.env.SERVICE_AMS}/access/update/${req.params.guildId}`, { accessRoles });
 
     res.status(200).json({ message: 'Access updated successfully', data: result.data.data });
   } catch (err: any) {
@@ -180,7 +181,6 @@ router.delete('/api/access/delete/:guildId', requireAuth, verifyAuth, async (req
     }
   }
 });
-
 
 /**
  * @api {get} /roles/:guildId Get all discord roles of a guild

@@ -31,7 +31,7 @@ app.use(
     origin: [process.env.FRONTEND_URL || 'http://localhost:3000'],
   })
 );
-app.use(morgan('dev'));
+app.use(morgan('combined'));
 
 //Routes
 app.use(ProjectRouter);

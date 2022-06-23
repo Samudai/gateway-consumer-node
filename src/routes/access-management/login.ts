@@ -11,7 +11,6 @@ router.get('/api/member/login/nonce', (req: Request, res: Response) => {
   res
     .cookie('siwe-nonce', nonce, {
       sameSite: 'strict',
-      secure: true,
     })
     .status(200)
     .send(nonce);

@@ -71,7 +71,7 @@ router.post('/api/member/signup', async (req: Request, res: Response) => {
         );
       } catch (err: any) {
         if (err.response) {
-          discord_data = [];
+          discord_data = null;
         } else if (err.request) {
           return res.status(500).send({
             message: 'Error while requesting data',
@@ -80,7 +80,7 @@ router.post('/api/member/signup', async (req: Request, res: Response) => {
         }
       }
 
-      if (discord_data) {
+      if (discord_data.data) {
         const result = await mapRolesToUsers(discord_data.data);
         discord_data.data = result;
       }
@@ -109,8 +109,6 @@ router.post('/api/member/signup', async (req: Request, res: Response) => {
   } catch (err: any) {
     if (err.response) {
       return res.status(404).send({ message: 'Failed to signup user', error: err.response.data.err });
-    } else if (err.request) {
-      return res.status(500).send({ error: 'Something went wrong while signing user in' });
     } else {
       return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });
     }

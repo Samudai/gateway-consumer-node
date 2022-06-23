@@ -111,6 +111,23 @@ router.get('/api/project/:projectId', memberRoleAuth, requireAuth, verifyAuth, a
   }
 });
 
+router.get('/api/project/getall/:guildId', memberRoleAuth, requireAuth, verifyAuth, async (req, res) => {
+  try {
+    const guildId = req.params.guildId;
+
+    const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/listbyguildid/${guildId}`);
+
+    res.status(200).send({ message: 'Projects fetched successfully', data: result.data });
+  } catch (err: any) {
+    if (err.response) {
+      return res
+        .status(err.response.status)
+        .send({ message: 'Something went wrong while fetching projects', error: err.response.data.message });
+    } else {
+      return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+    }
+  }
+});
 /**
  * @api {get} /:projectId Delete a project
  * @apiName DeleteProject

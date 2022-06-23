@@ -27,9 +27,9 @@ export const verifyAuth = (req: Request, res: Response, next: NextFunction) => {
   try {
     const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
 
-    if (payload.siwe.expirationTime && Date.parse(payload.siwe.expirationTime) >= Date.now()) {
-      throw new NotAuthorisedError('Invalid token, User is not Authorized');
-    }
+    // if (payload.siwe.expirationTime && Date.parse(payload.siwe.expirationTime) >= Date.now()) {
+    //   throw new NotAuthorisedError('Invalid token, User is not Authorized');
+    // }
 
     req.currentMember = payload;
   } catch (err) {

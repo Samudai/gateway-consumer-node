@@ -29,8 +29,8 @@ app.use(
   cors({
     origin: ['http://dev.samudai.xyz', 'http://localhost:3001', 'http://localhost:3000', 'http://64.227.177.25:8080'],
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['*'],
     credentials: true,
+    allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'Origin', 'X-Requested-With', 'X-CSRF-Token'],
   })
 );
 app.use(morgan('combined'));

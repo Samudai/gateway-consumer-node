@@ -27,10 +27,9 @@ app.set('trust proxy', true);
 app.use(cookieParser());
 app.use(
   cors({
-    origin: '*',
+    origin: ['http://dev.samudai.xyz', 'http://localhost:3001', 'http://localhost:3000', 'http://64.227.177.25:8080'],
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['*'],
-    exposedHeaders: ['*'],
     credentials: true,
   })
 );

@@ -7,6 +7,7 @@ export SERVICE_DISCORD="http://139.59.52.147"
 export SERVICE_PROJECT="http://139.59.55.137"
 export SERVICE_AMS='http://64.225.86.245'
 export JWT_KEY='1EQXTzwkVvNr9l8r5WI3'
+export FRONTEND_URL=http://64.227.177.25
 export PORT=5001
 
 npm start

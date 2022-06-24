@@ -2,7 +2,7 @@ import axios from 'axios';
 import express, { Request, Response } from 'express';
 import { body } from 'express-validator';
 import { requireAuth } from '../../middlewares/requireAuth';
-import { adminRoleAuth } from '../../middlewares/roleAuth';
+import { adminRoleAuth, memberRoleAuth } from '../../middlewares/roleAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 import { Member } from '../../utils/types';
 

@@ -17,6 +17,7 @@ import { signupRouter } from './routes/access-management/signup';
 import { accessRouter } from './routes/access-management/accessRoles';
 import { memberRouter } from './routes/access-management/members';
 
+require('express-async-errors');
 require('dotenv').config();
 
 const app: Express = express();

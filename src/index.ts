@@ -27,8 +27,11 @@ app.set('trust proxy', true);
 app.use(cookieParser());
 app.use(
   cors({
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['*'],
+    exposedHeaders: ['*'],
     credentials: true,
-    origin: [process.env.FRONTEND_URL || 'http://localhost:3000'],
   })
 );
 app.use(morgan('combined'));

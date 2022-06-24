@@ -1,7 +1,7 @@
 import axios from 'axios';
 import express, { Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import { generateNonce, SiweMessage } from 'siwe';
+import { generateNonce } from 'siwe';
 import { mapRolesToUsers } from '../../lib/helpers';
 
 const router = express.Router();

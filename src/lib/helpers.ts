@@ -1,6 +1,4 @@
 import axios from 'axios';
-import { NotAuthorisedError } from '../errors/authError';
-import { Roles } from '../utils/types';
 
 export const mapRolesToUsers = async (discordGuilds: any) => {
   //const roles: Roles[]

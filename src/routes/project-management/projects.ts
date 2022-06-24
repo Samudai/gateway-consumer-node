@@ -1,6 +1,5 @@
 import express from 'express';
 import axios from 'axios';
-import { BadRequestError } from '../../errors/badRequestError';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 import { Project } from '../../utils/types';

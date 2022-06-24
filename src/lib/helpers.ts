@@ -21,7 +21,7 @@ export const getAccessRoles = async (memberDiscordId: string, guildId: any) => {
     const accessRoles = await axios.post(`${process.env.SERVICE_AMS}/access/getaccess/members`, {
       roleIds: currentGuild.roles,
     });
-    const adminAccessRole = accessRoles.data.data.find((role: any) => role.name === 'admin');
+    const adminAccessRole = accessRoles.data.data.find((role: any) => role.admin === true);
     if (adminAccessRole) {
       return { admin: true, view_access: true };
     } else {

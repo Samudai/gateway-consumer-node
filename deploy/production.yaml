@@ -53,3 +53,5 @@ spec:
           value: http://64.225.86.245:80
         - name: JWT_KEY
           value: 1EQXTzwkVvNr9l8r5WI3
+        - name: FRONTEND_URL
+          value: http://64.227.177.25

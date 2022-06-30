@@ -71,8 +71,7 @@ export type Roles = {
   view_access: boolean;
 };
 
-
-export type Opportunity = { 
+export type Opportunity = {
   job_id: string;
   name: string;
   description: string | null;
@@ -83,17 +82,16 @@ export type Opportunity = {
   status: string;
   start_date: string;
   end_date: string;
-  skills: string[]
+  skills: string[];
   tags: string[];
-  job_profile: string[]
+  job_profile: string[];
 
   created_at: string;
   updated_at: string;
 
   bounty_amount: number;
   bounty_currency: string;
-}
-
+};
 
 export type Applicant = {
   applicant_id: string;
@@ -104,23 +102,59 @@ export type Applicant = {
 
   created_at: string;
   updated_at: string;
- }
+};
 
- export type Skill = {
+export type Skill = {
   skill_id: string;
   name: string;
- }
+};
 
-  export type Tag = { 
-    tag_id: string;
-    name: string;
-  }
+export type Tag = {
+  tag_id: string;
+  name: string;
+};
 
-  export type JobPofile = {
-    profile_id: string;
-    profile: string;
-  }
+export type JobPofile = {
+  profile_id: string;
+  profile: string;
+};
 
-  
+export type DAO = {
+  dao_id: string;
+  name: string;
+  guild_id: string;
+  about: string;
+  profile_picture: string;
+  contract_address: string;
+  wallet_address: string;
+  onwer_id: string;
+  created_at: string;
+  updated_at: string;
+};
 
+export type DAOMember = {
+  dao_id: string;
+  member_id: string;
+  dao_role: string;
+  created_at: string;
+  updated_at: string;
+};
 
+export type DAORole = {
+  dao_id: string;
+  role_id: string;
+  role: string;
+};
+
+export type DAOPartner = {
+  dao_id: string;
+  dao_partner_id: string;
+  name: string;
+  logo: string;
+  website: string;
+  email: string;
+  phone: string;
+
+  created_at: string;
+  updated_at: string;
+};

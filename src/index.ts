@@ -16,6 +16,11 @@ import { logoutRouter } from './routes/access-management/logout';
 import { signupRouter } from './routes/access-management/signup';
 import { accessRouter } from './routes/access-management/accessRoles';
 import { memberRouter } from './routes/access-management/members';
+import { projectAccessRouter } from './routes/access-management/projectAccess';
+import { daoRouter } from './routes/dao-service/dao';
+import { daomemberRouter } from './routes/dao-service/daoMember';
+import { daopartnerRouter } from './routes/dao-service/daoPartner';
+import { daoroleRouter } from './routes/dao-service/daoRole';
 
 require('express-async-errors');
 require('dotenv').config();
@@ -45,6 +50,11 @@ app.use(logoutRouter);
 app.use(signupRouter);
 app.use(accessRouter);
 app.use(memberRouter);
+app.use(projectAccessRouter);
+app.use(daoRouter);
+app.use(daomemberRouter);
+app.use(daopartnerRouter);
+app.use(daoroleRouter);
 
 app.get('*', (req, res) => {
   throw new NotFoundError();

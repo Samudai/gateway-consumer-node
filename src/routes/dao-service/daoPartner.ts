@@ -15,7 +15,7 @@ router.post('/api/daopartner/create', requireAuth, verifyAuth, async (req, res) 
       message: 'DAOPartner created successfully',
       data: result.data,
     });
-  } catch (err) {
+  } catch (err: any) {
     if (err.response) {
       return res
         .status(err.response.status)
@@ -34,7 +34,7 @@ router.get('/api/daopartner/:daoId', requireAuth, verifyAuth, async (req, res) =
       message: 'DAOPartner fetched successfully',
       data: result.data,
     });
-  } catch (err) {
+  } catch (err: any) {
     if (err.response) {
       return res
         .status(err.response.status)
@@ -54,7 +54,7 @@ router.delete('/api/daopartner/:daoId/:partnerId', requireAuth, verifyAuth, asyn
       message: 'DAOPartner deleted successfully',
       data: result.data,
     });
-  } catch (err) {
+  } catch (err: any) {
     if (err.response) {
       return res
         .status(err.response.status)

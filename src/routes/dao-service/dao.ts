@@ -8,7 +8,7 @@ const router = express.Router();
 
 router.post('/api/dao/create', requireAuth, verifyAuth, async (req, res) => {
   try {
-    const daoProfile: DAO = req.body;
+    const daoProfile: DAO = req.body.daoProfile;
     const result = await axios.post(`${process.env.SERVICE_DAO}/dao/create`, {
       dao: daoProfile,
     });
@@ -17,7 +17,7 @@ router.post('/api/dao/create', requireAuth, verifyAuth, async (req, res) => {
       message: 'DAO created successfully',
       data: result.data,
     });
-  } catch (err) {
+  } catch (err: any) {
     if (err.response) {
       return res
         .status(err.response.status)
@@ -36,7 +36,7 @@ router.get('/api/dao/:daoId', requireAuth, verifyAuth, async (req, res) => {
       message: 'DAO fetched successfully',
       data: result.data,
     });
-  } catch (err) {
+  } catch (err: any) {
     if (err.response) {
       return res
         .status(err.response.status)
@@ -57,7 +57,7 @@ router.post('/api/dao/update', requireAuth, verifyAuth, async (req, res) => {
       message: 'DAO updated successfully',
       data: result.data,
     });
-  } catch (err) {
+  } catch (err: any) {
     if (err.response) {
       return res
         .status(err.response.status)

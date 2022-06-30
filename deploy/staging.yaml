@@ -55,3 +55,5 @@ spec:
           value: 1EQXTzwkVvNr9l8r5WI3
         - name: FRONTEND_URL
           value: http://64.227.177.25
+        - name: SERVICE_DAO
+          value: http://144.126.254.155

@@ -15,7 +15,7 @@ router.post('/api/daomember/create', requireAuth, verifyAuth, async (req, res) =
       message: 'DAOMember created successfully',
       data: result.data,
     });
-  } catch (err) {
+  } catch (err: any) {
     if (err.response) {
       return res
         .status(err.response.status)
@@ -34,7 +34,7 @@ router.get('/api/daomember/:daoId', requireAuth, verifyAuth, async (req, res) =>
       message: 'DAOMember fetched successfully',
       data: result.data,
     });
-  } catch (err) {
+  } catch (err: any) {
     if (err.response) {
       return res
         .status(err.response.status)
@@ -54,7 +54,7 @@ router.delete('/api/daomember/:daoId/:memberId', requireAuth, verifyAuth, async 
       message: 'DAOMember deleted successfully',
       data: result.data,
     });
-  } catch (err) {
+  } catch (err: any) {
     if (err.response) {
       return res
         .status(err.response.status)

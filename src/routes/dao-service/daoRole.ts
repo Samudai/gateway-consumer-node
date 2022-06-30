@@ -15,7 +15,7 @@ router.post('/api/daorole/create', requireAuth, verifyAuth, async (req, res) => 
       message: 'DAO role created successfully',
       data: result.data,
     });
-  } catch (err) {
+  } catch (err: any) {
     if (err.response) {
       return res
         .status(err.response.status)
@@ -34,7 +34,7 @@ router.get('/api/daorole/:daoId', requireAuth, verifyAuth, async (req, res) => {
       message: 'DAO role fetched successfully',
       data: result.data,
     });
-  } catch (err) {
+  } catch (err: any) {
     if (err.response) {
       return res
         .status(err.response.status)
@@ -54,7 +54,7 @@ router.delete('/api/daorole/:daoId/:roleId', requireAuth, verifyAuth, async (req
       message: 'DAO role deleted successfully',
       data: result.data,
     });
-  } catch (err) {
+  } catch (err: any) {
     if (err.response) {
       return res
         .status(err.response.status)

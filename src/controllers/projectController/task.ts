@@ -1,0 +1,135 @@
+import { Response, Request } from 'express';
+import axios from 'axios';
+import { Task } from '../../utils/types';
+
+export class TaskController {
+  createTask = async (req: Request, res: Response) => {
+    try {
+      const task: Task = req.body.task;
+
+      const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/create`, {
+        task: task,
+      });
+
+      res.status(201).send({ message: 'Task Created Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while creating task', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  updateTask = async (req: Request, res: Response) => {
+    try {
+      const task: Task = req.body.task;
+
+      const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/${req.params.taskId}`, {
+        task: task,
+      });
+
+      res.status(201).send({ message: 'Task Updated Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while updating task', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  addFeedBack = async (req: Request, res: Response) => {
+    try {
+      const { taskId, feedback } = req.body;
+
+      const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/addfeedback`, {
+        taskId: taskId,
+        feedback: feedback,
+      });
+
+      res.status(201).send({ message: 'Task Feedback Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while adding feedback to task', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getTaskForProject = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/alltask/${req.params.projectId}`);
+
+      res.status(201).send({ message: 'Task Fetched Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching task for project', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getTaskById = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);
+
+      res.status(201).send({ message: 'Task Fetched Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching task', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  updateTaskStatus = async (req: Request, res: Response) => {
+    try {
+      const { taskId, status } = req.body;
+
+      const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/updatestatus`, {
+        taskId: taskId,
+        status: status,
+      });
+
+      res.status(201).send({ message: 'Task Status Updated Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while updating task status', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  deleteTask = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.delete(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);
+
+      res.status(201).send({ message: 'Task Deleted Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while deleting task', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+}

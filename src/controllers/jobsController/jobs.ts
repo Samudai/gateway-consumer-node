@@ -1,0 +1,87 @@
+import { Request, Response } from 'express';
+import axios from 'axios';
+import { Opportunity } from '../../utils/types';
+
+export class JobsController {
+  createJob = async (req: Request, res: Response) => {
+    try {
+      const opportunity: Opportunity = req.body.opportunity;
+      const result = await axios.post(`${process.env.SERVICE_JOB}/job/create`, {
+        opportunity: opportunity,
+      });
+
+      res.status(201).send({ message: 'Opportunity Created Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while creating a opportunity', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  updateJob = async (req: Request, res: Response) => {
+    try {
+      const opportunity: Opportunity = req.body.opportunity;
+      const result = await axios.post(`${process.env.SERVICE_JOB}/job/update`, {
+        opportunity: opportunity,
+      });
+      res.status(201).send({ message: 'Opportunity Updated Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while updating a opportunity', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getJob = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_JOB}/job/opportunitybyid/${req.params.jobId}`);
+      res.status(200).send({ message: 'Opportunity Retrieved Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while retrieving a opportunity', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getJobForMember = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_JOB}/job/opportunitybyuserid/${req.params.memberId}`);
+      res.status(200).send({ message: 'Opportunities Retrieved Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while retrieving opportunities', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  deleteJob = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.delete(`${process.env.SERVICE_JOB}/job/delete/${req.params.jobId}`);
+      res.status(200).send({ message: 'Opportunity Deleted Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while deleting a opportunity', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+}

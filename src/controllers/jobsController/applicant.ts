@@ -1,0 +1,53 @@
+import { Response, Request } from 'express';
+import axios from 'axios';
+
+export class ApplicantController {
+  createApplicant = async (req: Request, res: Response) => {
+    try {
+      const applicant = req.body.applicant;
+      const result = await axios.post(`${process.env.SERVICE_JOB}/applicant/create`, {
+        applicant: applicant,
+      });
+      res.status(201).send({ message: 'Applicant Created Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while creating an applicant', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getApplicant = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/get/${req.params.applicantId}`);
+      res.status(200).send({ message: 'Applicant Retrieved Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while retrieving applicants', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  deleteApplicant = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.delete(`${process.env.SERVICE_JOB}/applicant/delete/${req.params.applicantId}`);
+      res.status(200).send({ message: 'Applicant Deleted Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res.status(err.response.status).send({
+          message: 'Something went wrong while deleting an applicant',
+          error: err.response.data,
+        });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+}

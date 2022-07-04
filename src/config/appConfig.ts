@@ -1,0 +1,37 @@
+import { Express } from 'express';
+import cors from 'cors';
+import bodyParser from 'body-parser';
+import cookieParser from 'cookie-parser';
+import morgan from 'morgan';
+
+export class AppConfig {
+  app: Express;
+
+  constructor(app: Express) {
+    this.app = app;
+  }
+
+  setAppConfig = () => {
+    this.app.use(bodyParser.json());
+    this.app.set('trust proxy', true);
+    this.app.use(cookieParser());
+    this.app.use(
+      cors({
+        origin: [
+          'http://dev.samudai.xyz',
+          'http://localhost:3001',
+          'http://localhost:3000',
+          'http://64.227.177.25:8080',
+        ],
+        methods: ['GET', 'POST', 'PUT', 'DELETE'],
+        credentials: true,
+        allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'Origin', 'X-Requested-With', 'X-CSRF-Token'],
+      })
+    );
+    this.app.use(morgan('short'));
+  };
+
+  includeConfig = () => {
+    this.setAppConfig();
+  };
+}

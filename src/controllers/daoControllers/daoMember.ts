@@ -1,0 +1,65 @@
+import { Request, Response } from 'express';
+import axios from 'axios';
+import { DAOMember } from '../../utils/types';
+
+export class DAOMemberController {
+  createDaoMember = async (req: Request, res: Response) => {
+    try {
+      const daoMember: DAOMember = req.body.daoMember;
+      const result = await axios.post(`${process.env.SERVICE_DAO}/member/create`, {
+        member: daoMember,
+      });
+      return res.status(200).send({
+        message: 'DAO member created successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while creating a dao member', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getDaoMember = async (req: Request, res: Response) => {
+    try {
+      const daoId = req.params.daoId;
+      const result = await axios.get(`${process.env.SERVICE_DAO}/member/list/${daoId}`);
+      return res.status(200).send({
+        message: 'DAO member fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching a dao member', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  deleteDaoMember = async (req: Request, res: Response) => {
+    try {
+      const daoId = req.params.daoId;
+      const memberId = req.params.memberId;
+      const result = await axios.delete(`${process.env.SERVICE_DAO}/member/delete/${daoId}/${memberId}`);
+      return res.status(200).send({
+        message: 'DAO member deleted successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while deleting a dao member', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+}

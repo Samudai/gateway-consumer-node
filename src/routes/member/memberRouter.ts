@@ -1,0 +1,38 @@
+import express, { Express, Router } from 'express';
+import { LoginController } from '../../controllers/memberController/login';
+import { MemberController } from '../../controllers/memberController/member';
+import { SignupController } from '../../controllers/memberController/signup';
+
+export class MemberRouter {
+  app: Express;
+  private router: Router;
+  private loginController: LoginController;
+  private signupController: SignupController;
+  private memberController: MemberController;
+
+  constructor(app: Express) {
+    this.app = app;
+    this.router = express.Router();
+    this.loginController = new LoginController();
+    this.signupController = new SignupController();
+    this.memberController = new MemberController();
+  }
+
+  memberRouter = () => {
+    //Login
+    this.router.post('/login', this.loginController.login);
+    this.router.get('/login/nonce', this.loginController.getNonce);
+    this.router.get('/logout', this.loginController.logout);
+    //Signup
+    this.router.post('/signup', this.signupController.signup);
+
+    //Member
+    this.router.get('/:memberId', this.memberController.getMemberById);
+    this.router.get('/searchbywallet/:wallet_address', this.memberController.getMemberByWalletAddress);
+    this.router.post('/update', this.memberController.updateMember);
+    this.router.delete('/delete/:memberId', this.memberController.deleteMember);
+
+    //Adding the router to the app
+    this.app.use('/api/member', this.router);
+  };
+}

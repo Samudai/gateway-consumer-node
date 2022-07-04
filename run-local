@@ -13,4 +13,4 @@ export JWT_KEY='1EQXTzwkVvNr9l8r5WI3'
 export FRONTEND_URL="http://localhost:3000"
 export PORT=5001
 
-npm start
+npm dev

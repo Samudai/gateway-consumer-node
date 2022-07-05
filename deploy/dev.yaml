@@ -39,7 +39,6 @@ spec:
         imagePullPolicy: Always
         ports:
           - containerPort: 8080
-            name: gateway-consumer-node
         resources:
           limits:
             cpu: 100m

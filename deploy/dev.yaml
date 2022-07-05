@@ -10,7 +10,7 @@ spec:
   - name: http
     protocol: TCP
     port: 80
-    targetPort: 5001
+    targetPort: 8080
   selector:
     app: gateway-consumer-node
 ---
@@ -23,7 +23,7 @@ spec:
     matchLabels:
       app: gateway-consumer-node
   revisionHistoryLimit: 1
-  replicas: 1
+  replicas: 2
   strategy:
     rollingUpdate:
       maxSurge: 1
@@ -38,22 +38,26 @@ spec:
         image: <IMAGE>
         imagePullPolicy: Always
         ports:
-          - containerPort: 5001
+          - containerPort: 8080
+            name: gateway-consumer-node
         resources:
           limits:
-            cpu: 50m
+            cpu: 100m
         env:
-        - name: SERVICE_PROJECT
-          value: http://139.59.55.137:80
-        - name: SERVICE_DISCORD
-          value: http://139.59.52.147:80
-        - name: SERVICE_MEMBER
-          value: http://144.126.252.245:80
-        - name: SERVICE_AMS
-          value: http://64.225.86.245:80
-        - name: JWT_KEY
-          value: 1EQXTzwkVvNr9l8r5WI3
-        - name: FRONTEND_URL
-          value: http://64.227.177.25
-        - name: SERVICE_DAO
-          value: http://144.126.254.155
+          - name: JWT_KEY
+            value: 1EQXTzwkVvNr9l8r5WI3
+          - name: SERVICE_PROJECT
+            value: http://service-project
+          - name: SERVICE_DISCORD
+            value: http://service-discord
+          - name: SERVICE_MEMBER
+            value: http://service-member
+          - name: SERVICE_AMS
+            value: http://service-ams
+          - name: FRONTEND_URL
+            value: http://dev.samudai.xyz
+          - name: SERVICE_DAO
+            value: http://service-dao
+          - name: SERVICE_JOB
+            value: http://service-job
+

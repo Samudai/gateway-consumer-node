@@ -11,4 +11,4 @@ export JWT_KEY='1EQXTzwkVvNr9l8r5WI3'
 export FRONTEND_URL=http://64.227.177.25
 export PORT=5001
 
-npm dev
+npm run dev

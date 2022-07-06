@@ -19,6 +19,7 @@ class DAOMemberController {
         this.createDaoMember = (req, res) => __awaiter(this, void 0, void 0, function* () {
             try {
                 const daoMember = req.body.daoMember;
+                console.log(daoMember);
                 const result = yield axios_1.default.post(`${process.env.SERVICE_DAO}/member/create`, {
                     member: daoMember,
                 });

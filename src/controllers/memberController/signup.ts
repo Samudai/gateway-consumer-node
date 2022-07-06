@@ -11,27 +11,27 @@ export class SignupController {
       const member: Member = req.body.member;
       let existingMember: any;
       let discord_data: any;
-        if (!req.body.message) {
-          res.status(422).json({
-            message: 'Expected prepareMessage object as body.',
-          });
-          return;
-        }
-        if (!req.body.signature) {
-          res.status(422).json({
-            message: 'Expected signature in body.',
-          });
-          return;
-        }
-        const message = new SiweMessage(req.body.message);
-        const fields = await message.validate(req.body.signature);
+      // if (!req.body.message) {
+      //   res.status(422).json({
+      //     message: 'Expected prepareMessage object as body.',
+      //   });
+      //   return;
+      // }
+      // if (!req.body.signature) {
+      //   res.status(422).json({
+      //     message: 'Expected signature in body.',
+      //   });
+      //   return;
+      // }
+      // const message = new SiweMessage(req.body.message);
+      // const fields = await message.validate(req.body.signature);
 
-        if (fields.address !== member.wallet_address) {
-          res.status(422).json({
-            message: `Invalid wallet address.`,
-          });
-          return;
-        }
+      // if (fields.address !== member.wallet_address) {
+      //   res.status(422).json({
+      //     message: `Invalid wallet address.`,
+      //   });
+      //   return;
+      // }
 
       const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
         member,

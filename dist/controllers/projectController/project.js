@@ -73,7 +73,12 @@ class ProjectController {
         this.getProjectById = (req, res) => __awaiter(this, void 0, void 0, function* () {
             try {
                 const result = yield axios_1.default.get(`${process.env.SERVICE_PROJECT}/project/${req.params.projectId}`);
-                res.status(200).send({ message: 'Project fetched successfully', data: result.data });
+                const projectAccess = yield axios_1.default.get(`${process.env.SERVICE_AMS}/projectaccess/get/${req.params.projectId}`);
+                const data = {
+                    project: result.data,
+                    projectAccess: projectAccess.data,
+                };
+                res.status(200).send({ message: 'Project fetched successfully', data: data });
             }
             catch (err) {
                 if (err.response) {

@@ -2,6 +2,8 @@ import express, { Express, Router } from 'express';
 import { LoginController } from '../../controllers/memberController/login';
 import { MemberController } from '../../controllers/memberController/member';
 import { SignupController } from '../../controllers/memberController/signup';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class MemberRouter {
   app: Express;
@@ -22,15 +24,20 @@ export class MemberRouter {
     //Login
     this.router.post('/login', this.loginController.login);
     this.router.get('/login/nonce', this.loginController.getNonce);
-    this.router.get('/logout', this.loginController.logout);
+    this.router.get('/logout', requireAuth, verifyAuth, this.loginController.logout);
     //Signup
     this.router.post('/signup', this.signupController.signup);
 
     //Member
-    this.router.get('/:memberId', this.memberController.getMemberById);
-    this.router.get('/searchbywallet/:wallet_address', this.memberController.getMemberByWalletAddress);
-    this.router.post('/update', this.memberController.updateMember);
-    this.router.delete('/delete/:memberId', this.memberController.deleteMember);
+    this.router.get('/:memberId', requireAuth, verifyAuth, this.memberController.getMemberById);
+    this.router.get(
+      '/searchbywallet/:wallet_address',
+      requireAuth,
+      verifyAuth,
+      this.memberController.getMemberByWalletAddress
+    );
+    this.router.post('/update', requireAuth, verifyAuth, this.memberController.updateMember);
+    this.router.delete('/delete/:memberId', requireAuth, verifyAuth, this.memberController.deleteMember);
 
     //Adding the router to the app
     this.app.use('/api/member', this.router);

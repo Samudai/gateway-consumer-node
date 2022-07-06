@@ -14,7 +14,6 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SignupController = void 0;
 const axios_1 = __importDefault(require("axios"));
-const siwe_1 = require("siwe");
 const helpers_1 = require("../../lib/helpers");
 const jwt_1 = require("../../lib/jwt");
 class SignupController {
@@ -24,26 +23,26 @@ class SignupController {
                 const member = req.body.member;
                 let existingMember;
                 let discord_data;
-                if (!req.body.message) {
-                    res.status(422).json({
-                        message: 'Expected prepareMessage object as body.',
-                    });
-                    return;
-                }
-                if (!req.body.signature) {
-                    res.status(422).json({
-                        message: 'Expected signature in body.',
-                    });
-                    return;
-                }
-                const message = new siwe_1.SiweMessage(req.body.message);
-                const fields = yield message.validate(req.body.signature);
-                if (fields.address !== member.wallet_address) {
-                    res.status(422).json({
-                        message: `Invalid wallet address.`,
-                    });
-                    return;
-                }
+                // if (!req.body.message) {
+                //   res.status(422).json({
+                //     message: 'Expected prepareMessage object as body.',
+                //   });
+                //   return;
+                // }
+                // if (!req.body.signature) {
+                //   res.status(422).json({
+                //     message: 'Expected signature in body.',
+                //   });
+                //   return;
+                // }
+                // const message = new SiweMessage(req.body.message);
+                // const fields = await message.validate(req.body.signature);
+                // if (fields.address !== member.wallet_address) {
+                //   res.status(422).json({
+                //     message: `Invalid wallet address.`,
+                //   });
+                //   return;
+                // }
                 const result = yield axios_1.default.post(`${process.env.SERVICE_MEMBER}/member/create`, {
                     member,
                 });

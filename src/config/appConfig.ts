@@ -1,6 +1,6 @@
 import { Express } from 'express';
 import cors from 'cors';
-import bodyParser from 'body-parser';
+import { json } from 'body-parser';
 import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 
@@ -12,7 +12,7 @@ export class AppConfig {
   }
 
   setAppConfig = () => {
-    this.app.use(bodyParser.json());
+    this.app.use(json());
     this.app.set('trust proxy', true);
     this.app.use(cookieParser());
     this.app.use(

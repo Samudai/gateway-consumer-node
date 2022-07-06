@@ -18,9 +18,10 @@ class DAORoleController {
     constructor() {
         this.createDaoRole = (req, res) => __awaiter(this, void 0, void 0, function* () {
             try {
-                const daoRole = req.body.daoRole;
+                const { daoId, daoRoles } = req.body;
                 const result = yield axios_1.default.post(`${process.env.SERVICE_DAO}/role/create`, {
-                    role: daoRole,
+                    daoId: daoId,
+                    roles: daoRoles,
                 });
                 return res.status(200).send({
                     message: 'DAO created successfully',

@@ -5,9 +5,11 @@ import { DAORole } from '../../utils/types';
 export class DAORoleController {
   createDaoRole = async (req: Request, res: Response) => {
     try {
-      const daoRole: DAORole = req.body.daoRole;
+      const {daoId, daoRoles} = req.body;
+
       const result = await axios.post(`${process.env.SERVICE_DAO}/role/create`, {
-        role: daoRole,
+        daoId: daoId,
+        roles: daoRoles,
       });
 
       return res.status(200).send({

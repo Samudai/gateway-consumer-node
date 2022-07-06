@@ -135,7 +135,7 @@ export type DAO = {
 export type DAOMember = {
   dao_id: string;
   member_id: string;
-  dao_role: string;
+  dao_roles: string[];
   created_at: string;
   updated_at: string;
 };
@@ -155,6 +155,22 @@ export type DAOPartner = {
   email: string;
   phone: string;
 
+  created_at: string;
+  updated_at: string;
+};
+
+export type DAOSocial = {
+  dao_id: string;
+  type: string;
+  url: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type DAOPartnerSocial = {
+  dao_partner_id: string;
+  type: string;
+  url: string;
   created_at: string;
   updated_at: string;
 };

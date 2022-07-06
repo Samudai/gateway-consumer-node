@@ -47,7 +47,8 @@ export class DAOProfileController {
 
   updateDaoProfile = async (req: Request, res: Response) => {
     try {
-      const daoProfile: DAO = req.body;
+      const daoProfile: DAO = req.body.daoProfile;
+      console.log(daoProfile);
       const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update`, {
         dao: daoProfile,
       });

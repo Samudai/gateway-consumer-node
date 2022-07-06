@@ -61,6 +61,7 @@ class DAOProfileController {
         this.updateDaoProfile = (req, res) => __awaiter(this, void 0, void 0, function* () {
             try {
                 const daoProfile = req.body.daoProfile;
+                console.log(daoProfile);
                 const result = yield axios_1.default.post(`${process.env.SERVICE_DAO}/dao/update`, {
                     dao: daoProfile,
                 });

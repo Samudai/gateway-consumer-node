@@ -28,17 +28,22 @@ exports.mapRolesToUsers = mapRolesToUsers;
 const getAccessRoles = (memberDiscordId, guildId) => __awaiter(void 0, void 0, void 0, function* () {
     //1st fetch all roles for the user from service_discord
     const guildsForMember = yield axios_1.default.get(`${process.env.SERVICE_DISCORD}/discord/guildformember/${memberDiscordId}`);
-    const currentGuild = guildsForMember.data.find((guild) => guild.guildId === guildId);
-    if (currentGuild !== undefined) {
-        const accessRoles = yield axios_1.default.post(`${process.env.SERVICE_AMS}/access/getaccess/members`, {
-            roleIds: currentGuild.roles,
-        });
-        const adminAccessRole = accessRoles.data.data.find((role) => role.admin === true);
-        if (adminAccessRole) {
-            return { admin: true, view_access: true };
+    if (guildsForMember.data) {
+        const currentGuild = guildsForMember.data.find((guild) => guild.guildId === guildId);
+        if (currentGuild !== undefined) {
+            const accessRoles = yield axios_1.default.post(`${process.env.SERVICE_AMS}/access/getaccess/members`, {
+                roleIds: currentGuild.roles,
+            });
+            const adminAccessRole = accessRoles.data.data.find((role) => role.admin === true);
+            if (adminAccessRole) {
+                return { admin: true, view_access: true };
+            }
+            else {
+                return { view_access: true };
+            }
         }
         else {
-            return { view_access: true };
+            return { admin: false, view_access: false };
         }
     }
     else {

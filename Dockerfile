@@ -7,6 +7,7 @@ COPY . .
 
 # install dependencies
 RUN npm install
+RUN npm run build
 
 FROM node:16-alpine
 

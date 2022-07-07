@@ -1,5 +1,5 @@
-import express, { Request, Response } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
 import { generateNonce } from 'siwe';
 import { mapRolesToUsers } from '../../lib/helpers';
 import { generateJWT } from '../../lib/jwt';
@@ -10,7 +10,8 @@ export class LoginController {
     res.setHeader('Content-Type', 'text/plain');
     res
       .cookie('siwe-nonce', nonce, {
-        sameSite: 'strict',
+        sameSite: 'none',
+        secure: true,
       })
       .status(200)
       .send(nonce);
@@ -85,6 +86,8 @@ export class LoginController {
       res
         .cookie('jwt', memberJWT, {
           httpOnly: true,
+          sameSite: 'none',
+          secure: true,
         })
         .status(200)
         .send({

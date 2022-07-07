@@ -1,5 +1,5 @@
-import { Request, Response } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
 import { Project } from '../../utils/types';
 
 export class ProjectController {
@@ -62,6 +62,7 @@ export class ProjectController {
         project: result.data,
         projectAccess: projectAccess.data,
       };
+      console.log(data);
       res.status(200).send({ message: 'Project fetched successfully', data: data });
     } catch (err: any) {
       if (err.response) {

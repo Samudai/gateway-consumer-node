@@ -2,6 +2,9 @@ import express, { Express, Router } from 'express';
 import { ProjectController } from '../../controllers/projectController/project';
 import { SubTaskController } from '../../controllers/projectController/subtask';
 import { TaskController } from '../../controllers/projectController/task';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { adminRoleAuth, memberRoleAuth } from '../../middlewares/roleAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class ProjectManagementRouter {
   app: Express;
@@ -27,28 +30,76 @@ export class ProjectManagementRouter {
 
   projectManagementRouter = () => {
     //Project
-    this.projectRouter.post('/create', this.projectController.createProject);
-    this.projectRouter.post('/update/:projectId', this.projectController.updateProject);
-    this.projectRouter.get('/getall', this.projectController.getAllProjects);
-    this.projectRouter.get('/:projectId', this.projectController.getProjectById);
-    this.projectRouter.get('/getall/:guildId', this.projectController.getProjectsByGuildId);
-    this.projectRouter.delete('/delete/:projectId', this.projectController.deleteProject);
+    this.projectRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.projectController.createProject);
+    this.projectRouter.post(
+      '/update/:projectId',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.projectController.updateProject
+    );
+    this.projectRouter.get('/getall', memberRoleAuth, requireAuth, verifyAuth, this.projectController.getAllProjects);
+    this.projectRouter.get(
+      '/:projectId',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.projectController.getProjectById
+    );
+    this.projectRouter.get(
+      '/getall/:guildId',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.projectController.getProjectsByGuildId
+    );
+    this.projectRouter.delete(
+      '/delete/:projectId',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.projectController.deleteProject
+    );
 
     //Task
-    this.taskRouter.post('/create', this.taskController.createTask);
-    this.taskRouter.post('/update/:taskId', this.taskController.updateTask);
-    this.taskRouter.post('/feedback', this.taskController.addFeedBack);
-    this.taskRouter.get('/alltask/:projectId', this.taskController.getTaskForProject);
-    this.taskRouter.get('/:taskId', this.taskController.getTaskById);
-    this.taskRouter.delete('/:taskId', this.taskController.deleteTask);
-    this.taskRouter.post('/updatestatus', this.taskController.updateTaskStatus);
+    this.taskRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.taskController.createTask);
+    this.taskRouter.post('/update/:taskId', adminRoleAuth, requireAuth, verifyAuth, this.taskController.updateTask);
+    this.taskRouter.post('/feedback', adminRoleAuth, requireAuth, verifyAuth, this.taskController.addFeedBack);
+    this.taskRouter.get(
+      '/alltask/:projectId',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.taskController.getTaskForProject
+    );
+    this.taskRouter.get('/:taskId', memberRoleAuth, requireAuth, verifyAuth, this.taskController.getTaskById);
+    this.taskRouter.delete('/:taskId', adminRoleAuth, requireAuth, verifyAuth, this.taskController.deleteTask);
+    this.taskRouter.post('/updatestatus', adminRoleAuth, requireAuth, verifyAuth, this.taskController.updateTaskStatus);
 
     //Subtask
-    this.subTaskRouter.post('/create', this.subtaskController.createSubtask);
-    this.subTaskRouter.post('/update/:subtaskId', this.subtaskController.updateSubtask);
-    this.subTaskRouter.get('/allsubtask/:taskId', this.subtaskController.getAllSubtasks);
-    this.subTaskRouter.get('/:subtaskId', this.subtaskController.getSubtask);
-    this.subTaskRouter.delete('/:subtaskId', this.subtaskController.deleteSubtask);
+    this.subTaskRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.subtaskController.createSubtask);
+    this.subTaskRouter.post(
+      '/update/:subtaskId',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.subtaskController.updateSubtask
+    );
+    this.subTaskRouter.get(
+      '/allsubtask/:taskId',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.subtaskController.getAllSubtasks
+    );
+    this.subTaskRouter.get('/:subtaskId', memberRoleAuth, requireAuth, verifyAuth, this.subtaskController.getSubtask);
+    this.subTaskRouter.delete(
+      '/:subtaskId',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.subtaskController.deleteSubtask
+    );
 
     //Adding the router to the app
     this.app.use('/api/project', this.projectRouter);

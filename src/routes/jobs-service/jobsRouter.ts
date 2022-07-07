@@ -4,6 +4,9 @@ import { JobsController } from '../../controllers/jobsController/jobs';
 import { JobsProfileController } from '../../controllers/jobsController/jobsProfile';
 import { SkillConroller } from '../../controllers/jobsController/skill';
 import { TagController } from '../../controllers/jobsController/tag';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { adminRoleAuth, memberRoleAuth } from '../../middlewares/roleAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class JobsRouter {
   app: Express;
@@ -38,35 +41,81 @@ export class JobsRouter {
 
   jobsRouter = () => {
     //Jobs
-    this.jobRouter.post('/create', this.jobController.createJob);
-    this.jobRouter.post('/update/', this.jobController.updateJob);
-    this.jobRouter.get('/get/:jobId', this.jobController.getJob);
-    this.jobRouter.get('/get/:memberId', this.jobController.getJobForMember);
-    this.jobRouter.delete('/delete/:jobId', this.jobController.deleteJob);
+    this.jobRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.jobController.createJob);
+    this.jobRouter.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.jobController.updateJob);
+    this.jobRouter.get('/get/:jobId', memberRoleAuth, requireAuth, verifyAuth, this.jobController.getJob);
+    this.jobRouter.get('/get/:memberId', memberRoleAuth, requireAuth, verifyAuth, this.jobController.getJobForMember);
+    this.jobRouter.delete('/delete/:jobId', adminRoleAuth, requireAuth, verifyAuth, this.jobController.deleteJob);
 
     //Job Profile
-    this.jobProfileRouter.post('/create', this.jobProfileController.createJobProfile);
-    this.jobProfileRouter.get('/list', this.jobProfileController.getJobProfileList);
-    this.jobProfileRouter.delete('/delete/:jobProfileId', this.jobProfileController.deleteJobProfile);
+    this.jobProfileRouter.get('/home', (req, res) => {
+      res.send('Hello World');
+    });
+    this.jobProfileRouter.post(
+      '/create',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.jobProfileController.createJobProfile
+    );
+    this.jobProfileRouter.get(
+      '/list',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.jobProfileController.getJobProfileList
+    );
+    this.jobProfileRouter.delete(
+      '/delete/:jobProfileId',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.jobProfileController.deleteJobProfile
+    );
 
     //Skill
-    this.skillRouter.post('/create', this.skillController.createSkill);
-    this.skillRouter.get('/list', this.skillController.getSkillList);
-    this.skillRouter.delete('/delete/:skillId', this.skillController.deleteSkill);
+    this.skillRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.skillController.createSkill);
+    this.skillRouter.get('/list', memberRoleAuth, requireAuth, verifyAuth, this.skillController.getSkillList);
+    this.skillRouter.delete(
+      '/delete/:skillId',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.skillController.deleteSkill
+    );
 
     //Tag
-    this.tagRouter.post('/create', this.tagController.createTag);
-    this.tagRouter.get('/list', this.tagController.getTagList);
+    this.tagRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.tagController.createTag);
+    this.tagRouter.get('/list', memberRoleAuth, requireAuth, verifyAuth, this.tagController.getTagList);
     this.tagRouter.delete('/delete/:tagId', this.tagController.deleteTag);
 
     //Applicant
-    this.applicantRouter.post('/create', this.applicantController.createApplicant);
-    this.applicantRouter.get('/get/:applicantId', this.applicantController.getApplicant);
-    this.applicantRouter.delete('/delete/:applicantId', this.applicantController.deleteApplicant);
+    this.applicantRouter.post(
+      '/create',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.applicantController.createApplicant
+    );
+    this.applicantRouter.get(
+      '/get/:applicantId',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.applicantController.getApplicant
+    );
+    this.applicantRouter.delete(
+      '/delete/:applicantId',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.applicantController.deleteApplicant
+    );
 
     this.app.use('/api/jobs', this.jobRouter);
     this.app.use('/api/jobprofile', this.jobProfileRouter);
     this.app.use('/api/skill', this.skillRouter);
     this.app.use('/api/tag', this.tagRouter);
+    this.app.use('/api/applicant', this.applicantRouter);
   };
 }

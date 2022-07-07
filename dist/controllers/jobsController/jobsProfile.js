@@ -20,7 +20,7 @@ class JobsProfileController {
             try {
                 const jobProfile = req.body.jobProfile;
                 const result = yield axios_1.default.post(`${process.env.SERVICE_JOB}/profile/create`, {
-                    jobProfile: jobProfile,
+                    profile: jobProfile,
                 });
                 res.status(201).send({ message: 'Job Profile Created Successfully', data: result.data });
             }

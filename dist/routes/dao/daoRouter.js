@@ -48,6 +48,7 @@ class DAORouter {
         };
         this.app = app;
         this.router = express_1.default.Router();
+        this.daoMemberRouter = express_1.default.Router();
         this.daoProfileController = new dao_1.DAOProfileController();
         this.daoMemberController = new daoMember_1.DAOMemberController();
         this.daoPartnerController = new daoPartner_1.DAOPartnerController();

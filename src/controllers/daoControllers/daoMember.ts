@@ -5,8 +5,7 @@ import { DAOMember } from '../../utils/types';
 export class DAOMemberController {
   createDaoMember = async (req: Request, res: Response) => {
     try {
-      const member: DAOMember = req.body.member;
-      console.log(member);
+      const member = req.body.member;
       const result = await axios.post(`${process.env.SERVICE_DAO}/member/create`, {
         member: member,
       });

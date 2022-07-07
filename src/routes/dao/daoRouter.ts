@@ -12,6 +12,7 @@ import { adminRoleAuth } from '../../middlewares/roleAuth';
 export class DAORouter {
   app: Express;
   private router: Router;
+  private daoMemberRouter: Router;
   private daoProfileController: DAOProfileController;
   private daoMemberController: DAOMemberController;
   private daoPartnerController: DAOPartnerController;
@@ -22,6 +23,7 @@ export class DAORouter {
   constructor(app: Express) {
     this.app = app;
     this.router = express.Router();
+    this.daoMemberRouter = express.Router();
     this.daoProfileController = new DAOProfileController();
     this.daoMemberController = new DAOMemberController();
     this.daoPartnerController = new DAOPartnerController();
@@ -33,23 +35,41 @@ export class DAORouter {
   daoRouter = () => {
     //DAOProfile
     this.router.post('/create', requireAuth, verifyAuth, this.daoProfileController.createDaoProfile);
-    this.router.get('/get/:daoId', requireAuth, verifyAuth,  this.daoProfileController.getDaoProfile);
+    this.router.get('/get/:daoId', requireAuth, verifyAuth, this.daoProfileController.getDaoProfile);
     this.router.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.daoProfileController.updateDaoProfile);
 
     //DAO member
     this.router.post('/member/create', requireAuth, verifyAuth, this.daoMemberController.createDaoMember);
     this.router.get('/member/get/:daoId', requireAuth, verifyAuth, this.daoMemberController.getDaoMember);
-    this.router.delete('/member/delete/:daoId/:memberId', adminRoleAuth, requireAuth, verifyAuth, this.daoMemberController.deleteDaoMember);
+    this.router.delete(
+      '/member/delete/:daoId/:memberId',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.daoMemberController.deleteDaoMember
+    );
 
     //DAO partner
     this.router.post('/partner/create', requireAuth, verifyAuth, this.daoPartnerController.createPartner);
     this.router.get('/partner/get/:daoId', requireAuth, verifyAuth, this.daoPartnerController.getPartner);
-    this.router.delete('/partner/delete/:daoId/:partnerId',adminRoleAuth, requireAuth, verifyAuth, this.daoPartnerController.deletePartner);
+    this.router.delete(
+      '/partner/delete/:daoId/:partnerId',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.daoPartnerController.deletePartner
+    );
 
     //DAO role
     this.router.post('/role/create', requireAuth, verifyAuth, this.daoRoleController.createDaoRole);
     this.router.get('/role/get/:daoId', requireAuth, verifyAuth, this.daoRoleController.getDaoRole);
-    this.router.delete('/role/delete/:daoId/:roleId', adminRoleAuth, requireAuth, verifyAuth, this.daoRoleController.deleteRole);
+    this.router.delete(
+      '/role/delete/:daoId/:roleId',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.daoRoleController.deleteRole
+    );
 
     //DAO social
     this.router.post('/social/create', this.daoSocialController.createSocial);

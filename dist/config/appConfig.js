@@ -20,6 +20,7 @@ class AppConfig {
                     'http://localhost:3001',
                     'http://localhost:3000',
                     'http://64.227.177.25:8080',
+                    'http://stage.samudai.xyz',
                 ],
                 methods: ['GET', 'POST', 'PUT', 'DELETE'],
                 credentials: true,

@@ -42,12 +42,15 @@ export class JobsRouter {
   jobsRouter = () => {
     //Jobs
     this.jobRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.jobController.createJob);
-    this.jobRouter.post('/update/', adminRoleAuth, requireAuth, verifyAuth, this.jobController.updateJob);
+    this.jobRouter.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.jobController.updateJob);
     this.jobRouter.get('/get/:jobId', memberRoleAuth, requireAuth, verifyAuth, this.jobController.getJob);
     this.jobRouter.get('/get/:memberId', memberRoleAuth, requireAuth, verifyAuth, this.jobController.getJobForMember);
     this.jobRouter.delete('/delete/:jobId', adminRoleAuth, requireAuth, verifyAuth, this.jobController.deleteJob);
 
     //Job Profile
+    this.jobProfileRouter.get('/home', (req, res) => {
+      res.send('Hello World');
+    });
     this.jobProfileRouter.post(
       '/create',
       adminRoleAuth,
@@ -89,7 +92,7 @@ export class JobsRouter {
     //Applicant
     this.applicantRouter.post(
       '/create',
-      adminRoleAuth,
+      memberRoleAuth,
       requireAuth,
       verifyAuth,
       this.applicantController.createApplicant
@@ -113,5 +116,6 @@ export class JobsRouter {
     this.app.use('/api/jobprofile', this.jobProfileRouter);
     this.app.use('/api/skill', this.skillRouter);
     this.app.use('/api/tag', this.tagRouter);
+    this.app.use('/api/applicant', this.applicantRouter);
   };
 }

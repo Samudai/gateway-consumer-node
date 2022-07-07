@@ -5,9 +5,9 @@ import { JobPofile } from '../../utils/types';
 export class JobsProfileController {
   createJobProfile = async (req: Request, res: Response) => {
     try {
-      const jobProfile: JobPofile = req.body.jobProfile;
+      const jobProfile = req.body.jobProfile;
       const result = await axios.post(`${process.env.SERVICE_JOB}/profile/create`, {
-        jobProfile: jobProfile,
+        profile: jobProfile,
       });
       res.status(201).send({ message: 'Job Profile Created Successfully', data: result.data });
     } catch (err: any) {

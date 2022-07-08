@@ -14,12 +14,14 @@ export const verifySignature = async (
     const fields = await siweMessage.validate(signature as string);
     return fields.nonce;
   } else {
-    let match = message.match(/\[(.*?)\]/);
-    const nonce = match ? match[1] : null;
+    let nonce;
     let encodedMessage = new TextEncoder().encode(message);
     const res = sign.detached.verify(encodedMessage, signature as Uint8Array, userAddress);
     if (!res) {
       return null;
+    } else {
+      let match = message.match(/\[(.*?)\]/);
+      nonce = match ? match[1] : null;
     }
     return nonce;
   }

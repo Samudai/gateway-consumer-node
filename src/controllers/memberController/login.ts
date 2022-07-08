@@ -24,16 +24,16 @@ export class LoginController {
     let existingMember: any;
     let discord_data: any;
     let nonce: string | null = null;
+    console.log(req.body);
     try {
       if (!req.body.message || !req.body.signature) {
         res.status(422).json({
           message: 'Expected message and signature',
         });
         return;
-      }else {
+      } else {
         nonce = await verifySignature(req.body.message, req.body.signature, req.body.userAddress, req.body.walletType);
       }
-      
 
       if (!('nonce' in req.cookies) || req.cookies['nonce'] !== nonce) {
         res.status(422).json({
@@ -52,7 +52,7 @@ export class LoginController {
           });
         } else if (err.request) {
           return res.status(500).send({
-            message: 'Error while requesting data',
+            message: 'Error while requesting data from member',
             error: JSON.stringify(err.request),
           });
         }
@@ -67,7 +67,7 @@ export class LoginController {
           discord_data = null;
         } else {
           return res.status(500).send({
-            message: 'Error while requesting data',
+            message: 'Error while requesting data from discord',
             error: JSON.stringify(err),
           });
         }
@@ -83,8 +83,8 @@ export class LoginController {
       res
         .cookie('jwt', memberJWT, {
           httpOnly: true,
-          sameSite: 'none',
-          secure: true,
+          // sameSite: 'none',
+          // secure: true,
         })
         .status(200)
         .send({
@@ -92,6 +92,7 @@ export class LoginController {
           data: { member: existingMember.data, guildData: discord_data?.data },
         });
     } catch (err: any) {
+      console.log(err);
       if (err.response) {
         return res
           .status(err.response.status)

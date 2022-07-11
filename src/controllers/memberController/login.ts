@@ -86,8 +86,6 @@ export class LoginController {
       res
         .cookie('jwt', memberJWT, {
           httpOnly: true,
-          sameSite: 'none',
-          secure: true,
         })
         .status(200)
         .send({

@@ -35,6 +35,36 @@ export class ApplicantController {
     }
   };
 
+  getApplicantsList = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/list/${req.params.jobId}`);
+      res.status(200).send({ message: 'Applicants Retrieved Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while retrieving applicants', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getApplicantsListForMember = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/listbymember/${req.params.memberId}`);
+      res.status(200).send({ message: 'Applicants Retrieved Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while retrieving applicants', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
   deleteApplicant = async (req: Request, res: Response) => {
     try {
       const result = await axios.delete(`${process.env.SERVICE_JOB}/applicant/delete/${req.params.applicantId}`);

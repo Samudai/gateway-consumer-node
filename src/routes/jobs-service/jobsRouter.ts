@@ -44,6 +44,7 @@ export class JobsRouter {
     this.jobRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.jobController.createJob);
     this.jobRouter.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.jobController.updateJob);
     this.jobRouter.get('/get/:jobId', memberRoleAuth, requireAuth, verifyAuth, this.jobController.getJob);
+    this.jobRouter.get('/list/:daoId', memberRoleAuth, requireAuth, verifyAuth, this.jobController.getJobsForDAO);
     this.jobRouter.get('/get/:memberId', memberRoleAuth, requireAuth, verifyAuth, this.jobController.getJobForMember);
     this.jobRouter.delete('/delete/:jobId', adminRoleAuth, requireAuth, verifyAuth, this.jobController.deleteJob);
 
@@ -104,6 +105,23 @@ export class JobsRouter {
       verifyAuth,
       this.applicantController.getApplicant
     );
+
+    this.applicantRouter.get(
+      '/list/:jobId',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.applicantController.getApplicantsList
+    );
+
+    this.applicantRouter.get(
+      '/list/member/:memberId',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.applicantController.getApplicantsListForMember
+    );
+
     this.applicantRouter.delete(
       '/delete/:applicantId',
       adminRoleAuth,

@@ -64,6 +64,27 @@ export class TaskController {
     }
   };
 
+  assignTask = async (req: Request, res: Response) => {
+    try {
+      const { taskId, assignee } = req.body;
+
+      const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/assign`, {
+        task_id: taskId,
+        users: assignee,
+      });
+
+      res.status(201).send({ message: 'Task Assigned Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while assigning task', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
   getTaskForProject = async (req: Request, res: Response) => {
     try {
       const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/alltask/${req.params.projectId}`);

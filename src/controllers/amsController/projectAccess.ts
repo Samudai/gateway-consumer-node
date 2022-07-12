@@ -1,11 +1,11 @@
-import { Request, Response } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
 
 export class ProjectAccessController {
   createProjectAccess = async (req: Request, res: Response) => {
     try {
       const projectAccess = req.body.projectAccess;
-      const result = await axios.post(`${process.env.SERVICE_AMS}/projectaccess/create`, {
+      const result = await axios.post(`${process.env.SERVICE_ACCESS}/projectaccess/create`, {
         projectAccess,
       });
       return res.status(201).send({
@@ -26,7 +26,7 @@ export class ProjectAccessController {
   getProjectAccessForId = async (req: Request, res: Response) => {
     try {
       const projectId = req.params.projectId;
-      const result = await axios.get(`${process.env.SERVICE_AMS}/projectaccess/get/${projectId}`);
+      const result = await axios.get(`${process.env.SERVICE_ACCESS}/projectaccess/get/${projectId}`);
       return res.status(200).send({
         message: 'Project access fetched successfully',
         data: result.data.data,
@@ -45,7 +45,7 @@ export class ProjectAccessController {
   updateProjectAccess = async (req: Request, res: Response) => {
     try {
       const projectAccess = req.body.projectAccess;
-      const result = await axios.put(`${process.env.SERVICE_AMS}/projectaccess/update/${projectAccess.project_id}`, {
+      const result = await axios.put(`${process.env.SERVICE_ACCESS}/projectaccess/update/${projectAccess.project_id}`, {
         projectAccess,
       });
       return res.status(200).send({
@@ -66,7 +66,7 @@ export class ProjectAccessController {
   deleteProjectAccess = async (req: Request, res: Response) => {
     try {
       const projectId = req.params.projectId;
-      const result = await axios.delete(`${process.env.SERVICE_AMS}/projectaccess/delete/${projectId}`);
+      const result = await axios.delete(`${process.env.SERVICE_ACCESS}/projectaccess/delete/${projectId}`);
       return res.status(200).send({
         message: 'Project access deleted successfully',
         data: result.data.data,

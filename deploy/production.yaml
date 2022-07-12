@@ -58,8 +58,8 @@ spec:
             value: http://service-discord
           - name: SERVICE_MEMBER
             value: http://service-member
-          - name: SERVICE_AMS
-            value: http://service-ams
+          - name: SERVICE_ACCESS
+            value: http://service-access
           - name: FRONTEND_URL
             value: http://samudai.xyz
           - name: SERVICE_DAO

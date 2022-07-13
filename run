@@ -3,14 +3,16 @@
 set -e 
 
 export JWT_KEY='1EQXTzwkVvNr9l8r5WI3'
-export SERVICE_MEMBER=$SERVICE_MEMBER
-export SERVICE_DISCORD=$SERVICE_DISCORD
-export SERVICE_PROJECT=$SERVICE_PROJECT
-export SERVICE_PLUGIN=$SERVICE_PLUGIN
-export SERVICE_JOB=$SERVICE_JOB
-export SERVICE_DAO=$SERVICE_DAO
-export SERVICE_ACCESS=$SERVICE_ACCESS
+export SERVICE_MEMBER="http://localhost:4001"
+export SERVICE_DISCORD="http://localhost:4002"
+export SERVICE_PROJECT="http://localhost:4003"
+export SERVICE_PLUGIN="http://localhost:4004"
+export SERVICE_JOB="http://localhost:4005"
+export SERVICE_DAO="http://localhost:4006"
+export SERVICE_ACCESS="http://localhost:3001"
 export FRONTEND_URL="http://localhost:3000"
+
+
 
 export PORT=5001
 

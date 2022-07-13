@@ -36,6 +36,7 @@ export class DAORouter {
     //DAOProfile
     this.router.post('/create', requireAuth, verifyAuth, this.daoProfileController.createDaoProfile);
     this.router.get('/get/:daoId', requireAuth, verifyAuth, this.daoProfileController.getDaoProfile);
+    this.router.get('/getbyguildid/:guildId', requireAuth, verifyAuth, this.daoProfileController.getDaobyGuildId);
     this.router.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.daoProfileController.updateDaoProfile);
 
     //DAO member

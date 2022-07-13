@@ -1,0 +1,7 @@
+export enum TaskStatus {
+  backlog = 'backlog',
+  todo = 'to-do',
+  inProgress = 'in-progress',
+  inReview = 'in-review',
+  done = 'done',
+}

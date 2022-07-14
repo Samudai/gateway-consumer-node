@@ -2,7 +2,7 @@
 
 ## Dependency services
 
-1. Service-ams
+1. service-access
 2. Service-discord
 3. Service-member
-4. Service-project 
+4. Service-project

@@ -64,6 +64,7 @@ export class ProjectManagementRouter {
     //Task
     this.taskRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.taskController.createTask);
     this.taskRouter.post('/update/:taskId', adminRoleAuth, requireAuth, verifyAuth, this.taskController.updateTask);
+    this.taskRouter.post('/assign', adminRoleAuth, requireAuth, verifyAuth, this.taskController.assignTask);
     this.taskRouter.post('/feedback', adminRoleAuth, requireAuth, verifyAuth, this.taskController.addFeedBack);
     this.taskRouter.get(
       '/alltask/:projectId',

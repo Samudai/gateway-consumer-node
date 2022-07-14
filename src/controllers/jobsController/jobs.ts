@@ -70,6 +70,21 @@ export class JobsController {
     }
   };
 
+  getJobsForDAO = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_JOB}/job/list/${req.params.daoId}`);
+      res.status(200).send({ message: 'Opportunities Retrieved Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while retrieving opportunities', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+   }
+
   deleteJob = async (req: Request, res: Response) => {
     try {
       const result = await axios.delete(`${process.env.SERVICE_JOB}/job/delete/${req.params.jobId}`);

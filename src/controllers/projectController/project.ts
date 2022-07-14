@@ -57,7 +57,7 @@ export class ProjectController {
   getProjectById = async (req: Request, res: Response) => {
     try {
       const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/${req.params.projectId}`);
-      const projectAccess = await axios.get(`${process.env.SERVICE_AMS}/projectaccess/get/${req.params.projectId}`);
+      const projectAccess = await axios.get(`${process.env.SERVICE_ACCESS}/projectaccess/get/${req.params.projectId}`);
       const data = {
         project: result.data,
         projectAccess: projectAccess.data,

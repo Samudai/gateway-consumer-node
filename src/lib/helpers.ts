@@ -4,7 +4,7 @@ export const mapRolesToUsers = async (discordGuilds: any) => {
   //const roles: Roles[]
 
   for (let i = 0; i < discordGuilds.length; i++) {
-    const result = await axios.post(`${process.env.SERVICE_AMS}/access/getaccess/members`, {
+    const result = await axios.post(`${process.env.SERVICE_ACCESS}/access/getaccess/members`, {
       roleIds: discordGuilds[i].roles,
     });
     discordGuilds[i].roles = result.data.data;
@@ -19,7 +19,7 @@ export const getAccessRoles = async (memberDiscordId: string, guildId: any) => {
   if (guildsForMember.data) {
     const currentGuild = guildsForMember.data.find((guild: any) => guild.guildId === guildId);
     if (currentGuild !== undefined) {
-      const accessRoles = await axios.post(`${process.env.SERVICE_AMS}/access/getaccess/members`, {
+      const accessRoles = await axios.post(`${process.env.SERVICE_ACCESS}/access/getaccess/members`, {
         roleIds: currentGuild.roles,
       });
       const adminAccessRole = accessRoles.data.data.find((role: any) => role.admin === true);

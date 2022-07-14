@@ -22,7 +22,7 @@ spec:
   selector:
     matchLabels:
       app: gateway-consumer-node
-  revisionHistoryLimit: 1
+  revisionHistoryLimit: 3
   replicas: 6
   strategy:
     rollingUpdate:
@@ -37,6 +37,13 @@ spec:
       - name: gateway-consumer-node
         image: <IMAGE>
         imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          timeoutSeconds: 5
         ports:
           - containerPort: 8080
         resources:
@@ -51,8 +58,8 @@ spec:
             value: http://service-discord
           - name: SERVICE_MEMBER
             value: http://service-member
-          - name: SERVICE_AMS
-            value: http://service-ams
+          - name: SERVICE_ACCESS
+            value: http://service-access
           - name: FRONTEND_URL
             value: http://samudai.xyz
           - name: SERVICE_DAO

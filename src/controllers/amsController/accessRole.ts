@@ -1,11 +1,11 @@
-import { Request, Response } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
 
 export class AccessRoleController {
   createAccessRole = async (req: Request, res: Response) => {
     try {
       const accessRoles = req.body.accessRoles;
-      const result = await axios.post(`${process.env.SERVICE_AMS}/access/create`, {
+      const result = await axios.post(`${process.env.SERVICE_ACCESS}/access/create`, {
         accessRoles,
       });
       return res.status(201).send({
@@ -26,7 +26,7 @@ export class AccessRoleController {
   getAccessForGuild = async (req: Request, res: Response) => {
     try {
       const guildId = req.params.guildId;
-      const result = await axios.get(`${process.env.SERVICE_AMS}/access/getall/${guildId}`);
+      const result = await axios.get(`${process.env.SERVICE_ACCESS}/access/getall/${guildId}`);
       return res.status(200).send({
         message: 'Access roles fetched successfully',
         data: result.data.data,
@@ -45,7 +45,7 @@ export class AccessRoleController {
   getAccessRoleById = async (req: Request, res: Response) => {
     try {
       const accessRoleId = req.params.roleId;
-      const result = await axios.get(`${process.env.SERVICE_AMS}/access/${accessRoleId}`);
+      const result = await axios.get(`${process.env.SERVICE_ACCESS}/access/${accessRoleId}`);
       return res.status(200).send({
         message: 'Access role fetched successfully',
         data: result.data.data,
@@ -64,7 +64,7 @@ export class AccessRoleController {
   updateAccessRole = async (req: Request, res: Response) => {
     try {
       const accessRoles = req.body.accessRoles;
-      const result = await axios.post(`${process.env.SERVICE_AMS}/access/update/${req.params.guildId}`, {
+      const result = await axios.post(`${process.env.SERVICE_ACCESS}/access/update/${req.params.guildId}`, {
         accessRoles,
       });
       return res.status(201).send({
@@ -85,7 +85,7 @@ export class AccessRoleController {
   deleteAccessRole = async (req: Request, res: Response) => {
     try {
       const result = await axios.delete(
-        `${process.env.SERVICE_AMS}/access/delete/${req.params.guild}/${req.params.roleId}`
+        `${process.env.SERVICE_ACCESS}/access/delete/${req.params.guild}/${req.params.roleId}`
       );
       return res.status(200).send({
         message: 'Access role deleted successfully',
@@ -104,7 +104,7 @@ export class AccessRoleController {
 
   deleteAccessForGuild = async (req: Request, res: Response) => {
     try {
-      const result = await axios.delete(`${process.env.SERVICE_AMS}/access/deleteall/${req.params.guildId}`);
+      const result = await axios.delete(`${process.env.SERVICE_ACCESS}/access/deleteall/${req.params.guildId}`);
       return res.status(200).send({
         message: 'Access roles deleted successfully',
         data: result.data.data,

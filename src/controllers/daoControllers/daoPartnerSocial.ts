@@ -7,7 +7,7 @@ export class DAOPartnerSocialController {
     try {
       const partnerSocial: DAOPartnerSocial = req.body.partnerSocial;
       const result = await axios.post(`${process.env.SERVICE_DAO}/partner_social/create`, {
-        partnerSocial: partnerSocial,
+        partner_social: partnerSocial,
       });
       return res.status(200).send({
         message: 'DAO partner social created successfully',

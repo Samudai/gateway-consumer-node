@@ -1,4 +1,4 @@
-import express, { Express, Router } from 'express';
+import { Express } from 'express';
 import { NotFoundError } from '../errors/notFoundError';
 import { errorHandler } from '../middlewares/errorHandler';
 import { AccessRouter } from './accessManagement/accessRouter';
@@ -31,9 +31,14 @@ export class Routes {
     this.projectManagementRouter.projectManagementRouter();
     this.jobsRouter.jobsRouter();
 
+    this.app.get('/health', (req, res) => {
+      res.send('Gateway Consumer Node is running!');
+    });
+
     this.app.get('*', (req, res) => {
       throw new NotFoundError();
     });
+
 
     this.app.use(errorHandler);
   };

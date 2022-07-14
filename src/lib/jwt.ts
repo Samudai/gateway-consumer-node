@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
+import { SiweMessage } from 'siwe';
 
-export const generateJWT = (wallet_address: string, discord_id: string) => {
+export const generateJWT = (wallet_address: string, discord_id: string ) => {
     return jwt.sign(
         {
         wallet_address,

@@ -5,7 +5,7 @@ import { Opportunity } from '../../utils/types';
 export class JobsController {
   createJob = async (req: Request, res: Response) => {
     try {
-      const opportunity: Opportunity = req.body.opportunity;
+      const opportunity = req.body.opportunity;
       const result = await axios.post(`${process.env.SERVICE_JOB}/job/create`, {
         opportunity: opportunity,
       });

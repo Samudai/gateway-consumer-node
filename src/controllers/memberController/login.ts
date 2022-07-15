@@ -26,21 +26,21 @@ export class LoginController {
     let nonce: string | null = null;
     console.log(req.body);
     try {
-      if (!req.body.message || !req.body.signature) {
-        res.status(422).json({
-          message: 'Expected message and signature',
-        });
-        return;
-      } else {
-        nonce = await verifySignature(req.body.message, req.body.signature, req.body.userAddress, req.body.walletType);
-      }
+      // if (!req.body.message || !req.body.signature) {
+      //   res.status(422).json({
+      //     message: 'Expected message and signature',
+      //   });
+      //   return;
+      // } else {
+      //   nonce = await verifySignature(req.body.message, req.body.signature, req.body.userAddress, req.body.walletType);
+      // }
 
-      if (!('nonce' in req.cookies) || req.cookies['nonce'] !== nonce) {
-        res.status(422).json({
-          message: `Invalid nonce.`,
-        });
-        return;
-      }
+      // if (!('nonce' in req.cookies) || req.cookies['nonce'] !== nonce) {
+      //   res.status(422).json({
+      //     message: `Invalid nonce.`,
+      //   });
+      //   return;
+      // }
 
       try {
         existingMember = await axios.get(`${process.env.SERVICE_MEMBER}/member/searchbywallet/${wallet_address}`);
@@ -80,17 +80,30 @@ export class LoginController {
 
       const memberJWT = generateJWT(wallet_address, existingMember!.data.member.discord.id);
 
-      res
-        .cookie('jwt', memberJWT, {
-          httpOnly: true,
-          // sameSite: 'none',
-          // secure: true,
-        })
-        .status(200)
-        .send({
-          message: 'Successfully fetched member',
-          data: { member: existingMember.data, guildData: discord_data?.data },
-        });
+      req.session = {
+        member: {
+          jwt: memberJWT,
+        },
+      };
+
+      console.log(req.session.member);
+
+      // res
+      //   .cookie('jwt', memberJWT, {
+      //     httpOnly: true,
+      //     // sameSite: 'none',
+      //     // secure: true,
+      //   })
+      //   .status(200)
+      //   .send({
+      //     message: 'Successfully fetched member',
+      //     data: { member: existingMember.data, guildData: discord_data?.data },
+      //   });
+
+      res.status(200).send({
+        message: 'Successfully fetched member',
+        data: { member: existingMember.data, guildData: discord_data?.data },
+      });
     } catch (err: any) {
       console.log(err);
       if (err.response) {

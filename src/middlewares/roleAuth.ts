@@ -6,7 +6,6 @@ import { getAccessRoles } from '../lib/helpers';
 interface MemberPayload {
   wallet_address: string;
   discord_id: string;
-  siwe: SiweMessage;
 }
 
 declare global {
@@ -18,11 +17,11 @@ declare global {
 }
 
 export const adminRoleAuth = async (req: Request, res: Response, next: NextFunction) => {
-  const jwtToken = req.cookies.jwt;
+  const jwtToken = req.session?.member?.jwt;
   if (!jwtToken) {
     return next();
   }
-  const payload = jwt.verify(req.cookies.jwt, process.env.JWT_KEY!) as MemberPayload;
+  const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
   const result = await getAccessRoles(payload.discord_id, req.query.guildId);
   console.log(result);
   if (!result.admin) {
@@ -33,11 +32,11 @@ export const adminRoleAuth = async (req: Request, res: Response, next: NextFunct
 };
 
 export const memberRoleAuth = async (req: Request, res: Response, next: NextFunction) => {
-  const jwtToken = req.cookies.jwt;
+  const jwtToken = req.session?.member?.jwt;
   if (!jwtToken) {
     return next();
   }
-  const payload = jwt.verify(req.cookies.jwt, process.env.JWT_KEY!) as MemberPayload;
+  const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
   const result = await getAccessRoles(payload.discord_id, req.query.guildId);
   console.log(result);
   if (!result.view_access) {

@@ -6,7 +6,6 @@ import { SiweMessage } from 'siwe';
 interface MemberPayload {
   wallet_address: string;
   discord_id: string;
-  siwe: SiweMessage;
 }
 
 declare global {
@@ -18,11 +17,7 @@ declare global {
 }
 
 export const verifyAuth = (req: Request, res: Response, next: NextFunction) => {
-  const jwtToken = req.cookies.jwt;
-
-  if (!jwtToken) {
-    return next();
-  }
+  const jwtToken = req.session?.member?.jwt;
 
   try {
     const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;

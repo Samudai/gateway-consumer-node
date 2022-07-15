@@ -3,13 +3,14 @@ import { Request, Response } from 'express';
 import { generateNonce } from 'siwe';
 import { mapRolesToUsers } from '../../lib/helpers';
 import { generateJWT } from '../../lib/jwt';
+import { verifySignature } from '../../lib/verifySignatures';
 
 export class LoginController {
   getNonce = async (req: Request, res: Response) => {
     const nonce = generateNonce();
     res.setHeader('Content-Type', 'text/plain');
     res
-      .cookie('siwe-nonce', nonce, {
+      .cookie('nonce', nonce, {
         sameSite: 'none',
         secure: true,
       })
@@ -22,28 +23,24 @@ export class LoginController {
 
     let existingMember: any;
     let discord_data: any;
+    let nonce: string | null = null;
+    console.log(req.body);
     try {
-      // if (!req.body.message) {
-      //   res.status(422).json({
-      //     message: 'Expected prepareMessage object as body.',
-      //   });
-      //   return;
-      // }
-      // if (!req.body.signature) {
-      //   res.status(422).json({
-      //     message: 'Expected signature in body.',
-      //   });
-      //   return;
-      // }
-      // let message = new SiweMessage(req.body.message);
-      // const fields = await message.validate(req.body.signature);
+      if (!req.body.message || !req.body.signature) {
+        res.status(422).json({
+          message: 'Expected message and signature',
+        });
+        return;
+      } else {
+        nonce = await verifySignature(req.body.message, req.body.signature, req.body.userAddress, req.body.walletType);
+      }
 
-      // if (!('siwe-nonce' in req.cookies) || req.cookies['siwe-nonce'] !== fields.nonce) {
-      //   res.status(422).json({
-      //     message: `Invalid nonce.`,
-      //   });
-      //   return;
-      // }
+      if (!('nonce' in req.cookies) || req.cookies['nonce'] !== nonce) {
+        res.status(422).json({
+          message: `Invalid nonce.`,
+        });
+        return;
+      }
 
       try {
         existingMember = await axios.get(`${process.env.SERVICE_MEMBER}/member/searchbywallet/${wallet_address}`);
@@ -55,7 +52,7 @@ export class LoginController {
           });
         } else if (err.request) {
           return res.status(500).send({
-            message: 'Error while requesting data',
+            message: 'Error while requesting data from member',
             error: JSON.stringify(err.request),
           });
         }
@@ -70,7 +67,7 @@ export class LoginController {
           discord_data = null;
         } else {
           return res.status(500).send({
-            message: 'Error while requesting data',
+            message: 'Error while requesting data from discord',
             error: JSON.stringify(err),
           });
         }
@@ -86,6 +83,8 @@ export class LoginController {
       res
         .cookie('jwt', memberJWT, {
           httpOnly: true,
+          // sameSite: 'none',
+          // secure: true,
         })
         .status(200)
         .send({
@@ -93,6 +92,7 @@ export class LoginController {
           data: { member: existingMember.data, guildData: discord_data?.data },
         });
     } catch (err: any) {
+      console.log(err);
       if (err.response) {
         return res
           .status(err.response.status)

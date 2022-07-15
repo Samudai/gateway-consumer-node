@@ -129,6 +129,7 @@ export class JobsRouter {
       verifyAuth,
       this.applicantController.deleteApplicant
     );
+    this.applicantRouter.get('/list/:jobId', memberRoleAuth, requireAuth, verifyAuth, this.applicantController.listApplicants);
 
     this.app.use('/api/jobs', this.jobRouter);
     this.app.use('/api/jobprofile', this.jobProfileRouter);

@@ -27,7 +27,7 @@ export class TaskController {
     try {
       const task: Task = req.body.task;
 
-      const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/${req.params.taskId}`, {
+      const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update`, {
         task: task,
       });
 

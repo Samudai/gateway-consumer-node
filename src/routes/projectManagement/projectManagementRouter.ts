@@ -31,13 +31,7 @@ export class ProjectManagementRouter {
   projectManagementRouter = () => {
     //Project
     this.projectRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.projectController.createProject);
-    this.projectRouter.post(
-      '/update/:projectId',
-      adminRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.projectController.updateProject
-    );
+    this.projectRouter.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.projectController.updateProject);
     this.projectRouter.get('/getall', memberRoleAuth, requireAuth, verifyAuth, this.projectController.getAllProjects);
     this.projectRouter.get(
       '/:projectId',
@@ -53,6 +47,13 @@ export class ProjectManagementRouter {
       verifyAuth,
       this.projectController.getProjectsByGuildId
     );
+    this.projectRouter.get(
+      '/getall/:daoId',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.projectController.getProjectByDaoId
+    );
     this.projectRouter.delete(
       '/delete/:projectId',
       adminRoleAuth,
@@ -63,7 +64,7 @@ export class ProjectManagementRouter {
 
     //Task
     this.taskRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.taskController.createTask);
-    this.taskRouter.post('/update/:taskId', adminRoleAuth, requireAuth, verifyAuth, this.taskController.updateTask);
+    this.taskRouter.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.taskController.updateTask);
     this.taskRouter.post('/assign', adminRoleAuth, requireAuth, verifyAuth, this.taskController.assignTask);
     this.taskRouter.post('/feedback', adminRoleAuth, requireAuth, verifyAuth, this.taskController.addFeedBack);
     this.taskRouter.get(
@@ -79,13 +80,7 @@ export class ProjectManagementRouter {
 
     //Subtask
     this.subTaskRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.subtaskController.createSubtask);
-    this.subTaskRouter.post(
-      '/update/:subtaskId',
-      adminRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.subtaskController.updateSubtask
-    );
+    this.subTaskRouter.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.subtaskController.updateSubtask);
     this.subTaskRouter.get(
       '/allsubtask/:taskId',
       memberRoleAuth,

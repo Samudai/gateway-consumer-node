@@ -5,22 +5,21 @@ import { DAORole } from '../../utils/types';
 export class DAORoleController {
   createDaoRole = async (req: Request, res: Response) => {
     try {
-      const { dao_id, roles } = req.body;
+      const { role } = req.body;
 
       const result = await axios.post(`${process.env.SERVICE_DAO}/role/create`, {
-        dao_id: dao_id,
-        roles: roles,
+        role: role,
       });
 
       return res.status(200).send({
-        message: 'DAO created successfully',
+        message: 'DAO role created successfully',
         data: result.data,
       });
     } catch (err: any) {
       if (err.response) {
         return res
           .status(err.response.status)
-          .send({ message: 'Something went wrong while creating a dao', error: err.response.data });
+          .send({ message: 'Something went wrong while creating a dao role', error: err.response.data });
       } else {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }
@@ -45,6 +44,29 @@ export class DAORoleController {
       }
     }
   };
+
+  updateDaoRole = async (req: Request, res: Response) => { 
+    try {
+      const { role } = req.body;
+
+      const result = await axios.post(`${process.env.SERVICE_DAO}/role/update`, {
+        role: role,
+      });
+
+      return res.status(200).send({
+        message: 'DAO updated successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while updating a dao', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  }
 
   deleteRole = async (req: Request, res: Response) => {
     try {

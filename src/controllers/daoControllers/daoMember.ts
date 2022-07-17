@@ -62,4 +62,6 @@ export class DAOMemberController {
       }
     }
   };
+
+  //new endpoints for discord should it be there?
 }

@@ -37,6 +37,7 @@ export class DAORouter {
     this.router.post('/create', requireAuth, verifyAuth, this.daoProfileController.createDaoProfile);
     this.router.get('/get/:daoId', requireAuth, verifyAuth, this.daoProfileController.getDaoProfile);
     this.router.get('/getbyguildid/:guildId', requireAuth, verifyAuth, this.daoProfileController.getDaobyGuildId);
+    this.router.get('/getformember/:memberId', requireAuth, verifyAuth, this.daoProfileController.getDaoForMember);
     this.router.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.daoProfileController.updateDaoProfile);
 
     //DAO member
@@ -71,6 +72,7 @@ export class DAORouter {
       verifyAuth,
       this.daoRoleController.deleteRole
     );
+    this.router.post('/role/update', requireAuth, verifyAuth, this.daoRoleController.updateDaoRole);
 
     //DAO social
     this.router.post('/social/create', this.daoSocialController.createSocial);

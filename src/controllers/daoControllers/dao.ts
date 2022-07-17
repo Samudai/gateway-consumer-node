@@ -63,6 +63,27 @@ export class DAOProfileController {
       }
     }
   };
+
+
+  getDaoForMember = async (req: Request, res: Response) => {
+    try {
+      const memberId = req.params.memberId;
+      const result = await axios.get(`${process.env.SERVICE_DAO}/dao/getbymemberid/${memberId}`);
+      return res.status(200).send({
+        message: 'DAO fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching a dao', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  }
+
   updateDaoProfile = async (req: Request, res: Response) => {
     try {
       const daoProfile: DAO = req.body.daoProfile;

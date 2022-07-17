@@ -135,7 +135,7 @@ export type DAO = {
 export type DAOMember = {
   dao_id: string;
   member_id: string;
-  dao_roles: string[];
+  discord_user_id: string;
   created_at: string;
   updated_at: string;
 };
@@ -144,6 +144,11 @@ export type DAORole = {
   dao_id: string;
   role_id: string;
   role: string;
+  admin: boolean;
+  view_access: boolean;
+  discord_role_id: string;
+  created_at: string;
+  updated_at: string;
 };
 
 export type DAOPartner = {

@@ -1,6 +1,7 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
 import { Task } from '../../utils/types';
+import { Gnosis } from '../../lib/gnosis';
 
 export class TaskController {
   createTask = async (req: Request, res: Response) => {
@@ -158,6 +159,7 @@ export class TaskController {
     try {
       const taskId = req.params.taskId;
       const feedback = req.body.feedback;
+      const { safeAddress, provider, chainId, receiver, valueInWei } = req.body.rewardTx;
 
       //Step 1: add feedback to task
       const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/addfeedback`, {
@@ -173,6 +175,11 @@ export class TaskController {
         });
 
         //based on completion we can dispurse the reward later based on payment mode selection
+        const gnosis = new Gnosis();
+
+        const txResult = await gnosis.gnosisInit(safeAddress, provider, chainId, receiver, valueInWei);
+        console.log(txResult);
+
         return res.status(201).send({ message: 'Task Reviewed Successfully', data: result.data });
       }
     } catch (err: any) {

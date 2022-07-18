@@ -174,3 +174,16 @@ export type DAOPartnerSocial = {
   created_at: string;
   updated_at: string;
 };
+
+export type SafeTransactionTemplate = {
+  to: string;
+  value?: string;
+  data?: string;
+  operation?: number;
+  safeTxGas?: number;
+  baseGas?: number;
+  gasPrice?: number;
+  gasToken?: string;
+  refundReceiver?: string;
+  nonce: number;
+};

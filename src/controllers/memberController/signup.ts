@@ -10,7 +10,8 @@ export class SignupController {
     try {
       const member: Member = req.body.member;
       let existingMember: any;
-      let discord_data: any;
+      let dao_data: any;
+
       // if (!req.body.message) {
       //   res.status(422).json({
       //     message: 'Expected prepareMessage object as body.',
@@ -56,25 +57,40 @@ export class SignupController {
           }
         }
 
+        // try {
+        //   discord_data = await axios.get(
+        //     `${process.env.SERVICE_DISCORD}/discord/guildformember/${existingMember!.data.member.discord.id}`
+        //   );
+        // } catch (err: any) {
+        //   if (err.response) {
+        //     discord_data = null;
+        //   } else if (err.request) {
+        //     return res.status(500).send({
+        //       message: 'Error while requesting data',
+        //       error: JSON.stringify(err.request),
+        //     });
+        //   }
+        // }
+
         try {
-          discord_data = await axios.get(
-            `${process.env.SERVICE_DISCORD}/discord/guildformember/${existingMember!.data.member.discord.id}`
+          dao_data = await axios.get(
+            `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`
           );
         } catch (err: any) {
           if (err.response) {
-            discord_data = null;
-          } else if (err.request) {
+            dao_data = null;
+          } else {
             return res.status(500).send({
-              message: 'Error while requesting data',
-              error: JSON.stringify(err.request),
+              message: 'Error while requesting data from dao',
+              error: JSON.stringify(err),
             });
           }
         }
 
-        if (discord_data.data) {
-          const result = await mapRolesToUsers(discord_data.data);
-          discord_data.data = result;
-        }
+        // if (discord_data.data) {
+        //   const result = await mapRolesToUsers(discord_data.data);
+        //   discord_data.data = result;
+        // }
 
         const memberJWT = generateJWT(member.wallet_address, member.discord.id);
 
@@ -87,7 +103,7 @@ export class SignupController {
           .status(201)
           .send({
             message: 'Created member successfully',
-            data: { member: existingMember.data.member, guildData: discord_data.data },
+            data: { member: existingMember.data.member, daoData: dao_data.data },
           });
       } else {
         return res.status(500).send({ message: 'Error while creating member' });

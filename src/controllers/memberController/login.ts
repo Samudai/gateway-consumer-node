@@ -23,6 +23,7 @@ export class LoginController {
 
     let existingMember: any;
     let discord_data: any;
+    let dao_data: any;
     let nonce: string | null = null;
     console.log(req.body);
     try {
@@ -58,25 +59,40 @@ export class LoginController {
         }
       }
 
+      // try {
+      //   discord_data = await axios.get(
+      //     `${process.env.SERVICE_DISCORD}/discord/guildformember/${existingMember!.data.member.discord.id}`
+      //   );
+      // } catch (err: any) {
+      //   if (err.response) {
+      //     discord_data = null;
+      //   } else {
+      //     return res.status(500).send({
+      //       message: 'Error while requesting data from discord',
+      //       error: JSON.stringify(err),
+      //     });
+      //   }
+      // }
+
       try {
-        discord_data = await axios.get(
-          `${process.env.SERVICE_DISCORD}/discord/guildformember/${existingMember!.data.member.discord.id}`
+        dao_data = await axios.get(
+          `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`
         );
       } catch (err: any) {
         if (err.response) {
-          discord_data = null;
+          dao_data = null;
         } else {
           return res.status(500).send({
-            message: 'Error while requesting data from discord',
+            message: 'Error while requesting data from dao',
             error: JSON.stringify(err),
           });
         }
       }
 
-      if (discord_data.data) {
-        const result = await mapRolesToUsers(discord_data.data);
-        discord_data.data = result;
-      }
+      // if (discord_data.data) {
+      //   const result = await mapRolesToUsers(discord_data.data);
+      //   discord_data.data = result;
+      // }
 
       const memberJWT = generateJWT(wallet_address, existingMember!.data.member.discord.id);
 
@@ -86,23 +102,9 @@ export class LoginController {
         },
       };
 
-      console.log(req.session.member);
-
-      // res
-      //   .cookie('jwt', memberJWT, {
-      //     httpOnly: true,
-      //     // sameSite: 'none',
-      //     // secure: true,
-      //   })
-      //   .status(200)
-      //   .send({
-      //     message: 'Successfully fetched member',
-      //     data: { member: existingMember.data, guildData: discord_data?.data },
-      //   });
-
       res.status(200).send({
         message: 'Successfully fetched member',
-        data: { member: existingMember.data, guildData: discord_data?.data },
+        data: { member: existingMember.data, daoData: dao_data?.data },
       });
     } catch (err: any) {
       console.log(err);

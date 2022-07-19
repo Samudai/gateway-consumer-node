@@ -59,35 +59,36 @@ export class LoginController {
         }
       }
 
-      // try {
-      //   discord_data = await axios.get(
-      //     `${process.env.SERVICE_DISCORD}/discord/guildformember/${existingMember!.data.member.discord.id}`
-      //   );
-      // } catch (err: any) {
-      //   if (err.response) {
-      //     discord_data = null;
-      //   } else {
-      //     return res.status(500).send({
-      //       message: 'Error while requesting data from discord',
-      //       error: JSON.stringify(err),
-      //     });
-      //   }
-      // }
-
       try {
-        dao_data = await axios.get(
-          `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`
+        discord_data = await axios.get(
+          `${process.env.SERVICE_DISCORD}/discord/guildformember/${existingMember!.data.member.discord.id}`
         );
+        console.log(discord_data);
       } catch (err: any) {
         if (err.response) {
-          dao_data = null;
+          discord_data = null;
         } else {
           return res.status(500).send({
-            message: 'Error while requesting data from dao',
+            message: 'Error while requesting data from discord',
             error: JSON.stringify(err),
           });
         }
       }
+
+      // try {
+      //   dao_data = await axios.get(
+      //     `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`
+      //   );
+      // } catch (err: any) {
+      //   if (err.response) {
+      //     dao_data = null;
+      //   } else {
+      //     return res.status(500).send({
+      //       message: 'Error while requesting data from dao',
+      //       error: JSON.stringify(err),
+      //     });
+      //   }
+      // }
 
       // if (discord_data.data) {
       //   const result = await mapRolesToUsers(discord_data.data);
@@ -104,7 +105,7 @@ export class LoginController {
 
       res.status(200).send({
         message: 'Successfully fetched member',
-        data: { member: existingMember.data, daoData: dao_data?.data },
+        data: { member: existingMember.data, discordData: discord_data },
       });
     } catch (err: any) {
       console.log(err);

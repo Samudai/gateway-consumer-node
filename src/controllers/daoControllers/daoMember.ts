@@ -65,6 +65,9 @@ export class DAOMemberController {
 
   createBulkDaoMember = async (req: Request, res: Response) => {
     try {
+      // const memberTemp = {
+      //   [dao_id, member_id, dsicord_user_id]
+      // }
       const members = req.body.members;
       const result = await axios.post(`${process.env.SERVICE_DAO}/member/createbulk`, {
         members: members,
@@ -86,10 +89,10 @@ export class DAOMemberController {
 
   addMemberDiscordRoles = async (req: Request, res: Response) => {
     try {
-      const memberId = req.params.memberId;
+      //dao_id, member_id, discord_role_id
       const discordRoles = req.body.discordRoles;
       const result = await axios.post(`${process.env.SERVICE_DAO}/member/addrolesdiscord`, {
-        discordRoles: discordRoles,
+        dao_member_roles: discordRoles,
       });
       return res.status(200).send({
         message: 'DAO member discord roles added successfully',
@@ -97,12 +100,10 @@ export class DAOMemberController {
       });
     } catch (err: any) {
       if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({
-            message: 'Something went wrong while adding discord roles to a dao member',
-            error: err.response.data,
-          });
+        return res.status(err.response.status).send({
+          message: 'Something went wrong while adding discord roles to a dao member',
+          error: err.response.data,
+        });
       } else {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }

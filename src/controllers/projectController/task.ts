@@ -157,29 +157,24 @@ export class TaskController {
 
   reviewTask = async (req: Request, res: Response) => {
     try {
-      const taskId = req.params.taskId;
+      const taskId = req.body.taskId;
       const feedback = req.body.feedback;
       const { safeAddress, provider, chainId, receiver, valueInWei } = req.body.rewardTx;
 
       //Step 1: add feedback to task
       const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/addfeedback`, {
-        taskId: taskId,
+        task_id: taskId,
         feedback: feedback,
       });
 
       if (result.status === 201) {
         //Step 2: update task status to completed
         const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/updatestatus`, {
-          taskId: taskId,
+          task_id: taskId,
           status: 'done',
         });
 
         //based on completion we can dispurse the reward later based on payment mode selection
-        const gnosis = new Gnosis();
-
-        const txResult = await gnosis.gnosisInit(safeAddress, provider, chainId, receiver, valueInWei);
-        console.log(txResult);
-
         return res.status(201).send({ message: 'Task Reviewed Successfully', data: result.data });
       }
     } catch (err: any) {

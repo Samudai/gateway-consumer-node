@@ -14,21 +14,26 @@ export const mapRolesToUsers = async (discordGuilds: any) => {
 };
 
 export const getAccessRoles = async (memberId: string, daoId: any) => {
-  //1st fetch all roles for the user from service_discord
-  const rolesForMember = await axios.get(`${process.env.SERVICE_DISCORD}/role/list/${daoId}/${memberId}`);
+  try {
+    //1st fetch all roles for the user from service_discord
+    const rolesForMember = await axios.get(`${process.env.SERVICE_DAO}/role/list/${daoId}/${memberId}`);
 
-  if(rolesForMember.data){
-    const adminAccessRole = rolesForMember.data.find((role: any) => role.admin === true);
-    if(adminAccessRole){
-      return {
-        admin: true,
-        view_access: true,
-      };
-    }else {
-      return {view_access: true};
+    if (rolesForMember.data) {
+      const adminAccessRole = rolesForMember.data.roles.find((role: any) => role.admin === true);
+      if (adminAccessRole) {
+        return {
+          admin: true,
+          view_access: true,
+        };
+      } else {
+        return { view_access: true };
+      }
+    } else {
+      return { admin: false, view_access: false };
     }
-  }else {
-    return {admin: false, view_access: false};
+  } catch (err: any) {
+    console.log('error getting access roles', err);
+    return { admin: false, view_access: false };
   }
- 
+
 };

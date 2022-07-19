@@ -40,13 +40,14 @@ export class ProjectManagementRouter {
       verifyAuth,
       this.projectController.getProjectById
     );
-    this.projectRouter.get(
-      '/getall/:guildId',
-      memberRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.projectController.getProjectsByGuildId
-    );
+    // todo: same as getall/:daoId
+    // this.projectRouter.get(
+    //   '/getall/:guildId',
+    //   memberRoleAuth,
+    //   requireAuth,
+    //   verifyAuth,
+    //   this.projectController.getProjectsByGuildId
+    // );
     this.projectRouter.get(
       '/getall/:daoId',
       memberRoleAuth,

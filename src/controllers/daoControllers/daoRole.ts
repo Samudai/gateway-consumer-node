@@ -1,6 +1,5 @@
-import { Request, Response } from 'express';
 import axios from 'axios';
-import { DAORole } from '../../utils/types';
+import { Request, Response } from 'express';
 
 export class DAORoleController {
   createDaoRole = async (req: Request, res: Response) => {
@@ -45,12 +44,12 @@ export class DAORoleController {
     }
   };
 
-  updateDaoRole = async (req: Request, res: Response) => { 
+  updateDaoRole = async (req: Request, res: Response) => {
     try {
-      const { role } = req.body;
+      const { roles } = req.body;
 
       const result = await axios.post(`${process.env.SERVICE_DAO}/role/update`, {
-        role: role,
+        roles,
       });
 
       return res.status(200).send({
@@ -111,7 +110,7 @@ export class DAORoleController {
       }
     }
   }
-  
+
 
   updateRole = async (req: Request, res: Response) => {
     try {
@@ -137,7 +136,7 @@ export class DAORoleController {
     }
    }
 
-   updateDiscordRole = async (req: Request, res: Response) => { 
+   updateDiscordRole = async (req: Request, res: Response) => {
     try {
       const { dao_id, roles } = req.body;
 

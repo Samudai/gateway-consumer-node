@@ -54,7 +54,7 @@ export class SignupController {
           }
         }
 
-        if (discord_data) {
+        if (discord_data && discord_data.data) {
           try {
             for (let i = 0; i < discord_data.data.length; i++) {
               const result = await axios.get(
@@ -112,13 +112,10 @@ export class SignupController {
             dao_data = await axios.get(`${process.env.SERVICE_DAO}/dao/getbymemberid/${memberResult.data.member_id}`);
           } catch (err: any) {
             if (err.response) {
-              return res.status(500).send({
-                message: 'Error while requesting data',
-                error: err.response.data,
-              });
+              dao_data = null;
             } else {
               return res.status(500).send({
-                message: 'Error while requesting data from dao',
+                message: 'Error while requesting data',
                 error: JSON.stringify(err),
               });
             }
@@ -134,7 +131,7 @@ export class SignupController {
         };
         res.status(201).send({
           message: 'Created member successfully',
-          data: { member: member, daoData: dao_data.data.dao },
+          data: { member: member, daoData: dao_data?.data?.dao },
         });
       } else {
         return res.status(500).send({ message: 'Error while creating member' });

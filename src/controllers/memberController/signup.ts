@@ -1,7 +1,5 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { SiweMessage } from 'siwe';
-import { mapRolesToUsers } from '../../lib/helpers';
 import { generateJWT } from '../../lib/jwt';
 import { Member } from '../../utils/types';
 
@@ -37,15 +35,16 @@ export class SignupController {
       //   return;
       // }
 
-      const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
+      const memberResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
         member,
       });
+      member.member_id = memberResult.data.member_id;
 
-      if (result.status === 200) {
+      console.log(memberResult.data);
+      if (memberResult.status === 200) {
         try {
-          discord_data = await axios.get(
-            `${process.env.SERVICE_DISCORD}/discord/guildformember/${existingMember!.data.member.discord.id}`
-          );
+          discord_data = await axios.get(`${process.env.SERVICE_DISCORD}/discord/guildformember/${member.discord.id}`);
+          console.log('discord data', discord_data.data);
         } catch (err: any) {
           if (err.response) {
             discord_data = null;
@@ -63,9 +62,10 @@ export class SignupController {
               const result = await axios.get(
                 `${process.env.SERVICE_DAO}/dao/getbyguildid/${discord_data.data[i].guildId}`
               );
-              daoIds.push(result.data.dao.id);
-              daoRoles[result.data.dao.id] = discord_data.data[i].roles;
+              daoIds.push(result.data.dao.dao_id);
+              daoRoles[result.data.dao.dao_id] = discord_data.data[i].roles;
             }
+            console.log(daoIds, daoRoles);
           } catch (err) {
             console.log(err);
           }
@@ -73,13 +73,16 @@ export class SignupController {
           try {
             const members: any = [];
             daoIds.map((daoId: any) => {
-              members.push([daoId, 'memberId', member.discord.id]);
+              members.push({
+                dao_id: daoId,
+                member_id: memberResult.data.member_id,
+              });
             });
 
             const result = await axios.post(`${process.env.SERVICE_DAO}/member/createbulk`, {
               members,
             });
-            console.log(result);
+            console.log('create bulk result', result.data);
           } catch (err) {
             console.log(err);
           }
@@ -87,16 +90,23 @@ export class SignupController {
           try {
             const daoMemberRoles: any = [];
             daoIds.map((daoId: any) => {
-              daoMemberRoles.push([daoId, 'memberId', daoRoles[daoId]]);
+              daoMemberRoles.push({
+                dao_id: daoId,
+                member_id: memberResult.data.member_id,
+                discord_role_id: daoRoles[daoId],
+              });
             });
+            const result = await axios.post(`${process.env.SERVICE_DAO}/member/addrolesdiscord`, {
+              dao_member_roles: daoMemberRoles,
+            });
+            console.log('roles result', result.data);
           } catch (err) {
             console.log(err);
           }
 
           try {
-            dao_data = await axios.get(
-              `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`
-            );
+            dao_data = await axios.get(`${process.env.SERVICE_DAO}/dao/getbymemberid/${memberResult.data.member_id}`);
+            console.log('dao data', dao_data.data);
           } catch (err: any) {
             if (err.response) {
               return res.status(500).send({
@@ -110,30 +120,24 @@ export class SignupController {
               });
             }
           }
-          console.log(dao_data.data);
         }
-        // if (discord_data.data) {
-        //const result = await mapRolesToUsers(discord_data.data);
-        //   discord_data.data = result;
-        // }
 
-        const memberJWT = generateJWT(member.wallet_address, member.discord.id);
+        const memberJWT = generateJWT(member.wallet_address, memberResult.data.member_id);
 
-        res
-          .cookie('jwt', memberJWT, {
-            httpOnly: true,
-            sameSite: 'none',
-            secure: true,
-          })
-          .status(201)
-          .send({
-            message: 'Created member successfully',
-            data: { member: existingMember.data.member, daoData: dao_data.data },
-          });
+        req.session = {
+          member: {
+            jwt: memberJWT,
+          },
+        };
+        res.status(201).send({
+          message: 'Created member successfully',
+          data: { member: member, daoData: dao_data.data.dao },
+        });
       } else {
         return res.status(500).send({ message: 'Error while creating member' });
       }
     } catch (err: any) {
+      console.log(err);
       if (err.response) {
         return res.status(404).send({ message: 'Failed to signup user', error: err.response.data });
       } else {

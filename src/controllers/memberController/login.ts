@@ -1,9 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { generateNonce } from 'siwe';
-import { mapRolesToUsers } from '../../lib/helpers';
 import { generateJWT } from '../../lib/jwt';
-import { verifySignature } from '../../lib/verifySignatures';
 
 export class LoginController {
   getNonce = async (req: Request, res: Response) => {
@@ -60,42 +58,21 @@ export class LoginController {
       }
 
       try {
-        discord_data = await axios.get(
-          `${process.env.SERVICE_DISCORD}/discord/guildformember/${existingMember!.data.member.discord.id}`
+        dao_data = await axios.get(
+          `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`
         );
-        console.log(discord_data);
       } catch (err: any) {
         if (err.response) {
-          discord_data = null;
+          dao_data = null;
         } else {
           return res.status(500).send({
-            message: 'Error while requesting data from discord',
+            message: 'Error while requesting data from dao',
             error: JSON.stringify(err),
           });
         }
       }
 
-      // try {
-      //   dao_data = await axios.get(
-      //     `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`
-      //   );
-      // } catch (err: any) {
-      //   if (err.response) {
-      //     dao_data = null;
-      //   } else {
-      //     return res.status(500).send({
-      //       message: 'Error while requesting data from dao',
-      //       error: JSON.stringify(err),
-      //     });
-      //   }
-      // }
-
-      // if (discord_data.data) {
-      //   const result = await mapRolesToUsers(discord_data.data);
-      //   discord_data.data = result;
-      // }
-
-      const memberJWT = generateJWT(wallet_address, existingMember!.data.member.discord.id);
+      const memberJWT = generateJWT(wallet_address, existingMember!.data.member.member_id);
 
       req.session = {
         member: {
@@ -105,7 +82,7 @@ export class LoginController {
 
       res.status(200).send({
         message: 'Successfully fetched member',
-        data: { member: existingMember.data, discordData: discord_data },
+        data: { member: existingMember.data, daoData: dao_data.data.dao },
       });
     } catch (err: any) {
       console.log(err);

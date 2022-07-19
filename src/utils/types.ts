@@ -45,6 +45,7 @@ export type Member = {
   wallet_address: string;
   profile_picture: string | null;
   discord: Discord;
+  member_id: string | null;
 };
 
 export type Discord = {

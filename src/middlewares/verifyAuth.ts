@@ -5,7 +5,7 @@ import { SiweMessage } from 'siwe';
 
 interface MemberPayload {
   wallet_address: string;
-  discord_id: string;
+  member_id: string;
 }
 
 declare global {

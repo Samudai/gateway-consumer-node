@@ -40,17 +40,15 @@ export class SignupController {
       });
       member.member_id = memberResult.data.member_id;
 
-      console.log(memberResult.data);
       if (memberResult.status === 200) {
         try {
           discord_data = await axios.get(`${process.env.SERVICE_DISCORD}/discord/guildformember/${member.discord.id}`);
-          console.log('discord data', discord_data.data);
         } catch (err: any) {
           if (err.response) {
             discord_data = null;
           } else if (err.request) {
             return res.status(500).send({
-              message: 'Error while requesting data',
+              message: 'Error while requesting data from discord',
               error: JSON.stringify(err.request),
             });
           }
@@ -65,9 +63,11 @@ export class SignupController {
               daoIds.push(result.data.dao.dao_id);
               daoRoles[result.data.dao.dao_id] = discord_data.data[i].roles;
             }
-            console.log(daoIds, daoRoles);
           } catch (err) {
-            console.log(err);
+            return res.status(500).send({
+              message: 'Error while requesting data from dao',
+              error: JSON.stringify(err),
+            });
           }
 
           try {
@@ -82,9 +82,11 @@ export class SignupController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/member/createbulk`, {
               members,
             });
-            console.log('create bulk result', result.data);
           } catch (err) {
-            console.log(err);
+            return res.status(500).send({
+              message: 'Error while requesting data from dao member',
+              error: JSON.stringify(err),
+            });
           }
 
           try {
@@ -99,14 +101,15 @@ export class SignupController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/member/addrolesdiscord`, {
               dao_member_roles: daoMemberRoles,
             });
-            console.log('roles result', result.data);
           } catch (err) {
-            console.log(err);
+            return res.status(500).send({
+              message: 'Error while requesting data from dao member role',
+              error: JSON.stringify(err),
+            });
           }
 
           try {
             dao_data = await axios.get(`${process.env.SERVICE_DAO}/dao/getbymemberid/${memberResult.data.member_id}`);
-            console.log('dao data', dao_data.data);
           } catch (err: any) {
             if (err.response) {
               return res.status(500).send({
@@ -137,7 +140,6 @@ export class SignupController {
         return res.status(500).send({ message: 'Error while creating member' });
       }
     } catch (err: any) {
-      console.log(err);
       if (err.response) {
         return res.status(404).send({ message: 'Failed to signup user', error: err.response.data });
       } else {

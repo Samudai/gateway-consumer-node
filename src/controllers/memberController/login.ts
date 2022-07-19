@@ -23,7 +23,6 @@ export class LoginController {
     let discord_data: any;
     let dao_data: any;
     let nonce: string | null = null;
-    console.log(req.body);
     try {
       // if (!req.body.message || !req.body.signature) {
       //   res.status(422).json({
@@ -85,7 +84,6 @@ export class LoginController {
         data: { member: existingMember.data, daoData: dao_data.data.dao },
       });
     } catch (err: any) {
-      console.log(err);
       if (err.response) {
         return res
           .status(err.response.status)

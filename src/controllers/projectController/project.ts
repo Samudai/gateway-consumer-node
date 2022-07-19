@@ -57,7 +57,7 @@ export class ProjectController {
   getProjectById = async (req: Request, res: Response) => {
     try {
       const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/${req.params.projectId}`);
-      const projectAccess = await axios.get(`${process.env.SERVICE_ACCESS}/projectaccess/get/${req.params.projectId}`);
+      const projectAccess = await axios.get(`${process.env.SERVICE_PROJECT}/listbyprojectid/${req.params.projectId}`);
       const data = {
         project: result.data,
         projectAccess: projectAccess.data,
@@ -90,7 +90,7 @@ export class ProjectController {
     }
   };
 
-  getProjectByDaoId = async (req: Request, res: Response) => { 
+  getProjectByDaoId = async (req: Request, res: Response) => {
     try {
       const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/listbydaoid/${req.params.daoId}`);
       res.status(200).send({ message: 'Projects fetched successfully', data: result.data });
@@ -103,7 +103,7 @@ export class ProjectController {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }
     }
-  }
+  };
 
   deleteProject = async (req: Request, res: Response) => {
     try {

@@ -105,4 +105,24 @@ export class DAOProfileController {
       }
     }
   };
+
+
+  deleteDao = async (req: Request, res: Response) => { 
+    try {
+      const daoId = req.params.daoId;
+      const result = await axios.delete(`${process.env.SERVICE_DAO}/dao/delete/${daoId}`);
+      return res.status(200).send({
+        message: 'DAO deleted successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while deleting a dao', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  }
 }

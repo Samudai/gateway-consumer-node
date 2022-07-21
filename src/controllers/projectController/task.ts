@@ -1,7 +1,6 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
 import { Task } from '../../utils/types';
-import { Gnosis } from '../../lib/gnosis';
 
 export class TaskController {
   createTask = async (req: Request, res: Response) => {
@@ -159,7 +158,6 @@ export class TaskController {
     try {
       const taskId = req.body.taskId;
       const feedback = req.body.feedback;
-      const { safeAddress, provider, chainId, receiver, valueInWei } = req.body.rewardTx;
 
       //Step 1: add feedback to task
       const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/addfeedback`, {

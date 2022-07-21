@@ -153,4 +153,36 @@ export class TaskController {
       }
     }
   };
+
+  reviewTask = async (req: Request, res: Response) => {
+    try {
+      const taskId = req.body.taskId;
+      const feedback = req.body.feedback;
+
+      //Step 1: add feedback to task
+      const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/addfeedback`, {
+        task_id: taskId,
+        feedback: feedback,
+      });
+
+      if (result.status === 201) {
+        //Step 2: update task status to completed
+        const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/updatestatus`, {
+          task_id: taskId,
+          status: 'done',
+        });
+
+        //based on completion we can dispurse the reward later based on payment mode selection
+        return res.status(201).send({ message: 'Task Reviewed Successfully', data: result.data });
+      }
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while reviewing task', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
 }

@@ -1,9 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { generateNonce } from 'siwe';
-import { mapRolesToUsers } from '../../lib/helpers';
 import { generateJWT } from '../../lib/jwt';
-import { verifySignature } from '../../lib/verifySignatures';
 
 export class LoginController {
   getNonce = async (req: Request, res: Response) => {
@@ -23,24 +21,24 @@ export class LoginController {
 
     let existingMember: any;
     let discord_data: any;
+    let dao_data: any;
     let nonce: string | null = null;
-    console.log(req.body);
     try {
-      if (!req.body.message || !req.body.signature) {
-        res.status(422).json({
-          message: 'Expected message and signature',
-        });
-        return;
-      } else {
-        nonce = await verifySignature(req.body.message, req.body.signature, req.body.userAddress, req.body.walletType);
-      }
+      // if (!req.body.message || !req.body.signature) {
+      //   res.status(422).json({
+      //     message: 'Expected message and signature',
+      //   });
+      //   return;
+      // } else {
+      //   nonce = await verifySignature(req.body.message, req.body.signature, req.body.userAddress, req.body.walletType);
+      // }
 
-      if (!('nonce' in req.cookies) || req.cookies['nonce'] !== nonce) {
-        res.status(422).json({
-          message: `Invalid nonce.`,
-        });
-        return;
-      }
+      // if (!('nonce' in req.cookies) || req.cookies['nonce'] !== nonce) {
+      //   res.status(422).json({
+      //     message: `Invalid nonce.`,
+      //   });
+      //   return;
+      // }
 
       try {
         existingMember = await axios.get(`${process.env.SERVICE_MEMBER}/member/searchbywallet/${wallet_address}`);
@@ -59,40 +57,33 @@ export class LoginController {
       }
 
       try {
-        discord_data = await axios.get(
-          `${process.env.SERVICE_DISCORD}/discord/guildformember/${existingMember!.data.member.discord.id}`
+        dao_data = await axios.get(
+          `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`
         );
       } catch (err: any) {
         if (err.response) {
-          discord_data = null;
+          dao_data = null;
         } else {
           return res.status(500).send({
-            message: 'Error while requesting data from discord',
+            message: 'Error while requesting data from dao',
             error: JSON.stringify(err),
           });
         }
       }
 
-      if (discord_data.data) {
-        const result = await mapRolesToUsers(discord_data.data);
-        discord_data.data = result;
-      }
+      const memberJWT = generateJWT(wallet_address, existingMember!.data.member.member_id);
 
-      const memberJWT = generateJWT(wallet_address, existingMember!.data.member.discord.id);
+      req.session = {
+        member: {
+          jwt: memberJWT,
+        },
+      };
 
-      res
-        .cookie('jwt', memberJWT, {
-          httpOnly: true,
-          // sameSite: 'none',
-          // secure: true,
-        })
-        .status(200)
-        .send({
-          message: 'Successfully fetched member',
-          data: { member: existingMember.data, guildData: discord_data?.data },
-        });
+      res.status(200).send({
+        message: 'Successfully fetched member',
+        data: { member: existingMember.data, daoData: dao_data.data.dao },
+      });
     } catch (err: any) {
-      console.log(err);
       if (err.response) {
         return res
           .status(err.response.status)

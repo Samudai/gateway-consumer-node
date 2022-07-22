@@ -5,7 +5,8 @@ import { Project } from '../../utils/types';
 export class ProjectController {
   createProject = async (req: Request, res: Response) => {
     try {
-      const project: Project = req.body.project;
+      const project = req.body.project;
+      console.log('project', project);
       const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
         project: project,
       });
@@ -24,7 +25,7 @@ export class ProjectController {
   updateProject = async (req: Request, res: Response) => {
     try {
       const project: Project = req.body.project;
-      const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/update/${req.params.projectId}`, {
+      const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/update`, {
         project: project,
       });
       res.status(201).send({ message: 'Project updated successfully', data: result.data });
@@ -57,7 +58,9 @@ export class ProjectController {
   getProjectById = async (req: Request, res: Response) => {
     try {
       const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/${req.params.projectId}`);
-      const projectAccess = await axios.get(`${process.env.SERVICE_ACCESS}/projectaccess/get/${req.params.projectId}`);
+      const projectAccess = await axios.get(
+        `${process.env.SERVICE_PROJECT}/access/listbyprojectid/${req.params.projectId}`
+      );
       const data = {
         project: result.data,
         projectAccess: projectAccess.data,
@@ -65,6 +68,7 @@ export class ProjectController {
       console.log(data);
       res.status(200).send({ message: 'Project fetched successfully', data: data });
     } catch (err: any) {
+      console.log(err);
       if (err.response) {
         return res
           .status(err.response.status)
@@ -78,6 +82,21 @@ export class ProjectController {
   getProjectsByGuildId = async (req: Request, res: Response) => {
     try {
       const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/listbyguildid/${req.params.guildId}`);
+      res.status(200).send({ message: 'Projects fetched successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching projects', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getProjectByDaoId = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/listbydaoid/${req.params.daoId}`);
       res.status(200).send({ message: 'Projects fetched successfully', data: result.data });
     } catch (err: any) {
       if (err.response) {

@@ -5,7 +5,8 @@ import { getAccessRoles } from '../lib/helpers';
 
 interface MemberPayload {
   wallet_address: string;
-  member_id: string;
+  discord_id: string;
+  siwe: SiweMessage;
 }
 
 declare global {
@@ -17,12 +18,12 @@ declare global {
 }
 
 export const adminRoleAuth = async (req: Request, res: Response, next: NextFunction) => {
-  const jwtToken = req.session?.member?.jwt;
+  const jwtToken = req.cookies.jwt;
   if (!jwtToken) {
     return next();
   }
-  const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-  const result = await getAccessRoles(payload.member_id, req.query.daoId);
+  const payload = jwt.verify(req.cookies.jwt, process.env.JWT_KEY!) as MemberPayload;
+  const result = await getAccessRoles(payload.discord_id, req.query.guildId);
   console.log(result);
   if (!result.admin) {
     return res.status(401).send({ message: 'Member does not have access for this action' });
@@ -32,12 +33,12 @@ export const adminRoleAuth = async (req: Request, res: Response, next: NextFunct
 };
 
 export const memberRoleAuth = async (req: Request, res: Response, next: NextFunction) => {
-  const jwtToken = req.session?.member?.jwt;
+  const jwtToken = req.cookies.jwt;
   if (!jwtToken) {
     return next();
   }
-  const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-  const result = await getAccessRoles(payload.member_id, req.query.daoId);
+  const payload = jwt.verify(req.cookies.jwt, process.env.JWT_KEY!) as MemberPayload;
+  const result = await getAccessRoles(payload.discord_id, req.query.guildId);
   console.log(result);
   if (!result.view_access) {
     return res.status(401).send({ message: 'Member does not have access for this action' });

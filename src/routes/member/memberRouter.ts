@@ -38,7 +38,6 @@ export class MemberRouter {
     );
     this.router.post('/update', requireAuth, verifyAuth, this.memberController.updateMember);
     this.router.delete('/delete/:memberId', requireAuth, verifyAuth, this.memberController.deleteMember);
-    this.router.get('/getbydiscordid/:discord_id', requireAuth, verifyAuth, this.memberController.getMemberbyDiscordId);
 
     //Adding the router to the app
     this.app.use('/api/member', this.router);

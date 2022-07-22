@@ -62,26 +62,6 @@ export class MemberController {
     }
   };
 
-
-  getMemberbyDiscordId = async (req: Request, res: Response) => { 
-    try {
-      const discordId = req.params.discordId;
-      const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/bydiscorduserid/${discordId}/`);
-      return res.status(200).send({
-        message: 'Member fetched successfully',
-        data: result.data,
-      });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while fetching a member', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  }
-
   deleteMember = async (req: Request, res: Response) => {
     try {
       const memberId = req.params.memberId;

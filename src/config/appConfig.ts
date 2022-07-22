@@ -3,7 +3,6 @@ import cors from 'cors';
 import { json } from 'body-parser';
 import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
-import cookieSession from 'cookie-session';
 
 export class AppConfig {
   app: Express;
@@ -15,14 +14,7 @@ export class AppConfig {
   setAppConfig = () => {
     this.app.use(json());
     this.app.set('trust proxy', true);
-    //this.app.use(cookieParser());
-    this.app.use(
-      cookieSession({
-        signed: false,
-        httpOnly: true,
-        maxAge: 24 * 60 * 60 * 1000, // 24 hours
-      })
-    );
+    this.app.use(cookieParser());
     this.app.use(
       cors({
         origin: [

@@ -37,9 +37,7 @@ export class DAORouter {
     this.router.post('/create', requireAuth, verifyAuth, this.daoProfileController.createDaoProfile);
     this.router.get('/get/:daoId', requireAuth, verifyAuth, this.daoProfileController.getDaoProfile);
     this.router.get('/getbyguildid/:guildId', requireAuth, verifyAuth, this.daoProfileController.getDaobyGuildId);
-    this.router.get('/getformember/:memberId', requireAuth, verifyAuth, this.daoProfileController.getDaoForMember);
     this.router.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.daoProfileController.updateDaoProfile);
-    this.router.delete('/delete/:daoId', adminRoleAuth, requireAuth, verifyAuth, this.daoProfileController.deleteDao);
 
     //DAO member
     this.router.post('/member/create', requireAuth, verifyAuth, this.daoMemberController.createDaoMember);
@@ -51,8 +49,6 @@ export class DAORouter {
       verifyAuth,
       this.daoMemberController.deleteDaoMember
     );
-    this.router.post('/member/createbulk', requireAuth, verifyAuth, this.daoMemberController.createBulkDaoMember);
-    this.router.post('/member/addrole', requireAuth, verifyAuth, this.daoMemberController.addMemberDiscordRoles);
 
     //DAO partner
     this.router.post('/partner/create', requireAuth, verifyAuth, this.daoPartnerController.createPartner);
@@ -75,9 +71,6 @@ export class DAORouter {
       verifyAuth,
       this.daoRoleController.deleteRole
     );
-    this.router.post('/role/createbulk', requireAuth, verifyAuth, this.daoRoleController.createBulkRole);
-    this.router.post('/role/update', requireAuth, verifyAuth, this.daoRoleController.updateRole);
-    this.router.post('/role/updatediscord', requireAuth, verifyAuth, this.daoRoleController.updateDiscordRole);
 
     //DAO social
     this.router.post('/social/create', this.daoSocialController.createSocial);

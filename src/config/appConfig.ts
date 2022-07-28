@@ -4,6 +4,7 @@ import { json } from 'body-parser';
 import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 import cookieSession from 'cookie-session';
+import { corsHandler } from '../middlewares/corsHandler';
 
 const allowedOrigins = [
   'http://dev.samudai.xyz',
@@ -39,8 +40,9 @@ export class AppConfig {
         maxAge: 24 * 60 * 60 * 1000, // 24 hours
       })
     );
-    this.app.use(cors(options));
+    // this.app.use(cors(options));
     this.app.use(morgan('short'));
+    this.app.use(corsHandler)
   };
 
   includeConfig = () => {

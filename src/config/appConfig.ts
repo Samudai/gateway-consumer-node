@@ -25,19 +25,20 @@ export class AppConfig {
     );
     this.app.use(
       cors({
-        origin: [
-          'http://dev.samudai.xyz',
-          'https://dev.samudai.xyz',
-          'http://localhost:3001',
-          'http://localhost:3000',
-          'http://stage.samudai.xyz',
-          'https://stage.samudai.xyz',
-          'http://app.samudai.xyz',
-          'https://app.samudai.xyz',
-        ],
+        // origin: [
+        //   'http://dev.samudai.xyz',
+        //   'https://dev.samudai.xyz',
+        //   'http://localhost:3001',
+        //   'http://localhost:3000',
+        //   'http://stage.samudai.xyz',
+        //   'https://stage.samudai.xyz',
+        //   'http://app.samudai.xyz',
+        //   'https://app.samudai.xyz',
+        // ],
         methods: ['GET', 'POST', 'DELETE'],
         credentials: true,
         allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'Origin', 'X-Requested-With', 'X-CSRF-Token'],
+        origin: ['*'],
       })
     );
     this.app.use(morgan('short'));

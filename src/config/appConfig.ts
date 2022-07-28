@@ -17,7 +17,8 @@ const allowedOrigins = [
 ];
 
 const options: cors.CorsOptions = {
-  origin: allowedOrigins
+  origin: allowedOrigins,
+  credentials: true
 };
 
 export class AppConfig {

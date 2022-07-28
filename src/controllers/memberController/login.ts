@@ -7,11 +7,10 @@ export class LoginController {
   getNonce = async (req: Request, res: Response) => {
     const nonce = generateNonce();
     res.setHeader('Content-Type', 'text/plain');
+    req.session = {
+      nonce
+    }
     res
-      .cookie('nonce', nonce, {
-        sameSite: 'none',
-        secure: true,
-      })
       .status(200)
       .send(nonce);
   };

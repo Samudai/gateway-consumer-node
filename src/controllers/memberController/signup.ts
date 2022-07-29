@@ -1,17 +1,14 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { generateJWT } from '../../lib/jwt';
-import { Member } from '../../utils/types';
+import { Discord, Member, MemberSocial, OnBoarding } from '../../utils/types';
 
 export class SignupController {
   signup = async (req: Request, res: Response) => {
     try {
       const member: Member = req.body.member;
-      let existingMember: any;
-      let dao_data: any;
-      let discord_data: any;
-      let daoIds: string[] = [];
-      let daoRoles: any = {};
+      const walletAddress: string = req.body.walletAddress;
+      const chainId: number = req.body.chainId;
 
       // if (!req.body.message) {
       //   res.status(422).json({
@@ -37,12 +34,49 @@ export class SignupController {
 
       const memberResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
         member,
+        chain_id: chainId,
+        wallet_address: walletAddress,
       });
+
       member.member_id = memberResult.data.member_id;
 
-      if (memberResult.status === 200) {
+      const memberJWT = generateJWT(walletAddress, memberResult.data.member_id);
+
+      req.session = {
+        member: {
+          jwt: memberJWT,
+        },
+      };
+      res.status(201).send({
+        message: 'Created member successfully',
+        data: { member: member },
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res.status(404).send({ message: 'Failed to signup user', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  linkDiscord = async (req: Request, res: Response) => {
+    try {
+      const discord: Discord = req.body.discord;
+      const memberId = req.body.memberId;
+      let discord_data;
+      let dao_data;
+      let daoIds: string[] = [];
+      let daoRoles: string[] = [];
+
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/creatediscord`, {
+        member_id: memberId,
+        discord,
+      });
+
+      if (result.status === 200) {
         try {
-          discord_data = await axios.get(`${process.env.SERVICE_DISCORD}/discord/guildformember/${member.discord.id}`);
+          discord_data = await axios.get(`${process.env.SERVICE_DISCORD}/discord/guildformember/${discord.id}`);
         } catch (err: any) {
           if (err.response) {
             discord_data = null;
@@ -75,7 +109,7 @@ export class SignupController {
             daoIds.map((daoId: any) => {
               members.push({
                 dao_id: daoId,
-                member_id: memberResult.data.member_id,
+                member_id: result.data.member_id,
               });
             });
 
@@ -94,7 +128,7 @@ export class SignupController {
             daoIds.map((daoId: any) => {
               daoMemberRoles.push({
                 dao_id: daoId,
-                member_id: memberResult.data.member_id,
+                member_id: memberId,
                 discord_role_id: daoRoles[daoId],
               });
             });
@@ -109,7 +143,7 @@ export class SignupController {
           }
 
           try {
-            dao_data = await axios.get(`${process.env.SERVICE_DAO}/dao/getbymemberid/${memberResult.data.member_id}`);
+            dao_data = await axios.get(`${process.env.SERVICE_DAO}/dao/getbymemberid/${memberId}`);
           } catch (err: any) {
             if (err.response) {
               dao_data = null;
@@ -122,23 +156,62 @@ export class SignupController {
           }
         }
 
-        const memberJWT = generateJWT(member.wallet_address, memberResult.data.member_id);
-
-        req.session = {
-          member: {
-            jwt: memberJWT,
+        return res.status(201).send({
+          message: 'Discord linked successfully',
+          data: {
+            discord: discord,
+            daoData: dao_data?.data.dao,
           },
-        };
-        res.status(201).send({
-          message: 'Created member successfully',
-          data: { member: member, daoData: dao_data?.data?.dao },
         });
-      } else {
-        return res.status(500).send({ message: 'Error while creating member' });
       }
     } catch (err: any) {
       if (err.response) {
-        return res.status(404).send({ message: 'Failed to signup user', error: err.response.data });
+        return res.status(404).send({ message: 'Failed to link discord', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  completeMemberOnboarding = async (req: Request, res: Response) => {
+    //uodate member
+    try {
+      const member: Member = req.body.member;
+      const socials: MemberSocial[] = req.body.socials;
+      const onBoarding: OnBoarding = req.body.onBoarding;
+
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update`, {
+        member,
+      });
+
+      if (result.status === 201) {
+        try {
+          const socialResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/updatesocial`, {
+            socials,
+          });
+
+          const onBoardingResult = await axios.post(`${process.env.SERVICE_MEMBER}/onboarding/update`, {
+            onBoarding,
+          });
+        } catch (err) {
+          return res.status(500).send({
+            message: 'Error while requesting data for member social and onboarding update',
+            error: JSON.stringify(err),
+          });
+        }
+      }
+
+      return res.status(201).send({
+        message: 'Member onboarding completed successfully',
+        data: {
+          member,
+          socials,
+          onBoarding,
+        },
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res.status(404).send({ message: 'Failed to complete member onboarding', error: err.response.data });
       } else {
         return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });
       }

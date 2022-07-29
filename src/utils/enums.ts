@@ -9,3 +9,8 @@ export enum TaskStatus {
   inReview = 'in-review',
   done = 'done',
 }
+
+export enum ProfilePicture {
+  'Photo',
+  'NFT',
+}

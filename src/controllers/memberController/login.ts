@@ -4,17 +4,17 @@ import { generateNonce } from 'siwe';
 import { generateJWT } from '../../lib/jwt';
 
 export class LoginController {
-  getNonce = async (req: Request, res: Response) => {
-    const nonce = generateNonce();
-    res.setHeader('Content-Type', 'text/plain');
-    res
-      .cookie('nonce', nonce, {
-        sameSite: 'none',
-        secure: true,
-      })
-      .status(200)
-      .send(nonce);
-  };
+  // getNonce = async (req: Request, res: Response) => {
+  //   const nonce = generateNonce();
+  //   res.setHeader('Content-Type', 'text/plain');
+  //   res
+  //     .cookie('nonce', nonce, {
+  //       sameSite: 'none',
+  //       secure: true,
+  //     })
+  //     .status(200)
+  //     .send(nonce);
+  // };
 
   login = async (req: Request, res: Response) => {
     const wallet_address: string = req.body.wallet_address;
@@ -41,10 +41,10 @@ export class LoginController {
       // }
 
       try {
-        existingMember = await axios.get(`${process.env.SERVICE_MEMBER}/member/searchbywallet/${wallet_address}`);
+        existingMember = await axios.get(`${process.env.SERVICE_MEMBER}/member/bywallet/${wallet_address}`);
       } catch (err: any) {
         if (err.response) {
-          return res.status(404).send({
+          return res.status(400).send({
             message: 'Member with wallet address not found!',
             error: err.response.data,
           });
@@ -55,6 +55,8 @@ export class LoginController {
           });
         }
       }
+
+      console.log(existingMember.data);
 
       try {
         dao_data = await axios.get(
@@ -73,15 +75,15 @@ export class LoginController {
 
       const memberJWT = generateJWT(wallet_address, existingMember!.data.member.member_id);
 
-      req.session = {
-        member: {
-          jwt: memberJWT,
-        },
-      };
+      // req.session = {
+      //   member: {
+      //     jwt: memberJWT,
+      //   },
+      // };
 
       res.status(200).send({
         message: 'Successfully fetched member',
-        data: { member: existingMember.data, daoData: dao_data.data.dao },
+        data: { member: existingMember.data, daoData: dao_data.data.dao, jwt: memberJWT },
       });
     } catch (err: any) {
       if (err.response) {

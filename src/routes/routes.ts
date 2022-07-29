@@ -3,6 +3,7 @@ import { NotFoundError } from '../errors/notFoundError';
 import { errorHandler } from '../middlewares/errorHandler';
 import { AccessRouter } from './accessManagement/accessRouter';
 import { DAORouter } from './dao/daoRouter';
+import { DashboardRouter } from './dashboard/dashboardRouter';
 import { JobsRouter } from './jobs-service/jobsRouter';
 import { MemberRouter } from './member/memberRouter';
 import { ProjectManagementRouter } from './projectManagement/projectManagementRouter';
@@ -14,6 +15,7 @@ export class Routes {
   accessRouter: AccessRouter;
   projectManagementRouter: ProjectManagementRouter;
   jobsRouter: JobsRouter;
+  dashboardRouter: DashboardRouter;
 
   constructor(app: Express) {
     this.app = app;
@@ -22,6 +24,7 @@ export class Routes {
     this.accessRouter = new AccessRouter(this.app);
     this.projectManagementRouter = new ProjectManagementRouter(this.app);
     this.jobsRouter = new JobsRouter(this.app);
+    this.dashboardRouter = new DashboardRouter(this.app);
   }
 
   routesConfig = () => {
@@ -30,6 +33,7 @@ export class Routes {
     this.accessRouter.accessRouter();
     this.projectManagementRouter.projectManagementRouter();
     this.jobsRouter.jobsRouter();
+    this.dashboardRouter.dashboardrouter();
 
     this.app.get('/health', (req, res) => {
       res.send('Gateway Consumer Node is running!');
@@ -38,7 +42,6 @@ export class Routes {
     this.app.get('*', (req, res) => {
       throw new NotFoundError();
     });
-
 
     this.app.use(errorHandler);
   };

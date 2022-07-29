@@ -17,7 +17,7 @@ declare global {
 }
 
 export const adminRoleAuth = async (req: Request, res: Response, next: NextFunction) => {
-  const jwtToken = req.session?.member?.jwt;
+  const jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
   if (!jwtToken) {
     return next();
   }
@@ -32,7 +32,7 @@ export const adminRoleAuth = async (req: Request, res: Response, next: NextFunct
 };
 
 export const memberRoleAuth = async (req: Request, res: Response, next: NextFunction) => {
-  const jwtToken = req.session?.member?.jwt;
+  const jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
   if (!jwtToken) {
     return next();
   }

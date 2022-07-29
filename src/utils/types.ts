@@ -1,3 +1,5 @@
+import { CreateBucketCommandOutput, S3Client } from '@aws-sdk/client-s3';
+
 export type Project = {
   project_id: string;
   title: string;
@@ -34,18 +36,6 @@ export type SubTask = {
   title: string;
   completed: boolean;
   task_id: string;
-};
-
-export type Member = {
-  name: string | null;
-  phone: string | null;
-  email: string;
-  about: string | null;
-  skills: string[] | null;
-  wallet_address: string;
-  profile_picture: string | null;
-  discord: Discord;
-  member_id: string | null;
 };
 
 export type Discord = {
@@ -193,3 +183,61 @@ export type SafeTransactionTemplate = {
   refundReceiver?: string;
   nonce: number;
 };
+
+export type Member = {
+  member_id: string;
+  name: string;
+  email: string;
+  phone: string;
+  about: string;
+  skills: string[];
+  profile_picture: string;
+  did: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type Dashboard = {
+  dashboard_id: string;
+  dao_id: string;
+  dashboard_name: string;
+  description: string;
+  default: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type DashboardWidget = {
+  dashboard_widget_id: number;
+  dashboard_id: string;
+  widget_id: number;
+  active: boolean;
+  row: number;
+  column: number;
+  order: number;
+  draggable: boolean;
+  popup_id: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type AWSInit = {
+  s3Client: S3Client;
+  data: CreateBucketCommandOutput;
+};
+
+export type OnBoarding = {
+  member_id: string;
+  admin: string;
+  contributor: string;
+  type_of_work: string[];
+};
+
+
+export type MemberSocial = {
+  member_id: string;
+  type: string;
+  url: string;
+  created_at: string;
+  updated_at: string;
+}

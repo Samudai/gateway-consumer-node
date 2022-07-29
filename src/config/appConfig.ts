@@ -4,6 +4,7 @@ import { json } from 'body-parser';
 import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 import cookieSession from 'cookie-session';
+import fileUpload from 'express-fileupload';
 
 export class AppConfig {
   app: Express;
@@ -41,6 +42,11 @@ export class AppConfig {
       })
     );
     this.app.use(morgan('short'));
+    this.app.use(
+      fileUpload({
+        limits: { fileSize: 5 * 1024 * 1024 },
+      })
+    );
   };
 
   includeConfig = () => {

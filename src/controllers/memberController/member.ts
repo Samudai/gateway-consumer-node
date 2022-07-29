@@ -1,6 +1,8 @@
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import axios from 'axios';
-import { Member } from '../../utils/types';
+import { Member, OnBoarding } from '../../utils/types';
+import { ProfilePicture } from '../../utils/enums';
+import { upload } from '../../lib/profilePhotoUpload';
 
 export class MemberController {
   getMemberById = async (req: Request, res: Response) => {
@@ -25,7 +27,7 @@ export class MemberController {
   getMemberByWalletAddress = async (req: Request, res: Response) => {
     try {
       const walletAddress = req.params.walletAddress;
-      const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/searchbywallet/${walletAddress}`);
+      const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/bywallet/${walletAddress}`);
       return res.status(200).send({
         message: 'Member fetched successfully',
         data: result.data,
@@ -62,8 +64,7 @@ export class MemberController {
     }
   };
 
-
-  getMemberbyDiscordId = async (req: Request, res: Response) => { 
+  getMemberbyDiscordId = async (req: Request, res: Response) => {
     try {
       const discordId = req.params.discordId;
       const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/bydiscorduserid/${discordId}/`);
@@ -80,7 +81,7 @@ export class MemberController {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }
     }
-  }
+  };
 
   deleteMember = async (req: Request, res: Response) => {
     try {
@@ -95,6 +96,169 @@ export class MemberController {
         return res
           .status(err.response.status)
           .send({ message: 'Something went wrong while deleting a member', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  checkUserName = async (req: Request, res: Response) => {
+    try {
+      const userName = req.params.userName;
+      const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/username/exist/${userName}`);
+      return res.status(200).send({
+        message: 'Member fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching a member', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  addWallet = async (req: Request, res: Response) => {
+    try {
+      const memberId = req.body.memberId;
+      const walletAddress = req.body.walletAddress;
+      const chainId = req.body.chainId;
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/addwallet`, {
+        member_id: memberId,
+        wallet_address: walletAddress,
+        chain_id: chainId,
+      });
+      return res.status(201).send({
+        message: 'Member wallet added successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while updating a member', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  createProfilePicture = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const memberId = req.body.memberId;
+      const nftProfileLink = req.body.nftProfileLink;
+      const typeOfProfilePicture: string = req.body.typeOfProfilePicture;
+      let profilePicture;
+
+      if (req.files) {
+        profilePicture = req.files.file;
+      }
+
+      let profilePictureUrl: string = '';
+      if (parseInt(typeOfProfilePicture) === ProfilePicture.Photo && profilePicture) {
+        const result = await upload(profilePicture);
+        profilePictureUrl = result!;
+      } else {
+        profilePictureUrl = nftProfileLink;
+      }
+
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/profilepicture/${memberId}`, {
+        member_id: memberId,
+        url: profilePicture,
+      });
+      return res.status(201).send({
+        message: 'Member profile picture created successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while creating a member profile picture', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  //Skills
+
+  createMemberSkill = async (req: Request, res: Response) => {
+    try {
+      const skill = req.body.skill;
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/skill/create`, {
+        skill: skill,
+      });
+      return res.status(201).send({
+        message: 'Member skill created successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while creating a member skill', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  listSkills = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_MEMBER}/skill/list`);
+      return res.status(200).send({
+        message: 'Member skills fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching a member skills', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  deleteSkill = async (req: Request, res: Response) => {
+    try {
+      const skillId = req.params.skillId;
+      const result = await axios.delete(`${process.env.SERVICE_MEMBER}/skill/${skillId}`);
+      return res.status(200).send({
+        message: 'Member skill deleted successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while deleting a member skill', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  updateOnBoarding = async (req: Request, res: Response) => {
+    try {
+      const onBoarding: OnBoarding = req.body.onBoarding;
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/onboarding`, {
+        onboarding: onBoarding,
+      });
+      return res.status(201).send({
+        message: 'Member onboarding updated successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while updating a member onboarding', error: err.response.data });
       } else {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }

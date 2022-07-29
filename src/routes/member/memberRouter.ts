@@ -23,10 +23,12 @@ export class MemberRouter {
   memberRouter = () => {
     //Login
     this.router.post('/login', this.loginController.login);
-    this.router.get('/login/nonce', this.loginController.getNonce);
+    //this.router.get('/login/nonce', this.loginController.getNonce);
     this.router.get('/logout', requireAuth, verifyAuth, this.loginController.logout);
     //Signup
     this.router.post('/signup', this.signupController.signup);
+    this.router.post('/linkdiscord', this.signupController.linkDiscord);
+    this.router.post('/completeOnboarding', this.signupController.completeMemberOnboarding);
 
     //Member
     this.router.get('/:memberId', requireAuth, verifyAuth, this.memberController.getMemberById);
@@ -40,6 +42,17 @@ export class MemberRouter {
     this.router.delete('/delete/:memberId', requireAuth, verifyAuth, this.memberController.deleteMember);
     this.router.get('/getbydiscordid/:discord_id', requireAuth, verifyAuth, this.memberController.getMemberbyDiscordId);
 
+    this.router.get('/checkusername/:username', this.memberController.checkUserName);
+    this.router.post('/addwallet', requireAuth, verifyAuth, this.memberController.addWallet);
+
+    this.router.post('/skill/create', this.memberController.createMemberSkill);
+    this.router.get('/skill/getall', this.memberController.listSkills);
+    this.router.delete('/skill/delete/:skillId', this.memberController.deleteSkill);
+
+    //Profile photo
+    this.router.post('/uploadProfilePicture', this.memberController.createProfilePicture);
+
+    this.router.post('/onboarding', this.memberController.updateOnBoarding);
     //Adding the router to the app
     this.app.use('/api/member', this.router);
   };

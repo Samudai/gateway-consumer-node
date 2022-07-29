@@ -40,7 +40,7 @@ export class AppConfig {
         maxAge: 24 * 60 * 60 * 1000, // 24 hours
       })
     );
-    this.app.use(cors(options));
+    // this.app.use(cors(options));
     this.app.use(morgan('short'));
     this.app.use(corsHandler)
   };

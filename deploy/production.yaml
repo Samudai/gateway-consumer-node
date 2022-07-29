@@ -66,4 +66,12 @@ spec:
             value: http://service-dao
           - name: SERVICE_JOB
             value: http://service-job
+          - name: AWS_ACCESS_KEY_ID
+            value: DO00HKE2JY3VB84DMLP2
+          - name: AWS_SCERET_ACCESS_KEY
+            value: JWnC1HKox0vTkow8QRP/+ug6ADN4sH6ajRr63cHNobY
+          - name: SPACES_ENDPOINT
+            value: ams3.digitaloceanspaces.com
+          - name: SPACES_REGION
+            value: us-east-1
 

@@ -11,6 +11,7 @@ export SERVICE_JOB="http://localhost:4005"
 export SERVICE_DAO="http://localhost:4006"
 export SERVICE_ACCESS="http://localhost:3001"
 export FRONTEND_URL="http://localhost:3000"
+export SERVICE_PAYMENT="http://localhost:3002"
 
 
 

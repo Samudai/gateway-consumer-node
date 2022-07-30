@@ -6,6 +6,7 @@ import { DAORouter } from './dao/daoRouter';
 import { DashboardRouter } from './dashboard/dashboardRouter';
 import { JobsRouter } from './jobs-service/jobsRouter';
 import { MemberRouter } from './member/memberRouter';
+import { PaymentRouter } from './payments/paymentRouter';
 import { ProjectManagementRouter } from './projectManagement/projectManagementRouter';
 
 export class Routes {
@@ -16,6 +17,7 @@ export class Routes {
   projectManagementRouter: ProjectManagementRouter;
   jobsRouter: JobsRouter;
   dashboardRouter: DashboardRouter;
+  paymentRouter: PaymentRouter;
 
   constructor(app: Express) {
     this.app = app;
@@ -25,6 +27,7 @@ export class Routes {
     this.projectManagementRouter = new ProjectManagementRouter(this.app);
     this.jobsRouter = new JobsRouter(this.app);
     this.dashboardRouter = new DashboardRouter(this.app);
+    this.paymentRouter = new PaymentRouter(this.app);
   }
 
   routesConfig = () => {
@@ -34,6 +37,7 @@ export class Routes {
     this.projectManagementRouter.projectManagementRouter();
     this.jobsRouter.jobsRouter();
     this.dashboardRouter.dashboardrouter();
+    this.paymentRouter.paymentRouter();
 
     this.app.get('/health', (req, res) => {
       res.send('Gateway Consumer Node is running!');

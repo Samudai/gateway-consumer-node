@@ -233,11 +233,29 @@ export type OnBoarding = {
   type_of_work: string[];
 };
 
-
 export type MemberSocial = {
   member_id: string;
   type: string;
   url: string;
   created_at: string;
   updated_at: string;
-}
+};
+
+export type Payment = {
+  id: string;
+  payment_id: string;
+  sender: string;
+  receiver: string;
+  dao: string;
+  amount: string;
+  currency: string;
+  task_id: string;
+  task_status: string;
+  transaction_hash: string;
+  initiated_at: string;
+  completed_at: string;
+  payment_type: string;
+
+  created_at: string;
+  updated_at: string;
+};

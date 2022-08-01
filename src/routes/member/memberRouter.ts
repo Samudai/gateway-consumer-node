@@ -41,10 +41,8 @@ export class MemberRouter {
     this.router.post('/update', requireAuth, verifyAuth, this.memberController.updateMember);
     this.router.delete('/delete/:memberId', requireAuth, verifyAuth, this.memberController.deleteMember);
     this.router.get('/getbydiscordid/:discord_id', requireAuth, verifyAuth, this.memberController.getMemberbyDiscordId);
-
     this.router.get('/checkusername/:username', this.memberController.checkUserName);
     this.router.post('/addwallet', requireAuth, verifyAuth, this.memberController.addWallet);
-
     this.router.post('/skill/create', this.memberController.createMemberSkill);
     this.router.get('/skill/getall', this.memberController.listSkills);
     this.router.delete('/skill/delete/:skillId', this.memberController.deleteSkill);
@@ -54,6 +52,13 @@ export class MemberRouter {
 
     this.router.post('/onboarding', this.memberController.updateOnBoarding);
     //Adding the router to the app
+
+    //socials
+    this.router.post('/social/create', this.memberController.createMemberSocial);
+    this.router.get('/social/get/:memberId', this.memberController.getMemberSocial);
+    this.router.post('/social/update', this.memberController.updateMemberSocial);
+    this.router.delete('/social/delete/:socialId', this.memberController.deleteMemberSocial);
+
     this.app.use('/api/member', this.router);
   };
 }

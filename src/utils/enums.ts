@@ -14,3 +14,10 @@ export enum ProfilePicture {
   'Photo',
   'NFT',
 }
+
+export enum DAOAcccess {
+  VIEW = 'view',
+  CREATE_TASK = 'create_task',
+  MANAGE_PROJECT = 'manage_project',
+  MANAGE_DAO = 'manage_dao',
+}

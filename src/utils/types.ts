@@ -1,4 +1,5 @@
 import { CreateBucketCommandOutput, S3Client } from '@aws-sdk/client-s3';
+import { DAOAcccess } from './enums';
 
 export type Project = {
   project_id: string;
@@ -258,4 +259,42 @@ export type Payment = {
 
   created_at: string;
   updated_at: string;
+};
+
+export type ProjectAccess = {
+  id: string;
+  project_id: string;
+  access: string;
+  members: string[];
+  roles: string[];
+
+  created_at: string;
+  updated_at: string;
+};
+
+export type Access = {
+  id: string;
+  dao_id: string;
+  access: DAOAcccess;
+  members: string[];
+  roles: string[];
+
+  created_at: string;
+  updated_at: string;
+};
+
+export type Clan = {
+  clan_id: string;
+  name: string;
+  visibility: string;
+  avatar: string;
+  created_by: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ClanMember = {
+  clan_id: string;
+  member_id: string;
+  role: string;
 };

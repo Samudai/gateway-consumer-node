@@ -5,9 +5,11 @@ import { AccessRouter } from './accessManagement/accessRouter';
 import { DAORouter } from './dao/daoRouter';
 import { DashboardRouter } from './dashboard/dashboardRouter';
 import { JobsRouter } from './jobs-service/jobsRouter';
+import { ClanRouter } from './member/clanRouter';
 import { MemberRouter } from './member/memberRouter';
 import { PaymentRouter } from './payments/paymentRouter';
 import { ProjectManagementRouter } from './projectManagement/projectManagementRouter';
+import { TwitterRouter } from './twitter/twitterRouter';
 
 export class Routes {
   app: Express;
@@ -18,6 +20,8 @@ export class Routes {
   jobsRouter: JobsRouter;
   dashboardRouter: DashboardRouter;
   paymentRouter: PaymentRouter;
+  twitterRouter: TwitterRouter;
+  clanRouter: ClanRouter;
 
   constructor(app: Express) {
     this.app = app;
@@ -28,16 +32,20 @@ export class Routes {
     this.jobsRouter = new JobsRouter(this.app);
     this.dashboardRouter = new DashboardRouter(this.app);
     this.paymentRouter = new PaymentRouter(this.app);
+    this.twitterRouter = new TwitterRouter(this.app);
+    this.clanRouter = new ClanRouter(this.app);
   }
 
   routesConfig = () => {
     this.daoRouter.daoRouter();
     this.memberRouter.memberRouter();
-    this.accessRouter.accessRouter();
+    this.accessRouter.accessrouter();
     this.projectManagementRouter.projectManagementRouter();
     this.jobsRouter.jobsRouter();
     this.dashboardRouter.dashboardrouter();
     this.paymentRouter.paymentRouter();
+    this.twitterRouter.twitterRouter();
+    this.clanRouter.clanRouter();
 
     this.app.get('/health', (req, res) => {
       res.send('Gateway Consumer Node is running!');

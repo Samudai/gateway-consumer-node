@@ -83,7 +83,7 @@ export class LoginController {
 
       res.status(200).send({
         message: 'Successfully fetched member',
-        data: { member: existingMember.data, daoData: dao_data.data.dao, jwt: memberJWT },
+        data: { member: existingMember.data, daoData: dao_data?.data.dao, jwt: memberJWT },
       });
     } catch (err: any) {
       if (err.response) {

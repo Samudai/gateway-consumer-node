@@ -74,3 +74,7 @@ spec:
             value: ams3.digitaloceanspaces.com
           - name: SPACES_REGION
             value: us-east-1
+          - name: SERVICE_TWITTER
+            value: http://service-twitter
+          - name: SERVICE_PAYMENT
+            value: http://service-payment

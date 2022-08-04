@@ -41,20 +41,21 @@ export class ProjectManagementRouter {
       verifyAuth,
       this.projectController.getProjectById
     );
-    // todo: same as getall/:daoId
-    // this.projectRouter.get(
-    //   '/getall/:guildId',
-    //   memberRoleAuth,
-    //   requireAuth,
-    //   verifyAuth,
-    //   this.projectController.getProjectsByGuildId
-    // );
+
     this.projectRouter.get(
       '/getall/:daoId',
       memberRoleAuth,
       requireAuth,
       verifyAuth,
       this.projectController.getProjectByDaoId
+    );
+
+    this.projectRouter.post(
+      '/get/member',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.projectController.getProjectByMember
     );
     this.projectRouter.delete(
       '/delete/:projectId',
@@ -79,7 +80,14 @@ export class ProjectManagementRouter {
     this.taskRouter.get('/:taskId', memberRoleAuth, requireAuth, verifyAuth, this.taskController.getTaskById);
     this.taskRouter.delete('/:taskId', adminRoleAuth, requireAuth, verifyAuth, this.taskController.deleteTask);
     this.taskRouter.post('/updatestatus', adminRoleAuth, requireAuth, verifyAuth, this.taskController.updateTaskStatus);
-    this.taskRouter.post('/review', adminRoleAuth, taskReviewAuth, requireAuth, verifyAuth, this.taskController.reviewTask);
+    this.taskRouter.post(
+      '/review',
+      adminRoleAuth,
+      taskReviewAuth,
+      requireAuth,
+      verifyAuth,
+      this.taskController.reviewTask
+    );
 
     //Subtask
     this.subTaskRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.subtaskController.createSubtask);

@@ -13,8 +13,8 @@ export type Project = {
   updated_by: string;
   discord_channel: string | null;
   dao_id: string;
-  guild_id: string;
-  discord_id: string;
+  created_at: string;
+  updated_at: string;
 };
 
 export type Task = {

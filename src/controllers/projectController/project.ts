@@ -79,9 +79,14 @@ export class ProjectController {
     }
   };
 
-  getProjectsByGuildId = async (req: Request, res: Response) => {
+  getProjectByMember = async (req: Request, res: Response) => {
     try {
-      const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/listbyguildid/${req.params.guildId}`);
+      const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/getbymember`, {
+        member_id: req.params.memberId,
+        dao_id: req.params.daoId,
+        roles: req.params.roles,
+
+      });
       res.status(200).send({ message: 'Projects fetched successfully', data: result.data });
     } catch (err: any) {
       if (err.response) {
@@ -92,7 +97,7 @@ export class ProjectController {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }
     }
-  };
+   }
 
   getProjectByDaoId = async (req: Request, res: Response) => {
     try {

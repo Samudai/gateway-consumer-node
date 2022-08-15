@@ -65,10 +65,20 @@ export class ProjectManagementRouter {
       this.projectController.deleteProject
     );
 
+    //Tags
+    this.projectRouter.get('/list/tags', memberRoleAuth, requireAuth, verifyAuth, this.projectController.listTags);
+
     //Task
     this.taskRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.taskController.createTask);
     this.taskRouter.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.taskController.updateTask);
-    this.taskRouter.post('/assign', adminRoleAuth, requireAuth, verifyAuth, this.taskController.assignTask);
+    this.taskRouter.post(
+      '/assign/member',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.taskController.assignTaskForMember
+    );
+    this.taskRouter.post('/assign/clan', adminRoleAuth, requireAuth, verifyAuth, this.taskController.assignTaskForClan);
     this.taskRouter.post('/feedback', adminRoleAuth, requireAuth, verifyAuth, this.taskController.addFeedBack);
     this.taskRouter.get(
       '/alltask/:projectId',

@@ -85,7 +85,6 @@ export class ProjectController {
         member_id: req.params.memberId,
         dao_id: req.params.daoId,
         roles: req.params.roles,
-
       });
       res.status(200).send({ message: 'Projects fetched successfully', data: result.data });
     } catch (err: any) {
@@ -97,7 +96,7 @@ export class ProjectController {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }
     }
-   }
+  };
 
   getProjectByDaoId = async (req: Request, res: Response) => {
     try {
@@ -123,6 +122,21 @@ export class ProjectController {
         return res
           .status(err.response.status)
           .send({ message: 'Something went wrong while deleting project', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  listTags = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_PROJECT}/tag/list`);
+      res.status(200).send({ message: 'Tags fetched successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching tags', error: err.response.data });
       } else {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }

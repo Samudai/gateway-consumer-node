@@ -1,8 +1,9 @@
 import { NextFunction, Request, Response } from 'express';
 import axios from 'axios';
-import { Member, OnBoarding, MemberSocial } from '../../utils/types';
+import { Member, OnBoarding, MemberSocial, MemberFilter } from '../../utils/types';
 import { ProfilePicture } from '../../utils/enums';
 import { upload } from '../../lib/profilePhotoUpload';
+import { UploadedFile } from 'express-fileupload';
 
 export class MemberController {
   getMemberById = async (req: Request, res: Response) => {
@@ -102,6 +103,66 @@ export class MemberController {
     }
   };
 
+  getMembersBulk = async (req: Request, res: Response) => {
+    try {
+      const member_ids: string[] = req.body.memberIds;
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkbyid`, {
+        member_ids,
+      });
+      return res.status(200).send({
+        message: 'Members fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching members', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getMemberbyDiscord = async (req: Request, res: Response) => {
+    try {
+      const discordId = req.params.discordId;
+      const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/bydiscorduserid/${discordId}/`);
+      return res.status(200).send({
+        message: 'Member fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching a member', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  filterMember = async (req: Request, res: Response) => {
+    try {
+      const filter: MemberFilter = req.body.filter;
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/filter`, {
+        filter,
+      });
+      return res.status(200).send({
+        message: 'Members fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching members', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
   checkUserName = async (req: Request, res: Response) => {
     try {
       const userName = req.params.userName;

@@ -1,7 +1,6 @@
 import aws, { S3, CreateBucketCommand, PutObjectCommand } from '@aws-sdk/client-s3';
 import { AWSInit } from '../utils/types';
 import { v4 as uuidv4 } from 'uuid';
-
 const init = async (): Promise<any> => {
   try {
     const s3Client = new S3({
@@ -50,47 +49,3 @@ export const upload = async (file: any) => {
     return url;
   }
 };
-// import multer from 'multer';
-// import multerS3 from 'multer-s3';
-// import { v4 as uuidv4 } from 'uuid';
-// require('dotenv').config();
-
-// const s3: aws.S3 = new aws.S3({
-//   endpoint: process.env.SPACES_ENDPOINT,
-//   credentials: {
-//     accessKeyId: process.env.SPACES_ACCESS_KEY_ID!,
-//     secretAccessKey: process.env.SPACES_SECRET_ACCESS_KEY!,
-//   },
-// });
-
-// const checkFileType = (file: any, cb: any) => {
-//   const fileTypes = /jpeg|jpg|png/;
-
-//   const extensionName = fileTypes.test(file.orginalname.toLowerCase());
-//   const mimetype = fileTypes.test(file.mimetype);
-
-//   if (extensionName && mimetype) {
-//     return cb(null, true);
-//   } else {
-//     cb('Error: Images Only!');
-//   }
-// };
-
-// export const upload = multer({
-//   storage: multerS3({
-//     s3: s3,
-//     bucket: 'samudaicdn',
-//     acl: 'public-read',
-//     key: function (request, file, cb) {
-//       const name = uuidv4();
-//       const filename = file.originalname.split('.');
-//       const newFileName = name + '.' + filename[filename.length - 1];
-//       file.originalname = newFileName;
-//       cb(null, newFileName);
-//     },
-//   }),
-//   limits: { fieldSize: 1000000 },
-//   fileFilter: function (req: any, file: any, cb: any) {
-//     checkFileType(file, cb);
-//   },
-// }).array('upload', 1);

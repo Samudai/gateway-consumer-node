@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Clan, ClanMember } from '../../utils/types';
+import { Clan, ClanInvite, ClanMember } from '../../utils/types';
 
 export class ClansController {
   createClan = async (req: Request, res: Response) => {
@@ -141,6 +141,117 @@ export class ClansController {
         return res
           .status(err.response.status)
           .send({ message: 'Something went wrong while removing clan member', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  //Clan invites
+
+  createClanInvite = async (req: Request, res: Response) => {
+    try {
+      const clan_invite: ClanInvite = req.body.clanInvite;
+
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/claninvite/create`, {
+        clan_invite,
+      });
+
+      res.status(201).send({
+        message: 'Clan invite created successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while creating clan invite', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getClanInvite = async (req: Request, res: Response) => {
+    try {
+      const clanId = req.params.clanId;
+
+      const result = await axios.get(`${process.env.SERVICE_MEMBER}/claninvite/list/${clanId}`);
+
+      res.status(200).send({
+        message: 'Clan invite fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching clan invite', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  updateClanInvite = async (req: Request, res: Response) => {
+    try {
+      const clanInvite: ClanInvite = req.body.clanInvite;
+
+      const result = await axios.put(`${process.env.SERVICE_MEMBER}/claninvite/update`, {
+        clanInvite,
+      });
+
+      res.status(200).send({
+        message: 'Clan invite updated successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while updating clan invite', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getClanInviteForReceiver = async (req: Request, res: Response) => {
+    try {
+      const receiverId = req.params.receiverId;
+
+      const result = await axios.get(`${process.env.SERVICE_MEMBER}/claninvite/byreceiverid/${receiverId}`);
+
+      res.status(200).send({
+        message: 'Clan invite fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching clan invite', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  deleteClanInvite = async (req: Request, res: Response) => {
+    try {
+      const clanInviteId = req.params.clanInviteId;
+
+      const result = await axios.delete(`${process.env.SERVICE_MEMBER}/claninvite/delete/${clanInviteId}`);
+
+      res.status(200).send({
+        message: 'Clan invite deleted successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while deleting clan invite', error: err.response.data });
       } else {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }

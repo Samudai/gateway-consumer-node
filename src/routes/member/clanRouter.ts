@@ -20,6 +20,24 @@ export class ClanRouter {
     this.router.get('/get/:clanId', requireAuth, verifyAuth, this.clanController.getClan);
     this.router.post('/update', requireAuth, verifyAuth, this.clanController.updateClan);
     this.router.delete('/delete/:clanId', requireAuth, verifyAuth, this.clanController.deleteClan);
+    this.router.delete(
+      '/removemember/:clanId/:memberId',
+      requireAuth,
+      verifyAuth,
+      this.clanController.removeClanMember
+    );
+
+    //Clan invites
+    this.router.post('/invite/create', requireAuth, verifyAuth, this.clanController.createClanInvite);
+    this.router.get('/invite/get/:clanId', requireAuth, verifyAuth, this.clanController.getClanInvite);
+    this.router.post('/invite/update', requireAuth, verifyAuth, this.clanController.updateClanInvite);
+    this.router.delete('/invite/delete/:inviteId', requireAuth, verifyAuth, this.clanController.deleteClanInvite);
+    this.router.get(
+      '/invite/receiver/:receiverId',
+      requireAuth,
+      verifyAuth,
+      this.clanController.getClanInviteForReceiver
+    );
 
     this.app.use('/api/clan', this.router);
   };

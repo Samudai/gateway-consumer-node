@@ -4,6 +4,7 @@ import { errorHandler } from '../middlewares/errorHandler';
 import { AccessRouter } from './accessManagement/accessRouter';
 import { DAORouter } from './dao/daoRouter';
 import { DashboardRouter } from './dashboard/dashboardRouter';
+import { UploadRouter } from './fileUpload/fileuploadRouter';
 import { JobsRouter } from './jobs-service/jobsRouter';
 import { ClanRouter } from './member/clanRouter';
 import { MemberRouter } from './member/memberRouter';
@@ -22,6 +23,7 @@ export class Routes {
   paymentRouter: PaymentRouter;
   twitterRouter: TwitterRouter;
   clanRouter: ClanRouter;
+  uploadRouter: UploadRouter;
 
   constructor(app: Express) {
     this.app = app;
@@ -34,6 +36,7 @@ export class Routes {
     this.paymentRouter = new PaymentRouter(this.app);
     this.twitterRouter = new TwitterRouter(this.app);
     this.clanRouter = new ClanRouter(this.app);
+    this.uploadRouter = new UploadRouter(this.app);
   }
 
   routesConfig = () => {
@@ -46,6 +49,7 @@ export class Routes {
     this.paymentRouter.paymentRouter();
     this.twitterRouter.twitterRouter();
     this.clanRouter.clanRouter();
+    this.uploadRouter.uploadRouter();
 
     this.app.get('/health', (req, res) => {
       res.send('Gateway Consumer Node is running!');

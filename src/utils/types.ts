@@ -298,3 +298,44 @@ export type ClanMember = {
   member_id: string;
   role: string;
 };
+
+export type FavouriteDAO = {
+  favourite_id: string;
+  member_id: string;
+  dao_id: string;
+};
+
+export type ProjectFile = {
+  project_file_id: string;
+  project_id: string;
+  name: string;
+  url: string;
+  metadata: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TaskFile = {
+  task_file_id: string;
+  task_id: string;
+  name: string;
+  url: string;
+  metadata: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ClanInvite = {
+  id: string;
+  clan_id: string;
+  sender_id: string;
+  receiver_id: string;
+  inviteCode: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type MemberFilter = {
+  skills: string[];
+};

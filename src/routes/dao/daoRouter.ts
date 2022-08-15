@@ -8,28 +8,29 @@ import { DAOSocialController } from '../../controllers/daoControllers/daoSocial'
 import { requireAuth } from '../../middlewares/requireAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 import { adminRoleAuth } from '../../middlewares/roleAuth';
+import { DAOFavouriteController } from '../../controllers/daoControllers/favourite';
 
 export class DAORouter {
   app: Express;
   private router: Router;
-  private daoMemberRouter: Router;
   private daoProfileController: DAOProfileController;
   private daoMemberController: DAOMemberController;
   private daoPartnerController: DAOPartnerController;
   private daoRoleController: DAORoleController;
   private daoSocialController: DAOSocialController;
   private DAOPartnerSocialController: DAOPartnerSocialController;
+  private daoFavouriteController: DAOFavouriteController;
 
   constructor(app: Express) {
     this.app = app;
     this.router = express.Router();
-    this.daoMemberRouter = express.Router();
     this.daoProfileController = new DAOProfileController();
     this.daoMemberController = new DAOMemberController();
     this.daoPartnerController = new DAOPartnerController();
     this.daoRoleController = new DAORoleController();
     this.daoSocialController = new DAOSocialController();
     this.DAOPartnerSocialController = new DAOPartnerSocialController();
+    this.daoFavouriteController = new DAOFavouriteController();
   }
 
   daoRouter = () => {
@@ -93,6 +94,24 @@ export class DAORouter {
       this.DAOPartnerSocialController.deletePartnerSocial
     );
     this.router.post('/partnersocial/update', this.DAOPartnerSocialController.updatePartnerSocial);
+
+    //Favourties
+    this.router.post('/favourites/create', requireAuth, verifyAuth, this.daoFavouriteController.createFavourite);
+    this.router.get('/favourites/get/:memberId', requireAuth, verifyAuth, this.daoFavouriteController.getFavourite);
+    this.router.get(
+      '/favourites/countfordao/:daoId',
+      requireAuth,
+      verifyAuth,
+      this.daoFavouriteController.countFavouriteForDAO
+    );
+    this.router.delete(
+      '/favourites/delete/:favouriteId',
+      requireAuth,
+      verifyAuth,
+      this.daoFavouriteController.deleteFavourite
+    );
+
+    //Token
 
     //Adding the router to the app
     this.app.use('/api/dao', this.router);

@@ -21,9 +21,24 @@ export class SkillConroller {
     }
   };
 
-  getSkillList = async (req: Request, res: Response) => {
+  getSkillListForJob = async (req: Request, res: Response) => {
     try {
-      const result = await axios.get(`${process.env.SERVICE_JOB}/skill/list`);
+      const result = await axios.get(`${process.env.SERVICE_JOB}/skill/list/job`);
+      res.status(200).send({ message: 'Skill Retrieved Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while retrieving skills', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getSkillListForBounty = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_JOB}/skill/list/bounty`);
       res.status(200).send({ message: 'Skill Retrieved Successfully', data: result.data });
     } catch (err: any) {
       if (err.response) {

@@ -1,5 +1,5 @@
 import { CreateBucketCommandOutput, S3Client } from '@aws-sdk/client-s3';
-import { DAOAcccess } from './enums';
+import { DAOAcccess, StatusType, VisbilityType } from './enums';
 
 export type Project = {
   project_id: string;
@@ -89,8 +89,10 @@ export type Applicant = {
   applicant_id: string;
   job_id: string;
   member_id: string;
-  message: string;
+  clan_id: string;
+  answers: object;
   status: string;
+  application: string;
 
   created_at: string;
   updated_at: string;
@@ -338,4 +340,68 @@ export type ClanInvite = {
 
 export type MemberFilter = {
   skills: string[];
+};
+
+export type JobFilter = {
+  skills: string[];
+  tags: string[];
+  dao_ids: string[];
+  payout_amount: Limit;
+};
+
+export type Limit = {
+  min: number;
+  max: number;
+};
+
+export type Bounty = {
+  bounty_id: string;
+  dao_id: string;
+  project_id: string;
+  title: string;
+  description: string;
+  payout_amount: number;
+  payout_currency: string;
+  winner_count: number;
+  created_by: string;
+  visibility: VisbilityType;
+  status: StatusType;
+
+  start_date: string;
+  end_date: string;
+
+  req_people_count: number;
+  poc_member_id: string;
+
+  created_at: string;
+  updated_at: string;
+};
+
+export type FilterBounty = {
+  dao_ids: string[];
+  tags: string[];
+  skills: string[];
+  payout_amount: Limit;
+};
+
+export type Submission = {
+  submission_id: string;
+  bounty_id: string;
+  member_id: string;
+  clan_id: string;
+  submission: string;
+  file: string;
+  status: StatusType;
+  rank: number;
+  feedback: string;
+
+  created_at: string;
+  updated_at: string;
+};
+
+export type JobFavourtie = {
+  favourtie_id: string;
+  member_id: string;
+  job_id: string;
+  created_at: string;
 };

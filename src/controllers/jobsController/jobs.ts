@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import axios from 'axios';
-import { Opportunity } from '../../utils/types';
+import { JobFilter, Opportunity } from '../../utils/types';
 
 export class JobsController {
   createJob = async (req: Request, res: Response) => {
@@ -83,7 +83,7 @@ export class JobsController {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }
     }
-   }
+  };
 
   deleteJob = async (req: Request, res: Response) => {
     try {
@@ -94,6 +94,28 @@ export class JobsController {
         return res
           .status(err.response.status)
           .send({ message: 'Something went wrong while deleting a opportunity', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  listForMember = async (req: Request, res: Response) => {
+    try {
+      const user_dao_ids: string[] = req.body.userDAOIds;
+      const type = req.body.type;
+      const filter: JobFilter = req.body.filter;
+      const result = await axios.post(`${process.env.SERVICE_JOB}/job/listformember`, {
+        user_dao_ids: user_dao_ids,
+        type: type,
+        filter: filter,
+      });
+      res.status(200).send({ message: 'Jobs Retrieved Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while retrieving Jobs', error: err.response.data });
       } else {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }

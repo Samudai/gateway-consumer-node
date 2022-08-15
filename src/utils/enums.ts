@@ -21,3 +21,24 @@ export enum DAOAcccess {
   MANAGE_PROJECT = 'manage_project',
   MANAGE_DAO = 'manage_dao',
 }
+
+export enum ApplicantType {
+  MEMBE = 'member',
+  CLAN = 'clan',
+}
+
+export enum JobType {
+  PROJECT = 'project',
+  TASK = 'task',
+}
+
+export enum VisbilityType {
+  PUBLIC = 'public',
+  PRIVATE = 'private',
+}
+
+export enum StatusType {
+  OPEN = 'open',
+  CLOSED = 'closed',
+  DRAFT = 'draft',
+}

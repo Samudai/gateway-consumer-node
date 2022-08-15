@@ -21,9 +21,24 @@ export class TagController {
     }
   };
 
-  getTagList = async (req: Request, res: Response) => {
+  getTagListForJob = async (req: Request, res: Response) => {
     try {
-      const result = await axios.get(`${process.env.SERVICE_JOB}/tag/list`);
+      const result = await axios.get(`${process.env.SERVICE_JOB}/tag/list/job`);
+      res.status(200).send({ message: 'Tag Retrieved Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while retrieving tags', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getTagListForBounty = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_JOB}/tag/list/bounty`);
       res.status(200).send({ message: 'Tag Retrieved Successfully', data: result.data });
     } catch (err: any) {
       if (err.response) {

@@ -405,3 +405,25 @@ export type JobFavourtie = {
   job_id: string;
   created_at: string;
 };
+
+export type Token = {
+  id: string;
+  dao_id: string;
+  ticker: string;
+  contract_address: string;
+  average_time_held: string;
+  holders: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type Tokengating = {
+  id: string;
+  dao_id: string;
+  type: string;
+  contract_address: string;
+  minimum_value: string;
+  chain_id: string;
+  created_at: string;
+  updated_at: string;
+};

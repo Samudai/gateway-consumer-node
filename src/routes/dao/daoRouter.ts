@@ -9,6 +9,8 @@ import { requireAuth } from '../../middlewares/requireAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 import { adminRoleAuth } from '../../middlewares/roleAuth';
 import { DAOFavouriteController } from '../../controllers/daoControllers/favourite';
+import { DAOTokenController } from '../../controllers/daoControllers/token';
+import { TokenGatingController } from '../../controllers/daoControllers/tokengating';
 
 export class DAORouter {
   app: Express;
@@ -20,6 +22,8 @@ export class DAORouter {
   private daoSocialController: DAOSocialController;
   private DAOPartnerSocialController: DAOPartnerSocialController;
   private daoFavouriteController: DAOFavouriteController;
+  private daoTokenController: DAOTokenController;
+  private daoTokenGatingController: TokenGatingController;
 
   constructor(app: Express) {
     this.app = app;
@@ -31,6 +35,8 @@ export class DAORouter {
     this.daoSocialController = new DAOSocialController();
     this.DAOPartnerSocialController = new DAOPartnerSocialController();
     this.daoFavouriteController = new DAOFavouriteController();
+    this.daoTokenController = new DAOTokenController();
+    this.daoTokenGatingController = new TokenGatingController();
   }
 
   daoRouter = () => {
@@ -112,6 +118,21 @@ export class DAORouter {
     );
 
     //Token
+    this.router.post('/token/create', requireAuth, verifyAuth, this.daoTokenController.create);
+    this.router.get('/token/get/:daoId', requireAuth, verifyAuth, this.daoTokenController.getToken);
+    this.router.delete('/token/delete/:tokenId', requireAuth, verifyAuth, this.daoTokenController.delete);
+    this.router.post('/token/update', requireAuth, verifyAuth, this.daoTokenController.update);
+
+    //Token Gating
+    this.router.post('/tokengating/create', requireAuth, verifyAuth, this.daoTokenGatingController.create);
+    this.router.get('/tokengating/get/:daoId', requireAuth, verifyAuth, this.daoTokenGatingController.getTokenGating);
+    this.router.delete(
+      '/tokengating/delete/:tokenGatingId',
+      requireAuth,
+      verifyAuth,
+      this.daoTokenGatingController.delete
+    );
+    this.router.post('/tokengating/update', requireAuth, verifyAuth, this.daoTokenGatingController.update);
 
     //Adding the router to the app
     this.app.use('/api/dao', this.router);

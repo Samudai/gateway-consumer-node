@@ -2,6 +2,7 @@ import axios from 'axios';
 import { Request, Response } from 'express';
 import { generateNonce } from 'siwe';
 import { generateJWT } from '../../lib/jwt';
+import { Member } from '../../utils/types';
 
 export class LoginController {
   // getNonce = async (req: Request, res: Response) => {
@@ -17,9 +18,12 @@ export class LoginController {
   // };
 
   login = async (req: Request, res: Response) => {
-    const wallet_address: string = req.body.wallet_address;
+    const wallet_address: string = req.body.walletAddress;
+    const chain_id: number = req.body.chainId;
+    const member: Member = req.body.member;
 
     let existingMember: any;
+    let newMember: any;
     let discord_data: any;
     let dao_data: any;
     let nonce: string | null = null;
@@ -44,9 +48,10 @@ export class LoginController {
         existingMember = await axios.get(`${process.env.SERVICE_MEMBER}/member/bywallet/${wallet_address}`);
       } catch (err: any) {
         if (err.response) {
-          return res.status(400).send({
-            message: 'Member with wallet address not found!',
-            error: err.response.data,
+          newMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
+            member,
+            chain_id,
+            wallet_address,
           });
         } else if (err.request) {
           return res.status(500).send({
@@ -56,36 +61,38 @@ export class LoginController {
         }
       }
 
-      console.log(existingMember.data);
-
-      try {
-        dao_data = await axios.get(
-          `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`
-        );
-      } catch (err: any) {
-        if (err.response) {
-          dao_data = null;
-        } else {
-          return res.status(500).send({
-            message: 'Error while requesting data from dao',
-            error: JSON.stringify(err),
-          });
+      if (existingMember) {
+        try {
+          dao_data = await axios.get(
+            `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`
+          );
+        } catch (err: any) {
+          if (err.response) {
+            dao_data = null;
+          } else {
+            return res.status(500).send({
+              message: 'Error while requesting data from dao',
+              error: JSON.stringify(err),
+            });
+          }
         }
+
+        const memberJWT = generateJWT(wallet_address, existingMember!.data.member.member_id);
+
+        res.status(200).send({
+          message: 'Successfully fetched member',
+          data: { member: existingMember.data, daoData: dao_data?.data.dao, jwt: memberJWT },
+        });
+      } else {
+        const memberJWT = generateJWT(wallet_address, newMember.data.member_id);
+
+        res.status(200).send({
+          message: 'Successfully created member',
+          data: { member: newMember.data, jwt: memberJWT },
+        });
       }
-
-      const memberJWT = generateJWT(wallet_address, existingMember!.data.member.member_id);
-
-      // req.session = {
-      //   member: {
-      //     jwt: memberJWT,
-      //   },
-      // };
-
-      res.status(200).send({
-        message: 'Successfully fetched member',
-        data: { member: existingMember.data, daoData: dao_data?.data.dao, jwt: memberJWT },
-      });
     } catch (err: any) {
+      console.log(err);
       if (err.response) {
         return res
           .status(err.response.status)

@@ -1,35 +1,42 @@
 import { CreateBucketCommandOutput, S3Client } from '@aws-sdk/client-s3';
-import { DAOAcccess, StatusType, VisbilityType } from './enums';
+import { DAOAcccess, ProviderType, StatusType, VisbilityType } from './enums';
 
 export type Project = {
   project_id: string;
+  dao_id: string;
   title: string;
-  description: string | null;
+  description: string;
   visibility: string;
   poc_member_id: string;
-  github: string | null;
-  deadline: string | null;
+  github_repos: string[];
+  start_date: string;
+  end_date: string;
   created_by: string;
   updated_by: string;
-  discord_channel: string | null;
-  dao_id: string;
+  discord_channel_id: string;
+
+  default: boolean;
+
   created_at: string;
   updated_at: string;
 };
 
 export type Task = {
   task_id: string;
-  title: string;
-  description: string | null;
-  status: string;
   project_id: string;
+  title: string;
+  description: string;
+  status: string; //TaskStatus enum
   poc_member_id: string;
-  github: string | null;
+  github_issue: string | null;
   tags: string[];
-  deadline: string | null;
+  deadline: string;
   created_by: string;
   updated_by: string;
-  assignee: string[];
+  assignee_member: string[];
+  assignee_clan: string[];
+  feedback: string;
+  position: number;
 };
 
 export type SubTask = {
@@ -145,18 +152,18 @@ export type DAORole = {
   updated_at: string;
 };
 
-export type DAOPartner = {
-  dao_id: string;
-  dao_partner_id: string;
-  name: string;
-  logo: string;
-  website: string;
-  email: string;
-  phone: string;
+// export type DAOPartner = {
+//   dao_id: string;
+//   dao_partner_id: string;
+//   name: string;
+//   logo: string;
+//   website: string;
+//   email: string;
+//   phone: string;
 
-  created_at: string;
-  updated_at: string;
-};
+//   created_at: string;
+//   updated_at: string;
+// };
 
 export type DAOSocial = {
   dao_id: string;
@@ -166,13 +173,13 @@ export type DAOSocial = {
   updated_at: string;
 };
 
-export type DAOPartnerSocial = {
-  dao_partner_id: string;
-  type: string;
-  url: string;
-  created_at: string;
-  updated_at: string;
-};
+// export type DAOPartnerSocial = {
+//   dao_partner_id: string;
+//   type: string;
+//   url: string;
+//   created_at: string;
+//   updated_at: string;
+// };
 
 export type SafeTransactionTemplate = {
   to: string;
@@ -424,6 +431,35 @@ export type Tokengating = {
   contract_address: string;
   minimum_value: string;
   chain_id: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type Provider = {
+  id: string;
+  dao_id: string;
+  provider_type: ProviderType;
+  address: string;
+  chain_id: string;
+  created_by: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TaskAssign = {
+  task_id: string;
+  assignee_member: string[];
+  assignee_clan: string[];
+  updated_by: string;
+  type: string;
+};
+
+export type Comment = {
+  id: number;
+  link_id: string;
+  body: string;
+  author: string;
+  type: string;
   created_at: string;
   updated_at: string;
 };

@@ -1,4 +1,5 @@
 import express, { Express, Router } from 'express';
+import { CommentsController } from '../../controllers/projectController/comments';
 import { ProjectController } from '../../controllers/projectController/project';
 import { SubTaskController } from '../../controllers/projectController/subtask';
 import { TaskController } from '../../controllers/projectController/task';
@@ -12,9 +13,12 @@ export class ProjectManagementRouter {
   private projectRouter: Router;
   private taskRouter: Router;
   private subTaskRouter: Router;
+  private commentRouter: Router;
+
   private projectController: ProjectController;
   private taskController: TaskController;
   private subtaskController: SubTaskController;
+  private commentController: CommentsController;
 
   constructor(app: Express) {
     this.app = app;
@@ -27,6 +31,9 @@ export class ProjectManagementRouter {
 
     this.subTaskRouter = express.Router();
     this.subtaskController = new SubTaskController();
+
+    this.commentRouter = express.Router();
+    this.commentController = new CommentsController();
   }
 
   projectManagementRouter = () => {
@@ -71,14 +78,7 @@ export class ProjectManagementRouter {
     //Task
     this.taskRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.taskController.createTask);
     this.taskRouter.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.taskController.updateTask);
-    this.taskRouter.post(
-      '/assign/member',
-      adminRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.taskController.assignTaskForMember
-    );
-    this.taskRouter.post('/assign/clan', adminRoleAuth, requireAuth, verifyAuth, this.taskController.assignTaskForClan);
+    this.taskRouter.post('/assign', adminRoleAuth, requireAuth, verifyAuth, this.taskController.assignTask);
     this.taskRouter.post('/feedback', adminRoleAuth, requireAuth, verifyAuth, this.taskController.addFeedBack);
     this.taskRouter.get(
       '/alltask/:projectId',
@@ -98,6 +98,7 @@ export class ProjectManagementRouter {
       verifyAuth,
       this.taskController.reviewTask
     );
+    this.taskRouter.post('/updateposition', requireAuth, verifyAuth, this.taskController.updateTaskPosition);
 
     //Subtask
     this.subTaskRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.subtaskController.createSubtask);
@@ -116,6 +117,18 @@ export class ProjectManagementRouter {
       requireAuth,
       verifyAuth,
       this.subtaskController.deleteSubtask
+    );
+
+    //Comments
+    this.commentRouter.post('/create', memberRoleAuth, requireAuth, verifyAuth, this.commentController.createComment);
+    this.commentRouter.get('/list/linkId', memberRoleAuth, requireAuth, verifyAuth, this.commentController.listComment);
+    this.commentRouter.post('/update', memberRoleAuth, requireAuth, verifyAuth, this.commentController.updateComment);
+    this.commentRouter.delete(
+      '/delete/:commentId',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.commentController.deleteComment
     );
 
     //Adding the router to the app

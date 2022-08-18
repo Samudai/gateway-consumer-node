@@ -42,3 +42,8 @@ export enum StatusType {
   CLOSED = 'closed',
   DRAFT = 'draft',
 }
+
+export enum ProviderType {
+  'WALLET' = 'WALLET',
+  'GNOSIS' = 'GNOSIS',
+}

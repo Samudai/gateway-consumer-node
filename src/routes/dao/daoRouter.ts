@@ -2,8 +2,8 @@ import express, { Express, Router } from 'express';
 import { DAOProfileController } from '../../controllers/daoControllers/dao';
 import { DAOMemberController } from '../../controllers/daoControllers/daoMember';
 import { DAORoleController } from '../../controllers/daoControllers/daoRole';
-import { DAOPartnerController } from '../../controllers/daoControllers/daoPartner';
-import { DAOPartnerSocialController } from '../../controllers/daoControllers/daoPartnerSocial';
+// import { DAOPartnerController } from '../../controllers/daoControllers/daoPartner';
+// import { DAOPartnerSocialController } from '../../controllers/daoControllers/daoPartnerSocial';
 import { DAOSocialController } from '../../controllers/daoControllers/daoSocial';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
@@ -17,10 +17,10 @@ export class DAORouter {
   private router: Router;
   private daoProfileController: DAOProfileController;
   private daoMemberController: DAOMemberController;
-  private daoPartnerController: DAOPartnerController;
+  //private daoPartnerController: DAOPartnerController;
   private daoRoleController: DAORoleController;
   private daoSocialController: DAOSocialController;
-  private DAOPartnerSocialController: DAOPartnerSocialController;
+  //private DAOPartnerSocialController: DAOPartnerSocialController;
   private daoFavouriteController: DAOFavouriteController;
   private daoTokenController: DAOTokenController;
   private daoTokenGatingController: TokenGatingController;
@@ -30,10 +30,10 @@ export class DAORouter {
     this.router = express.Router();
     this.daoProfileController = new DAOProfileController();
     this.daoMemberController = new DAOMemberController();
-    this.daoPartnerController = new DAOPartnerController();
+    //this.daoPartnerController = new DAOPartnerController();
     this.daoRoleController = new DAORoleController();
     this.daoSocialController = new DAOSocialController();
-    this.DAOPartnerSocialController = new DAOPartnerSocialController();
+    //this.DAOPartnerSocialController = new DAOPartnerSocialController();
     this.daoFavouriteController = new DAOFavouriteController();
     this.daoTokenController = new DAOTokenController();
     this.daoTokenGatingController = new TokenGatingController();
@@ -62,15 +62,15 @@ export class DAORouter {
     this.router.post('/member/addrole', requireAuth, verifyAuth, this.daoMemberController.addMemberDiscordRoles);
 
     //DAO partner
-    this.router.post('/partner/create', requireAuth, verifyAuth, this.daoPartnerController.createPartner);
-    this.router.get('/partner/get/:daoId', requireAuth, verifyAuth, this.daoPartnerController.getPartner);
-    this.router.delete(
-      '/partner/delete/:daoId/:partnerId',
-      adminRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.daoPartnerController.deletePartner
-    );
+    // this.router.post('/partner/create', requireAuth, verifyAuth, this.daoPartnerController.createPartner);
+    // this.router.get('/partner/get/:daoId', requireAuth, verifyAuth, this.daoPartnerController.getPartner);
+    // this.router.delete(
+    //   '/partner/delete/:daoId/:partnerId',
+    //   adminRoleAuth,
+    //   requireAuth,
+    //   verifyAuth,
+    //   this.daoPartnerController.deletePartner
+    // );
 
     //DAO role
     this.router.post('/role/create', requireAuth, verifyAuth, this.daoRoleController.createDaoRole);
@@ -93,13 +93,13 @@ export class DAORouter {
     this.router.delete('/social/delete/:daoId/:socialId', this.daoSocialController.deleteSocial);
 
     //DAO partner social
-    this.router.post('/partnersocial/create', this.DAOPartnerSocialController.createPartnerSocial);
-    this.router.get('/partnersocial/get/:daoId', this.DAOPartnerSocialController.getPartnerSocial);
-    this.router.delete(
-      '/partnersocial/delete/:daoId/:partnerSocialId',
-      this.DAOPartnerSocialController.deletePartnerSocial
-    );
-    this.router.post('/partnersocial/update', this.DAOPartnerSocialController.updatePartnerSocial);
+    // this.router.post('/partnersocial/create', this.DAOPartnerSocialController.createPartnerSocial);
+    // this.router.get('/partnersocial/get/:daoId', this.DAOPartnerSocialController.getPartnerSocial);
+    // this.router.delete(
+    //   '/partnersocial/delete/:daoId/:partnerSocialId',
+    //   this.DAOPartnerSocialController.deletePartnerSocial
+    // );
+    // this.router.post('/partnersocial/update', this.DAOPartnerSocialController.updatePartnerSocial);
 
     //Favourties
     this.router.post('/favourites/create', requireAuth, verifyAuth, this.daoFavouriteController.createFavourite);

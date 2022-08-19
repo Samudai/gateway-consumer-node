@@ -3,23 +3,24 @@ import { DAOAcccess, ProviderType, StatusType, VisbilityType } from './enums';
 
 export type Project = {
   project_id: string;
-  dao_id: string;
-  title: string;
-  description: string;
-  visibility: string;
-  poc_member_id: string;
-  github_repos: string[];
-  start_date: string;
-  end_date: string;
-  created_by: string;
-  updated_by: string;
-  discord_channel_id: string;
+	link_id: string;
+	type: string;
+	title: string;
+	description: string;
+	visibility: string
+	poc_member_id: string;
+	github_repos: string[];
+	start_date: string;
+	end_date: string;
+	created_by: string;
+	updated_by: string;
+	discord_channel: string;
+	default: boolean;
 
-  default: boolean;
+	created_at: string;
+	updated_at: string;
+}
 
-  created_at: string;
-  updated_at: string;
-};
 
 export type Task = {
   task_id: string;

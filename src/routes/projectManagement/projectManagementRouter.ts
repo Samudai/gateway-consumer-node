@@ -50,11 +50,11 @@ export class ProjectManagementRouter {
     );
 
     this.projectRouter.get(
-      '/getall/:daoId',
+      '/getall/:linkId',
       memberRoleAuth,
       requireAuth,
       verifyAuth,
-      this.projectController.getProjectByDaoId
+      this.projectController.getByLinkId
     );
 
     this.projectRouter.post(

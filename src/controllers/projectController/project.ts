@@ -98,9 +98,9 @@ export class ProjectController {
     }
   };
 
-  getProjectByDaoId = async (req: Request, res: Response) => {
+  getByLinkId = async (req: Request, res: Response) => {
     try {
-      const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/listbydaoid/${req.params.daoId}`);
+      const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/bylinkid/${req.params.linkId}`);
       res.status(200).send({ message: 'Projects fetched successfully', data: result.data });
     } catch (err: any) {
       if (err.response) {

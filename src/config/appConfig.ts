@@ -38,7 +38,7 @@ export class AppConfig {
         ],
         methods: ['GET', 'POST', 'DELETE'],
         credentials: true,
-        allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'Origin', 'X-Requested-With', 'X-CSRF-Token'`],
+        allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'Origin', 'X-Requested-With', 'X-CSRF-Token'],
       })
     );
     this.app.use(morgan('short'));

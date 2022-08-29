@@ -51,31 +51,61 @@ spec:
             cpu: 100m
         env:
           - name: JWT_KEY
-            value: 1EQXTzwkVvNr9l8r5WI3
+            valueFrom:
+              configMapKeyRef:
+                name: gateway-consumer
+                key: jwt-key
           - name: SERVICE_PROJECT
             value: http://service-project
           - name: SERVICE_DISCORD
             value: http://service-discord
           - name: SERVICE_MEMBER
             value: http://service-member
-          - name: SERVICE_ACCESS
-            value: http://service-access
           - name: FRONTEND_URL
-            value: http://samudai.xyz
+            value: http://dev.samudai.xyz
           - name: SERVICE_DAO
             value: http://service-dao
           - name: SERVICE_JOB
             value: http://service-job
           - name: AWS_ACCESS_KEY_ID
-            value: DO00HKE2JY3VB84DMLP2
+            valueFrom:
+              configMapKeyRef:
+                name: gateway-consumer
+                key: aws-access-key-id
           - name: AWS_SCERET_ACCESS_KEY
-            value: JWnC1HKox0vTkow8QRP/+ug6ADN4sH6ajRr63cHNobY
+            valueFrom:
+              configMapKeyRef:
+                name: gateway-consumer
+                key: aws-secret-access-key
           - name: SPACES_ENDPOINT
-            value: ams3.digitaloceanspaces.com
+            valueFrom:
+              configMapKeyRef:
+                name: gateway-consumer
+                key: spaces-endpoint
           - name: SPACES_REGION
-            value: us-east-1
+            valueFrom:
+              configMapKeyRef:
+                name: gateway-consumer
+                key: spaces-region
           - name: SERVICE_TWITTER
             value: http://service-twitter
           - name: SERVICE_PAYMENT
             value: http://service-payment
+          - name: ELASTIC_APM_SERVICE_NAME
+            value: gateway-consumer
+          - name: ELASTIC_APM_SERVER_URL
+            valueFrom:
+              configMapKeyRef:
+                name: elastic
+                key: elastic-apm-server-url
+          - name: ELASTIC_APM_SECRET_TOKEN
+            valueFrom:
+              configMapKeyRef:
+                name: elastic
+                key: elastic-apm-sercret-token
+          - name: ELASTIC_APM_ENVIRONMENT
+            valueFrom:
+              configMapKeyRef:
+                name: elastic
+                key: elastic-apm-env
 

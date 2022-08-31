@@ -52,7 +52,7 @@ export class Routes {
     this.uploadRouter.uploadRouter();
 
     this.app.get('/health', (req, res) => {
-      res.send('Gateway Consumer Node is running!');
+      res.send('Gateway Consumer is running!');
     });
 
     this.app.get('*', (req, res) => {

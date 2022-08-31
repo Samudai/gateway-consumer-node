@@ -4,6 +4,8 @@ metadata:
   name: gateway-consumer-node
   labels:
     app: gateway-consumer-node
+  annotations:
+    nginx.ingress.kubernetes.io/enable-cors: "true"
 spec:
   type: LoadBalancer
   ports:

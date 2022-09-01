@@ -65,7 +65,7 @@ export class DAORoleController {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }
     }
-  }
+  };
 
   deleteRole = async (req: Request, res: Response) => {
     try {
@@ -109,8 +109,7 @@ export class DAORoleController {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }
     }
-  }
-
+  };
 
   updateRole = async (req: Request, res: Response) => {
     try {
@@ -134,9 +133,9 @@ export class DAORoleController {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }
     }
-   }
+  };
 
-   updateDiscordRole = async (req: Request, res: Response) => {
+  updateDiscordRole = async (req: Request, res: Response) => {
     try {
       const { dao_id, roles } = req.body;
 
@@ -158,6 +157,25 @@ export class DAORoleController {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }
     }
-   }
+  };
 
+  getMemberRole = async (req: Request, res: Response) => {
+    try {
+      const daoId = req.params.daoId;
+      const memberId = req.params.memberId;
+      const result = await axios.get(`${process.env.SERVICE_DAO}/role/listbymemberid/${daoId}/${memberId}`);
+      return res.status(200).send({
+        message: 'Member roles for a DAO fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching a role for member', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
 }

@@ -18,6 +18,13 @@ export class TwitterRouter {
   twitterRouter = () => {
     //Project
     this.router.post('/api/twitter/verify', requireAuth, verifyAuth, this.twitterController.verifyTwitterUser);
+    this.router.post('/api/twitter/add/featured', requireAuth, verifyAuth, this.twitterController.addFeaturedTweet);
+    this.router.get(
+      '/api/twitter/get/featured/:memberId',
+      requireAuth,
+      verifyAuth,
+      this.twitterController.getFeaturedTweet
+    );
 
     this.app.use(this.router);
   };

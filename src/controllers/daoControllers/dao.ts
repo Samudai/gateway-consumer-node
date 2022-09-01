@@ -64,7 +64,6 @@ export class DAOProfileController {
     }
   };
 
-
   getDaoForMember = async (req: Request, res: Response) => {
     try {
       const memberId = req.params.memberId;
@@ -82,7 +81,7 @@ export class DAOProfileController {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }
     }
-  }
+  };
 
   updateDaoProfile = async (req: Request, res: Response) => {
     try {
@@ -105,8 +104,7 @@ export class DAOProfileController {
     }
   };
 
-
-  deleteDao = async (req: Request, res: Response) => { 
+  deleteDao = async (req: Request, res: Response) => {
     try {
       const daoId = req.params.daoId;
       const result = await axios.delete(`${process.env.SERVICE_DAO}/dao/delete/${daoId}`);
@@ -123,5 +121,24 @@ export class DAOProfileController {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }
     }
-  }
+  };
+
+  getDaoAdmins = async (req: Request, res: Response) => {
+    try {
+      const daoId = req.params.daoId;
+      const result = await axios.get(`${process.env.SERVICE_DAO}/dao/admins/${daoId}`);
+      return res.status(200).send({
+        message: 'DAO admins fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching dao admins', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
 }

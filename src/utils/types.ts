@@ -3,24 +3,23 @@ import { DAOAcccess, ProviderType, StatusType, VisbilityType } from './enums';
 
 export type Project = {
   project_id: string;
-	link_id: string;
-	type: string;
-	title: string;
-	description: string;
-	visibility: string
-	poc_member_id: string;
-	github_repos: string[];
-	start_date: string;
-	end_date: string;
-	created_by: string;
-	updated_by: string;
-	discord_channel: string;
-	default: boolean;
+  link_id: string;
+  type: string;
+  title: string;
+  description: string;
+  visibility: string;
+  poc_member_id: string;
+  github_repos: string[];
+  start_date: string;
+  end_date: string;
+  created_by: string;
+  updated_by: string;
+  discord_channel: string;
+  default: boolean;
 
-	created_at: string;
-	updated_at: string;
-}
-
+  created_at: string;
+  updated_at: string;
+};
 
 export type Task = {
   task_id: string;
@@ -461,6 +460,80 @@ export type Comment = {
   body: string;
   author: string;
   type: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type Wallet = {
+  id: string;
+  member_id: string;
+  wallet_address: string;
+  chain_id: string;
+  default: boolean;
+};
+
+export type ConnectionRequest = {
+  id: string;
+  sender_id: string;
+  receiver_id: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type Connection = {
+  member: Member;
+  status: string;
+};
+
+export type MemberRole = {
+  member_id: string;
+  role_id: string;
+  dao_id: string;
+};
+
+export type NotionTaskParam = {
+  member_id: string;
+  database_id: string;
+  dao_id: string;
+  property: string;
+  project_id: string;
+};
+
+export type DAOInvite = {
+  id: string;
+  dao_id: string;
+  sender_id: string;
+  receiver_id: string;
+  invite_code: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type DAOCollaboration = {
+  collaboration_id: string;
+  applying_member_id: string;
+  from_dao_id: string;
+  to_dao_id: string;
+  status: string;
+  title: string;
+  department: string;
+  description: string;
+  requirements: any;
+  benefits: string;
+  attachment: string;
+
+  replying_member_id: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type DAODepartment = {
+  department_id: string;
+  dao_id: string;
+  name: string;
+
   created_at: string;
   updated_at: string;
 };

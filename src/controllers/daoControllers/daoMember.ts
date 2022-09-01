@@ -87,26 +87,4 @@ export class DAOMemberController {
     }
   };
 
-  addMemberDiscordRoles = async (req: Request, res: Response) => {
-    try {
-      //dao_id, member_id, discord_role_id
-      const discordRoles = req.body.discordRoles;
-      const result = await axios.post(`${process.env.SERVICE_DAO}/member/addrolesdiscord`, {
-        dao_member_roles: discordRoles,
-      });
-      return res.status(200).send({
-        message: 'DAO member discord roles added successfully',
-        data: result.data,
-      });
-    } catch (err: any) {
-      if (err.response) {
-        return res.status(err.response.status).send({
-          message: 'Something went wrong while adding discord roles to a dao member',
-          error: err.response.data,
-        });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
 }

@@ -9,6 +9,7 @@ export SERVICE_DISCORD="http://localhost:4002"
 export SERVICE_PROJECT="http://localhost:4003"
 export SERVICE_JOB="http://localhost:4005"
 export SERVICE_DAO="http://localhost:4006"
+export SERVICE_DASHBOARD="http://localhost:4007"
 export SERVICE_PAYMENT="http://localhost:3002"
 export SERVICE_TWITTER="http://localhost:3003"
 

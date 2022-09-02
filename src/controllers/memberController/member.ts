@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import axios from 'axios';
-import { Member, OnBoarding, MemberSocial, MemberFilter } from '../../utils/types';
+import { Member, OnBoarding, MemberSocial, MemberFilter, Wallet, ConnectionRequest } from '../../utils/types';
 import { ProfilePicture } from '../../utils/enums';
 import { upload } from '../../lib/profilePhotoUpload';
 import { UploadedFile } from 'express-fileupload';
@@ -401,6 +401,214 @@ export class MemberController {
         return res
           .status(err.response.status)
           .send({ message: 'Something went wrong while deleting a member social', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  //wallet
+  createWallet = async (req: Request, res: Response) => {
+    try {
+      const wallet: Wallet = req.body.wallet;
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/wallet/create`, {
+        wallet: wallet,
+      });
+      return res.status(201).send({
+        message: 'Wallet created successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while creating a wallet', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  updateWallet = async (req: Request, res: Response) => {
+    try {
+      const wallet: Wallet = req.body.wallet;
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/wallet/update`, {
+        wallet: wallet,
+      });
+      return res.status(201).send({
+        message: 'Wallet updated successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while updating a wallet', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  deleteWalletForMember = async (req: Request, res: Response) => {
+    try {
+      const memberId = req.params.memberId;
+      const wallet_add = req.params.walletAddress;
+      const result = await axios.delete(`${process.env.SERVICE_MEMBER}/wallet/delete/${memberId}/${wallet_add}`);
+      return res.status(200).send({
+        message: 'Wallet deleted successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while deleting a wallet', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getDefaultWallet = async (req: Request, res: Response) => {
+    try {
+      const memberId = req.params.memberId;
+      const result = await axios.get(`${process.env.SERVICE_MEMBER}/wallet/default/${memberId}`);
+      return res.status(200).send({
+        message: 'Wallet fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching a wallet', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  //Connections
+
+  createConnection = async (req: Request, res: Response) => {
+    try {
+      const connection: ConnectionRequest = req.body.connection;
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/connection/create`, {
+        connection: connection,
+      });
+      return res.status(201).send({
+        message: 'Connection created successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while creating a connection', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  listbySender = async (req: Request, res: Response) => {
+    try {
+      const memberId = req.params.memberId;
+      const result = await axios.get(`${process.env.SERVICE_MEMBER}/connection/listbysender/${memberId}`);
+      return res.status(200).send({
+        message: 'Connection fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching a connection', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  listbyReceiver = async (req: Request, res: Response) => {
+    try {
+      const memberId = req.params.memberId;
+      const result = await axios.get(`${process.env.SERVICE_MEMBER}/connection/listbyreceiver/${memberId}`);
+      return res.status(200).send({
+        message: 'Connection fetched successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching a connection', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  updateConnection = async (req: Request, res: Response) => {
+    try {
+      const connection: ConnectionRequest = req.body.connection;
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/connection/update`, {
+        connection: connection,
+      });
+      return res.status(201).send({
+        message: 'Connection updated successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while updating a connection', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  //discovery
+
+  discoverCaptain = async (req: Request, res: Response) => {
+    try {
+      const filter: MemberFilter = req.body.filter;
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/discovercaptain`, {
+        filter: filter,
+      });
+      return res.status(200).send({
+        message: 'Captain discovered successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while discovering a captain', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  discoverMember = async (req: Request, res: Response) => {
+    try {
+      const filter: MemberFilter = req.body.filter;
+      const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/discovermember`, {
+        filter: filter,
+      });
+      return res.status(200).send({
+        message: 'Member discovered successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while discovering a member', error: err.response.data });
       } else {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }

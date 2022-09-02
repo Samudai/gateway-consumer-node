@@ -196,13 +196,16 @@ export type SafeTransactionTemplate = {
 
 export type Member = {
   member_id: string;
+  username: string;
+  did: string;
+  open_for_opportunity: boolean;
+  captain: boolean;
   name: string;
   email: string;
   phone: string;
   about: string;
   skills: string[];
   profile_picture: string;
-  did: string;
   created_at: string;
   updated_at: string;
 };

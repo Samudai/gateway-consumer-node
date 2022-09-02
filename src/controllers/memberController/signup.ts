@@ -4,62 +4,6 @@ import { generateJWT } from '../../lib/jwt';
 import { Discord, Member, MemberSocial, OnBoarding } from '../../utils/types';
 
 export class SignupController {
-  signup = async (req: Request, res: Response) => {
-    try {
-      const member: Member = req.body.member;
-      const walletAddress: string = req.body.walletAddress;
-      const chainId: number = req.body.chainId;
-
-      // if (!req.body.message) {
-      //   res.status(422).json({
-      //     message: 'Expected prepareMessage object as body.',
-      //   });
-      //   return;
-      // }
-      // if (!req.body.signature) {
-      //   res.status(422).json({
-      //     message: 'Expected signature in body.',
-      //   });
-      //   return;
-      // }
-      // const message = new SiweMessage(req.body.message);
-      // const fields = await message.validate(req.body.signature);
-
-      // if (fields.address !== member.wallet_address) {
-      //   res.status(422).json({
-      //     message: `Invalid wallet address.`,
-      //   });
-      //   return;
-      // }
-
-      const memberResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
-        member,
-        chain_id: chainId,
-        wallet_address: walletAddress,
-      });
-
-      member.member_id = memberResult.data.member_id;
-
-      const memberJWT = generateJWT(walletAddress, memberResult.data.member_id);
-
-      req.session = {
-        member: {
-          jwt: memberJWT,
-        },
-      };
-      res.status(201).send({
-        message: 'Created member successfully',
-        data: { member: member },
-      });
-    } catch (err: any) {
-      if (err.response) {
-        return res.status(404).send({ message: 'Failed to signup user', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });
-      }
-    }
-  };
-
   linkDiscord = async (req: Request, res: Response) => {
     try {
       const discord: Discord = req.body.discord;
@@ -132,7 +76,7 @@ export class SignupController {
                 discord_role_id: daoRoles[daoId],
               });
             });
-            const result = await axios.post(`${process.env.SERVICE_DAO}/member/addrolesdiscord`, {
+            const result = await axios.post(`${process.env.SERVICE_DAO}/memberrole/creatediscord`, {
               dao_member_roles: daoMemberRoles,
             });
           } catch (err) {

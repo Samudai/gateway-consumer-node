@@ -26,7 +26,6 @@ export class MemberRouter {
     //this.router.get('/login/nonce', this.loginController.getNonce);
 
     //Signup
-    this.router.post('/signup', this.signupController.signup);
     this.router.post('/linkdiscord', this.signupController.linkDiscord);
 
     //Onboarding
@@ -36,7 +35,6 @@ export class MemberRouter {
     this.router.get('/logout', requireAuth, verifyAuth, this.loginController.logout);
 
     //Member
-    this.router.post('/addwallet', requireAuth, verifyAuth, this.memberController.addWallet);
     this.router.get('/:memberId', requireAuth, verifyAuth, this.memberController.getMemberById);
     this.router.post('/getmembers', requireAuth, verifyAuth, this.memberController.getMembersBulk);
     this.router.get(
@@ -50,11 +48,13 @@ export class MemberRouter {
     this.router.delete('/delete/:memberId', requireAuth, verifyAuth, this.memberController.deleteMember);
     this.router.get('/getbydiscordid/:discord_id', requireAuth, verifyAuth, this.memberController.getMemberbyDiscordId);
     this.router.get('/checkusername/:username', this.memberController.checkUserName);
-    this.router.post('/filter', requireAuth, verifyAuth, this.memberController.filterMember);
+    this.router.post('/discovercaptain', this.memberController.discoverCaptain);
+    this.router.post('/discovermember', this.memberController.discoverMember);
+
     //skill
-    this.router.post('/skill/create', this.memberController.createMemberSkill);
+    //this.router.post('/skill/create', this.memberController.createMemberSkill);
     this.router.get('/skill/getall', this.memberController.listSkills);
-    this.router.delete('/skill/delete/:skillId', this.memberController.deleteSkill);
+    //this.router.delete('/skill/delete/:skillId', this.memberController.deleteSkill);
 
     //Profile photo
     this.router.post('/uploadProfilePicture', this.memberController.createProfilePicture);
@@ -67,6 +67,18 @@ export class MemberRouter {
     this.router.get('/social/get/:memberId', this.memberController.getMemberSocial);
     this.router.post('/social/update', this.memberController.updateMemberSocial);
     this.router.delete('/social/delete/:socialId', this.memberController.deleteMemberSocial);
+
+    //wallet
+    this.router.post('/wallet/create', this.memberController.createWallet);
+    this.router.get('/wallet/default/:memberId', this.memberController.getDefaultWallet);
+    this.router.post('/wallet/update', this.memberController.updateWallet);
+    this.router.delete('/wallet/delete/:memberId/"walletAddress', this.memberController.deleteWalletForMember);
+
+    //connection
+    this.router.post('/connection/create', this.memberController.createConnection);
+    this.router.get('/connection/receiver/:memberId', this.memberController.listbyReceiver);
+    this.router.get('/connection/sender/:memberId', this.memberController.listbySender);
+    this.router.post('/connection/update', this.memberController.updateConnection);
 
     this.app.use('/api/member', this.router);
   };

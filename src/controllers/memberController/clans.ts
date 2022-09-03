@@ -39,10 +39,10 @@ export class ClansController {
 
   addClanMember = async (req: Request, res: Response) => {
     try {
-      const clanMember: ClanMember = req.body.clan_member;
+      const clan_member: ClanMember = req.body.clanMember;
 
       const result = await axios.post(`${process.env.SERVICE_MEMBER}/clan/addmember`, {
-        clan_member: clanMember,
+        clan_member,
       });
 
       res.status(201).send({

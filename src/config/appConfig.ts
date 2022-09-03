@@ -35,6 +35,7 @@ export class AppConfig {
           'https://stage.samudai.xyz',
           'http://app.samudai.xyz',
           'https://app.samudai.xyz',
+          'https://replit.com',
         ],
         methods: ['GET', 'POST', 'DELETE'],
         credentials: true,

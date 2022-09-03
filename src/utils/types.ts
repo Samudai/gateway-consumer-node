@@ -1,5 +1,5 @@
 import { CreateBucketCommandOutput, S3Client } from '@aws-sdk/client-s3';
-import { DAOAcccess, ProviderType, StatusType, VisbilityType } from './enums';
+import { DAOAcccess, InviteStatus, ProviderType, StatusType, VisbilityType } from './enums';
 
 export type Project = {
   project_id: string;
@@ -471,7 +471,7 @@ export type Wallet = {
   id: string;
   member_id: string;
   wallet_address: string;
-  chain_id: string;
+  chain_id: number;
   default: boolean;
 };
 
@@ -479,7 +479,7 @@ export type ConnectionRequest = {
   id: string;
   sender_id: string;
   receiver_id: string;
-  status: string;
+  status: InviteStatus;
   created_at: string;
   updated_at: string;
 };

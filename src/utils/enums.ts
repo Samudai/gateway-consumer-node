@@ -47,3 +47,10 @@ export enum ProviderType {
   'WALLET' = 'WALLET',
   'GNOSIS' = 'GNOSIS',
 }
+
+export enum InviteStatus {
+  REVOKED = 'revoked',
+  PENDING = 'pending',
+  ACCEPTED = 'accepted',
+  DECLINED = 'declined',
+}

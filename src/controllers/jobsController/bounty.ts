@@ -1,6 +1,6 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
-import { Bounty, FilterBounty } from '../../utils/types';
+import { Bounty, BountyFile, BountyFilter } from './utils/types';
 
 export class BountyController {
   create = async (req: Request, res: Response) => {
@@ -69,7 +69,7 @@ export class BountyController {
   listForMember = async (req: Request, res: Response) => {
     try {
       const dao_ids: string[] = req.body.dao_ids;
-      const filter: FilterBounty = req.body.filter;
+      const filter: BountyFilter = req.body.filter;
       const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/listForMember`, {
         dao_ids: dao_ids,
         filter: filter,
@@ -113,6 +113,54 @@ export class BountyController {
         return res
           .status(err.response.status)
           .send({ message: 'Something went wrong while deleting a bounty', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  bountyFileCreate = async (req: Request, res: Response) => {
+    try {
+      const bountyFile: BountyFile = req.body.bountyFile;
+      const result = await axios.post(`${process.env.SERVICE_JOB}/bountyfile/create`, {
+        bountyFile: bountyFile,
+      });
+      res.status(201).send({ message: 'Bounty File Created Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while creating a bounty file', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  getBountyFile = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.get(`${process.env.SERVICE_JOB}/bountyfile/list/${req.params.bountyId}`);
+      res.status(200).send({ message: 'Bounty File Retrieved Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while retrieving a bounty file', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  deleteBountyFile = async (req: Request, res: Response) => {
+    try {
+      const result = await axios.delete(`${process.env.SERVICE_JOB}/bountyfile/${req.params.bountyFileId}`);
+      res.status(200).send({ message: 'Bounty File Deleted Successfully', data: result.data });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while deleting a bounty file', error: err.response.data });
       } else {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }

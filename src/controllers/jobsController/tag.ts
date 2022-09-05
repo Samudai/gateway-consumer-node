@@ -3,23 +3,23 @@ import axios from 'axios';
 import { Tag } from '../../utils/types';
 
 export class TagController {
-  createTag = async (req: Request, res: Response) => {
-    try {
-      const tag: Tag = req.body.tag;
-      const result = await axios.post(`${process.env.SERVICE_JOB}/tag/create`, {
-        tag: tag,
-      });
-      res.status(201).send({ message: 'Tag Created Successfully', data: result.data });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while creating a tag', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+  // createTag = async (req: Request, res: Response) => {
+  //   try {
+  //     const tag: Tag = req.body.tag;
+  //     const result = await axios.post(`${process.env.SERVICE_JOB}/tag/create`, {
+  //       tag: tag,
+  //     });
+  //     res.status(201).send({ message: 'Tag Created Successfully', data: result.data });
+  //   } catch (err: any) {
+  //     if (err.response) {
+  //       return res
+  //         .status(err.response.status)
+  //         .send({ message: 'Something went wrong while creating a tag', error: err.response.data });
+  //     } else {
+  //       return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+  //     }
+  //   }
+  // };
 
   getTagListForJob = async (req: Request, res: Response) => {
     try {
@@ -51,18 +51,18 @@ export class TagController {
     }
   };
 
-  deleteTag = async (req: Request, res: Response) => {
-    try {
-      const result = await axios.delete(`${process.env.SERVICE_JOB}/tag/delete/${req.params.tagId}`);
-      res.status(200).send({ message: 'Tag Deleted Successfully', data: result.data });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while deleting a tag', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+  // deleteTag = async (req: Request, res: Response) => {
+  //   try {
+  //     const result = await axios.delete(`${process.env.SERVICE_JOB}/tag/delete/${req.params.tagId}`);
+  //     res.status(200).send({ message: 'Tag Deleted Successfully', data: result.data });
+  //   } catch (err: any) {
+  //     if (err.response) {
+  //       return res
+  //         .status(err.response.status)
+  //         .send({ message: 'Something went wrong while deleting a tag', error: err.response.data });
+  //     } else {
+  //       return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+  //     }
+  //   }
+  // };
 }

@@ -21,20 +21,17 @@ export class MemberRouter {
   }
 
   memberRouter = () => {
-    //Login
+    //Login - 1
     this.router.post('/login', this.loginController.login);
     //this.router.get('/login/nonce', this.loginController.getNonce);
 
-    //Signup
+    //Signup - 1
     this.router.post('/linkdiscord', this.signupController.linkDiscord);
 
-    //Onboarding
+    //Onboarding - 1
     this.router.post('/completeOnboarding', this.signupController.completeMemberOnboarding);
 
-    //Logout
-    this.router.get('/logout', requireAuth, verifyAuth, this.loginController.logout);
-
-    //Member
+    //Member -
     this.router.get('/:memberId', requireAuth, verifyAuth, this.memberController.getMemberById);
     this.router.post('/getmembers', requireAuth, verifyAuth, this.memberController.getMembersBulk);
     this.router.get(
@@ -46,7 +43,6 @@ export class MemberRouter {
     this.router.get('/discord/:discordId', requireAuth, verifyAuth, this.memberController.getMemberbyDiscordId);
     this.router.post('/update', requireAuth, verifyAuth, this.memberController.updateMember);
     this.router.delete('/delete/:memberId', requireAuth, verifyAuth, this.memberController.deleteMember);
-    this.router.get('/getbydiscordid/:discord_id', requireAuth, verifyAuth, this.memberController.getMemberbyDiscordId);
     this.router.get('/checkusername/:username', this.memberController.checkUserName);
     this.router.post('/discovercaptain', requireAuth, verifyAuth, this.memberController.discoverCaptain);
     this.router.post('/discovermember', requireAuth, verifyAuth, this.memberController.discoverMember);

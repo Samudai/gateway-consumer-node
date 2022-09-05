@@ -1,7 +1,7 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
-import { Submission } from '../../utils/types';
-import { ApplicantType } from '../../utils/enums';
+import { Submission } from './utils/types';
+import { ApplicantType } from './utils/enums';
 
 export class SubmissionController {
   create = async (req: Request, res: Response) => {

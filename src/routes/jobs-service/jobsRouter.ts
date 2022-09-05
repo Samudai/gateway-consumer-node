@@ -2,8 +2,8 @@ import express, { Express, Router } from 'express';
 import { ApplicantController } from '../../controllers/jobsController/applicant';
 import { BountyController } from '../../controllers/jobsController/bounty';
 import { JobsFavouriteController } from '../../controllers/jobsController/favourite';
+import { JobFileController } from '../../controllers/jobsController/jobfile';
 import { JobsController } from '../../controllers/jobsController/jobs';
-import { JobsProfileController } from '../../controllers/jobsController/jobsProfile';
 import { SkillConroller } from '../../controllers/jobsController/skill';
 import { SubmissionController } from '../../controllers/jobsController/submissions';
 import { TagController } from '../../controllers/jobsController/tag';
@@ -15,43 +15,45 @@ export class JobsRouter {
   app: Express;
 
   private jobRouter: Router;
-  private jobProfileRouter: Router;
   private skillRouter: Router;
   private tagRouter: Router;
   private applicantRouter: Router;
   private bountyRouter: Router;
   private submissionRouter: Router;
   private favouriteRouter: Router;
+  private jobFileRouter: Router;
+  private bountyFileRouter: Router;
 
   private jobController: JobsController;
-  private jobProfileController: JobsProfileController;
   private skillController: SkillConroller;
   private tagController: TagController;
   private applicantController: ApplicantController;
   private bountyController: BountyController;
   private submissionController: SubmissionController;
   private favouriteController: JobsFavouriteController;
+  private jobFileController: JobFileController;
 
   constructor(app: Express) {
     this.app = app;
 
     this.jobRouter = express.Router();
-    this.jobProfileRouter = express.Router();
     this.skillRouter = express.Router();
     this.tagRouter = express.Router();
     this.applicantRouter = express.Router();
     this.bountyRouter = express.Router();
     this.submissionRouter = express.Router();
     this.favouriteRouter = express.Router();
+    this.jobFileRouter = express.Router();
+    this.bountyFileRouter = express.Router();
 
     this.jobController = new JobsController();
-    this.jobProfileController = new JobsProfileController();
     this.skillController = new SkillConroller();
     this.tagController = new TagController();
     this.applicantController = new ApplicantController();
     this.bountyController = new BountyController();
     this.submissionController = new SubmissionController();
     this.favouriteController = new JobsFavouriteController();
+    this.jobFileController = new JobFileController();
   }
 
   jobsRouter = () => {
@@ -60,34 +62,38 @@ export class JobsRouter {
     this.jobRouter.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.jobController.updateJob);
     this.jobRouter.get('/get/:jobId', memberRoleAuth, requireAuth, verifyAuth, this.jobController.getJob);
     this.jobRouter.get('/list/:daoId', memberRoleAuth, requireAuth, verifyAuth, this.jobController.getJobsForDAO);
-    this.jobRouter.get('/get/:memberId', memberRoleAuth, requireAuth, verifyAuth, this.jobController.getJobForMember);
-    this.jobRouter.delete('/delete/:jobId', adminRoleAuth, requireAuth, verifyAuth, this.jobController.deleteJob);
-    this.jobRouter.post('/listformember', memberRoleAuth, requireAuth, verifyAuth, this.jobController.listForMember);
-
-    //Job Profile
-    this.jobProfileRouter.get('/home', (req, res) => {
-      res.send('Hello World');
-    });
-    this.jobProfileRouter.post(
-      '/create',
-      adminRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.jobProfileController.createJobProfile
-    );
-    this.jobProfileRouter.get(
-      '/list',
+    this.jobRouter.get(
+      '/getjobsbymember/:memberId',
       memberRoleAuth,
       requireAuth,
       verifyAuth,
-      this.jobProfileController.getJobProfileList
+      this.jobController.getJobCreatedByMember
     );
-    this.jobProfileRouter.delete(
-      '/delete/:jobProfileId',
+    this.jobRouter.delete('/delete/:jobId', adminRoleAuth, requireAuth, verifyAuth, this.jobController.deleteJob);
+    this.jobRouter.post(
+      '/list/projects/member',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.jobController.listProjectJobsForMember
+    );
+    this.jobRouter.post(
+      '/list/tasks/member',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.jobController.listTaskJobsForMember
+    );
+
+    //Job file
+    this.jobFileRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.jobFileController.createJobFile);
+    this.jobFileRouter.post('/get/:jobId', adminRoleAuth, requireAuth, verifyAuth, this.jobFileController.getJobFiles);
+    this.jobFileRouter.delete(
+      '/delete/:fileId',
       adminRoleAuth,
       requireAuth,
       verifyAuth,
-      this.jobProfileController.deleteJobProfile
+      this.jobFileController.deleteFile
     );
 
     //Skill
@@ -203,7 +209,32 @@ export class JobsRouter {
       this.bountyController.deleteBounty
     );
 
-    //Submission
+    //Bounty file Router
+    this.bountyFileRouter.post(
+      '/create',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.bountyController.bountyFileCreate
+    );
+    this.bountyFileRouter.get(
+      '/list/:bountyId',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.bountyController.getBountyFile
+    );
+    this.bountyFileRouter.delete(
+      '/delete/:fileId',
+      adminRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.bountyController.deleteBountyFile
+    );
+
+    /**
+     * Submissions
+     */
     this.submissionRouter.post('/create', memberRoleAuth, requireAuth, verifyAuth, this.submissionController.create);
     this.submissionRouter.get(
       '/get/:submissionId',
@@ -273,9 +304,12 @@ export class JobsRouter {
     );
 
     this.app.use('/api/jobs', this.jobRouter);
-    this.app.use('/api/jobprofile', this.jobProfileRouter);
     this.app.use('/api/skill', this.skillRouter);
     this.app.use('/api/tag', this.tagRouter);
     this.app.use('/api/applicant', this.applicantRouter);
+    this.app.use('/api/bounty', this.bountyRouter);
+    this.app.use('/api/bountyFile', this.bountyFileRouter);
+    this.app.use('/api/submission', this.submissionRouter);
+    this.app.use('/api/favourite', this.favouriteRouter);
   };
 }

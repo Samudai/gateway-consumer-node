@@ -13,7 +13,7 @@ export type Project = {
   start_date: string;
   end_date: string;
   created_by: string;
-  updated_by: string;
+  updated_by: string | undefined;
   discord_channel: string;
   default: boolean;
 
@@ -32,7 +32,7 @@ export type Task = {
   tags: string[];
   deadline: string;
   created_by: string;
-  updated_by: string;
+  updated_by: string | undefined;
   assignee_member: string[];
   assignee_clan: string[];
   feedback: string;

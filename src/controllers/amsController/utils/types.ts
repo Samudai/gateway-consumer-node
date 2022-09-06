@@ -1,0 +1,18 @@
+export enum AccessType {
+  HIDDEN = 'hidden',
+  VIEW = 'view',
+  CREATE_TASK = 'create_task',
+  MANAGE_PROJECT = 'manage_project',
+  MANAGE_DAO = 'manage_dao',
+}
+
+export type ProjectAccess = {
+  id: string;
+  project_id: string;
+  access: AccessType;
+  members: string[];
+  roles: string[];
+
+  created_at?: string;
+  updated_at?: string;
+};

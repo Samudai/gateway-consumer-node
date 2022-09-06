@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import axios from 'axios';
-import { FavouriteDAO } from '../../utils/types';
+import { FavouriteDAO } from './utils/types';
 
 export class DAOFavouriteController {
   createFavourite = async (req: Request, res: Response) => {

@@ -1,7 +1,6 @@
 import axios from 'axios';
 import { Response, Request } from 'express';
-import { UploadedFile } from 'express-fileupload';
-import { ProjectFile, TaskFile } from '../../utils/types';
+import { Project, ProjectFile, TaskFile } from './utils/types';
 
 export class FileController {
   uploadProjectFile = async (req: Request, res: Response) => {
@@ -44,6 +43,25 @@ export class FileController {
     }
   };
 
+  deleteProjectFile = async (req: Request, res: Response) => {
+    try {
+      const project_file_id: string = req.params.projectFileId;
+      const result = await axios.delete(`${process.env.PROJECT_SERVICE}/projectfile/${project_file_id}`);
+      res.status(200).send({
+        message: 'File deleted successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while deleting file ', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
   uploadTaskFile = async (req: Request, res: Response) => {
     try {
       const task_file: TaskFile = req.body.taskFile;
@@ -78,6 +96,25 @@ export class FileController {
         return res
           .status(err.response.status)
           .send({ message: 'Something went wrong while fetching file ', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  };
+
+  deleteTaskFile = async (req: Request, res: Response) => {
+    try {
+      const task_file_id: string = req.params.taskFileId;
+      const result = await axios.delete(`${process.env.PROJECT_SERVICE}/taskfile/${task_file_id}`);
+      res.status(200).send({
+        message: 'File deleted successfully',
+        data: result.data,
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while deleting file ', error: err.response.data });
       } else {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }

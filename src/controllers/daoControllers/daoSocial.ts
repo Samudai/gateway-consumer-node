@@ -1,11 +1,11 @@
 import { Request, Response } from 'express';
 import axios from 'axios';
-import { DAOSocial } from '../../utils/types';
+import { DAOSocial } from './utils/types';
 
 export class DAOSocialController {
   createSocial = async (req: Request, res: Response) => {
     try {
-      const daoSocial = req.body.daoSocial;
+      const daoSocial: DAOSocial = req.body.daoSocial;
       const result = await axios.post(`${process.env.SERVICE_DAO}/social/create`, {
         social: daoSocial,
       });

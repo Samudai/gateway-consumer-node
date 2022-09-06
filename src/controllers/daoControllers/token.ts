@@ -1,6 +1,6 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
-import { Token } from '../../utils/types';
+import { Token } from './utils/types';
 
 export class DAOTokenController {
   create = async (req: Request, res: Response) => {

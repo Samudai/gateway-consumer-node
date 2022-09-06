@@ -1,11 +1,11 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Project } from '../../utils/types';
+import { Project } from './utils/types';
 
 export class ProjectController {
   createProject = async (req: Request, res: Response) => {
     try {
-      const project = req.body.project;
+      const project: Project = req.body.project;
       console.log('project', project);
       const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
         project: project,

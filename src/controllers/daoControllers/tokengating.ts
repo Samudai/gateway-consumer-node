@@ -1,11 +1,11 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
-import { Tokengating } from '../../utils/types';
+import { TokenGating } from './utils/types';
 
 export class TokenGatingController {
   create = async (req: Request, res: Response) => {
     try {
-      const token: Tokengating = req.body.token;
+      const token: TokenGating = req.body.token;
       const result = await axios.post(`${process.env.SERVICE_DAO}/tokengating/create`, {
         token: token,
       });
@@ -44,7 +44,7 @@ export class TokenGatingController {
 
   update = async (req: Request, res: Response) => {
     try {
-      const token: Tokengating = req.body.token;
+      const token: TokenGating = req.body.token;
       const result = await axios.put(`${process.env.SERVICE_DAO}/tokengating/update`, {
         token: token,
       });

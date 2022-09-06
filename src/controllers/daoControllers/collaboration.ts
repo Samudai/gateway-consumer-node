@@ -1,11 +1,11 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
-import { DAOCollaboration } from '../../utils/types';
+import { Collaboration } from './utils/types';
 
 export class DAOCollaborationController {
   create = async (req: Request, res: Response) => {
     try {
-      const collaboration: DAOCollaboration = req.body.collaboration;
+      const collaboration: Collaboration = req.body.collaboration;
       const result = await axios.post(`${process.env.SERVICE_DAO}/collaboration/create`, {
         collaboration: collaboration,
       });

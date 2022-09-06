@@ -31,7 +31,7 @@ export class AccessRouter {
       verifyAuth,
       this.accessController.getAccessForDAO
     );
-    this.accessRouter.post('/update/:', adminRoleAuth, requireAuth, verifyAuth, this.accessController.updateAccessRole);
+    this.accessRouter.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.accessController.updateAccessRole);
     this.accessRouter.delete(
       '/delete/:daoId',
       adminRoleAuth,

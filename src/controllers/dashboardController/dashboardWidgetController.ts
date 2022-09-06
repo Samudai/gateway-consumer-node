@@ -1,10 +1,11 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
+import { DashboardWidget } from './utils/types';
 
 export class DashBoardWidgetController {
   createWidgets = async (req: Request, res: Response) => {
     try {
-      const widgets: DashBoardWidgetController = req.body.widgets;
+      const widgets: DashboardWidget = req.body.widgets;
       const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboardwidget/create`, {
         dashboard_widget: widgets,
       });
@@ -37,7 +38,7 @@ export class DashBoardWidgetController {
 
   updateWidgets = async (req: Request, res: Response) => {
     try {
-      const widgets: DashBoardWidgetController = req.body.widgets;
+      const widgets: DashboardWidget = req.body.widgets;
       const result = await axios.put(`${process.env.SERVICE_DASHBOARD}/dashboardwidget/update`, {
         dashboard_widget: widgets,
       });

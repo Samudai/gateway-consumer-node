@@ -18,3 +18,8 @@ export type CreateNotionTaskParam = {
     property: Property;
     notion_property: string;
 }
+
+export type NotionDatabase = {
+    id: string;
+    name: string;
+};

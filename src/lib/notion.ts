@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { NotionDatabase } from "../controllers/pluginController/utils/types";
 
 const serviceNotion = `${process.env.SERVICE_PLUGIN}/plugins/notion`;
 
@@ -14,12 +15,13 @@ export const auth = async (member_id: string, code: string) => {
     }
 }
 
-export const getAllDatabase = async (member_id: string) => {
+export const getAllDatabase = async (member_id: string): Promise<NotionDatabase[]> => {
     try {
         const response = await axios.post(`${serviceNotion}/getalldatabase`, {
             member_id,
         });
-        return response.data;
+        console.log(response);
+        return response.data.databases;
     } catch (err: any) {
         throw err
     }

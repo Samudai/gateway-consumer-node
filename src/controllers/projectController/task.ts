@@ -1,6 +1,6 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
-import { Task, TaskAssign } from '../../utils/types';
+import { Task, TaskAssign } from './utils/types';
 
 export class TaskController {
   createTask = async (req: Request, res: Response) => {

@@ -1,29 +1,24 @@
 import axios from 'axios';
-import { Project,Task } from '../utils/types';
-import { TaskStatus } from '../utils/enums';
+import { CreateNotionTaskParam, PropertyValue } from '../controllers/pluginController/utils/types';
+import { ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
+import { Project, Task } from '../controllers/projectController/utils/types';
+import { getMemberIDs } from './notion';
 
 const projectService = process.env.SERVICE_PROJECT;
 
-export const createProjectFromNotion = async (database: any, member_id: string, dao_id: string) => {
+export const createProjectFromNotion = async (database: any, member_id: string, dao_id: string, department: string): Promise<string> => {
     try {
         const description = `Imported from Notion - ${database.url}`;
         const project: Project = {
+            project_id: '',
             link_id: dao_id,
-            type: 'dao',
+            type: ProjectType.DAO,
             title: database.title[0].plain_text,
             description: description,
-            visibility: 'private',
+            visibility: Visibility.PRIVATE,
             created_by: member_id,
-            project_id: '',
-            poc_member_id: '',
-            github_repos: [],
-            start_date: '',
-            end_date: '',
-            updated_by: undefined,
-            discord_channel: '',
             default: false,
-            created_at: '',
-            updated_at: ''
+            department: department,
         }
         const result = await axios.post(`${projectService}/project/create`, {
             project
@@ -34,60 +29,53 @@ export const createProjectFromNotion = async (database: any, member_id: string, 
     }
 }
 
-export const createTaskFromNotion = async (params: any, pages: any) => {
+export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages: any) => {
     try {
         const magicNumber = 65536
-        let backlogCount = 1.0
-        let todoCount = 1.0
-        let inProgressCount = 1.0
-        let inReviewCount = 1.0
-        let doneCount = 1.0
+        let backlogCount = 1.0, todoCount = 1.0, inProgressCount = 1.0, inReviewCount = 1.0, doneCount = 1.0
         pages.forEach(async (page: any) => {
             const task: Task = {
+                task_id: '',
                 project_id: params.project_id,
                 description: `Imported from Notion - ${page.url}`,
-                status: 'backlog',
+                status: TaskStatus.BACKLOG,
                 created_by: params.member_id,
-                title: '',
+                title: page.title[0].plain_text,
                 position: 1.0,
-                task_id: '',
-                poc_member_id: '',
-                github_issue: null,
-                tags: [],
-                deadline: '',
-                updated_by: undefined,
-                assignee_member: [],
-                assignee_clan: [],
-                feedback: ''
+                notion_page: page.id,
+                notion_property: params.notion_property,
             }
 
-            page.properties.forEach((value: any, key: string) => {
-                if (value.type === 'title') {
-                    if (value.title.length > 0) {
-                        task.title = value.title[0].plain_text
+            Object(page.properties).forEach(async (data: any, property: string) => {
+                if (data.type == 'title') {
+                    if (data.title.length > 0) {
+                        task.title = data.title[0].plain_text
                     }
-                } else if (value.type === 'select' && value.select) {
-                    params.property.forEach((Value: any, Key: string) => {
-                        if (key == value.name && value.select.name == Value.name) {
-                            task.status = Key
+                } else if (data.type == 'select') {
+                    Object(params.property).forEach((value: PropertyValue, status: TaskStatus) => {
+                        if (property === data.name && data.select?.name == value.name) {
+                            task.status = status
                         }
                     })
+                } else if (data.type == 'people' && property == params.notion_property && data.people.length > 0) {
+                    const members = await getMemberIDs(data.people)
+                    task.assignee_member = members
                 }
             })
 
-            if (task.status == TaskStatus.backlog) {
+            if (task.status == TaskStatus.BACKLOG) {
                 task.position = magicNumber * backlogCount
                 backlogCount++
-            } else if (task.status == TaskStatus.todo) {
+            } else if (task.status == TaskStatus.TODO) {
                 task.position = magicNumber * todoCount
                 todoCount++
-            } else if (task.status == TaskStatus.inProgress) {
+            } else if (task.status == TaskStatus.IN_PROGRESS) {
                 task.position = magicNumber * inProgressCount
                 inProgressCount++
-            } else if (task.status == TaskStatus.inReview) {
+            } else if (task.status == TaskStatus.IN_REVIEW) {
                 task.position = magicNumber * inReviewCount
                 inReviewCount++
-            } else if (task.status == TaskStatus.done) {
+            } else if (task.status == TaskStatus.DONE) {
                 task.position = magicNumber * doneCount
                 doneCount++
             }

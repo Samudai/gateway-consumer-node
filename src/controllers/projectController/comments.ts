@@ -1,6 +1,6 @@
-import { Response, Request } from 'express';
 import axios from 'axios';
-import { Comment } from '../../utils/types';
+import { Request, Response } from 'express';
+import { Comment } from './utils/types';
 
 export class CommentsController {
   createComment = async (req: Request, res: Response) => {

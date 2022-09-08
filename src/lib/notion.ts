@@ -49,9 +49,9 @@ export const getDatabase = async (member_id: string, database_id: string) => {
     }
 }
 
-export const importDatabase = async (member_id: string, database_id: string) => {
+export const getPages = async (member_id: string, database_id: string) => {
     try {
-        const response = await axios.post(`${serviceNotion}/importdatabase`, {
+        const response = await axios.post(`${serviceNotion}/getpages`, {
             member_id,
             database_id,
         });
@@ -61,4 +61,18 @@ export const importDatabase = async (member_id: string, database_id: string) => 
     }
 }
 
+export const getMemberIDs = async (people: any) => {
+    try {
+        let user_ids: string[] = [];
+        people.map((user: any) => {
+            user_ids.push(user.id)
+        })
 
+        const response = await axios.post(`${serviceNotion}/getmemberids`, {
+            user_ids,
+        });
+        return response.data;
+    } catch (err: any) {
+        throw err
+    }
+}

@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import axios from 'axios';
-import { SubTask } from '../../utils/types';
+import { SubTask } from './utils/types';
 
 export class SubTaskController {
   createSubtask = async (req: Request, res: Response) => {

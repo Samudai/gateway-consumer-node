@@ -1,13 +1,14 @@
 import { Request, Response } from 'express';
-import { auth, getAllDatabase, getDatabase, getDatabaseProperties, importDatabase } from '../../lib/notion';
+import { auth, getAllDatabase, getDatabase, getDatabaseProperties, getPages } from '../../lib/notion';
 import { createProjectFromNotion, createTaskFromNotion } from '../../lib/project';
+import { Property, CreateNotionTaskParam } from './utils/types';
 export class NotionController {
     serviceNotion = `${process.env.SERVICE_PLUGIN}/plugins/notion`;
 
     auth = async (req: Request, res: Response) => {
         try {
-            const member_id = req.body.member_id;
-            const code = req.body.code;
+            const member_id: string = req.body.member_id;
+            const code: string = req.body.code;
             const result = auth(member_id, code);
             res.status(200).send({
                 message: 'Github Auth successful',
@@ -30,7 +31,7 @@ export class NotionController {
 
     getAllDatabase = async (req: Request, res: Response) => {
         try {
-            const member_id = req.body.member_id;
+            const member_id: string = req.body.member_id;
             const result = getAllDatabase(member_id);
             res.status(200).send({
                 message: 'Get all database successful',
@@ -77,23 +78,25 @@ export class NotionController {
 
     importDatabase = async (req: Request, res: Response) => {
         try {
-            const member_id = req.body.member_id;
-            const database_id = req.body.database_id;
-            const dao_id = req.body.dao_id;
-            const property = req.body.property;
+            const member_id: string = req.body.member_id;
+            const database_id: string = req.body.database_id;
+            const dao_id: string = req.body.dao_id;
+            const property: Property = req.body.property;
+            const department: string = req.body.department;
+            const notion_property: string = req.body.notion_property;
 
             const database = getDatabase(member_id, database_id);
-            const project_id = createProjectFromNotion(database, member_id, dao_id);
-            const pages = importDatabase(member_id, database_id);
-            const params = {
+            const project_id = await createProjectFromNotion(database, member_id, dao_id, department);
+            const pages = getPages(member_id, database_id);
+            const params: CreateNotionTaskParam = {
                 member_id: member_id,
                 database_id: database_id,
                 dao_id: dao_id,
                 property: property,
                 project_id: project_id,
+                notion_property: notion_property,
             }
             await createTaskFromNotion(params, pages);
-
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({

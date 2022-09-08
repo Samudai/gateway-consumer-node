@@ -1,6 +1,6 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
-import { Payment, Provider } from '../../utils/types';
+import { Provider } from './utils/types';
 
 export class ProviderController {
   create = async (req: Request, res: Response) => {

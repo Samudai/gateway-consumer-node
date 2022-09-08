@@ -1,10 +1,11 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
+import { DAOMemberRole } from './utils/types';
 
 export class MemberRoleController {
   create = async (req: Request, res: Response) => {
     try {
-      const member_role = req.body.memberRole;
+      const member_role: DAOMemberRole = req.body.memberRole;
       const result = await axios.post(`${process.env.SERVICE_DAO}/memberrole/create`, {
         member_role: member_role,
       });

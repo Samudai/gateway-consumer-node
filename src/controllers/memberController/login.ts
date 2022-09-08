@@ -2,7 +2,7 @@ import axios from 'axios';
 import { Request, Response } from 'express';
 import { generateNonce } from 'siwe';
 import { generateJWT } from '../../lib/jwt';
-import { Member } from '../../utils/types';
+import { Member } from './utils/types';
 
 export class LoginController {
   // getNonce = async (req: Request, res: Response) => {
@@ -24,9 +24,7 @@ export class LoginController {
 
     let existingMember: any;
     let newMember: any;
-    let discord_data: any;
     let dao_data: any;
-    let nonce: string | null = null;
     try {
       // if (!req.body.message || !req.body.signature) {
       //   res.status(422).json({
@@ -106,8 +104,4 @@ export class LoginController {
     }
   };
 
-  logout = async (req: Request, res: Response) => {
-    res.clearCookie('jwt');
-    res.status(200).send({ message: 'Successfully logged out' });
-  };
 }

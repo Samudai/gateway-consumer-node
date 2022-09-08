@@ -5,12 +5,12 @@ import { AccessRouter } from './accessManagement/accessRouter';
 import { DAORouter } from './dao/daoRouter';
 import { DashboardRouter } from './dashboard/dashboardRouter';
 import { UploadRouter } from './fileUpload/fileuploadRouter';
-import { JobsRouter } from './jobs-service/jobsRouter';
+import { JobsRouter } from './jobs/jobsRouter';
 import { ClanRouter } from './member/clanRouter';
 import { MemberRouter } from './member/memberRouter';
 import { PaymentRouter } from './payments/paymentRouter';
 import { PluginRouter } from './plugin/pluginRouter';
-import { ProjectManagementRouter } from './projectManagement/projectManagementRouter';
+import { ProjectManagementRouter } from './project/projectRouter';
 import { TwitterRouter } from './twitter/twitterRouter';
 
 export class Routes {

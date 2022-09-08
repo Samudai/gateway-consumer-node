@@ -1,11 +1,11 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
-import { JobFavourtie } from '../../utils/types';
+import { FavouriteJob } from './utils/types';
 
 export class JobsFavouriteController {
   create = async (req: Request, res: Response) => {
     try {
-      const favourtie: JobFavourtie = req.body.favourtie;
+      const favourtie: FavouriteJob = req.body.favourtie;
       const result = await axios.post(`${process.env.SERVICE_JOB}/favourite/create`, {
         favourtie,
       });

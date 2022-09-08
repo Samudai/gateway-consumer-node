@@ -1,11 +1,11 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
-import { DAODepartment } from '../../utils/types';
+import { Department } from './utils/types';
 
 export class DAODepartmentController {
   createDepartment = async (req: Request, res: Response) => {
     try {
-      const department: DAODepartment = req.body.department;
+      const department: Department = req.body.department;
       const result = await axios.post(`${process.env.SERVICE_DAO}/department/create`, {
         department: department,
       });

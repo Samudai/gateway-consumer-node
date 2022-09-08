@@ -1,11 +1,11 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Access } from '../../utils/types';
+import { DAOAccess } from './utils/types';
 
 export class AccessController {
   createAccess = async (req: Request, res: Response) => {
     try {
-      const access: Access = req.body.access;
+      const access: DAOAccess = req.body.access;
       const result = await axios.post(`${process.env.SERVICE_DAO}/access/create`, {
         access,
       });

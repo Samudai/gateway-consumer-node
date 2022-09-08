@@ -1,9 +1,9 @@
 import { NextFunction, Request, Response } from 'express';
 import axios from 'axios';
-import { Member, OnBoarding, MemberSocial, MemberFilter, Wallet, ConnectionRequest } from '../../utils/types';
 import { ProfilePicture } from '../../utils/enums';
 import { upload } from '../../lib/profilePhotoUpload';
 import { UploadedFile } from 'express-fileupload';
+import { ConnectionRequest, Member, MemberFilter, Onboarding, Social, Wallet } from './utils/types';
 
 export class MemberController {
   getMemberById = async (req: Request, res: Response) => {
@@ -307,7 +307,7 @@ export class MemberController {
 
   updateOnBoarding = async (req: Request, res: Response) => {
     try {
-      const onBoarding: OnBoarding = req.body.onBoarding;
+      const onBoarding: Onboarding = req.body.onBoarding;
       const result = await axios.post(`${process.env.SERVICE_MEMBER}/onboarding`, {
         onboarding: onBoarding,
       });
@@ -329,7 +329,7 @@ export class MemberController {
   //Socials
   createMemberSocial = async (req: Request, res: Response) => {
     try {
-      const social: MemberSocial[] = req.body.social;
+      const social: Social[] = req.body.social;
       const result = await axios.post(`${process.env.SERVICE_MEMBER}/social/create`, {
         social: social,
       });
@@ -369,7 +369,7 @@ export class MemberController {
 
   updateMemberSocial = async (req: Request, res: Response) => {
     try {
-      const social: MemberSocial[] = req.body.social;
+      const social: Social[] = req.body.social;
       const result = await axios.post(`${process.env.SERVICE_MEMBER}/social/update`, {
         social: social,
       });

@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Clan, ClanInvite, ClanMember } from '../../utils/types';
+import { Clan, ClanInvite, ClanMember } from './utils/types';
 
 export class ClansController {
   createClan = async (req: Request, res: Response) => {
@@ -16,7 +16,9 @@ export class ClansController {
           clan_id: result.data.clan_id,
           member_id: clan.created_by,
           role: 'admin',
+          notification: true,
         };
+
         const memberResult = await axios.post(`${process.env.SERVICE_MEMBER}/clan/addmember`, {
           clan_member: clanMember,
         });

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { generateJWT } from '../../lib/jwt';
-import { Discord, Member, MemberSocial, OnBoarding } from '../../utils/types';
+import { Discord, Member, Onboarding, Social } from './utils/types';
 
 export class SignupController {
   linkDiscord = async (req: Request, res: Response) => {
@@ -121,8 +121,8 @@ export class SignupController {
     //uodate member
     try {
       const member: Member = req.body.member;
-      const socials: MemberSocial[] = req.body.socials;
-      const onBoarding: OnBoarding = req.body.onBoarding;
+      const socials: Social[] = req.body.socials;
+      const onBoarding: Onboarding = req.body.onBoarding;
 
       const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update`, {
         member,
@@ -130,7 +130,7 @@ export class SignupController {
 
       if (result.status === 201) {
         try {
-          const socialResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/updatesocial`, {
+          const socialResult = await axios.post(`${process.env.SERVICE_MEMBER}/social/create`, {
             socials,
           });
 

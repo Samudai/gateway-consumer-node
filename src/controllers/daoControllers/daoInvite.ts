@@ -1,6 +1,6 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
-import { DAOInvite } from '../../utils/types';
+import { DAOInvite } from './utils/types';
 
 export class DAOInviteController {
   create = async (req: Request, res: Response) => {

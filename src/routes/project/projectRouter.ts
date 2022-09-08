@@ -1,5 +1,6 @@
 import express, { Express, Router } from 'express';
 import { CommentsController } from '../../controllers/projectController/comments';
+import { FileController } from '../../controllers/projectController/fileUpload';
 import { ProjectController } from '../../controllers/projectController/project';
 import { SubTaskController } from '../../controllers/projectController/subtask';
 import { TaskController } from '../../controllers/projectController/task';
@@ -14,11 +15,13 @@ export class ProjectManagementRouter {
   private taskRouter: Router;
   private subTaskRouter: Router;
   private commentRouter: Router;
+  private fileRouter: Router;
 
   private projectController: ProjectController;
   private taskController: TaskController;
   private subtaskController: SubTaskController;
   private commentController: CommentsController;
+  private fileController: FileController;
 
   constructor(app: Express) {
     this.app = app;
@@ -34,6 +37,9 @@ export class ProjectManagementRouter {
 
     this.commentRouter = express.Router();
     this.commentController = new CommentsController();
+
+    this.fileRouter = express.Router();
+    this.fileController = new FileController();
   }
 
   projectManagementRouter = () => {
@@ -131,9 +137,45 @@ export class ProjectManagementRouter {
       this.commentController.deleteComment
     );
 
+    //projectfile
+    this.fileRouter.post(
+      '/project/upload',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.fileController.uploadProjectFile
+    );
+    this.fileRouter.get(
+      '/project/list/:projectId',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.fileController.getProjectFile
+    );
+    this.fileRouter.delete(
+      '/project/delete/:fileId',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.fileController.deleteProjectFile
+    );
+
+    //taskfile
+    this.fileRouter.post('/task/upload', memberRoleAuth, requireAuth, verifyAuth, this.fileController.uploadTaskFile);
+    this.fileRouter.get('/task/list/:taskId', memberRoleAuth, requireAuth, verifyAuth, this.fileController.getTaskFile);
+    this.fileRouter.delete(
+      '/task/delete/:fileId',
+      memberRoleAuth,
+      requireAuth,
+      verifyAuth,
+      this.fileController.deleteTaskFile
+    );
+
     //Adding the router to the app
     this.app.use('/api/project', this.projectRouter);
     this.app.use('/api/task', this.taskRouter);
     this.app.use('/api/subtask', this.subTaskRouter);
+    this.app.use('/api/comment', this.commentRouter);
+    this.app.use('/api/file', this.fileRouter);
   };
 }

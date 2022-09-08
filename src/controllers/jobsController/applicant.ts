@@ -1,7 +1,7 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
-import { Applicant } from '../../utils/types';
-import { ApplicantType } from '../../utils/enums';
+import { Applicant } from './utils/types';
+import { ApplicantType } from './utils/enums';
 
 export class ApplicantController {
   createApplicant = async (req: Request, res: Response) => {

@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { ProjectAccess } from '../../utils/types';
+import { ProjectAccess } from './utils/types';
 
 export class ProjectAccessController {
   createProjectAccess = async (req: Request, res: Response) => {
@@ -43,7 +43,6 @@ export class ProjectAccessController {
     }
   };
 
-
   getProjectAccessForMember = async (req: Request, res: Response) => {
     try {
       const member_id: string = req.body.memberId;
@@ -67,7 +66,7 @@ export class ProjectAccessController {
         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
       }
     }
-   }
+  };
 
   updateProjectAccess = async (req: Request, res: Response) => {
     try {

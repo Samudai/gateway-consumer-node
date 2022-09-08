@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
 import axios from 'axios';
-
-import { DAO } from '../../utils/types';
+import { DAO } from './utils/types';
 
 export class DAOProfileController {
   createDaoProfile = async (req: Request, res: Response) => {

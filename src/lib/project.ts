@@ -85,19 +85,19 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
 
             if (task.status == TaskStatus.BACKLOG) {
                 task.position = magicNumber * backlogCount;
-                backlogCount++;
+                backlogCount += 1.0;
             } else if (task.status == TaskStatus.TODO) {
                 task.position = magicNumber * todoCount;
-                todoCount++;
+                todoCount += 1.0;
             } else if (task.status == TaskStatus.IN_PROGRESS) {
                 task.position = magicNumber * inProgressCount;
-                inProgressCount++;
+                inProgressCount += 1.0;
             } else if (task.status == TaskStatus.IN_REVIEW) {
                 task.position = magicNumber * inReviewCount;
-                inReviewCount++;
+                inReviewCount += 1.0;
             } else if (task.status == TaskStatus.DONE) {
                 task.position = magicNumber * doneCount;
-                doneCount++;
+                doneCount += 1.0;
             }
 
             const result = await axios.post(`${projectService}/task/create`, {

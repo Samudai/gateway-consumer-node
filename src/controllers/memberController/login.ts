@@ -90,7 +90,6 @@ export class LoginController {
         });
       }
     } catch (err: any) {
-      console.log(err);
       if (err.response) {
         return res
           .status(err.response.status)

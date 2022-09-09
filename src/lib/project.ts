@@ -33,8 +33,9 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
     try {
         // !beware internal error are not catched here
         const magicNumber = 65536
-        let backlogCount = 1.0, todoCount = 1.0, inProgressCount = 1.0, inReviewCount = 1.0, doneCount = 1.0
-        const tasks = await pages.forEach(async (page: any) => {
+        let backlogCount = 1.0, todoCount = 1.0, inProgressCount = 1.0, inReviewCount = 1.0, doneCount = 1.0;
+        const tasks: string[] = [];
+        for (const page of pages) {
             const task: Task = {
                 task_id: '',
                 project_id: params.project_id,
@@ -47,26 +48,25 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
                 notion_property: params.notion_property,
             }
 
-            Object.entries(page.properties).forEach(async ([property, value]) => {
+            for (const [property, value] of Object.entries(page.properties)) {
                 const data: any = value
                 if (data.type == 'title') {
                     if (data.title ? Object.values(data.title).length : 0 > 0) {
                         task.title = data.title[0].plain_text
                     }
                 } else if (data.type == 'select') {
-                    Object.entries(params.property).forEach(async ([key, Value]) => {
+                    Object.entries(params.property).forEach(([key, Value]) => {
                         const status: TaskStatus = <TaskStatus>key
                         const value: PropertyValue = <PropertyValue>Value
-                        if (property == Value.name && data.select?.name == Value.value) {
+                        if (property == value.name && data.select?.name == value.value) {
                             task.status = status
                         }
                     })
                 } else if (data.type == 'people' && property == params.notion_property && data.people.length > 0) {
-                    console.log('data people', data.people)
                     const members = await getMemberIDs(data.people)
                     task.assignee_member = members
                 }
-            })
+            }
 
             if (task.status == TaskStatus.BACKLOG) {
                 task.position = magicNumber * backlogCount
@@ -88,10 +88,10 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
             const result = await axios.post(`${projectService}/task/create`, {
                 task
             });
-            return result.data.task_id;
-        })
+            tasks.push(result.data.task_id);
+        }
         return tasks
     } catch (err: any) {
-        throw err
+        throw new Error(err)
     }
 }

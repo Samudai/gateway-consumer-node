@@ -20,7 +20,6 @@ export const getAllDatabase = async (member_id: string): Promise<NotionDatabase[
         const response = await axios.post(`${serviceNotion}/getalldatabase`, {
             member_id,
         });
-        console.log(response);
         return response.data.databases;
     } catch (err: any) {
         throw err

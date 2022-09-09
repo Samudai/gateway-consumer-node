@@ -1,4 +1,4 @@
-import { ProjectType, Visibility, TaskStatus, CommentType } from './enums';
+import { CommentType, ProjectType, TaskStatus, Visibility } from './enums';
 
 interface Metadata {
   [key: string]: string;
@@ -10,15 +10,15 @@ export type Project = {
   type: ProjectType;
   title: string;
   description: string;
-  visbility: Visibility;
+  visibility: Visibility;
   start_date?: string;
   end_date?: string;
   created_by: string;
-  updated_by: string;
+  updated_by?: string;
   default: boolean;
   department: string;
 
-  github_repos?: string;
+  github_repos?: string[];
   poc_member_id?: string;
   discord_channel?: string;
   captain?: string;
@@ -45,6 +45,7 @@ export type Task = {
   description: string;
   status: TaskStatus;
   created_by: string;
+  position: number;
 
   updated_by?: string;
   poc_member_id?: string;
@@ -54,7 +55,9 @@ export type Task = {
   assignee_member?: string[];
   assignee_clan?: string[];
   feedback?: string;
-  position: number;
+
+  notion_page?: string;
+  notion_property?: string;
 
   created_at?: string;
   updated_at?: string;
@@ -92,4 +95,12 @@ export type Comment = {
 
   created_at?: string;
   updated_at?: string;
+};
+
+export type TaskAssign = {
+  type: string;
+  task_id: string;
+  assignee_member?: string[];
+  assignee_clan?: string[];
+  updated_by: string;
 };

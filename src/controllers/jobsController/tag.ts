@@ -1,6 +1,5 @@
-import { Response, Request } from 'express';
 import axios from 'axios';
-import { Tag } from '../../utils/types';
+import { Request, Response } from 'express';
 
 export class TagController {
   // createTag = async (req: Request, res: Response) => {

@@ -1,5 +1,6 @@
-import { Request, Response } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
+import { getDaoForMember } from '../../lib/dao';
 import { DAO } from './utils/types';
 
 export class DAOProfileController {
@@ -66,10 +67,10 @@ export class DAOProfileController {
   getDaoForMember = async (req: Request, res: Response) => {
     try {
       const memberId = req.params.memberId;
-      const result = await axios.get(`${process.env.SERVICE_DAO}/dao/getbymemberid/${memberId}`);
+      const result = await getDaoForMember(memberId);
       return res.status(200).send({
         message: 'DAO fetched successfully',
-        data: result.data,
+        data: result,
       });
     } catch (err: any) {
       if (err.response) {

@@ -1,0 +1,139 @@
+import axios from 'axios';
+import { CreateNotionTaskParam, PropertyValue } from '../controllers/pluginController/utils/types';
+import { ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
+import { Project, Task } from '../controllers/projectController/utils/types';
+import { NotionTaskResponse } from '../utils/types';
+import { getMemberIDs } from './notion';
+
+const projectService = process.env.SERVICE_PROJECT;
+
+export type DaoDetailParam = {
+    dao_id: string;
+    roles: string[];
+};
+
+export const createProjectFromNotion = async (
+    database: any,
+    member_id: string,
+    dao_id: string,
+    department: string
+): Promise<string> => {
+    try {
+        const description = `Imported from Notion - ${database.url}`;
+        const project: Project = {
+            project_id: '',
+            link_id: dao_id,
+            type: ProjectType.DAO,
+            title: database.title[0].plain_text,
+            description: description,
+            visibility: Visibility.PRIVATE,
+            created_by: member_id,
+            default: false,
+            department: department,
+        };
+        const result = await axios.post(`${projectService}/project/create`, {
+            project,
+        });
+        return result.data.project_id;
+    } catch (err: any) {
+        throw err;
+    }
+};
+
+export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages: any) => {
+    try {
+        // !beware internal error are not catched here
+        const magicNumber = 65536;
+        let backlogCount = 1.0,
+            todoCount = 1.0,
+            inProgressCount = 1.0,
+            inReviewCount = 1.0,
+            doneCount = 1.0;
+        const tasks: string[] = [];
+        for (const page of pages) {
+            const task: Task = {
+                task_id: '',
+                project_id: params.project_id,
+                description: `Imported from Notion - ${page.url}`,
+                status: TaskStatus.BACKLOG,
+                created_by: params.member_id,
+                title: '',
+                position: 1.0,
+                notion_page: page.id,
+                notion_property: params.notion_property,
+            };
+
+            for (const [property, value] of Object.entries(page.properties)) {
+                const data: any = value;
+                if (data.type == 'title') {
+                    if (data.title ? Object.values(data.title).length : 0 > 0) {
+                        task.title = data.title[0].plain_text;
+                    }
+                } else if (data.type == 'select') {
+                    Object.entries(params.property).forEach(([key, Value]) => {
+                        const status: TaskStatus = <TaskStatus>key;
+                        const value: PropertyValue = <PropertyValue>Value;
+                        if (property == value.name && data.select?.name == value.value) {
+                            task.status = status;
+                        }
+                    });
+                } else if (data.type == 'people' && property == params.notion_property && data.people.length > 0) {
+                    const members = await getMemberIDs(data.people);
+                    task.assignee_member = members;
+                }
+            }
+
+            if (task.status == TaskStatus.BACKLOG) {
+                task.position = magicNumber * backlogCount;
+                backlogCount++;
+            } else if (task.status == TaskStatus.TODO) {
+                task.position = magicNumber * todoCount;
+                todoCount++;
+            } else if (task.status == TaskStatus.IN_PROGRESS) {
+                task.position = magicNumber * inProgressCount;
+                inProgressCount++;
+            } else if (task.status == TaskStatus.IN_REVIEW) {
+                task.position = magicNumber * inReviewCount;
+                inReviewCount++;
+            } else if (task.status == TaskStatus.DONE) {
+                task.position = magicNumber * doneCount;
+                doneCount++;
+            }
+
+            const result = await axios.post(`${projectService}/task/create`, {
+                task,
+            });
+            tasks.push(result.data.task_id);
+        }
+        return tasks;
+    } catch (err: any) {
+        throw new Error(err);
+    }
+};
+
+export const getNotionTasks = async (member_id: string, memberDao: DaoDetailParam[]): Promise<NotionTaskResponse[]> => {
+    try {
+        const result = await axios.get(`${projectService}/notion/getnotiontasks`, {
+            params: {
+                member_id,
+                daos: memberDao,
+            },
+        });
+        return result.data;
+    } catch (err: any) {
+        throw err;
+    }
+};
+
+export const assignMemberToNotionTask = async (task_id: string, member_id: string) => {
+    try {
+        const result = await axios.post(`${projectService}/task/notion/assignee`, {
+            task_id,
+            assignee: member_id,
+            updated_by: member_id,
+        });
+        return result.data;
+    } catch (err: any) {
+        throw err;
+    }
+};

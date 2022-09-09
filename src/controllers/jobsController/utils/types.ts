@@ -1,4 +1,4 @@
-import { JobType, Visibility, JobStatus, ApplicantStatusType } from './enums';
+import { ApplicantStatusType, JobStatus, JobType, Visibility } from './enums';
 
 interface Questions {
   [key: number]: string;

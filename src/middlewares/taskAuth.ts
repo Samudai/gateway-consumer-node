@@ -1,6 +1,6 @@
 import { Response, Request, NextFunction } from 'express';
 import axios from 'axios';
-import { TaskStatus } from '../utils/enums';
+import { TaskStatus } from '../controllers/projectController/utils/enums';
 import jwt from 'jsonwebtoken';
 import { getAccessRoles } from '../lib/helpers';
 
@@ -23,7 +23,7 @@ export const taskReviewAuth = async (req: Request, res: Response, next: NextFunc
 
     const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${taskId}`);
     const { status } = result.data;
-    if (status === TaskStatus.inReview) {
+    if (status === TaskStatus.IN_REVIEW) {
       next();
     } else {
       res.status(401).send({ message: 'Unauthorized', error: 'Task is not in review' });

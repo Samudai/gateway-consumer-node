@@ -9,6 +9,7 @@ import { JobsRouter } from './jobs/jobsRouter';
 import { ClanRouter } from './member/clanRouter';
 import { MemberRouter } from './member/memberRouter';
 import { PaymentRouter } from './payments/paymentRouter';
+import { PluginRouter } from './plugin/pluginRouter';
 import { ProjectManagementRouter } from './project/projectRouter';
 import { TwitterRouter } from './twitter/twitterRouter';
 
@@ -24,6 +25,7 @@ export class Routes {
   twitterRouter: TwitterRouter;
   clanRouter: ClanRouter;
   uploadRouter: UploadRouter;
+  pluginRouter: PluginRouter;
 
   constructor(app: Express) {
     this.app = app;
@@ -37,6 +39,7 @@ export class Routes {
     this.twitterRouter = new TwitterRouter(this.app);
     this.clanRouter = new ClanRouter(this.app);
     this.uploadRouter = new UploadRouter(this.app);
+    this.pluginRouter = new PluginRouter(this.app);
   }
 
   routesConfig = () => {
@@ -50,6 +53,7 @@ export class Routes {
     this.twitterRouter.twitterRouter();
     this.clanRouter.clanRouter();
     this.uploadRouter.uploadRouter();
+    this.pluginRouter.pluginRouter();
 
     this.app.get('/health', (req, res) => {
       res.send('Gateway Consumer is running!');

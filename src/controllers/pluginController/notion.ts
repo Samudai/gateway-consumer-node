@@ -1,7 +1,10 @@
 import { Request, Response } from 'express';
-import { auth, getAllDatabase, getDatabase, getDatabaseProperties, getPages } from '../../lib/notion';
-import { createProjectFromNotion, createTaskFromNotion } from '../../lib/project';
+import { getDaoForMember } from '../../lib/dao';
+import { auth, getAllDatabase, getDatabase, getDatabaseProperties, getPageByID, getPages } from '../../lib/notion';
+import { assignMemberToTask, createProjectFromNotion, createTaskFromNotion, DaoDetailParam, getNotionTasks } from '../../lib/project';
+import { DAORole, MemberDAOView } from "../daoControllers/utils/types";
 import { CreateNotionTaskParam, Property } from './utils/types';
+
 export class NotionController {
     serviceNotion = `${process.env.SERVICE_PLUGIN}/plugins/notion`;
 
@@ -14,6 +17,36 @@ export class NotionController {
                 message: 'Github Auth successful',
                 data: result,
             });
+
+            // fetch Daos of member
+            const daos = await getDaoForMember(member_id);
+            const memberDao: DaoDetailParam[] = []
+            daos.forEach((value: MemberDAOView) => {
+                const rolesArr: string[] = value.roles.map((value: DAORole) => value.role_id);
+                memberDao.push({
+                    dao_id: value.dao_id,
+                    roles: rolesArr,
+                })
+            })
+            // Get all possible tasks imported from notion
+            const tasks = await getNotionTasks(member_id, memberDao);
+            for (const task of tasks) {
+                const page = await getPageByID(task.notion_page);
+                const property = page.properties[task.notion_property];
+                // check if user is assigned to any
+                let assigned: boolean = false;
+                if (property.type == 'people' && property.people?.length > 0) {
+                    property.people.forEach((value) => {
+                        if (value.id == result.owner.id) {
+                            assigned = true
+                        }
+                    })
+                }
+                // Assign member to task on samudai
+                if (assigned) {
+                    await assignMemberToTask(task.task_id, member_id);
+                }
+            }
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({

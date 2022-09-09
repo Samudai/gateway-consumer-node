@@ -21,3 +21,8 @@ export enum CommentType {
   TASK = 'task',
   PROJECT = 'project',
 }
+
+export enum ApplicantType {
+  MEMBER = 'member',
+  CALN = 'clan',
+}

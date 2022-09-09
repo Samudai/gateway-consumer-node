@@ -20,19 +20,19 @@ export const requireAuth = (req: Request, res: Response, next: NextFunction) => 
 
   // next();
 
-  let jwt = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
+  // let jwt = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
 
-  if (!jwt) {
-    throw new NotAuthorisedError('Token not provided');
-  }
+  // if (!jwt) {
+  //   throw new NotAuthorisedError('Token not provided');
+  // }
 
-  if (jwt.startsWith('Bearer ')) {
-    jwt = jwt.slice(7, jwt.length);
+  // if (jwt.startsWith('Bearer ')) {
+  //   jwt = jwt.slice(7, jwt.length);
 
-    if (!jwt || jwt === '') {
-      throw new NotAuthorisedError('Token not provided');
-    }
-  }
+  //   if (!jwt || jwt === '') {
+  //     throw new NotAuthorisedError('Token not provided');
+  //   }
+  // }
 
   next();
 };

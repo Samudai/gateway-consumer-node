@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { CreateNotionTaskParam, PropertyValue } from '../controllers/pluginController/utils/types';
-import { ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
+import { ApplicantType, ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
 import { Project, Task } from '../controllers/projectController/utils/types';
 import { getMemberIDs } from './notion';
 
@@ -93,5 +93,44 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
         return tasks
     } catch (err: any) {
         throw new Error(err)
+    }
+}
+
+export type DaoDetailParam = {
+    dao_id: string,
+    roles: string[],
+}
+
+export type NotionTaskResponse = {
+    task_id: string,
+    notion_page: string,
+    notion_property: string,
+}
+
+export const getNotionTasks = async (member_id: string, memberDao: DaoDetailParam[]): Promise<NotionTaskResponse[]> => {
+    try {
+        const result = await axios.get(`${projectService}/notion/getnotiontasks`, {
+            params: {
+                member_id,
+                daos: memberDao,
+            }
+        });
+        return result.data
+    } catch (err: any) {
+        throw err
+    }
+}
+
+export const assignMemberToTask = async (task_id: string, member_id: string) => {
+    try {
+        const result = await axios.post(`${projectService}/task/assign`, {
+            type: ApplicantType.MEMBER,
+            task_id,
+            assignee_member: [member_id],
+            updated_by: member_id,
+        });
+        return result.data
+    } catch (err: any) {
+        throw err
     }
 }

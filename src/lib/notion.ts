@@ -1,9 +1,20 @@
 import axios from 'axios';
 import { NotionDatabase } from "../controllers/pluginController/utils/types";
+import { PageObjectResponse, PartialUserObjectResponse } from './notionApiEndpoint';
 
 const serviceNotion = `${process.env.SERVICE_PLUGIN}/plugins/notion`;
 
-export const auth = async (member_id: string, code: string) => {
+export type AuthResponse = {
+    access_token: string;
+    token_type: string;
+    bot_id: string;
+    workspace_name: string;
+    workspace_icon: string;
+    workspace_id: string;
+    owner: PartialUserObjectResponse;
+}
+
+export const auth = async (member_id: string, code: string): Promise<AuthResponse> => {
     try {
         const response = await axios.post(`${serviceNotion}/auth`, {
             member_id,
@@ -73,6 +84,15 @@ export const getMemberIDs = async (people: any) => {
             user_ids,
         });
         return response.data;
+    } catch (err: any) {
+        throw err
+    }
+}
+
+export const getPageByID = async (pageId: string): Promise<PageObjectResponse> => {
+    try {
+        const response = await axios.get(`${serviceNotion}/page/${pageId}`);
+        return response.data.page;
     } catch (err: any) {
         throw err
     }

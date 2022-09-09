@@ -8,6 +8,6 @@ export const getDaoForMember = async (memberId: string): Promise<MemberDAOView[]
         const response = await axios.get(`${daoService}/dao/bymemberid/${memberId}`);
         return response.data.dao;
     } catch (err: any) {
-        throw err;
+        throw new Error(err);
     }
 };

@@ -36,7 +36,7 @@ export const createProjectFromNotion = async (
         });
         return result.data.project_id;
     } catch (err: any) {
-        throw err;
+        throw new Error(err);
     }
 };
 
@@ -121,7 +121,7 @@ export const getNotionTasks = async (member_id: string, memberDao: DaoDetailPara
         });
         return result.data;
     } catch (err: any) {
-        throw err;
+        throw new Error(err);
     }
 };
 
@@ -134,6 +134,6 @@ export const assignMemberToNotionTask = async (task_id: string, member_id: strin
         });
         return result.data;
     } catch (err: any) {
-        throw err;
+        throw new Error(err);
     }
 };

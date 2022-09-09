@@ -1,8 +1,14 @@
 import { Request, Response } from 'express';
 import { getDaoForMember } from '../../lib/dao';
 import { auth, getAllDatabase, getDatabase, getDatabaseProperties, getPageByID, getPages } from '../../lib/notion';
-import { assignMemberToNotionTask, createProjectFromNotion, createTaskFromNotion, DaoDetailParam, getNotionTasks } from '../../lib/project';
-import { DAORole, MemberDAOView } from "../daoControllers/utils/types";
+import {
+    assignMemberToNotionTask,
+    createProjectFromNotion,
+    createTaskFromNotion,
+    DaoDetailParam,
+    getNotionTasks,
+} from '../../lib/project';
+import { DAORole, MemberDAOView } from '../daoControllers/utils/types';
 import { CreateNotionTaskParam, Property } from './utils/types';
 
 export class NotionController {
@@ -13,21 +19,17 @@ export class NotionController {
             const member_id: string = req.body.member_id;
             const code: string = req.body.code;
             const result = await auth(member_id, code);
-            res.status(200).send({
-                message: 'Github Auth successful',
-                data: result,
-            });
 
             // fetch Daos of member
             const daos = await getDaoForMember(member_id);
-            const memberDao: DaoDetailParam[] = []
+            const memberDao: DaoDetailParam[] = [];
             daos.forEach((value: MemberDAOView) => {
                 const rolesArr: string[] = value.roles.map((value: DAORole) => value.role_id);
                 memberDao.push({
                     dao_id: value.dao_id,
                     roles: rolesArr,
-                })
-            })
+                });
+            });
             // Get all possible tasks imported from notion
             const tasks = await getNotionTasks(member_id, memberDao);
             for (const task of tasks) {
@@ -38,15 +40,20 @@ export class NotionController {
                 if (property.type == 'people' && property.people?.length > 0) {
                     property.people.forEach((value) => {
                         if (value.id == result.owner.id) {
-                            assigned = true
+                            assigned = true;
                         }
-                    })
+                    });
                 }
                 // Assign member to task on samudai
                 if (assigned) {
                     await assignMemberToNotionTask(task.task_id, member_id);
                 }
             }
+
+            res.status(200).send({
+                message: 'Github Auth successful',
+                data: result,
+            });
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({
@@ -60,7 +67,7 @@ export class NotionController {
                 });
             }
         }
-    }
+    };
 
     getAllDatabase = async (req: Request, res: Response) => {
         try {
@@ -83,7 +90,7 @@ export class NotionController {
                 });
             }
         }
-    }
+    };
 
     getDatabaseProperties = async (req: Request, res: Response) => {
         try {
@@ -107,7 +114,7 @@ export class NotionController {
                 });
             }
         }
-    }
+    };
 
     importDatabase = async (req: Request, res: Response) => {
         try {
@@ -128,11 +135,11 @@ export class NotionController {
                 property: property,
                 project_id: project_id,
                 notion_property: notion_property,
-            }
+            };
             const result = await createTaskFromNotion(params, pages);
             res.status(200).send({
                 message: 'Import notion database successful',
-                data: result
+                data: result,
             });
         } catch (err: any) {
             if (err.response) {
@@ -147,5 +154,5 @@ export class NotionController {
                 });
             }
         }
-    }
+    };
 }

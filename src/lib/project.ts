@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { CreateNotionTaskParam, PropertyValue } from '../controllers/pluginController/utils/types';
-import { ApplicantType, ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
+import { ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
 import { Project, Task } from '../controllers/projectController/utils/types';
 import { getMemberIDs } from './notion';
 
@@ -121,12 +121,11 @@ export const getNotionTasks = async (member_id: string, memberDao: DaoDetailPara
     }
 }
 
-export const assignMemberToTask = async (task_id: string, member_id: string) => {
+export const assignMemberToNotionTask = async (task_id: string, member_id: string) => {
     try {
-        const result = await axios.post(`${projectService}/task/assign`, {
-            type: ApplicantType.MEMBER,
+        const result = await axios.post(`${projectService}/task/notion/assignee`, {
             task_id,
-            assignee_member: [member_id],
+            assignee: member_id,
             updated_by: member_id,
         });
         return result.data

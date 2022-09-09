@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { getDaoForMember } from '../../lib/dao';
 import { auth, getAllDatabase, getDatabase, getDatabaseProperties, getPageByID, getPages } from '../../lib/notion';
-import { assignMemberToTask, createProjectFromNotion, createTaskFromNotion, DaoDetailParam, getNotionTasks } from '../../lib/project';
+import { assignMemberToNotionTask, createProjectFromNotion, createTaskFromNotion, DaoDetailParam, getNotionTasks } from '../../lib/project';
 import { DAORole, MemberDAOView } from "../daoControllers/utils/types";
 import { CreateNotionTaskParam, Property } from './utils/types';
 
@@ -44,7 +44,7 @@ export class NotionController {
                 }
                 // Assign member to task on samudai
                 if (assigned) {
-                    await assignMemberToTask(task.task_id, member_id);
+                    await assignMemberToNotionTask(task.task_id, member_id);
                 }
             }
         } catch (err: any) {

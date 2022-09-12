@@ -10,7 +10,8 @@ export class ProjectController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
                 project: project,
             });
-            res.status(201).send({ message: 'Project created successfully', data: result.data });
+            project.project_id = result.data.project_id;
+            res.status(201).send({ message: 'Project created successfully', data: project });
         } catch (err: any) {
             if (err.response) {
                 return res

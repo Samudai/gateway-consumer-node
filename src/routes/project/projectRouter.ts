@@ -10,172 +10,217 @@ import { taskReviewAuth } from '../../middlewares/taskAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class ProjectManagementRouter {
-  app: Express;
-  private projectRouter: Router;
-  private taskRouter: Router;
-  private subTaskRouter: Router;
-  private commentRouter: Router;
-  private fileRouter: Router;
+    app: Express;
+    private projectRouter: Router;
+    private taskRouter: Router;
+    private subTaskRouter: Router;
+    private commentRouter: Router;
+    private fileRouter: Router;
 
-  private projectController: ProjectController;
-  private taskController: TaskController;
-  private subtaskController: SubTaskController;
-  private commentController: CommentsController;
-  private fileController: FileController;
+    private projectController: ProjectController;
+    private taskController: TaskController;
+    private subtaskController: SubTaskController;
+    private commentController: CommentsController;
+    private fileController: FileController;
 
-  constructor(app: Express) {
-    this.app = app;
+    constructor(app: Express) {
+        this.app = app;
 
-    this.projectRouter = express.Router();
-    this.projectController = new ProjectController();
+        this.projectRouter = express.Router();
+        this.projectController = new ProjectController();
 
-    this.taskRouter = express.Router();
-    this.taskController = new TaskController();
+        this.taskRouter = express.Router();
+        this.taskController = new TaskController();
 
-    this.subTaskRouter = express.Router();
-    this.subtaskController = new SubTaskController();
+        this.subTaskRouter = express.Router();
+        this.subtaskController = new SubTaskController();
 
-    this.commentRouter = express.Router();
-    this.commentController = new CommentsController();
+        this.commentRouter = express.Router();
+        this.commentController = new CommentsController();
 
-    this.fileRouter = express.Router();
-    this.fileController = new FileController();
-  }
+        this.fileRouter = express.Router();
+        this.fileController = new FileController();
+    }
 
-  projectManagementRouter = () => {
-    //Project
-    this.projectRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.projectController.createProject);
-    this.projectRouter.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.projectController.updateProject);
-    this.projectRouter.get('/getall', memberRoleAuth, requireAuth, verifyAuth, this.projectController.getAllProjects);
-    this.projectRouter.get(
-      '/:projectId',
-      memberRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.projectController.getProjectById
-    );
+    projectManagementRouter = () => {
+        //Project
+        this.projectRouter.post('/create', this.projectController.createProject);
+        this.projectRouter.post('/update', this.projectController.updateProject);
+        this.projectRouter.get('/getall', this.projectController.getAllProjects);
+        this.projectRouter.get(
+            '/:projectId',
 
-    this.projectRouter.get(
-      '/getall/:linkId',
-      memberRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.projectController.getByLinkId
-    );
+            this.projectController.getProjectById
+        );
 
-    this.projectRouter.post(
-      '/get/member',
-      memberRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.projectController.getProjectByMember
-    );
-    this.projectRouter.delete(
-      '/delete/:projectId',
-      adminRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.projectController.deleteProject
-    );
+        this.projectRouter.get(
+            '/getall/:linkId',
 
-    //Tags
-    this.projectRouter.get('/list/tags', memberRoleAuth, requireAuth, verifyAuth, this.projectController.listTags);
+            this.projectController.getByLinkId
+        );
 
-    //Task
-    this.taskRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.taskController.createTask);
-    this.taskRouter.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.taskController.updateTask);
-    this.taskRouter.post('/assign', adminRoleAuth, requireAuth, verifyAuth, this.taskController.assignTask);
-    this.taskRouter.post('/feedback', adminRoleAuth, requireAuth, verifyAuth, this.taskController.addFeedBack);
-    this.taskRouter.get(
-      '/alltask/:projectId',
-      memberRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.taskController.getTaskForProject
-    );
-    this.taskRouter.get('/:taskId', memberRoleAuth, requireAuth, verifyAuth, this.taskController.getTaskById);
-    this.taskRouter.delete('/:taskId', adminRoleAuth, requireAuth, verifyAuth, this.taskController.deleteTask);
-    this.taskRouter.post('/updatestatus', adminRoleAuth, requireAuth, verifyAuth, this.taskController.updateTaskStatus);
-    this.taskRouter.post(
-      '/review',
-      adminRoleAuth,
-      taskReviewAuth,
-      requireAuth,
-      verifyAuth,
-      this.taskController.reviewTask
-    );
-    this.taskRouter.post('/updateposition', requireAuth, verifyAuth, this.taskController.updateTaskPosition);
+        this.projectRouter.post(
+            '/get/bymember',
 
-    //Subtask
-    this.subTaskRouter.post('/create', adminRoleAuth, requireAuth, verifyAuth, this.subtaskController.createSubtask);
-    this.subTaskRouter.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.subtaskController.updateSubtask);
-    this.subTaskRouter.get(
-      '/allsubtask/:taskId',
-      memberRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.subtaskController.getAllSubtasks
-    );
-    this.subTaskRouter.get('/:subtaskId', memberRoleAuth, requireAuth, verifyAuth, this.subtaskController.getSubtask);
-    this.subTaskRouter.delete(
-      '/:subtaskId',
-      adminRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.subtaskController.deleteSubtask
-    );
+            this.projectController.getProjectByMember
+        );
+        this.projectRouter.delete(
+            '/delete/:projectId',
 
-    //Comments
-    this.commentRouter.post('/create', memberRoleAuth, requireAuth, verifyAuth, this.commentController.createComment);
-    this.commentRouter.get('/list/linkId', memberRoleAuth, requireAuth, verifyAuth, this.commentController.listComment);
-    this.commentRouter.post('/update', memberRoleAuth, requireAuth, verifyAuth, this.commentController.updateComment);
-    this.commentRouter.delete(
-      '/delete/:commentId',
-      memberRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.commentController.deleteComment
-    );
+            this.projectController.deleteProject
+        );
+        this.projectRouter.delete(
+            '/link/github',
 
-    //projectfile
-    this.fileRouter.post(
-      '/project/upload',
-      memberRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.fileController.uploadProjectFile
-    );
-    this.fileRouter.get(
-      '/project/list/:projectId',
-      memberRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.fileController.getProjectFile
-    );
-    this.fileRouter.delete(
-      '/project/delete/:fileId',
-      memberRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.fileController.deleteProjectFile
-    );
+            this.projectController.deleteProject
+        );
 
-    //taskfile
-    this.fileRouter.post('/task/upload', memberRoleAuth, requireAuth, verifyAuth, this.fileController.uploadTaskFile);
-    this.fileRouter.get('/task/list/:taskId', memberRoleAuth, requireAuth, verifyAuth, this.fileController.getTaskFile);
-    this.fileRouter.delete(
-      '/task/delete/:fileId',
-      memberRoleAuth,
-      requireAuth,
-      verifyAuth,
-      this.fileController.deleteTaskFile
-    );
+        //Tags
+        this.projectRouter.get('/list/tags', this.projectController.listTags);
 
-    //Adding the router to the app
-    this.app.use('/api/project', this.projectRouter);
-    this.app.use('/api/task', this.taskRouter);
-    this.app.use('/api/subtask', this.subTaskRouter);
-    this.app.use('/api/comment', this.commentRouter);
-    this.app.use('/api/file', this.fileRouter);
-  };
+        //Task
+        this.taskRouter.post('/create', this.taskController.createTask);
+        this.taskRouter.post('/update', this.taskController.updateTask);
+        this.taskRouter.post('/feedback', this.taskController.addFeedBack);
+        this.taskRouter.get(
+            '/alltask/:projectId',
+            memberRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.taskController.getTaskForProject
+        );
+        this.taskRouter.get('/:taskId', memberRoleAuth, requireAuth, verifyAuth, this.taskController.getTaskById);
+        this.taskRouter.delete('/:taskId', adminRoleAuth, requireAuth, verifyAuth, this.taskController.deleteTask);
+        this.taskRouter.post('/assign', this.taskController.assignTask);
+        this.taskRouter.post('/update/status', this.taskController.updateTaskStatus);
+        this.taskRouter.post(
+            '/review',
+            adminRoleAuth,
+            taskReviewAuth,
+            requireAuth,
+            verifyAuth,
+            this.taskController.reviewTask
+        );
+        this.taskRouter.post('/update/position', requireAuth, verifyAuth, this.taskController.updateTaskPosition);
+
+        //Subtask
+        this.subTaskRouter.post(
+            '/create',
+            adminRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.subtaskController.createSubtask
+        );
+        this.subTaskRouter.post(
+            '/update',
+            adminRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.subtaskController.updateSubtask
+        );
+        this.subTaskRouter.get(
+            '/allsubtask/:taskId',
+            memberRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.subtaskController.getAllSubtasks
+        );
+        this.subTaskRouter.get(
+            '/:subtaskId',
+            memberRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.subtaskController.getSubtask
+        );
+        this.subTaskRouter.delete(
+            '/:subtaskId',
+            adminRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.subtaskController.deleteSubtask
+        );
+
+        //Comments
+        this.commentRouter.post(
+            '/create',
+            memberRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.commentController.createComment
+        );
+        this.commentRouter.get(
+            '/list/linkId',
+            memberRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.commentController.listComment
+        );
+        this.commentRouter.post(
+            '/update',
+            memberRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.commentController.updateComment
+        );
+        this.commentRouter.delete(
+            '/delete/:commentId',
+            memberRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.commentController.deleteComment
+        );
+
+        //projectfile
+        this.fileRouter.post(
+            '/project/upload',
+            memberRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.fileController.uploadProjectFile
+        );
+        this.fileRouter.get(
+            '/project/list/:projectId',
+            memberRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.fileController.getProjectFile
+        );
+        this.fileRouter.delete(
+            '/project/delete/:fileId',
+            memberRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.fileController.deleteProjectFile
+        );
+
+        //taskfile
+        this.fileRouter.post(
+            '/task/upload',
+            memberRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.fileController.uploadTaskFile
+        );
+        this.fileRouter.get(
+            '/task/list/:taskId',
+            memberRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.fileController.getTaskFile
+        );
+        this.fileRouter.delete(
+            '/task/delete/:fileId',
+            memberRoleAuth,
+            requireAuth,
+            verifyAuth,
+            this.fileController.deleteTaskFile
+        );
+
+        //Adding the router to the app
+        this.app.use('/api/project', this.projectRouter);
+        this.app.use('/api/task', this.taskRouter);
+        this.app.use('/api/subtask', this.subTaskRouter);
+        this.app.use('/api/comment', this.commentRouter);
+        this.app.use('/api/file', this.fileRouter);
+    };
 }

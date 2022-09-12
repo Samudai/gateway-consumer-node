@@ -82,13 +82,7 @@ export class ProjectManagementRouter {
         this.taskRouter.post('/create', this.taskController.createTask);
         this.taskRouter.post('/update', this.taskController.updateTask);
         this.taskRouter.post('/feedback', this.taskController.addFeedBack);
-        this.taskRouter.get(
-            '/alltask/:projectId',
-            memberRoleAuth,
-            requireAuth,
-            verifyAuth,
-            this.taskController.getTaskForProject
-        );
+        this.taskRouter.get('/alltask/:projectId', this.taskController.getTaskForProject);
         this.taskRouter.get('/:taskId', this.taskController.getTaskById);
         this.taskRouter.delete('/:taskId', this.taskController.deleteTask);
         this.taskRouter.post('/assign', this.taskController.assignTask);
@@ -106,113 +100,83 @@ export class ProjectManagementRouter {
         //Subtask
         this.subTaskRouter.post(
             '/create',
-            adminRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.subtaskController.createSubtask
         );
         this.subTaskRouter.post(
             '/update',
-            adminRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.subtaskController.updateSubtask
         );
         this.subTaskRouter.get(
             '/allsubtask/:taskId',
-            memberRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.subtaskController.getAllSubtasks
         );
         this.subTaskRouter.get(
             '/:subtaskId',
-            memberRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.subtaskController.getSubtask
         );
         this.subTaskRouter.delete(
             '/:subtaskId',
-            adminRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.subtaskController.deleteSubtask
         );
 
         //Comments
         this.commentRouter.post(
             '/create',
-            memberRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.commentController.createComment
         );
         this.commentRouter.get(
             '/list/linkId',
-            memberRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.commentController.listComment
         );
         this.commentRouter.post(
             '/update',
-            memberRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.commentController.updateComment
         );
         this.commentRouter.delete(
             '/delete/:commentId',
-            memberRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.commentController.deleteComment
         );
 
         //projectfile
         this.fileRouter.post(
             '/project/upload',
-            memberRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.fileController.uploadProjectFile
         );
         this.fileRouter.get(
             '/project/list/:projectId',
-            memberRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.fileController.getProjectFile
         );
         this.fileRouter.delete(
             '/project/delete/:fileId',
-            memberRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.fileController.deleteProjectFile
         );
 
         //taskfile
         this.fileRouter.post(
             '/task/upload',
-            memberRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.fileController.uploadTaskFile
         );
         this.fileRouter.get(
             '/task/list/:taskId',
-            memberRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.fileController.getTaskFile
         );
         this.fileRouter.delete(
             '/task/delete/:fileId',
-            memberRoleAuth,
-            requireAuth,
-            verifyAuth,
+
             this.fileController.deleteTaskFile
         );
 

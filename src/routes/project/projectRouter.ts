@@ -89,8 +89,8 @@ export class ProjectManagementRouter {
             verifyAuth,
             this.taskController.getTaskForProject
         );
-        this.taskRouter.get('/:taskId', memberRoleAuth, requireAuth, verifyAuth, this.taskController.getTaskById);
-        this.taskRouter.delete('/:taskId', adminRoleAuth, requireAuth, verifyAuth, this.taskController.deleteTask);
+        this.taskRouter.get('/:taskId', this.taskController.getTaskById);
+        this.taskRouter.delete('/:taskId', this.taskController.deleteTask);
         this.taskRouter.post('/assign', this.taskController.assignTask);
         this.taskRouter.post('/update/status', this.taskController.updateTaskStatus);
         this.taskRouter.post(
@@ -101,7 +101,7 @@ export class ProjectManagementRouter {
             verifyAuth,
             this.taskController.reviewTask
         );
-        this.taskRouter.post('/update/position', requireAuth, verifyAuth, this.taskController.updateTaskPosition);
+        this.taskRouter.post('/update/position', this.taskController.updateTaskPosition);
 
         //Subtask
         this.subTaskRouter.post(

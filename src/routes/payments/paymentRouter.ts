@@ -61,6 +61,8 @@ export class PaymentRouter {
             this.providerController.deleteProvider
         );
 
+        this.router.get('/chain/list', this.providerController.getChainList);
+
         this.app.use('/api', this.router);
     };
 }

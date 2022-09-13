@@ -101,7 +101,7 @@ export class ProviderController {
 
     getChainList = async (req: Request, res: Response) => {
         try {
-            const response = await axios.get(`${process.env.SERVICE_MEMBER}/member/chain/list`);
+            const response = await axios.get(`${process.env.SERVICE_MEMBER}/chain/list`);
             res.status(200).send({
                 message: 'Chain list retrieved successfully',
                 data: response.data,

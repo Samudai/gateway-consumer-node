@@ -66,6 +66,8 @@ spec:
               configMapKeyRef:
                 name: gateway-consumer
                 key: jwt-key
+          - name: PARCEL_APP_TOKEN
+            value: Samudai.Staging.5ca71d47-8344-4764-aa2f-2ffe6bcc9828
           - name: SERVICE_PROJECT
             value: http://service-project
           - name: SERVICE_DISCORD

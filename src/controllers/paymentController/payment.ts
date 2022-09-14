@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Payment } from './utils/types';
+import { Payment, IMember } from './utils/types';
 
 export class PaymentController {
     addPayment = async (req: Request, res: Response) => {
@@ -9,6 +9,14 @@ export class PaymentController {
             const response = await axios.post(`${process.env.SERVICE_PAYMENT}/payment/add`, {
                 payment,
             });
+            if (response.status === 201) {
+                const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/${payment.created_by}`);
+                const approver: IMember = {
+                    member_id: result.data.member.member_id,
+                    username: result.data.member.username,
+                };
+                payment.approver = approver;
+            }
             res.status(200).send({
                 message: 'Payment added successfully',
                 data: response.data,

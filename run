@@ -20,6 +20,7 @@ export AWS_ACCESS_KEY_ID="DO00HKE2JY3VB84DMLP2"
 export AWS_SCERET_ACCESS_KEY="JWnC1HKox0vTkow8QRP/+ug6ADN4sH6ajRr63cHNobY"
 export SPACES_ENDPOINT="ams3.digitaloceanspaces.com"
 export SPACES_REGION="us-east-1"
+export PARCEL_APP_TOKEN='Samudai.Staging.5ca71d47-8344-4764-aa2f-2ffe6bcc9828'
 
 export PORT=5001
 

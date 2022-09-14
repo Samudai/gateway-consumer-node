@@ -1,0 +1,111 @@
+import { Response, Request } from 'express';
+import axios from 'axios';
+import { Networks } from './utils/networks';
+import { Auth, TxData } from './utils/types';
+
+export class ParcelController {
+    getSafes = async (req: Request, res: Response) => {
+        try {
+            const auth: Auth = req.body.auth;
+            const chainId: number = req.body.chainId;
+            const network = Networks.find((network) => network.chainId === chainId);
+            const url = network?.url;
+            const response = await axios.post(
+                `${url}/safes`,
+                {
+                    auth: {
+                        walletAddress: auth.walletAddress,
+                        signature: auth.signature,
+                        auth_msg: auth.auth_msg,
+                    },
+                },
+                {
+                    headers: {
+                        'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                        'x-parcel-network': chainId,
+                    },
+                }
+            );
+            res.status(200).json({ message: 'Safes retrieved successfully', data: response.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Could not fetch safes', error: err.response.data.err });
+            } else {
+                return res.status(500).send({ message: 'Error getting safes', error: err });
+            }
+        }
+    };
+
+    getSafeBalance = async (req: Request, res: Response) => {
+        try {
+            const auth: Auth = req.body.auth;
+            const chainId: number = req.body.chainId;
+            const safeAddress: string = req.body.safeAddress;
+            const network = Networks.find((network) => network.chainId === chainId);
+            const url = network?.url;
+            const response = await axios.post(
+                `${url}/safes/balances/${safeAddress}`,
+                {
+                    auth: {
+                        walletAddress: auth.walletAddress,
+                        signature: auth.signature,
+                        auth_msg: auth.auth_msg,
+                    },
+                },
+                {
+                    headers: {
+                        'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                        'x-parcel-network': chainId,
+                    },
+                }
+            );
+            res.status(200).json({ message: 'Safe balance retrieved successfully', data: response.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Could not fetch safe balance', error: err.response.data.err });
+            } else {
+                return res.status(500).send({ message: 'Error getting safe balance', error: err });
+            }
+        }
+    };
+
+    createTx = async (req: Request, res: Response) => {
+        try {
+            const auth: Auth = req.body.auth;
+            const chainId: number = req.body.chainId;
+            const txData: TxData = req.body.txData;
+            const network = Networks.find((network) => network.chainId === chainId);
+            const url = network?.url;
+            const response = await axios.post(
+                `${url}/transactions`,
+                {
+                    auth: {
+                        walletAddress: auth.walletAddress,
+                        signature: auth.signature,
+                        auth_msg: auth.auth_msg,
+                    },
+                    tx: txData,
+                },
+                {
+                    headers: {
+                        'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                        'x-parcel-network': chainId,
+                    },
+                }
+            );
+            res.status(200).json({ message: 'Transaction created successfully', data: response.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Could not create transaction', error: err.response.data.err });
+            } else {
+                return res.status(500).send({ message: 'Error creating transaction', error: err });
+            }
+        }
+    };
+}

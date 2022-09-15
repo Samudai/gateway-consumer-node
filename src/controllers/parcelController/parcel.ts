@@ -78,10 +78,11 @@ export class ParcelController {
             const auth: Auth = req.body.auth;
             const chainId: number = req.body.chainId;
             const txData: TxData = req.body.txData;
+            const safeAddress: string = req.body.safeAddress;
             const network = Networks.find((network) => network.chainId === chainId);
             const url = network?.url;
             const response = await axios.post(
-                `${url}/transactions`,
+                `${url}/safes/transaction/${safeAddress}`,
                 {
                     auth: {
                         walletAddress: auth.walletAddress,

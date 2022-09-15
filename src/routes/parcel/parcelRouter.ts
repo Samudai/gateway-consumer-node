@@ -18,6 +18,6 @@ export class ParcelRouter {
         this.router.post('/parcel/get/balance', this.parcelController.getSafeBalance);
         this.router.post('/parcel/get/safes', this.parcelController.getSafes);
 
-        this.app.use('/parcel', this.router);
+        this.app.use('/api', this.router);
     };
 }

@@ -21,6 +21,6 @@ export type Disbursement = {
     address: string;
     tag_name: string;
     category: string;
-    amount_type: 'TOKEN';
+    amount_type: string; // USD | TOKEN
     referenceLink: string;
 };

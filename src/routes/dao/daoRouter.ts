@@ -71,12 +71,7 @@ export class DAORouter {
             verifyAuth,
             this.daoProfileController.getMembersByAccess
         );
-        this.router.get(
-            '/getlastestdao/:memberId',
-            requireAuth,
-            verifyAuth,
-            this.daoProfileController.getLatestDAOForMember
-        );
+        this.router.get('/getlastestdao/:memberId', this.daoProfileController.getLatestDAOForMember);
 
         //DAO member
         this.router.post('/member/create', requireAuth, verifyAuth, this.daoMemberController.createDaoMember);

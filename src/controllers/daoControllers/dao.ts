@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { getDaoForMember } from '../../lib/dao';
-import { DAO } from './utils/types';
+import { DAO, MemberDAOView } from './utils/types';
 
 export class DAOProfileController {
     createDaoProfile = async (req: Request, res: Response) => {
@@ -123,10 +123,11 @@ export class DAOProfileController {
         }
     };
 
-    getDaoAdmins = async (req: Request, res: Response) => {
+    getMembersByAccess = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
-            const result = await axios.get(`${process.env.SERVICE_DAO}/dao/admins/${daoId}`);
+            const access = req.params.access;
+            const result = await axios.get(`${process.env.SERVICE_DAO}/dao/members/${daoId}/${access}`);
             return res.status(200).send({
                 message: 'DAO admins fetched successfully',
                 data: result.data,
@@ -159,6 +160,36 @@ export class DAOProfileController {
                 return res
                     .status(err.response.status)
                     .send({ message: 'Something went wrong while adding a snapshot', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    getLatestDAOForMember = async (req: Request, res: Response) => {
+        try {
+            const memberId = req.params.memberId;
+            const result = await axios.get(`${process.env.SERVICE_DAO}/dao/bymemberid/${memberId}`);
+            const daos: MemberDAOView[] = result.data;
+
+            if (daos.length > 0) {
+                const dao_id = daos.find((dao) => dao.onboarding === false)?.dao_id;
+
+                return res.status(200).send({
+                    message: 'DAO fetched successfully',
+                    data: dao_id,
+                });
+            } else {
+                return res.status(200).send({
+                    message: 'DAO fetched successfully',
+                    data: null,
+                });
+            }
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching a dao', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

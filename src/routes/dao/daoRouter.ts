@@ -71,6 +71,13 @@ export class DAORouter {
             verifyAuth,
             this.daoProfileController.getMembersByAccess
         );
+        this.router.get(
+            '/getlastestdao/:memberId',
+            requireAuth,
+            verifyAuth,
+            this.daoProfileController.getLatestDAOForMember
+        );
+
         //DAO member
         this.router.post('/member/create', requireAuth, verifyAuth, this.daoMemberController.createDaoMember);
         this.router.get('/member/get/:daoId', requireAuth, verifyAuth, this.daoMemberController.getDaoMember);
@@ -82,7 +89,6 @@ export class DAORouter {
             this.daoMemberController.deleteDaoMember
         );
         this.router.post('/member/createbulk', requireAuth, verifyAuth, this.daoMemberController.createBulkDaoMember);
-
         //snapshot
         this.router.post('/add/snapshot', requireAuth, verifyAuth, this.daoProfileController.addSnapshot);
 

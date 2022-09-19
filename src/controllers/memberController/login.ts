@@ -85,7 +85,7 @@ export class LoginController {
 
                 res.status(200).send({
                     message: 'Successfully created member',
-                    data: { member: newMember.data.member, jwt: memberJWT },
+                    data: { member: newMember.data, jwt: memberJWT },
                 });
             }
         } catch (err: any) {

@@ -123,3 +123,16 @@ export type DAODetail = {
     dao_id: string;
     roles: string[];
 };
+
+export type Pagination = {
+    offset: number;
+    limit: number;
+};
+
+
+export type ProjectColumn = { 
+    column_id: number;
+    name: string;
+}
+
+

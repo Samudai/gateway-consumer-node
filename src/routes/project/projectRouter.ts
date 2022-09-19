@@ -54,7 +54,7 @@ export class ProjectManagementRouter {
         );
 
         this.projectRouter.get(
-            '/getall/:linkId',
+            '/getall/:linkId?page=:page',
 
             this.projectController.getByLinkId
         );
@@ -74,6 +74,8 @@ export class ProjectManagementRouter {
 
             this.projectController.deleteProject
         );
+        this.projectRouter.get('/contributor/:projectId', this.projectController.getContributorByProjectId);
+        this.projectRouter.post('/update/columns', this.projectController.updateProjectColumn);
 
         //Tags
         this.projectRouter.get('/list/tags', this.projectController.listTags);
@@ -86,7 +88,7 @@ export class ProjectManagementRouter {
         this.taskRouter.get('/:taskId', this.taskController.getTaskById);
         this.taskRouter.delete('/:taskId', this.taskController.deleteTask);
         this.taskRouter.post('/assign', this.taskController.assignTask);
-        this.taskRouter.post('/update/status', this.taskController.updateTaskStatus);
+        this.taskRouter.post('/update/column', this.taskController.updateTaskColumn);
         this.taskRouter.post(
             '/review',
             adminRoleAuth,

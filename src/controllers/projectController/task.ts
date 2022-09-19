@@ -166,13 +166,13 @@ export class TaskController {
         }
     };
 
-    updateTaskStatus = async (req: Request, res: Response) => {
+    updateTaskColumn = async (req: Request, res: Response) => {
         try {
-            const { taskId, status, updated_by } = req.body;
+            const { taskId, col, updated_by } = req.body;
 
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/status`, {
                 task_id: taskId,
-                status: status,
+                col: col,
                 updated_by: updated_by,
             });
 

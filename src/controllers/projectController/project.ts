@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { DAODetail, IMember, Project } from './utils/types';
+import { DAODetail, IMember, Project, ProjectColumn } from './utils/types';
 
 export class ProjectController {
     createProject = async (req: Request, res: Response) => {
@@ -141,7 +141,13 @@ export class ProjectController {
 
     getByLinkId = async (req: Request, res: Response) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/bylinkid/${req.params.linkId}`);
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 10;
+            const offset = (parseInt(page) - 1) * limit;
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bylinkid/${req.params.linkId}`, {
+                limit: limit,
+                offset: offset,
+            });
             res.status(200).send({ message: 'Projects fetched successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {
@@ -197,6 +203,45 @@ export class ProjectController {
                 return res
                     .status(err.response.status)
                     .send({ message: 'Something went wrong while linking github', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    getContributorByProjectId = async (req: Request, res: Response) => {
+        try {
+            const result = await axios.get(
+                `${process.env.SERVICE_PROJECT}/project/contributor/${req.params.projectId}`
+            );
+            res.status(200).send({ message: 'Contributors fetched successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching contributors', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updateProjectColumn = async (req: Request, res: Response) => {
+        try {
+            const project_id: string = req.body.projectId;
+            const columns: ProjectColumn[] = req.body.columns;
+            const updated_by = req.body.updated_by;
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/update/columns`, {
+                project_id: project_id,
+                columns: columns,
+                updated_by: updated_by,
+            });
+            res.status(200).send({ message: 'Project columns updated successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating project columns', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

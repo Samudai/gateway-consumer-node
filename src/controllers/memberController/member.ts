@@ -3,16 +3,36 @@ import axios from 'axios';
 import { ProfilePicture } from '../../utils/enums';
 import { upload } from '../../lib/profilePhotoUpload';
 import { UploadedFile } from 'express-fileupload';
-import { ConnectionRequest, Member, MemberFilter, Onboarding, Social, Wallet } from './utils/types';
+import {
+    ConnectionRequest,
+    Member,
+    MemberFilter,
+    MemberResponse,
+    MemberSocial,
+    Onboarding,
+    Social,
+    Wallet,
+} from './utils/types';
 
 export class MemberController {
     getMemberById = async (req: Request, res: Response) => {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/${memberId}`);
+            const member: MemberResponse = result.data;
+            let memberSocials: MemberSocial[] = [];
+            const socials = await axios.get(`${process.env.SERVICE_MEMBER}/social/list/${memberId}`);
+            if (socials.data.socials.length > 0) {
+                socials.data.socials.forEach((social: Social) => {
+                    const type = social.type;
+                    const url = social.url;
+                    memberSocials.push({ type, url });
+                });
+            }
+            member.socials = memberSocials;
             return res.status(200).send({
                 message: 'Member fetched successfully',
-                data: result.data,
+                data: member,
             });
         } catch (err: any) {
             if (err.response) {
@@ -236,12 +256,10 @@ export class MemberController {
             });
         } catch (err: any) {
             if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({
-                        message: 'Something went wrong while creating a member profile picture',
-                        error: err.response.data,
-                    });
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while creating a member profile picture',
+                    error: err.response.data,
+                });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -320,12 +338,10 @@ export class MemberController {
             });
         } catch (err: any) {
             if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({
-                        message: 'Something went wrong while updating a member onboarding',
-                        error: err.response.data,
-                    });
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while updating a member onboarding',
+                    error: err.response.data,
+                });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

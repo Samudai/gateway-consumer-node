@@ -2,172 +2,172 @@ import { InviteStatus } from './enums';
 
 //Member
 export type Member = {
-  member_id: string;
-  username: string;
-  did: string;
-  open_for_opportunity: boolean;
-  captain: boolean;
+    member_id: string;
+    username: string;
+    did: string;
+    open_for_opportunity: boolean;
+    captain: boolean;
 
-  //optionals
-  name?: string;
-  email?: string;
-  about?: string;
-  skills: string[];
-  profile_picture?: string;
+    //optionals
+    name?: string;
+    email?: string;
+    about?: string;
+    skills: string[];
+    profile_picture?: string;
 
-  created_at?: string;
-  updated_at?: string;
+    created_at?: string;
+    updated_at?: string;
 };
 
 export type MemberResponse = {
-  member_id: string;
-  username: string;
-  did: string;
-  open_for_opportunity: boolean;
-  captain: boolean;
+    member_id: string;
+    username: string;
+    did: string;
+    open_for_opportunity: boolean;
+    captain: boolean;
 
-  //optionals
-  name?: string;
-  email?: string;
-  about?: string;
-  skills: string[];
-  profile_picture?: string;
+    //optionals
+    name?: string;
+    email?: string;
+    about?: string;
+    skills: string[];
+    profile_picture?: string;
 
-  discord: Discord;
-  wallets: WalletView[];
+    discord: Discord;
+    wallets: WalletView[];
 
-  created_at?: string;
-  updated_at?: string;
+    created_at?: string;
+    updated_at?: string;
 };
 
 //Discord
 export type Discord = {
-  id: string;
-  username: string;
-  avatar: string;
-  discriminator: string;
-  public_flags: number;
-  flags: number;
-  banner: string | null;
-  banner_color: string | null;
-  accent_color: string | null;
-  locale: string;
-  mfa_enabled: boolean;
-  email: string;
-  verified: boolean;
+    discord_user_id: string;
+    username: string;
+    avatar: string;
+    discriminator: string;
+    public_flags: number;
+    flags: number;
+    banner: string | null;
+    banner_color: string | null;
+    accent_color: string | null;
+    locale: string;
+    mfa_enabled: boolean;
+    email: string;
+    verified: boolean;
 };
 
 //Wallets
 export type Wallet = {
-  id: string;
-  member_id: string;
-  wallet_address: string;
-  chain_id: string;
-  default: boolean;
+    id: string;
+    member_id: string;
+    wallet_address: string;
+    chain_id: string;
+    default: boolean;
 };
 
 export type Chain = {
-  id: string;
-  network: string;
-  name: string;
-  chain_id: string;
-  type: string;
-  currency: string;
+    id: string;
+    network: string;
+    name: string;
+    chain_id: string;
+    type: string;
+    currency: string;
 };
 
 export type WalletView = {
-  wallet_id: string;
-  wallet_address: string;
-  chain_id: string;
-  chain: string;
-  default: boolean;
-  network: string;
-  currency: string;
-  type: string;
+    wallet_id: string;
+    wallet_address: string;
+    chain_id: string;
+    chain: string;
+    default: boolean;
+    network: string;
+    currency: string;
+    type: string;
 };
 
 //Socials
 
 export type Social = {
-  id: string;
-  member_id: string;
-  type: string;
-  url: string;
+    id: string;
+    member_id: string;
+    type: string;
+    url: string;
 
-  created_at?: string;
-  updated_at?: string;
+    created_at?: string;
+    updated_at?: string;
 };
 
 export type Onboarding = {
-  member_id: string;
-  admin: boolean;
-  contributor: boolean;
-  type_of_work: string[];
+    member_id: string;
+    admin: boolean;
+    contributor: boolean;
+    type_of_work: string[];
 };
 
 export type MemberFilter = {
-  skills: string[];
+    skills: string[];
 };
 
 //Connections
 export type ConnectionRequest = {
-  id: string;
-  sender_id: string;
-  receiver_id: string;
-  status: InviteStatus;
+    id: string;
+    sender_id: string;
+    receiver_id: string;
+    status: InviteStatus;
 
-  created_at?: string;
-  updated_at?: string;
+    created_at?: string;
+    updated_at?: string;
 };
 
 export type Connection = {
-  member: Member;
-  status: InviteStatus;
+    member: Member;
+    status: InviteStatus;
 };
 
 //Clans
 
 export type Clan = {
-  clan_id: string;
-  name: string;
-  visbility: string;
-  avatar: string;
-  created_by: string;
+    clan_id: string;
+    name: string;
+    visbility: string;
+    avatar: string;
+    created_by: string;
 
-  created_at?: string;
-  updated_at?: string;
+    created_at?: string;
+    updated_at?: string;
 };
 
 export type ClanMember = {
-  clan_id: string;
-  member_id: string;
-  role: string;
-  notification: boolean;
+    clan_id: string;
+    member_id: string;
+    role: string;
+    notification: boolean;
 
-  created_at?: string;
+    created_at?: string;
 };
 
 export type ClanView = {
-  clan_id: string;
-  name: string;
-  visbility: string;
-  avatar: string;
-  created_by: string;
+    clan_id: string;
+    name: string;
+    visbility: string;
+    avatar: string;
+    created_by: string;
 
-  members: ClanMember[];
+    members: ClanMember[];
 
-  created_at?: string;
-  updated_at?: string;
+    created_at?: string;
+    updated_at?: string;
 };
 
 export type ClanInvite = {
-  id: string;
-  clan_id: string;
-  sender_id: string;
-  invite_code: string;
-  status: InviteStatus;
-  receiver_id: string;
+    id: string;
+    clan_id: string;
+    sender_id: string;
+    invite_code: string;
+    status: InviteStatus;
+    receiver_id: string;
 
-  created_at?: string;
-  updated_at?: string;
+    created_at?: string;
+    updated_at?: string;
 };

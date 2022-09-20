@@ -12,7 +12,7 @@ export class ClansController {
                 clan,
             });
 
-            if (result.status === 201) {
+            if (result.status === 200) {
                 const clanMember: ClanMember = {
                     clan_id: result.data.clan_id,
                     member_id: clan.created_by,

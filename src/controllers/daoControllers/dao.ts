@@ -170,7 +170,8 @@ export class DAOProfileController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/bymemberid/${memberId}`);
-            const daos: MemberDAOView[] = result.data;
+            const daos: MemberDAOView[] = result.data.dao;
+            console.log(daos);
 
             if (daos.length > 0) {
                 const dao_id = daos.find((dao) => dao.onboarding === false)?.dao_id;

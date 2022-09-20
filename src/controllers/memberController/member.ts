@@ -22,19 +22,22 @@ export class MemberController {
             const member: MemberResponse = result.data;
             let memberSocials: MemberSocial[] = [];
             const socials = await axios.get(`${process.env.SERVICE_MEMBER}/social/list/${memberId}`);
-            if (socials.data.socials.length > 0) {
+            console.log(socials.data);
+            if (socials.data.socials !== null && socials.data.socials.length > 0) {
                 socials.data.socials.forEach((social: Social) => {
                     const type = social.type;
                     const url = social.url;
                     memberSocials.push({ type, url });
                 });
+
+                member.socials = memberSocials;
             }
-            member.socials = memberSocials;
             return res.status(200).send({
                 message: 'Member fetched successfully',
                 data: member,
             });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

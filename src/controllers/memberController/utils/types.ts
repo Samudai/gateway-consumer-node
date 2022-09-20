@@ -1,4 +1,4 @@
-import { InviteStatus } from './enums';
+import { ClanRole, InviteStatus } from './enums';
 
 export interface MemberSocial {
     [key: string]: string;
@@ -146,7 +146,7 @@ export type Clan = {
 export type ClanMember = {
     clan_id: string;
     member_id: string;
-    role: string;
+    role: ClanRole;
     notification: boolean;
 
     created_at?: string;

@@ -54,17 +54,11 @@ export class DAORouter {
     daoRouter = () => {
         //DAOProfile
         this.router.post('/create', requireAuth, verifyAuth, this.daoProfileController.createDaoProfile);
-        this.router.get('/get/:daoId', requireAuth, verifyAuth, this.daoProfileController.getDaoProfile);
+        this.router.get('/get/:daoId', this.daoProfileController.getDaoProfile);
         this.router.get('/getbyguildid/:guildId', requireAuth, verifyAuth, this.daoProfileController.getDaobyGuildId);
-        this.router.get('/getformember/:memberId', requireAuth, verifyAuth, this.daoProfileController.getDaoForMember);
+        this.router.get('/getformember/:memberId', this.daoProfileController.getDaoForMember);
         this.router.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.daoProfileController.updateDaoProfile);
-        this.router.delete(
-            '/delete/:daoId',
-            adminRoleAuth,
-            requireAuth,
-            verifyAuth,
-            this.daoProfileController.deleteDao
-        );
+        this.router.delete('/delete/:daoId', this.daoProfileController.deleteDao);
         this.router.get(
             '/members/:daoId/:access',
             requireAuth,

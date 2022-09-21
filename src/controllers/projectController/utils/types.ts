@@ -1,4 +1,4 @@
-import { CommentType, ProjectType, TaskStatus, Visibility } from './enums';
+import { CommentType, ProjectType, Visibility } from './enums';
 
 interface Metadata {
     [key: string]: string;
@@ -26,6 +26,7 @@ export type Project = {
     updated_by?: string;
     default: boolean;
     department: string;
+    columns?: ProjectColumn[];
 
     github_repos?: string[];
     poc_member_id?: string;
@@ -57,7 +58,7 @@ export type Task = {
     project_id: string;
     title: string;
     description: string;
-    status: TaskStatus;
+    col: number;
     created_by: string;
     position: number;
 
@@ -130,7 +131,7 @@ export type Pagination = {
 };
 
 
-export type ProjectColumn = { 
+export type ProjectColumn = {
     column_id: number;
     name: string;
 }

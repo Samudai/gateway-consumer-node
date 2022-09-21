@@ -42,7 +42,7 @@ export const createProjectFromNotion = async (
 
 export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages: any) => {
     try {
-        // !beware internal error are not catched here
+        // !beware internal error are sometimes not catched here
         const magicNumber = 65536;
         let backlogCount = 1.0,
             todoCount = 1.0,
@@ -55,7 +55,7 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
                 task_id: '',
                 project_id: params.project_id,
                 description: `Imported from Notion - ${page.url}`,
-                status: TaskStatus.BACKLOG,
+                col: 1,
                 created_by: params.member_id,
                 title: '',
                 position: 1.0,
@@ -74,30 +74,33 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
                         const status: TaskStatus = <TaskStatus>key;
                         const value: PropertyValue = <PropertyValue>Value;
                         if (property == value.name && data.select?.name == value.value) {
-                            task.status = status;
+                            if (status == TaskStatus.BACKLOG) {
+                                task.col = 1;
+                                task.position = magicNumber * backlogCount;
+                                backlogCount += 1.0;
+                            } else if (status == TaskStatus.TODO) {
+                                task.col = 2;
+                                task.position = magicNumber * todoCount;
+                                todoCount += 1.0;
+                            } else if (status == TaskStatus.IN_PROGRESS) {
+                                task.col = 3;
+                                task.position = magicNumber * inProgressCount;
+                                inProgressCount += 1.0;
+                            } else if (status == TaskStatus.IN_REVIEW) {
+                                task.col = 4;
+                                task.position = magicNumber * inReviewCount;
+                                inReviewCount += 1.0;
+                            } else if (status == TaskStatus.DONE) {
+                                task.col = 5;
+                                task.position = magicNumber * doneCount;
+                                doneCount += 1.0;
+                            }
                         }
                     });
                 } else if (data.type == 'people' && property == params.notion_property && data.people.length > 0) {
                     const members = await getMemberIDs(data.people);
                     task.assignee_member = members;
                 }
-            }
-
-            if (task.status == TaskStatus.BACKLOG) {
-                task.position = magicNumber * backlogCount;
-                backlogCount += 1.0;
-            } else if (task.status == TaskStatus.TODO) {
-                task.position = magicNumber * todoCount;
-                todoCount += 1.0;
-            } else if (task.status == TaskStatus.IN_PROGRESS) {
-                task.position = magicNumber * inProgressCount;
-                inProgressCount += 1.0;
-            } else if (task.status == TaskStatus.IN_REVIEW) {
-                task.position = magicNumber * inReviewCount;
-                inReviewCount += 1.0;
-            } else if (task.status == TaskStatus.DONE) {
-                task.position = magicNumber * doneCount;
-                doneCount += 1.0;
             }
 
             const result = await axios.post(`${projectService}/task/create`, {

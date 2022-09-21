@@ -13,10 +13,14 @@ export class ClansController {
             });
 
             if (result.status === 200) {
+                const memberResponse = await axios.post(`${process.env.SERVICE_MEMBER}/member/${clan.created_by}`);
+
                 const clanMember: ClanMember = {
                     clan_id: result.data.clan_id,
                     member_id: clan.created_by,
                     role: ClanRole.OWNER,
+                    username: memberResponse.data.member.username,
+                    profile_picture: memberResponse.data.member.profile_picture,
                     notification: true,
                 };
 
@@ -76,25 +80,16 @@ export class ClansController {
             const clan: ClanView = result.data.clan;
 
             if (result.status === 200) {
-                const adminResult = await axios.get(`${process.env.SERVICE_MEMBER}/member/${clan.created_by}`);
-                clanAdmin = {
-                    member_id: adminResult.data.member.member_id,
-                    username: adminResult.data.member.username,
-                    profile_picture: adminResult.data.member.profile_picture,
-                };
+                const admin: ClanMember = clan.members.find((member) => member.role === ClanRole.OWNER)!;
+                const members: ClanMember[] = clan.members.filter((member) => member.role !== ClanRole.OWNER);
 
-                for (const member of clan.members) {
-                    const memberResult = await axios.get(`${process.env.SERVICE_MEMBER}/member/${member.member_id}`);
+                members.forEach((member: ClanMember) => {
                     clanMembers.push({
-                        member_id: memberResult.data.member.member_id,
-                        username: memberResult.data.member.username,
-                        profile_picture: memberResult.data.member.profile_picture,
+                        member_id: member.member_id,
+                        username: member.username,
+                        profile_picture: member.profile_picture,
                     });
-                }
-
-                const projectsResult = await axios.get(
-                    `${process.env.SERVICE_PROJECT}/project/bylinkid/${clan.clan_id}`
-                );
+                });
 
                 clanResponse = {
                     clan_id: clan.clan_id,
@@ -104,7 +99,11 @@ export class ClansController {
                     created_by: clan.created_by,
 
                     members: clanMembers,
-                    admin: clanAdmin,
+                    admin: {
+                        member_id: admin.member_id,
+                        username: admin.username,
+                        profile_picture: admin.profile_picture,
+                    },
 
                     projects: {
                         active: [],

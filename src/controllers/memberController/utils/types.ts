@@ -147,6 +147,8 @@ export type ClanMember = {
     clan_id: string;
     member_id: string;
     role: ClanRole;
+    username: string;
+    profile_picture: string;
     notification: boolean;
 
     created_at?: string;

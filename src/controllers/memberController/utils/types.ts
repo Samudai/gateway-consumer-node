@@ -176,3 +176,46 @@ export type ClanInvite = {
     created_at?: string;
     updated_at?: string;
 };
+
+export type ClanMemberInfo = {
+    member_id: string;
+    username: string;
+    profile_picture: string;
+};
+
+export type ClanProjectInfo = {
+    project_id: string;
+    title: string;
+    progress?: number;
+};
+
+export type ClanBountyInfo = {
+    value: number;
+    data: number[];
+};
+
+export type ClanResponse = {
+    clan_id: string;
+    name: string;
+    visbility: string;
+    avatar: string;
+    created_by: string;
+
+    members: ClanMemberInfo[];
+    admin: ClanMemberInfo;
+
+    projects?: {
+        active: ClanProjectInfo[];
+        completed: ClanProjectInfo[];
+    };
+
+    earned_badges?: string[];
+    skills?: string[];
+    reviews?: string[];
+    applications?: string[];
+    total_bounty?: ClanBountyInfo;
+    chat_id?: string;
+
+    created_at?: string;
+    updated_at?: string;
+};

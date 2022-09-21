@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { ClanRole } from './utils/enums';
-import { Clan, ClanInvite, ClanMember } from './utils/types';
-
+import { Clan, ClanInvite, ClanMember, ClanMemberInfo, ClanProjectInfo, ClanResponse, ClanView } from './utils/types';
+import { Project } from '../projectController/utils/types';
 export class ClansController {
     createClan = async (req: Request, res: Response) => {
         try {
@@ -67,12 +67,73 @@ export class ClansController {
         try {
             const clanId = req.params.clanId;
 
+            //Initializers
+            let clanAdmin: ClanMemberInfo;
+            let clanMembers: ClanMemberInfo[] = [];
+            let clanResponse: ClanResponse;
+            let clanProject: ClanProjectInfo;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/clan/${clanId}`);
+            const clan: ClanView = result.data.clan;
 
-            res.status(200).send({
-                message: 'Clan fetched successfully',
-                data: result.data,
-            });
+            if (result.status === 200) {
+                const adminResult = await axios.get(`${process.env.SERVICE_MEMBER}/member/${clan.created_by}`);
+                clanAdmin = {
+                    member_id: adminResult.data.member.member_id,
+                    username: adminResult.data.member.username,
+                    profile_picture: adminResult.data.member.profile_picture,
+                };
+
+                for (const member of clan.members) {
+                    const memberResult = await axios.get(`${process.env.SERVICE_MEMBER}/member/${member.member_id}`);
+                    clanMembers.push({
+                        member_id: memberResult.data.member.member_id,
+                        username: memberResult.data.member.username,
+                        profile_picture: memberResult.data.member.profile_picture,
+                    });
+                }
+
+                const projectsResult = await axios.get(
+                    `${process.env.SERVICE_PROJECT}/project/bylinkid/${clan.clan_id}`
+                );
+
+                clanResponse = {
+                    clan_id: clan.clan_id,
+                    name: clan.name,
+                    visbility: clan.visbility,
+                    avatar: clan.avatar,
+                    created_by: clan.created_by,
+
+                    members: clanMembers,
+                    admin: clanAdmin,
+
+                    projects: {
+                        active: [],
+                        completed: [],
+                    },
+
+                    earned_badges: [],
+                    skills: [],
+                    reviews: [],
+                    applications: [],
+                    total_bounty: {
+                        value: 0,
+                        data: [],
+                    },
+                    chat_id: '',
+                    created_at: clan.created_at,
+                    updated_at: clan.updated_at,
+                };
+
+                res.status(200).send({
+                    message: 'Clan fetched successfully',
+                    data: clanResponse!,
+                });
+            } else {
+                res.status(404).send({
+                    message: 'Clan not found',
+                    data: null,
+                });
+            }
         } catch (err: any) {
             if (err.response) {
                 return res

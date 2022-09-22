@@ -1,19 +1,22 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { DAODetail, IMember, Project, ProjectColumn } from './utils/types';
+import { DAODetail, IMember, Project, ProjectColumn, ProjectResponse } from './utils/types';
 
 export class ProjectController {
     createProject = async (req: Request, res: Response) => {
         try {
             const project: Project = req.body.project;
-            console.log('project', project);
+            let projectResponse: ProjectResponse;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
                 project: project,
             });
             project.project_id = result.data.project_id;
+            projectResponse = { ...project };
+            projectResponse.tasks = [];
 
             if (result.status === 200) {
                 project.project_id = result.data.project_id;
+
                 if (project.poc_member_id) {
                     const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/${project.poc_member_id}`);
                     console.log(result.data);
@@ -21,7 +24,7 @@ export class ProjectController {
                         member_id: result.data.member.member_id,
                         username: result.data.member.username,
                     };
-                    project.poc_member = poc_member;
+                    projectResponse.poc_member = poc_member;
                 } else {
                     const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/${project.captain}`);
                     console.log(result.data);
@@ -29,10 +32,10 @@ export class ProjectController {
                         member_id: result.data.member.member_id,
                         username: result.data.member.username,
                     };
-                    project.captain_member = captain;
+                    projectResponse.captain_member = captain;
                 }
             }
-            res.status(201).send({ message: 'Project created successfully', data: project });
+            res.status(201).send({ message: 'Project created successfully', data: projectResponse! });
         } catch (err: any) {
             if (err.response) {
                 return res
@@ -83,6 +86,10 @@ export class ProjectController {
             const projectAccess = await axios.get(
                 `${process.env.SERVICE_PROJECT}/access/listbyprojectid/${req.params.projectId}`
             );
+
+            let projectResponse: ProjectResponse = { ...result.data.project };
+            projectResponse.tasks = [];
+
             const project: Project = result.data;
             if (project.poc_member_id) {
                 const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/${project.poc_member_id}`);
@@ -91,7 +98,7 @@ export class ProjectController {
                     member_id: result.data.member.member_id,
                     username: result.data.member.username,
                 };
-                project.poc_member = poc_member;
+                projectResponse.poc_member = poc_member;
             }
             if (project.captain) {
                 const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/${project.captain}`);
@@ -100,10 +107,11 @@ export class ProjectController {
                     member_id: result.data.member.member_id,
                     username: result.data.member.username,
                 };
-                project.captain_member = captain;
+                projectResponse.captain_member = captain;
             }
+
             const data = {
-                project: project,
+                project: projectResponse,
                 projectAccess: projectAccess.data,
             };
             res.status(200).send({ message: 'Project fetched successfully', data: data });
@@ -242,6 +250,28 @@ export class ProjectController {
                 return res
                     .status(err.response.status)
                     .send({ message: 'Something went wrong while updating project columns', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updateProjectStatus = async (req: Request, res: Response) => {
+        try {
+            const project_id: string = req.body.projectId;
+            const completed: string = req.body.completed;
+            const updated_by = req.body.updated_by;
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/update/completed`, {
+                project_id: project_id,
+                completed: completed,
+                updated_by: updated_by,
+            });
+            res.status(200).send({ message: 'Project status updated successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating project status', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

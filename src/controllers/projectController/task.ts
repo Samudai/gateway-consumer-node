@@ -1,6 +1,7 @@
 import { Response, Request } from 'express';
 import axios from 'axios';
-import { Task, TaskAssign } from './utils/types';
+import { IMember, Task, TaskAssign, TaskResponse } from './utils/types';
+import { ClanView, Member } from '../memberController/utils/types';
 
 export class TaskController {
     createTask = async (req: Request, res: Response) => {
@@ -153,8 +154,41 @@ export class TaskController {
     getTaskById = async (req: Request, res: Response) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);
+            const task: Task = result.data.task;
+            let taskResponse: TaskResponse = { ...task };
+            let assigned_members: IMember[] = [];
 
-            res.status(201).send({ message: 'Task Fetched Successfully', data: result.data });
+            if (task.assignee_member || task.assignee_clan) {
+                if (task.assignee_member && task.assignee_member.length > 0) {
+                    const memberResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkbyid`, {
+                        member_ids: task.assignee_member,
+                    });
+                    memberResult.data.members.forEach((member: Member) => {
+                        assigned_members.push({
+                            member_id: member.member_id,
+                            username: member.username,
+                            profile_picture: member.profile_picture,
+                        });
+                    });
+                } else if (task.assignee_clan && task.assignee_clan.length > 0) {
+                    let clans: ClanView[] = [];
+
+                    for (let clanId of task.assignee_clan) {
+                        const clanResult = await axios.get(`${process.env.SERVICE_CLAN}/clan/${clanId}`);
+                        clans.push(clanResult.data.clan);
+                    }
+
+                    for (let clan of clans) {
+                        assigned_members.push({
+                            member_id: clan.clan_id,
+                            username: clan.name,
+                            profile_picture: clan.avatar,
+                        });
+                    }
+                }
+                taskResponse = { ...task, assignees: assigned_members };
+            }
+            res.status(200).send({ message: 'Task Fetched Successfully', data: taskResponse });
         } catch (err: any) {
             if (err.response) {
                 return res

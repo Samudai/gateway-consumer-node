@@ -76,7 +76,7 @@ export class ProjectManagementRouter {
         );
         this.projectRouter.get('/contributor/:projectId', this.projectController.getContributorByProjectId);
         this.projectRouter.post('/update/columns', this.projectController.updateProjectColumn);
-
+        this.projectRouter.post('/update/status', this.projectController.updateProjectStatus);
         //Tags
         this.projectRouter.get('/list/tags', this.projectController.listTags);
 

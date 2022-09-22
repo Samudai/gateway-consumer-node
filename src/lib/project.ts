@@ -30,6 +30,7 @@ export const createProjectFromNotion = async (
             created_by: member_id,
             default: false,
             department: department,
+            completed: false,
         };
         const result = await axios.post(`${projectService}/project/create`, {
             project,
@@ -60,7 +61,6 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
                 title: '',
                 position: 1.0,
                 notion_page: page.id,
-                notion_property: params.notion_property,
             };
 
             for (const [property, value] of Object.entries(page.properties)) {

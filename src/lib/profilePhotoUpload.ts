@@ -46,6 +46,7 @@ export const upload = async (file: any) => {
         const s3Client: aws.S3 = await init();
         const result = await s3Client.send(new PutObjectCommand(bucketParams));
         const url = `https://${bucketParams.Bucket}.${process.env.SPACES_ENDPOINT}/${bucketParams.Key}`;
+        console.log(url);
         return url;
     }
 };

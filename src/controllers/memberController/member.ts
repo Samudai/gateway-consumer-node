@@ -245,19 +245,21 @@ export class MemberController {
             if (parseInt(typeOfProfilePicture) === ProfilePicture.Photo && profilePicture) {
                 const result = await upload(profilePicture);
                 profilePictureUrl = result!;
+                console.log('profilePictureUrl', profilePictureUrl);
             } else {
                 profilePictureUrl = nftProfileLink;
             }
 
-            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/profilepicture/${memberId}`, {
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/profilepicture`, {
                 member_id: memberId,
-                url: profilePicture,
+                url: profilePictureUrl,
             });
             return res.status(201).send({
                 message: 'Member profile picture created successfully',
                 data: result.data,
             });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res.status(err.response.status).send({
                     message: 'Something went wrong while creating a member profile picture',

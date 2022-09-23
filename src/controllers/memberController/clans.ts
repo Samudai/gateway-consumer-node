@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { ClanRole } from './utils/enums';
+import { ClanRole, FetchMemberType } from './utils/enums';
 import { Clan, ClanInvite, ClanMember, ClanMemberInfo, ClanProjectInfo, ClanResponse, ClanView } from './utils/types';
 import { Project } from '../projectController/utils/types';
 export class ClansController {
@@ -13,7 +13,10 @@ export class ClansController {
             });
 
             if (result.status === 200) {
-                const memberResponse = await axios.post(`${process.env.SERVICE_MEMBER}/member/${clan.created_by}`);
+                const memberResponse = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                    type: FetchMemberType.MEMBER_ID,
+                    member_id: clan.created_by
+                });
 
                 const clanMember: ClanMember = {
                     clan_id: result.data.clan_id,

@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
+import { FetchMemberType } from '../memberController/utils/enums';
 import { DAODetail, IMember, Project, ProjectColumn, ProjectResponse } from './utils/types';
 
 export class ProjectController {
@@ -18,21 +19,27 @@ export class ProjectController {
                 project.project_id = result.data.project_id;
 
                 if (project.poc_member_id) {
-                    const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/${project.poc_member_id}`);
+                    const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                        type: FetchMemberType.MEMBER_ID,
+                        member_id: project.poc_member_id,
+                    });
                     console.log(result.data);
                     const poc_member: IMember = {
                         member_id: result.data.member.member_id,
                         username: result.data.member.username,
                     };
-                    projectResponse.poc_member = poc_member;
+                    projectResponse.manager = poc_member;
                 } else {
-                    const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/${project.captain}`);
+                    const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                        type: FetchMemberType.MEMBER_ID,
+                        member_id: project.captain,
+                    });
                     console.log(result.data);
                     const captain: IMember = {
                         member_id: result.data.member.member_id,
                         username: result.data.member.username,
                     };
-                    projectResponse.captain_member = captain;
+                    projectResponse.manager = captain;
                 }
             }
             res.status(201).send({ message: 'Project created successfully', data: projectResponse! });
@@ -87,27 +94,36 @@ export class ProjectController {
                 `${process.env.SERVICE_PROJECT}/access/listbyprojectid/${req.params.projectId}`
             );
 
-            let projectResponse: ProjectResponse = { ...result.data.project };
+            let projectResponse: ProjectResponse = { ...result.data };
             projectResponse.tasks = [];
 
             const project: Project = result.data;
+            console.log(project);
             if (project.poc_member_id) {
-                const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/${project.poc_member_id}`);
+                const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                    type: FetchMemberType.MEMBER_ID,
+                    member_id: project.poc_member_id,
+                });
                 console.log(result.data);
                 const poc_member: IMember = {
                     member_id: result.data.member.member_id,
                     username: result.data.member.username,
+                    profile_picture: result.data.member.profile_picture,
                 };
-                projectResponse.poc_member = poc_member;
+                projectResponse.manager = poc_member;
             }
             if (project.captain) {
-                const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/${project.captain}`);
+                const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                    type: FetchMemberType.MEMBER_ID,
+                    member_id: project.captain,
+                });
                 console.log(result.data);
                 const captain: IMember = {
                     member_id: result.data.member.member_id,
                     username: result.data.member.username,
+                    profile_picture: result.data.member.profile_picture,
                 };
-                projectResponse.captain_member = captain;
+                projectResponse.manager = captain;
             }
 
             const data = {
@@ -135,7 +151,16 @@ export class ProjectController {
                 member_id: member_id,
                 daos: daos,
             });
-            res.status(200).send({ message: 'Projects fetched successfully', data: result.data });
+
+            const projects: Project[] = result.data.projects;
+
+            let projectResponses: ProjectResponse[] = [];
+
+            projects.map((project) => {
+                projectResponses.push({ ...project, tasks: [] });
+            });
+
+            res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });
         } catch (err: any) {
             if (err.response) {
                 return res

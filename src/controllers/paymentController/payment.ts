@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
+import { FetchMemberType } from '../memberController/utils/enums';
 import { Payment, IMember } from './utils/types';
 
 export class PaymentController {
@@ -10,7 +11,10 @@ export class PaymentController {
                 payment,
             });
             if (response.status === 201) {
-                const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/${payment.created_by}`);
+                const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                    type: FetchMemberType.MEMBER_ID,
+                    member_id: payment.created_by,
+                });
                 const approver: IMember = {
                     member_id: result.data.member.member_id,
                     username: result.data.member.username,

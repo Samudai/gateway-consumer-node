@@ -6,6 +6,7 @@ import { UploadedFile } from 'express-fileupload';
 import {
     ConnectionRequest,
     Member,
+    MemberFetch,
     MemberFilter,
     MemberResponse,
     MemberSocial,
@@ -13,50 +14,53 @@ import {
     Social,
     Wallet,
 } from './utils/types';
+import { FetchMemberType } from './utils/enums';
 
 export class MemberController {
-    getMemberById = async (req: Request, res: Response) => {
+    fetchMember = async (req: Request, res: Response) => {
         try {
-            const memberId = req.params.memberId;
-            const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/${memberId}`);
-            const member: MemberResponse = result.data;
-            let memberSocials: MemberSocial[] = [];
-            const socials = await axios.get(`${process.env.SERVICE_MEMBER}/social/list/${memberId}`);
-            console.log(socials.data);
-            if (socials.data.socials !== null && socials.data.socials.length > 0) {
-                socials.data.socials.forEach((social: Social) => {
-                    const type = social.type;
-                    const url = social.url;
-                    memberSocials.push({ type, url });
+            const member: MemberFetch = req.body.member;
+            let member_id = '';
+            let username = '';
+            let wallet_address = '';
+            let discord_user_id = '';
+            let memberResult: MemberResponse;
+            if (member.type === FetchMemberType.MEMBER_ID) {
+                member_id = member.value;
+                const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                    type: FetchMemberType.MEMBER_ID,
+                    member_id,
                 });
-
-                member.socials = memberSocials;
+                memberResult = result.data;
+            } else if (member.type === FetchMemberType.USERNAME) {
+                username = member.value;
+                const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                    type: FetchMemberType.USERNAME,
+                    username,
+                });
+                memberResult = result.data;
+            } else if (member.type === FetchMemberType.WALLET_ADDRESS) {
+                wallet_address = member.value;
+                const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                    type: FetchMemberType.WALLET_ADDRESS,
+                    wallet_address,
+                });
+                memberResult = result.data;
+            } else if (member.type === FetchMemberType.DISCORD_ID) {
+                discord_user_id = member.value;
+                const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                    type: FetchMemberType.DISCORD_ID,
+                    discord_user_id,
+                });
+                memberResult = result.data;
             }
+
             return res.status(200).send({
                 message: 'Member fetched successfully',
-                data: member,
+                data: memberResult!,
             });
         } catch (err: any) {
             console.log(err);
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a member', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
-        }
-    };
-
-    getMemberByWalletAddress = async (req: Request, res: Response) => {
-        try {
-            const walletAddress = req.params.walletAddress;
-            const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/bywallet/${walletAddress}`);
-            return res.status(200).send({
-                message: 'Member fetched successfully',
-                data: result.data,
-            });
-        } catch (err: any) {
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -82,25 +86,6 @@ export class MemberController {
                 return res
                     .status(err.response.status)
                     .send({ message: 'Something went wrong while updating a member', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
-        }
-    };
-
-    getMemberbyDiscordId = async (req: Request, res: Response) => {
-        try {
-            const discordId = req.params.discordId;
-            const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/bydiscorduserid/${discordId}/`);
-            return res.status(200).send({
-                message: 'Member fetched successfully',
-                data: result.data,
-            });
-        } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a member', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

@@ -31,10 +31,8 @@ export class MemberRouter {
         this.router.post('/completeOnboarding', this.signupController.completeMemberOnboarding);
 
         //Member -
-        this.router.get('/:memberId', this.memberController.getMemberById);
+        this.router.post('/fetch', this.memberController.fetchMember);
         this.router.post('/getmembers', this.memberController.getMembersBulk);
-        this.router.get('/searchbywallet/:wallet_address', this.memberController.getMemberByWalletAddress);
-        this.router.get('/discord/:discordId', this.memberController.getMemberbyDiscordId);
         this.router.post('/update', this.memberController.updateMember);
         this.router.delete('/delete/:memberId', this.memberController.deleteMember);
         this.router.get('/checkusername/:username', this.memberController.checkUserName);

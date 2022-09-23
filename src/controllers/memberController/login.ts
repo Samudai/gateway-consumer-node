@@ -2,6 +2,7 @@ import axios from 'axios';
 import { Request, Response } from 'express';
 import { generateNonce } from 'siwe';
 import { generateJWT } from '../../lib/jwt';
+import { FetchMemberType } from './utils/enums';
 import { Member } from './utils/types';
 
 export class LoginController {
@@ -42,7 +43,10 @@ export class LoginController {
             //   return;
             // }
             try {
-                existingMember = await axios.get(`${process.env.SERVICE_MEMBER}/member/bywallet/${wallet_address}`);
+                existingMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                    type: FetchMemberType.WALLET_ADDRESS,
+                    wallet_address,
+                });
             } catch (err: any) {
                 if (err.response) {
                     newMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {

@@ -23,7 +23,6 @@ export class SignupController {
                     discord_data = await axios.get(
                         `${process.env.SERVICE_DISCORD}/discord/guildforuser/${discord.discord_user_id}`
                     );
-                    console.log(discord_data.data);
                 } catch (err: any) {
                     if (err.response) {
                         discord_data = null;
@@ -56,7 +55,7 @@ export class SignupController {
                         daoIds.map((daoId: any) => {
                             members.push({
                                 dao_id: daoId,
-                                member_id: result.data.member_id,
+                                member_id: memberId,
                             });
                         });
 

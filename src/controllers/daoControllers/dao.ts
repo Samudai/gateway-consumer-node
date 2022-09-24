@@ -48,7 +48,7 @@ export class DAOProfileController {
     getDaobyGuildId = async (req: Request, res: Response) => {
         try {
             const guildId = req.params.guildId;
-            const result = await axios.get(`${process.env.SERVICE_DAO}/dao/getbyguildid/${guildId}`);
+            const result = await axios.get(`${process.env.SERVICE_DAO}/dao/byguildid/${guildId}`);
             return res.status(200).send({
                 message: 'DAO fetched successfully',
                 data: result.data,

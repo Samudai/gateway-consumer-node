@@ -21,8 +21,9 @@ export class SignupController {
             if (result.status === 200) {
                 try {
                     discord_data = await axios.get(
-                        `${process.env.SERVICE_DISCORD}/discord/guildformember/${discord.discord_user_id}`
+                        `${process.env.SERVICE_DISCORD}/discord/guildforuser/${discord.discord_user_id}`
                     );
+                    console.log(discord_data.data);
                 } catch (err: any) {
                     if (err.response) {
                         discord_data = null;
@@ -38,7 +39,7 @@ export class SignupController {
                     try {
                         for (let i = 0; i < discord_data.data.length; i++) {
                             const result = await axios.get(
-                                `${process.env.SERVICE_DAO}/dao/getbyguildid/${discord_data.data[i].guildId}`
+                                `${process.env.SERVICE_DAO}/dao/byguildid/${discord_data.data[i].guildId}`
                             );
                             daoIds.push(result.data.dao.dao_id);
                             daoRoles[result.data.dao.dao_id] = discord_data.data[i].roles;
@@ -89,7 +90,7 @@ export class SignupController {
                     }
 
                     try {
-                        dao_data = await axios.get(`${process.env.SERVICE_DAO}/dao/getbymemberid/${memberId}`);
+                        dao_data = await axios.get(`${process.env.SERVICE_DAO}/dao/bymemberid/${memberId}`);
                     } catch (err: any) {
                         if (err.response) {
                             dao_data = null;

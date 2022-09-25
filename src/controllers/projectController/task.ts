@@ -204,7 +204,7 @@ export class TaskController {
         try {
             const { taskId, col, updated_by } = req.body;
 
-            const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/status`, {
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/column`, {
                 task_id: taskId,
                 col: col,
                 updated_by: updated_by,
@@ -277,10 +277,10 @@ export class TaskController {
             const project_id = req.body.project_id;
             const task_id = req.body.task_id;
             const position = req.body.position;
-            const status = req.body.status;
+            const status = req.body.col;
             const updated_by = req.body.updated_by;
 
-            const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/updateposition`, {
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/position`, {
                 task_id: task_id,
                 position: position,
                 updated_by: updated_by,

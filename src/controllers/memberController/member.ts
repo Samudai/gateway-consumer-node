@@ -241,7 +241,7 @@ export class MemberController {
             });
             return res.status(201).send({
                 message: 'Member profile picture created successfully',
-                data: result.data,
+                data: profilePictureUrl,
             });
         } catch (err: any) {
             console.log(err);

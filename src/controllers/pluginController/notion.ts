@@ -6,7 +6,7 @@ import {
     createProjectFromNotion,
     createTaskFromNotion,
     DaoDetailParam,
-    getNotionTasks,
+    getNotionTasks
 } from '../../lib/project';
 import { DAORole, MemberDAOView } from '../daoControllers/utils/types';
 import { CreateNotionTaskParam, Property } from './utils/types';
@@ -80,7 +80,7 @@ export class NotionController {
         try {
             const member_id: string = req.body.member_id;
             const result = await getAllDatabase(member_id);
-            res.status(200).send({
+            return res.status(200).send({
                 message: 'Get all database successful',
                 data: result,
             });
@@ -104,7 +104,7 @@ export class NotionController {
             const member_id = req.body.member_id;
             const database_id = req.body.database_id;
             const result = await getDatabaseProperties(member_id, database_id);
-            res.status(200).send({
+            return res.status(200).send({
                 message: 'Get database properties successful',
                 data: result,
             });
@@ -144,7 +144,7 @@ export class NotionController {
                 notion_property: notion_property,
             };
             const result = await createTaskFromNotion(params, pages);
-            res.status(200).send({
+            return res.status(200).send({
                 message: 'Import notion database successful',
                 data: result,
             });

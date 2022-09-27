@@ -10,7 +10,7 @@ export class GcalController {
                 member_id,
                 access_token,
             });
-            res.status(200).send({
+            return res.status(200).send({
                 message: 'Gcal Auth successful',
                 data: response.data,
             });
@@ -33,7 +33,7 @@ export class GcalController {
         try {
             const member_id = req.params.memberId;
             const response = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/gcal/access/${member_id}`);
-            res.status(200).send({
+            return res.status(200).send({
                 message: 'Gcal Auth successful',
                 data: response.data,
             });
@@ -56,7 +56,7 @@ export class GcalController {
         try {
             const member_id = req.params.memberId;
             const response = await axios.delete(`${process.env.SERVICE_PLUGIN}/plugins/gcal/${member_id}`);
-            res.status(200).send({
+            return res.status(200).send({
                 message: 'Gcal Auth successful',
                 data: response.data,
             });

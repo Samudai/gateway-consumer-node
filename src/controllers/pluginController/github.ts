@@ -15,7 +15,7 @@ export class GithubController {
                 code,
                 redirect_uri,
             });
-            res.status(200).send({
+            return res.status(200).send({
                 message: 'Github Auth successful',
                 data: response.data,
             });
@@ -51,7 +51,7 @@ export class GithubController {
                 state,
                 redirect_uri,
             });
-            res.status(200).send({
+            return res.status(200).send({
                 message: 'Github App Auth successful',
                 data: response.data,
             });

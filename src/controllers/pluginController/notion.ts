@@ -20,38 +20,44 @@ export class NotionController {
             const code: string = req.body.code;
             const redirect_uri: string = req.body.redirectUri;
             const result = await auth(member_id, code, redirect_uri);
-
+            console.log(result);
             // fetch Daos of member
             const daos = await getDaoForMember(member_id);
-            const memberDao: DaoDetailParam[] = [];
-            daos.forEach((value: MemberDAOView) => {
-                const rolesArr: string[] = value.roles.map((value: DAORole) => value.role_id);
-                memberDao.push({
-                    dao_id: value.dao_id,
-                    roles: rolesArr,
-                });
-            });
-            // Get all possible tasks imported from notion
-            const tasks = await getNotionTasks(member_id, memberDao);
-            for (const task of tasks) {
-                const page = await getPageByID(task.notion_page);
-                const property = page.properties[task.notion_property];
-                // check if user is assigned to any
-                let assigned: boolean = false;
-                if (property.type == 'people' && property.people?.length > 0) {
-                    property.people.forEach((value) => {
-                        if (value.id == result.owner.id) {
-                            assigned = true;
-                        }
+
+            console.log(daos);
+            if (daos) {
+                const memberDao: DaoDetailParam[] = [];
+                daos.forEach((value: MemberDAOView) => {
+                    const rolesArr: string[] = value.roles.map((value: DAORole) => value.role_id);
+                    memberDao.push({
+                        dao_id: value.dao_id,
+                        roles: rolesArr,
                     });
-                }
-                // Assign member to task on samudai
-                if (assigned) {
-                    await assignMemberToNotionTask(task.task_id, member_id);
+                });
+                // Get all possible tasks imported from notion
+                const tasks = await getNotionTasks(member_id, memberDao);
+                if (tasks) {
+                    for (const task of tasks) {
+                        const page = await getPageByID(task.notion_page);
+                        const property = page.properties[task.notion_property];
+                        // check if user is assigned to any
+                        let assigned: boolean = false;
+                        if (property.type == 'people' && property.people?.length > 0) {
+                            property.people.forEach((value) => {
+                                if (value.id == result.owner.id) {
+                                    assigned = true;
+                                }
+                            });
+                        }
+                        // Assign member to task on samudai
+                        if (assigned) {
+                            await assignMemberToNotionTask(task.task_id, member_id);
+                        }
+                    }
                 }
             }
 
-            res.status(200).send({
+            return res.status(200).send({
                 message: 'Github Auth successful',
                 data: result,
             });

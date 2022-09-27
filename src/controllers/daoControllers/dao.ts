@@ -196,4 +196,27 @@ export class DAOProfileController {
             }
         }
     };
+
+    updateOnBoardingForDAO = async (req: Request, res: Response) => { 
+        try {
+            const dao_id = req.body.daoId;
+            const onboarding = req.body.onboarding;
+            const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/onboarding`, {
+                dao_id,
+                onboarding
+            });
+            return res.status(201).send({
+                message: 'Onboarding updated successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating onboarding', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
 }

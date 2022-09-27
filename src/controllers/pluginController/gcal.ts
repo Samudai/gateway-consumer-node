@@ -74,4 +74,27 @@ export class GcalController {
             }
         }
     };
+
+    memberExists = async (req: Request, res: Response) => {
+        try {
+            const member_id = req.params.memberId;
+            const response = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/gcal/exists/${member_id}`);
+            return res.status(200).send({
+                message: 'Gcal Auth successful',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Gcal Auth failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from gcal',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    };
 }

@@ -10,7 +10,7 @@ export class PluginRouter {
     private router: Router;
     private notionController: NotionController;
     private githubController: GithubController;
-    private gcalController: GcalController
+    private gcalController: GcalController;
 
     constructor(app: Express) {
         this.app = app;
@@ -26,11 +26,13 @@ export class PluginRouter {
         this.router.post('/notion/getalldatabase', this.notionController.getAllDatabase);
         this.router.post('/notion/getdatabaseproperties', this.notionController.getDatabaseProperties);
         this.router.post('/notion/importdatabase', this.notionController.importDatabase);
+        this.router.post('/notion/exists/:memberId', this.notionController.isExists);
 
         this.router.post('/github/auth', this.githubController.auth);
+        this.router.post('/github/exists/:memberId', this.githubController.memberExists);
 
         this.router.post('/githubapp/auth', this.githubController.appauth);
-
+        this.router.post('/githubapp/exists/:daoId', this.githubController.daoExists);
 
         //Gcal
         this.router.post('/gcal/auth', this.gcalController.auth);

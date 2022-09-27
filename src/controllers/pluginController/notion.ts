@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { Request, Response } from 'express';
 import { getDaoForMember } from '../../lib/dao';
 import { auth, getAllDatabase, getDatabase, getDatabaseProperties, getPageByID, getPages } from '../../lib/notion';
@@ -6,7 +7,7 @@ import {
     createProjectFromNotion,
     createTaskFromNotion,
     DaoDetailParam,
-    getNotionTasks
+    getNotionTasks,
 } from '../../lib/project';
 import { DAORole, MemberDAOView } from '../daoControllers/utils/types';
 import { CreateNotionTaskParam, Property } from './utils/types';
@@ -152,6 +153,29 @@ export class NotionController {
             if (err.response) {
                 return res.status(400).send({
                     message: 'Import database failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from notion',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    };
+
+    isExists = async (req: Request, res: Response) => {
+        try {
+            const member_id: string = req.body.memberId;
+            const result = await axios.get(`${this.serviceNotion}/exists/${member_id}`);
+            return res.status(200).send({
+                message: 'Check if notion account exists successful',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Check if notion account exists failed!',
                     error: err.response.data,
                 });
             } else if (err.request) {

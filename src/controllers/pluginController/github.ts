@@ -69,4 +69,50 @@ export class GithubController {
             }
         }
     };
+
+    memberExists = async (req: Request, res: Response) => {
+        try {
+            const member_id = req.body.memberId;
+            const response = await axios.get(`${this.serviceGithub}/exists/${member_id}`);
+            return res.status(200).send({
+                message: 'Member exists successful',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Member exists failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from github',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    };
+
+    daoExists = async (req: Request, res: Response) => {
+        try {
+            const dao_id = req.body.daoId;
+            const response = await axios.get(`${this.serviceGithubApp}/exists/${dao_id}`);
+            return res.status(200).send({
+                message: 'Dao exists successful',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Dao exists failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from github',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    };
 }

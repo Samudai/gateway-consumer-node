@@ -5,9 +5,11 @@ import { Department } from './utils/types';
 export class DAODepartmentController {
     createDepartment = async (req: Request, res: Response) => {
         try {
-            const department: Department[] = req.body.department;
+            const dao_id = req.body.daoId;
+            const departments: string[] = req.body.departments;
             const result = await axios.post(`${process.env.SERVICE_DAO}/department/create`, {
-                department: department,
+                dao_id,
+                departments,
             });
             return res.status(200).send({
                 message: 'Department created successfully',

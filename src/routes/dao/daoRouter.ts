@@ -203,7 +203,7 @@ export class DAORouter {
         );
 
         //Department
-        this.router.post('/department/create', requireAuth, verifyAuth, this.daoDepartmentController.createDepartment);
+        this.router.post('/department/create', this.daoDepartmentController.createDepartment);
         this.router.get(
             '/department/get/:daoId',
             requireAuth,

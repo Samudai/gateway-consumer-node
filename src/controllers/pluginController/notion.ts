@@ -18,7 +18,8 @@ export class NotionController {
         try {
             const member_id: string = req.body.member_id;
             const code: string = req.body.code;
-            const result = await auth(member_id, code);
+            const redirect_uri: string = req.body.redirectUri;
+            const result = await auth(member_id, code, redirect_uri);
 
             // fetch Daos of member
             const daos = await getDaoForMember(member_id);

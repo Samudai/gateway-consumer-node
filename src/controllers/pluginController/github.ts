@@ -9,9 +9,11 @@ export class GithubController {
         try {
             const member_id = req.body.member_id;
             const code = req.body.code;
+            const redirect_uri = req.body.redirectUri;
             const response = await axios.post(`${this.serviceGithub}/auth`, {
                 member_id,
                 code,
+                redirect_uri,
             });
             res.status(200).send({
                 message: 'Github Auth successful',
@@ -30,7 +32,7 @@ export class GithubController {
                 });
             }
         }
-    }
+    };
 
     appauth = async (req: Request, res: Response) => {
         try {
@@ -39,6 +41,7 @@ export class GithubController {
             const installation_id = req.body.installation_id;
             const setup_action = req.body.setup_action;
             const state = req.body.state;
+            const redirect_uri = req.body.redirectUri;
 
             const response = await axios.post(`${this.serviceGithubApp}/appauth`, {
                 member_id,
@@ -46,6 +49,7 @@ export class GithubController {
                 installation_id,
                 setup_action,
                 state,
+                redirect_uri,
             });
             res.status(200).send({
                 message: 'Github App Auth successful',
@@ -64,6 +68,5 @@ export class GithubController {
                 });
             }
         }
-    }
-
+    };
 }

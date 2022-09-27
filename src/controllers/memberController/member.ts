@@ -173,8 +173,8 @@ export class MemberController {
     };
     checkUserName = async (req: Request, res: Response) => {
         try {
-            const userName = req.params.userName;
-            const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/username/exist/${userName}`);
+            const username = req.params.username;
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/username/exist/${username}`);
             return res.status(200).send({
                 message: 'Member fetched successfully',
                 data: result.data,

@@ -154,7 +154,7 @@ export class TaskController {
     getTaskById = async (req: Request, res: Response) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);
-            const task: Task = result.data.task;
+            const task: Task = result.data;
             let taskResponse: TaskResponse = { ...task };
             let assigned_members: IMember[] = [];
 
@@ -190,6 +190,7 @@ export class TaskController {
             }
             res.status(200).send({ message: 'Task Fetched Successfully', data: taskResponse });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

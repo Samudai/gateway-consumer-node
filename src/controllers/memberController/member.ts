@@ -221,7 +221,6 @@ export class MemberController {
             const nftProfileLink = req.body.nftProfileLink;
             const typeOfProfilePicture: string = req.body.typeOfProfilePicture;
             let profilePicture;
-
             if (req.files) {
                 profilePicture = req.files.file;
             }

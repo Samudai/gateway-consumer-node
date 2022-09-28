@@ -70,27 +70,25 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
                         task.title = data.title[0].plain_text;
                     }
                 } else if (data.type == 'select') {
-                    Object.entries(params.property).forEach(([key, Value]) => {
-                        const status: TaskStatus = <TaskStatus>key;
-                        const value: PropertyValue = <PropertyValue>Value;
-                        if (property == value.name && data.select?.name == value.value) {
-                            if (status == TaskStatus.BACKLOG) {
+                    params.property.forEach((notionProperty) => {
+                        if (property == params.notion_property && data.select?.name == notionProperty.value) {
+                            if (notionProperty.field == TaskStatus.BACKLOG) {
                                 task.col = 1;
                                 task.position = magicNumber * backlogCount;
                                 backlogCount += 1.0;
-                            } else if (status == TaskStatus.TODO) {
+                            } else if (notionProperty.field == TaskStatus.TODO) {
                                 task.col = 2;
                                 task.position = magicNumber * todoCount;
                                 todoCount += 1.0;
-                            } else if (status == TaskStatus.IN_PROGRESS) {
+                            } else if (notionProperty.field == TaskStatus.IN_PROGRESS) {
                                 task.col = 3;
                                 task.position = magicNumber * inProgressCount;
                                 inProgressCount += 1.0;
-                            } else if (status == TaskStatus.IN_REVIEW) {
+                            } else if (notionProperty.field == TaskStatus.IN_REVIEW) {
                                 task.col = 4;
                                 task.position = magicNumber * inReviewCount;
                                 inReviewCount += 1.0;
-                            } else if (status == TaskStatus.DONE) {
+                            } else if (notionProperty.field == TaskStatus.DONE) {
                                 task.col = 5;
                                 task.position = magicNumber * doneCount;
                                 doneCount += 1.0;

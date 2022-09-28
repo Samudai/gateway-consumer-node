@@ -1,12 +1,8 @@
 import { TaskStatus } from '../../projectController/utils/enums';
 
 export type PropertyValue = {
-    name: string;
+    field: string;
     value: string;
-};
-
-export type Property = {
-    [key in TaskStatus]: PropertyValue;
 };
 
 export type CreateNotionTaskParam = {
@@ -15,9 +11,9 @@ export type CreateNotionTaskParam = {
     dao_id: string;
     project_id: string;
     // department: string;
-    property: Property;
+    property: PropertyValue[];
     notion_property: string;
-}
+};
 
 export type NotionDatabase = {
     id: string;

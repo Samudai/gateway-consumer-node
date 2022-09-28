@@ -10,7 +10,7 @@ import {
     getNotionTasks,
 } from '../../lib/project';
 import { DAORole, MemberDAOView } from '../daoControllers/utils/types';
-import { CreateNotionTaskParam, Property } from './utils/types';
+import { CreateNotionTaskParam, PropertyValue } from './utils/types';
 
 export class NotionController {
     serviceNotion = `${process.env.SERVICE_PLUGIN}/plugins/notion`;
@@ -129,7 +129,7 @@ export class NotionController {
             const member_id: string = req.body.member_id;
             const database_id: string = req.body.database_id;
             const dao_id: string = req.body.dao_id;
-            const property: Property = req.body.property;
+            const property: PropertyValue[] = req.body.property;
             const department: string = req.body.department;
             const notion_property: string = req.body.notion_property;
 

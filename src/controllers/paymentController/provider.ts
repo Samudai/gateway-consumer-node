@@ -120,4 +120,27 @@ export class ProviderController {
             }
         }
     };
+
+    getDAODefaultProvider = async (req: Request, res: Response) => {
+        try {
+            const daoId = req.params.daoId;
+            const response = await axios.get(`${process.env.SERVICE_PAYMENT}/provider/get/default/${daoId}`);
+            res.status(200).send({
+                message: 'Default provider retrieved successfully',
+                data: response.data.data[0],
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Default provider could not be retrieved!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from Default provider',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    };
 }

@@ -28,6 +28,7 @@ export class TwitterController {
                 tweetId: req.body.tweetId,
                 linkId: req.body.linkId,
             });
+
             const tweetData = result.data.tweet;
             const tweet: TwitterResponse = {
                 id: tweetData.includes.users[0].username,
@@ -41,6 +42,13 @@ export class TwitterController {
                 shared: tweetData.data.public_metrics.retweet_count,
                 likes: tweetData.data.public_metrics.like_count,
             };
+            if (tweetData.data.entities.urls.length > 0) {
+                tweetData.data.entities.urls.forEach((url: any) => {
+                    tweet.links.push(url.expanded_url);
+                });
+            } else {
+                tweet.links = [];
+            }
             res.status(201).send({ message: 'Tweet added to featured successfully', data: tweet });
         } catch (err: any) {
             if (err.response) {
@@ -71,6 +79,13 @@ export class TwitterController {
                 shared: tweetData.data.public_metrics.retweet_count,
                 likes: tweetData.data.public_metrics.like_count,
             };
+            if (tweetData.data.entities.urls.length > 0) {
+                tweetData.data.entities.urls.forEach((url: any) => {
+                    tweet.links.push(url.expanded_url);
+                });
+            } else {
+                tweet.links = [];
+            }
 
             res.status(201).send({ message: 'Tweet found', data: tweet });
         } catch (err: any) {

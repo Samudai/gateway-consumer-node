@@ -5,7 +5,8 @@ import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 import cookieSession from 'cookie-session';
 import fileUpload from 'express-fileupload';
-
+import timeout from 'connect-timeout';
+import { timeoutHandler } from '../middlewares/timeoutHandler';
 export class AppConfig {
     app: Express;
 
@@ -14,6 +15,8 @@ export class AppConfig {
     }
 
     setAppConfig = () => {
+        this.app.use(timeout('30s'));
+        this.app.use(timeoutHandler);
         this.app.use(json());
         this.app.set('trust proxy', true);
         //this.app.use(cookieParser());

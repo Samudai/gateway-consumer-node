@@ -4,17 +4,18 @@ import { DAOMemberController } from '../../controllers/daoControllers/daoMember'
 import { DAORoleController } from '../../controllers/daoControllers/daoRole';
 // import { DAOPartnerController } from '../../controllers/daoControllers/daoPartner';
 // import { DAOPartnerSocialController } from '../../controllers/daoControllers/daoPartnerSocial';
+import { DAOBlogController } from '../../controllers/daoControllers/blogs';
+import { DAOCollaborationController } from '../../controllers/daoControllers/collaboration';
+import { DAOInviteController } from '../../controllers/daoControllers/daoInvite';
 import { DAOSocialController } from '../../controllers/daoControllers/daoSocial';
-import { requireAuth } from '../../middlewares/requireAuth';
-import { verifyAuth } from '../../middlewares/verifyAuth';
-import { adminRoleAuth } from '../../middlewares/roleAuth';
+import { DAODepartmentController } from '../../controllers/daoControllers/departments';
 import { DAOFavouriteController } from '../../controllers/daoControllers/favourite';
+import { MemberRoleController } from '../../controllers/daoControllers/memberRole';
 import { DAOTokenController } from '../../controllers/daoControllers/token';
 import { TokenGatingController } from '../../controllers/daoControllers/tokengating';
-import { MemberRoleController } from '../../controllers/daoControllers/memberRole';
-import { DAOInviteController } from '../../controllers/daoControllers/daoInvite';
-import { DAOCollaborationController } from '../../controllers/daoControllers/collaboration';
-import { DAODepartmentController } from '../../controllers/daoControllers/departments';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { adminRoleAuth } from '../../middlewares/roleAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class DAORouter {
     app: Express;
@@ -32,6 +33,7 @@ export class DAORouter {
     private daoInviteController: DAOInviteController;
     private daoCollaborationController: DAOCollaborationController;
     private daoDepartmentController: DAODepartmentController;
+    private daoBlogController = new DAOBlogController();
 
     constructor(app: Express) {
         this.app = app;
@@ -49,6 +51,7 @@ export class DAORouter {
         this.daoInviteController = new DAOInviteController();
         this.daoCollaborationController = new DAOCollaborationController();
         this.daoDepartmentController = new DAODepartmentController();
+        this.daoBlogController = new DAOBlogController();
     }
 
     daoRouter = () => {
@@ -216,6 +219,11 @@ export class DAORouter {
             verifyAuth,
             this.daoDepartmentController.deleteDepartment
         );
+
+        // Blogs
+        this.router.post('/blog/create', this.daoBlogController.createBlog);
+        this.router.get('/blog/get/:daoId', this.daoBlogController.listBlogForDAO);
+        this.router.delete('/blog/delete/:blogId', this.daoBlogController.deleteBlog);
 
         //Adding the router to the app
         this.app.use('/api/dao', this.router);

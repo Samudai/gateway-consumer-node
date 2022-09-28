@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { CreateNotionTaskParam, PropertyValue } from '../controllers/pluginController/utils/types';
+import { CreateNotionTaskParam } from '../controllers/pluginController/utils/types';
 import { ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
 import { Project, Task } from '../controllers/projectController/utils/types';
 import { NotionTaskResponse } from '../utils/types';
@@ -44,7 +44,7 @@ export const createProjectFromNotion = async (
 export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages: any) => {
     try {
         // !beware internal error are sometimes not catched here
-        const magicNumber = 65536;
+        const magicNumber = 65536.0;
         let backlogCount = 1.0,
             todoCount = 1.0,
             inProgressCount = 1.0,
@@ -61,6 +61,7 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
                 title: '',
                 position: 1.0,
                 notion_page: page.id,
+                assignee_member: [],
             };
 
             for (const [property, value] of Object.entries(page.properties)) {
@@ -69,9 +70,10 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
                     if (data.title ? Object.values(data.title).length : 0 > 0) {
                         task.title = data.title[0].plain_text;
                     }
-                } else if (data.type == 'select') {
+                } else if (data.type == 'select' && property == params.notion_property) {
                     params.property.forEach((notionProperty) => {
-                        if (property == params.notion_property && data.select?.name == notionProperty.value) {
+                        console.log(notionProperty);
+                        if (data.select?.name == notionProperty.value) {
                             if (notionProperty.field == TaskStatus.BACKLOG) {
                                 task.col = 1;
                                 task.position = magicNumber * backlogCount;

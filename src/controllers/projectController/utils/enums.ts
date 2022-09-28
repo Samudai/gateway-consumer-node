@@ -10,10 +10,10 @@ export enum Visibility {
 }
 
 export enum TaskStatus {
-  TODO = 'todo',
-  IN_PROGRESS = 'in_progress',
+  TODO = 'to-do',
+  IN_PROGRESS = 'in-progress',
   DONE = 'done',
-  IN_REVIEW = 'in_review',
+  IN_REVIEW = 'in-review',
   BACKLOG = 'backlog',
 }
 

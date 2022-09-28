@@ -98,7 +98,7 @@ export class ProjectController {
             projectResponse.tasks = [];
 
             const project: Project = result.data;
-            console.log(project);
+
             if (project.poc_member_id) {
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                     type: FetchMemberType.MEMBER_ID,

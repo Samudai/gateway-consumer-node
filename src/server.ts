@@ -1,4 +1,4 @@
-import express, { Express } from 'express';
+import express, { Express, Request } from 'express';
 import { AppConfig } from './config/appConfig';
 import { Routes } from './routes/routes';
 require('dotenv').config();
@@ -26,6 +26,7 @@ export class Server {
       this.server = this.app.listen(process.env.PORT, () => {
         console.log('Gateway consumer is running on port', process.env.PORT);
       });
+     
     } catch (err) {
       console.error(err);
       process.exit(1);

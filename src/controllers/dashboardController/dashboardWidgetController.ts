@@ -72,4 +72,22 @@ export class DashBoardWidgetController {
             }
         }
     };
+
+    updateWidgetActive = async (req: Request, res: Response) => {
+        try {
+            const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboardwidget/update/active`, {
+                dashboard_widget_id: req.body.dashboard_widget_id,
+                active: req.body.active,
+            });
+            res.status(200).send({ message: 'Widget active status updated successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating widget active status', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
 }

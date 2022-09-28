@@ -31,6 +31,7 @@ export class DashboardRouter {
         this.dashboardRouter.post('/widget/update', this.dashboardWidgetController.updateWidgets);
         this.dashboardRouter.get('/widget/list/:dashboardId', this.dashboardWidgetController.listWidgetsForDashboard);
         this.dashboardRouter.delete('/widget/delete/:widgetId', this.dashboardWidgetController.deleteWidgets);
+        this.dashboardRouter.post('/widget/update/active', this.dashboardWidgetController.updateWidgetActive);
 
         this.app.use('/api/dashboard', this.dashboardRouter);
     };

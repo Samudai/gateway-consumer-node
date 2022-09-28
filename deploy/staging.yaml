@@ -69,6 +69,8 @@ spec:
             value: http://service-job
           - name: SERVICE_PLUGIN
             value: http://service-plugin
+          - name: SERVICE_DASHBOARD
+            value: http://service-dashboard
           - name: AWS_ACCESS_KEY_ID
             valueFrom:
               configMapKeyRef:

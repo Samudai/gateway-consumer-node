@@ -11,6 +11,7 @@ import { DAOSocialController } from '../../controllers/daoControllers/daoSocial'
 import { DAODepartmentController } from '../../controllers/daoControllers/departments';
 import { DAOFavouriteController } from '../../controllers/daoControllers/favourite';
 import { MemberRoleController } from '../../controllers/daoControllers/memberRole';
+import { DAOReviewController } from '../../controllers/daoControllers/review';
 import { DAOTokenController } from '../../controllers/daoControllers/token';
 import { TokenGatingController } from '../../controllers/daoControllers/tokengating';
 import { requireAuth } from '../../middlewares/requireAuth';
@@ -23,9 +24,9 @@ export class DAORouter {
     private daoProfileController: DAOProfileController;
     private daoMemberController: DAOMemberController;
     //private daoPartnerController: DAOPartnerController;
+    //private DAOPartnerSocialController: DAOPartnerSocialController;
     private daoRoleController: DAORoleController;
     private daoSocialController: DAOSocialController;
-    //private DAOPartnerSocialController: DAOPartnerSocialController;
     private daoFavouriteController: DAOFavouriteController;
     private daoTokenController: DAOTokenController;
     private daoTokenGatingController: TokenGatingController;
@@ -34,6 +35,7 @@ export class DAORouter {
     private daoCollaborationController: DAOCollaborationController;
     private daoDepartmentController: DAODepartmentController;
     private daoBlogController = new DAOBlogController();
+    private daoReviewController = new DAOReviewController();
 
     constructor(app: Express) {
         this.app = app;
@@ -52,6 +54,7 @@ export class DAORouter {
         this.daoCollaborationController = new DAOCollaborationController();
         this.daoDepartmentController = new DAODepartmentController();
         this.daoBlogController = new DAOBlogController();
+        this.daoReviewController = new DAOReviewController();
     }
 
     daoRouter = () => {
@@ -224,6 +227,11 @@ export class DAORouter {
         this.router.post('/blog/create', this.daoBlogController.createBlog);
         this.router.get('/blog/get/:daoId', this.daoBlogController.listBlogForDAO);
         this.router.delete('/blog/delete/:blogId', this.daoBlogController.deleteBlog);
+
+        // Reviews
+        this.router.post('/review/create', this.daoReviewController.createReview);
+        this.router.get('/review/get/:daoId', this.daoReviewController.listReviewForDAO);
+        this.router.delete('/review/delete/:reviewId', this.daoReviewController.deleteReview);
 
         //Adding the router to the app
         this.app.use('/api/dao', this.router);

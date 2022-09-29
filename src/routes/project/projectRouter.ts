@@ -54,7 +54,7 @@ export class ProjectManagementRouter {
         );
 
         this.projectRouter.get(
-            '/getall/:linkId?page=:page',
+            '/getall/:linkId',
 
             this.projectController.getByLinkId
         );

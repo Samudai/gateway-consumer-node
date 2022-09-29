@@ -29,7 +29,7 @@ export class ProjectController {
                         username: result.data.member.username,
                     };
                     projectResponse.manager = poc_member;
-                } else {
+                } else if (project.captain) {
                     const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                         type: FetchMemberType.MEMBER_ID,
                         member_id: project.captain,

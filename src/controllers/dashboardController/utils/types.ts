@@ -22,7 +22,7 @@ export type DashboardWidget = {
     col_id: number;
     order: number;
     draggable: boolean;
-    popup_id: string;
+    popup_id: number;
 
     created_at?: string;
     updated_at?: string;

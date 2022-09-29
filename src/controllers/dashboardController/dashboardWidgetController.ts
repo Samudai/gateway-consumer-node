@@ -40,7 +40,7 @@ export class DashBoardWidgetController {
 
     updateWidgets = async (req: Request, res: Response) => {
         try {
-            const widgets: DashboardWidget = req.body.widgets;
+            const widgets: DashboardWidget[] = req.body.widgets;
             const result = await axios.put(`${process.env.SERVICE_DASHBOARD}/dashboardwidget/update`, {
                 dashboard_widget: widgets,
             });
@@ -84,10 +84,13 @@ export class DashBoardWidgetController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating widget active status', error: err.response.data });
+                    .send({
+                        message: 'Something went wrong while updating widget active status',
+                        error: err.response.data,
+                    });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
+    };
 }

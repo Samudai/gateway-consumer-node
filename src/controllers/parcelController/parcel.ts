@@ -28,6 +28,7 @@ export class ParcelController {
             );
             res.status(200).json({ message: 'Safes retrieved successfully', data: response.data });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

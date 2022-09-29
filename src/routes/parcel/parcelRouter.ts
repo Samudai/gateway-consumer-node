@@ -19,7 +19,7 @@ export class ParcelRouter {
         this.router.post('/parcel/get/safes', this.parcelController.getSafes);
         this.router.post('/parcel/get/safeInfo', this.parcelController.getSafeInfo);
         this.router.post('/parcel/get/status', this.parcelController.getProposalStatus);
-
+        
         this.app.use('/api', this.router);
     };
 }

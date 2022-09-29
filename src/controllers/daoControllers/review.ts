@@ -6,7 +6,7 @@ export class DAOReviewController {
     createReview = async (req: Request, res: Response) => {
         try {
             const review: Review = req.body.review;
-            const result = await axios.post(`${process.env.SERVICE_DAO}/review/create`, {
+            const result = await axios.post(`${process.env.SERVICE_DAO}/reviews/create`, {
                 review,
             });
             return res.status(201).send({
@@ -27,7 +27,7 @@ export class DAOReviewController {
     listReviewForDAO = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
-            const result = await axios.get(`${process.env.SERVICE_DAO}/review/list/${daoId}`);
+            const result = await axios.get(`${process.env.SERVICE_DAO}/reviews/list/${daoId}`);
             return res.status(200).send({
                 message: 'review fetched successfully',
                 data: result.data,
@@ -46,7 +46,7 @@ export class DAOReviewController {
     deleteReview = async (req: Request, res: Response) => {
         try {
             const reviewId = req.params.reviewId;
-            const result = await axios.delete(`${process.env.SERVICE_DAO}/review/delete/${reviewId}`);
+            const result = await axios.delete(`${process.env.SERVICE_DAO}/reviews/delete/${reviewId}`);
             return res.status(200).send({
                 message: 'review deleted successfully',
                 data: result.data,
@@ -61,5 +61,4 @@ export class DAOReviewController {
             }
         }
     };
-
 }

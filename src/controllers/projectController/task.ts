@@ -300,4 +300,38 @@ export class TaskController {
             }
         }
     };
+
+    getMemberPersonalTask = async (req: Request, res: Response) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/personaltask/${req.params.memberId}`);
+
+            res.status(200).send({ message: 'Member Personal Tasks Fetched Successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching member personal tasks',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    getMemberAssignedTask = async (req: Request, res: Response) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/assignedtask/${req.params.memberId}`);
+
+            res.status(200).send({ message: 'Member Assigned Tasks Fetched Successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching member assigned tasks',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

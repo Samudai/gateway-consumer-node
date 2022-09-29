@@ -98,6 +98,8 @@ export class ProjectManagementRouter {
             this.taskController.reviewTask
         );
         this.taskRouter.post('/update/position', this.taskController.updateTaskPosition);
+        this.taskRouter.get('/get/personaltask/:memberId', this.taskController.getMemberPersonalTask);
+        this.taskRouter.get('/get/assignedtask/:memberId', this.taskController.getMemberAssignedTask);
 
         //Subtask
         this.subTaskRouter.post(

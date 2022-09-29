@@ -15,8 +15,8 @@ export class AppConfig {
     }
 
     setAppConfig = () => {
-        this.app.use(timeout('30s'));
-        this.app.use(timeoutHandler);
+        // this.app.use(timeout('5s'));
+        // this.app.use(timeoutHandler);
         this.app.use(json());
         this.app.set('trust proxy', true);
         //this.app.use(cookieParser());

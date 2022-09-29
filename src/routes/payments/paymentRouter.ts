@@ -61,6 +61,7 @@ export class PaymentRouter {
             this.providerController.deleteProvider
         );
         this.router.get('/provider/get/default/:daoId', this.providerController.getDAODefaultProvider);
+        this.router.post('/provider/update/default', this.providerController.updateDefaultProvider);
 
         this.router.get('/chain/list', this.providerController.getChainList);
 

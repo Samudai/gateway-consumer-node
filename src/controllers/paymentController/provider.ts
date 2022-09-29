@@ -143,4 +143,31 @@ export class ProviderController {
             }
         }
     };
+
+    updateDefaultProvider = async (req: Request, res: Response) => {
+        try {
+            const daoId = req.body.daoId;
+            const providerId = req.body.providerId;
+            const response = await axios.post(`${process.env.SERVICE_PAYMENT}/provider/update/default`, {
+                daoId,
+                providerId,
+            });
+            res.status(200).send({
+                message: 'Default provider updated successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Default provider could not be updated!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from Default provider',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    };
 }

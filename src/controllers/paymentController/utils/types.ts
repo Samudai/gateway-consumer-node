@@ -6,7 +6,7 @@ export interface IMember {
 }
 
 export type Payment = {
-    id?: string;
+    id?: number;
     payment_id?: string;
     sender: string; //Safe Address
     receiver: string; //Receiver
@@ -28,7 +28,7 @@ export type Payment = {
 };
 
 export type Provider = {
-    id?: string;
+    id?: number;
     dao_id: string;
     name: string;
     provider_type: ProviderType;

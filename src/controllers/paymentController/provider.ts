@@ -54,7 +54,7 @@ export class ProviderController {
     updateProvider = async (req: Request, res: Response) => {
         try {
             const provider: Provider = req.body.provider;
-            const response = await axios.put(`${process.env.SERVICE_PAYMENT}/provider/update`, {
+            const response = await axios.post(`${process.env.SERVICE_PAYMENT}/provider/update`, {
                 provider,
             });
             res.status(200).send({

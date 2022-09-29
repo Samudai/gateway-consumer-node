@@ -144,4 +144,28 @@ export class ParcelController {
             }
         }
     };
+
+    getProposalStatus = async (req: Request, res: Response) => {
+        try {
+            const chainId: number = req.body.chainId;
+            const proposalId: string = req.body.proposalId;
+            const network = Networks.find((network) => network.chainId === chainId);
+            const url = network?.url;
+            const response = await axios.get(`${url}/transaction/${proposalId}`, {
+                headers: {
+                    'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                    'x-parcel-network': chainId,
+                },
+            });
+            res.status(200).json({ message: 'Proposal status retrieved successfully', data: response.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Could not fetch proposal status', error: err.response.data.err });
+            } else {
+                return res.status(500).send({ message: 'Error getting proposal status', error: err });
+            }
+        }
+    };
 }

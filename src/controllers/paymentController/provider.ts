@@ -59,13 +59,13 @@ export class ProviderController {
             });
             res.status(200).send({
                 message: 'Provider updated successfully',
-                data: response.data,
+                data: response.data.data,
             });
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({
                     message: 'Provider could not be updated!',
-                    error: err.response.data,
+                    error: err.response.data.error,
                 });
             } else if (err.request) {
                 return res.status(500).send({

@@ -109,4 +109,39 @@ export class ParcelController {
             }
         }
     };
+
+    getSafeInfo = async (req: Request, res: Response) => {
+        try {
+            const auth: Auth = req.body.auth;
+            const chainId: number = req.body.chainId;
+            const safeAddress: string = req.body.safeAddress;
+            const network = Networks.find((network) => network.chainId === chainId);
+            const url = network?.url;
+            const response = await axios.post(
+                `${url}/safes/${safeAddress}`,
+                {
+                    auth: {
+                        walletAddress: auth.walletAddress,
+                        signature: auth.signature,
+                        auth_msg: auth.auth_msg,
+                    },
+                },
+                {
+                    headers: {
+                        'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                        'x-parcel-network': chainId,
+                    },
+                }
+            );
+            res.status(200).json({ message: 'Safe info retrieved successfully', data: response.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Could not fetch safe info', error: err.response.data.err });
+            } else {
+                return res.status(500).send({ message: 'Error getting safe info', error: err });
+            }
+        }
+    };
 }

@@ -15,7 +15,7 @@ export interface IExtras {
 }
 
 export type Project = {
-    project_id: string;
+    project_id?: string;
     link_id: string;
     type: ProjectType;
     title: string;
@@ -26,7 +26,7 @@ export type Project = {
     created_by: string;
     updated_by?: string;
     default: boolean;
-    department: string;
+    department?: string;
     columns?: ProjectColumn[];
 
     github_repos?: string[];
@@ -142,7 +142,7 @@ export type ProjectColumn = {
 //Responses
 
 export type ProjectResponse = {
-    project_id: string; //id
+    project_id?: string; //id
     link_id: string; //doa_id or member_id
     type: ProjectType; // member, clan, dao
     title: string; //title
@@ -153,7 +153,7 @@ export type ProjectResponse = {
     created_by: string; // member info
     updated_by?: string;
     default: boolean;
-    department: string;
+    department?: string;
     columns?: ProjectColumn[];
 
     github_repos?: string[];

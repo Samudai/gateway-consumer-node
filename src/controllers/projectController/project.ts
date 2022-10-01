@@ -12,12 +12,12 @@ export class ProjectController {
                 project: project,
             });
             project.project_id = result.data.project_id;
-            projectResponse = { ...project };
-            projectResponse.tasks = [];
+            
 
             if (result.status === 200) {
                 project.project_id = result.data.project_id;
-
+                projectResponse = { ...project };
+                projectResponse.tasks = [];
                 if (project.poc_member_id) {
                     const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                         type: FetchMemberType.MEMBER_ID,

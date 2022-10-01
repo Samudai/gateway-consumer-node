@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { getDaoForMember } from '../../lib/dao';
+import { ProjectType, Visibility } from '../projectController/utils/enums';
 import { DAO, MemberDAOView } from './utils/types';
 
 export class DAOProfileController {
@@ -197,18 +198,37 @@ export class DAOProfileController {
         }
     };
 
-    updateOnBoardingForDAO = async (req: Request, res: Response) => { 
+    updateOnBoardingForDAO = async (req: Request, res: Response) => {
         try {
             const dao_id = req.body.daoId;
             const onboarding = req.body.onboarding;
+            const updated_by = req.body.updated_by;
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/onboarding`, {
                 dao_id,
-                onboarding
+                onboarding,
             });
-            return res.status(201).send({
-                message: 'Onboarding updated successfully',
-                data: result.data,
-            });
+
+            if (onboarding === true && result.status === 201) {
+                const defaultProject = {
+                    link_id: dao_id,
+                    type: ProjectType.DAO,
+                    title: 'Default Project',
+                    description: 'Project Board',
+                    visibility: Visibility.PRIVATE,
+                    created_by: updated_by,
+                    default: true,
+                    completed: false,
+                };
+                return res.status(201).send({
+                    message: 'Onboarding updated successfully',
+                    data: result.data,
+                });
+            } else {
+                return res.status(400).send({
+                    message: 'Onboarding Failed',
+                    data: null,
+                });
+            }
         } catch (err: any) {
             if (err.response) {
                 return res
@@ -218,5 +238,5 @@ export class DAOProfileController {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
+    };
 }

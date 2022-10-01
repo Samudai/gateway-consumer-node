@@ -42,7 +42,7 @@ export class DashBoardWidgetController {
         try {
             const widgets: DashboardWidget[] = req.body.widgets;
             const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboardwidget/update`, {
-                dashboard_widget: widgets,
+                dashboard_widgets: widgets,
             });
             res.status(200).send({ message: 'Widgets updated successfully', data: result.data });
         } catch (err: any) {

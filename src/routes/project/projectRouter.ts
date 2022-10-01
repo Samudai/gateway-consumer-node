@@ -150,45 +150,44 @@ export class ProjectManagementRouter {
             this.commentController.deleteComment
         );
 
-        //projectfile
-        this.fileRouter.post(
-            '/project/upload',
+        // //projectfile
+        // this.fileRouter.post(
+        //     '/project/upload',
 
-            this.fileController.uploadProjectFile
-        );
-        this.fileRouter.get(
-            '/project/list/:projectId',
+        //     this.fileController.uploadProjectFile
+        // );
+        // this.fileRouter.get(
+        //     '/project/list/:projectId',
 
-            this.fileController.getProjectFile
-        );
-        this.fileRouter.delete(
-            '/project/delete/:fileId',
+        //     this.fileController.getProjectFile
+        // );
+        // this.fileRouter.delete(
+        //     '/project/delete/:fileId',
 
-            this.fileController.deleteProjectFile
-        );
+        //     this.fileController.deleteProjectFile
+        // );
 
-        //taskfile
-        this.fileRouter.post(
-            '/task/upload',
+        // //taskfile
+        // this.fileRouter.post(
+        //     '/task/upload',
 
-            this.fileController.uploadTaskFile
-        );
-        this.fileRouter.get(
-            '/task/list/:taskId',
+        //     this.fileController.uploadTaskFile
+        // );
+        // this.fileRouter.get(
+        //     '/task/list/:taskId',
 
-            this.fileController.getTaskFile
-        );
-        this.fileRouter.delete(
-            '/task/delete/:fileId',
+        //     this.fileController.getTaskFile
+        // );
+        // this.fileRouter.delete(
+        //     '/task/delete/:fileId',
 
-            this.fileController.deleteTaskFile
-        );
+        //     this.fileController.deleteTaskFile
+        // );
 
         //Adding the router to the app
         this.app.use('/api/project', this.projectRouter);
         this.app.use('/api/task', this.taskRouter);
         this.app.use('/api/subtask', this.subTaskRouter);
         this.app.use('/api/comment', this.commentRouter);
-        this.app.use('/api/file', this.fileRouter);
     };
 }

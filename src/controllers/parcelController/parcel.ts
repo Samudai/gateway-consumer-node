@@ -28,7 +28,6 @@ export class ParcelController {
             );
             res.status(200).json({ message: 'Safes retrieved successfully', data: response.data });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -90,7 +89,7 @@ export class ParcelController {
                         signature: auth.signature,
                         auth_msg: auth.auth_msg,
                     },
-                    tx: txData,
+                    txData: txData,
                 },
                 {
                     headers: {
@@ -101,6 +100,7 @@ export class ParcelController {
             );
             res.status(200).json({ message: 'Transaction created successfully', data: response.data });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

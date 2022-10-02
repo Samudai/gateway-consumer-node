@@ -1,7 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { generateJWT } from '../../lib/jwt';
-import { ProjectType, Visibility } from '../projectController/utils/enums';
+import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
 import { Discord, Member, Onboarding, Social } from './utils/types';
 
@@ -146,12 +145,12 @@ export class SignupController {
 
                     const project: Project = {
                         link_id: member.member_id,
-                        type: ProjectType.MEMBER,
+                        type: LinkType.MEMBER,
+                        project_type: ProjectType.INTERNAL,
                         title: 'My Project',
                         description: 'My Personal Project Board',
                         visibility: Visibility.PRIVATE,
                         created_by: member.member_id,
-                        default: true,
                         completed: false,
                     };
 

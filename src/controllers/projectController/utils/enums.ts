@@ -1,7 +1,13 @@
-export enum ProjectType {
+export enum LinkType {
     MEMBER = 'member',
     CLAN = 'clan',
     DAO = 'dao',
+}
+
+export enum ProjectType {
+    DEFAULT = 'default',
+    INTERNAL = 'internal',
+    INVESTMENT = 'investment',
 }
 
 export enum Visibility {
@@ -27,7 +33,3 @@ export enum ApplicantType {
     CALN = 'clan',
 }
 
-export enum ProjectDAOType {
-    INVESTMENT = 'investment',
-    OTHERS = 'others',
-}

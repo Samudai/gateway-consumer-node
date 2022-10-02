@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { CreateNotionTaskParam } from '../controllers/pluginController/utils/types';
-import { ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
+import { LinkType, ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
 import { Project, Task } from '../controllers/projectController/utils/types';
 import { NotionTaskResponse } from '../utils/types';
 import { getMemberIDs } from './notion';
@@ -23,12 +23,12 @@ export const createProjectFromNotion = async (
         const project: Project = {
             project_id: '',
             link_id: dao_id,
-            type: ProjectType.DAO,
+            type: LinkType.DAO,
+            project_type: ProjectType.DEFAULT,
             title: database.title[0].plain_text,
             description: description,
             visibility: Visibility.PRIVATE,
             created_by: member_id,
-            default: false,
             department: department,
             completed: false,
         };
@@ -62,6 +62,7 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
                 position: 1.0,
                 notion_page: page.id,
                 assignee_member: [],
+                payout: []
             };
 
             for (const [property, value] of Object.entries(page.properties)) {

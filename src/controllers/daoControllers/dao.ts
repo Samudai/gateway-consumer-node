@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { getDaoForMember } from '../../lib/dao';
-import { ProjectType, Visibility } from '../projectController/utils/enums';
+import { LinkType, Visibility } from '../projectController/utils/enums';
 import { DAO, MemberDAOView } from './utils/types';
 
 export class DAOProfileController {
@@ -211,7 +211,7 @@ export class DAOProfileController {
             if (onboarding === true && result.status === 201) {
                 const defaultProject = {
                     link_id: dao_id,
-                    type: ProjectType.DAO,
+                    type: LinkType.DAO,
                     title: 'Default Project',
                     description: 'Project Board',
                     visibility: Visibility.PRIVATE,

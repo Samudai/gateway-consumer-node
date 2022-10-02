@@ -1,4 +1,5 @@
 import { TaskStatus } from '../../projectController/utils/enums';
+import { PluginType } from './enums';
 
 export type PropertyValue = {
     field: string;
@@ -18,4 +19,9 @@ export type CreateNotionTaskParam = {
 export type NotionDatabase = {
     id: string;
     name: string;
+};
+
+export type Plugin = {
+    pluginType: PluginType;
+    connected: boolean;
 };

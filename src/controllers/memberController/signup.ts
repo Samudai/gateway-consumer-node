@@ -133,7 +133,9 @@ export class SignupController {
                 member,
             });
 
-            if (result.status === 201) {
+            console.log(result.status);
+
+            if (result.status === 200) {
                 try {
                     const socialResult = await axios.post(`${process.env.SERVICE_MEMBER}/social/create`, {
                         socials,
@@ -153,6 +155,8 @@ export class SignupController {
                         created_by: member.member_id,
                         completed: false,
                     };
+
+                    console.log(project);
 
                     const projectResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
                         project,

@@ -12,7 +12,6 @@ export class ProjectController {
                 project: project,
             });
             project.project_id = result.data.project_id;
-            
 
             if (result.status === 200) {
                 project.project_id = result.data.project_id;
@@ -75,6 +74,7 @@ export class ProjectController {
     getAllProjects = async (req: Request, res: Response) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/getall`);
+
             res.status(200).send({ message: 'Projects fetched successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {
@@ -181,7 +181,16 @@ export class ProjectController {
                 limit: limit,
                 offset: offset,
             });
-            res.status(200).send({ message: 'Projects fetched successfully', data: result.data });
+
+            const projects: Project[] = result.data.projects;
+
+            let projectResponses: ProjectResponse[] = [];
+
+            projects.map((project) => {
+                projectResponses.push({ ...project, tasks: [] });
+            });
+
+            res.status(200).send({ message: 'Projects fetched successfully', data: { projects: projectResponses } });
         } catch (err: any) {
             if (err.response) {
                 return res

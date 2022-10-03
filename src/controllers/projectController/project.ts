@@ -27,7 +27,7 @@ export class ProjectController {
                         member_id: result.data.member.member_id,
                         username: result.data.member.username,
                     };
-                    projectResponse.manager = poc_member;
+                    projectResponse.poc_member = poc_member;
                 } else if (project.captain) {
                     const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                         type: FetchMemberType.MEMBER_ID,
@@ -38,7 +38,7 @@ export class ProjectController {
                         member_id: result.data.member.member_id,
                         username: result.data.member.username,
                     };
-                    projectResponse.manager = captain;
+                    projectResponse.captain_member = captain;
                 }
             }
             res.status(201).send({ message: 'Project created successfully', data: projectResponse! });
@@ -110,7 +110,7 @@ export class ProjectController {
                     username: result.data.member.username,
                     profile_picture: result.data.member.profile_picture,
                 };
-                projectResponse.manager = poc_member;
+                projectResponse.poc_member = poc_member;
             }
             if (project.captain) {
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
@@ -123,7 +123,7 @@ export class ProjectController {
                     username: result.data.member.username,
                     profile_picture: result.data.member.profile_picture,
                 };
-                projectResponse.manager = captain;
+                projectResponse.captain_member = captain;
             }
 
             const data = {

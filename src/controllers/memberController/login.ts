@@ -61,7 +61,7 @@ export class LoginController {
                     });
                 }
             }
-
+            
             if (existingMember) {
                 try {
                     dao_data = await axios.get(

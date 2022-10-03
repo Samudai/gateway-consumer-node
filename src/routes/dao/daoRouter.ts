@@ -15,7 +15,7 @@ import { DAOReviewController } from '../../controllers/daoControllers/review';
 import { DAOTokenController } from '../../controllers/daoControllers/token';
 import { TokenGatingController } from '../../controllers/daoControllers/tokengating';
 import { requireAuth } from '../../middlewares/requireAuth';
-import { adminRoleAuth } from '../../middlewares/roleAuth';
+//import { adminRoleAuth } from '../../middlewares/DAORoleAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class DAORouter {
@@ -63,7 +63,7 @@ export class DAORouter {
         this.router.get('/get/:daoId', this.daoProfileController.getDaoProfile);
         this.router.get('/getbyguildid/:guildId', requireAuth, verifyAuth, this.daoProfileController.getDaobyGuildId);
         this.router.get('/getformember/:memberId', this.daoProfileController.getDaoForMember);
-        this.router.post('/update', adminRoleAuth, requireAuth, verifyAuth, this.daoProfileController.updateDaoProfile);
+        this.router.post('/update', requireAuth, verifyAuth, this.daoProfileController.updateDaoProfile);
         this.router.delete('/delete/:daoId', this.daoProfileController.deleteDao);
         this.router.get(
             '/members/:daoId/:access',
@@ -78,7 +78,6 @@ export class DAORouter {
         this.router.get('/member/get/:daoId', requireAuth, verifyAuth, this.daoMemberController.getDaoMember);
         this.router.delete(
             '/member/delete/:daoId/:memberId',
-            adminRoleAuth,
             requireAuth,
             verifyAuth,
             this.daoMemberController.deleteDaoMember
@@ -103,13 +102,12 @@ export class DAORouter {
         this.router.get('/role/get/:daoId', requireAuth, verifyAuth, this.daoRoleController.getDaoRole);
         this.router.delete(
             '/role/delete/:daoId/:roleId',
-            adminRoleAuth,
             requireAuth,
             verifyAuth,
             this.daoRoleController.deleteRole
         );
         this.router.post('/role/createbulk', requireAuth, verifyAuth, this.daoRoleController.createBulkRole);
-        this.router.post('/role/update', requireAuth, verifyAuth, this.daoRoleController.updateRole);
+        this.router.post('/role/update', requireAuth, verifyAuth, this.daoRoleController.updateDaoRole);
         this.router.post('/role/updatediscord', requireAuth, verifyAuth, this.daoRoleController.updateDiscordRole);
         this.router.post(
             '/role/get/member/:daoId/:memberId',

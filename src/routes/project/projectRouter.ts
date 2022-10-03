@@ -5,7 +5,7 @@ import { ProjectController } from '../../controllers/projectController/project';
 import { SubTaskController } from '../../controllers/projectController/subtask';
 import { TaskController } from '../../controllers/projectController/task';
 import { requireAuth } from '../../middlewares/requireAuth';
-import { adminRoleAuth, memberRoleAuth } from '../../middlewares/roleAuth';
+import {} from '../../middlewares/DAORoleAuth';
 import { taskReviewAuth } from '../../middlewares/taskAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 
@@ -91,7 +91,7 @@ export class ProjectManagementRouter {
         this.taskRouter.post('/update/column', this.taskController.updateTaskColumn);
         this.taskRouter.post(
             '/review',
-            adminRoleAuth,
+
             taskReviewAuth,
             requireAuth,
             verifyAuth,

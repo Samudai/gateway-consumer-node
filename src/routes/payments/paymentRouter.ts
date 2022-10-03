@@ -2,7 +2,6 @@ import express, { Express, Router } from 'express';
 import { PaymentController } from '../../controllers/paymentController/payment';
 import { ProviderController } from '../../controllers/paymentController/provider';
 import { requireAuth } from '../../middlewares/requireAuth';
-import { adminRoleAuth, memberRoleAuth } from '../../middlewares/roleAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class PaymentRouter {

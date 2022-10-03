@@ -1,7 +1,7 @@
 import express, { Express, Router } from 'express';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 import { requireAuth } from '../../middlewares/requireAuth';
-import { adminRoleAuth, memberRoleAuth } from '../../middlewares/roleAuth';
+import {} from '../../middlewares/DAORoleAuth';
 import { DashBoardController } from '../../controllers/dashboardController/dashboard';
 import { DashBoardWidgetController } from '../../controllers/dashboardController/dashboardWidgetController';
 

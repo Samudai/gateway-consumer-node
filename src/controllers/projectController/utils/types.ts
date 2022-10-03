@@ -81,7 +81,7 @@ export type Payout = {
     payout_currency: string;
     safe_address: string;
     token_address?: string;
-}
+};
 
 export type TaskFile = {
     task_file_id: string;
@@ -169,7 +169,8 @@ export type ProjectResponse = {
     task_count?: number;
     completed_task_count?: number;
 
-    manager?: IMember;
+    poc_member?: IMember;
+    captain_member?: IMember;
     extras?: IExtras;
     tasks?: Task[];
 
@@ -196,6 +197,8 @@ export type TaskResponse = {
     feedback?: string;
     position: number;
     payout: Payout[];
+
+    poc_member?: IMember;
 
     assignees?: IMember[];
 

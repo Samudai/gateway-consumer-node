@@ -160,6 +160,7 @@ export class TaskController {
             const task: Task = result.data;
             let taskResponse: TaskResponse = { ...task };
             let assigned_members: IMember[] = [];
+            let poc_member: IMember;
 
             if (task.assignee_member || task.assignee_clan) {
                 if (task.assignee_member && task.assignee_member.length > 0) {
@@ -190,6 +191,15 @@ export class TaskController {
                     }
                 }
                 taskResponse = { ...task, assignees: assigned_members };
+            }
+            if (task.poc_member_id) {
+                const memberResult = await axios.get(`${process.env.SERVICE_MEMBER}/member/${task.poc_member_id}`);
+                poc_member = {
+                    member_id: memberResult.data.member_id,
+                    username: memberResult.data.username,
+                    profile_picture: memberResult.data.profile_picture,
+                };
+                taskResponse = { ...taskResponse, poc_member: poc_member };
             }
             res.status(200).send({ message: 'Task Fetched Successfully', data: taskResponse });
         } catch (err: any) {

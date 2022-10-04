@@ -36,15 +36,15 @@ export class GithubController {
 
     appauth = async (req: Request, res: Response) => {
         try {
-            const member_id = req.body.member_id;
-            const code = req.body.code;
-            const installation_id = req.body.installation_id;
-            const setup_action = req.body.setup_action;
-            const state = req.body.state;
-            const redirect_uri = req.body.redirectUri;
+            const dao_id: string = req.body.dao_id;
+            const code: string = req.body.code;
+            const installation_id: string = req.body.installation_id;
+            const setup_action: string = req.body.setup_action;
+            const state: string = req.body.state;
+            const redirect_uri: string = req.body.redirectUri;
 
             const response = await axios.post(`${this.serviceGithubApp}/appauth`, {
-                member_id,
+                dao_id,
                 code,
                 installation_id,
                 setup_action,
@@ -72,7 +72,7 @@ export class GithubController {
 
     memberExists = async (req: Request, res: Response) => {
         try {
-            const member_id = req.body.memberId;
+            const member_id = req.params.memberId;
             const response = await axios.get(`${this.serviceGithub}/exists/${member_id}`);
             return res.status(200).send({
                 message: 'Member exists successful',
@@ -95,7 +95,7 @@ export class GithubController {
 
     daoExists = async (req: Request, res: Response) => {
         try {
-            const dao_id = req.body.daoId;
+            const dao_id = req.params.daoId;
             const response = await axios.get(`${this.serviceGithubApp}/exists/${dao_id}`);
             return res.status(200).send({
                 message: 'Dao exists successful',
@@ -115,4 +115,83 @@ export class GithubController {
             }
         }
     };
+
+    getRepos = async (req: Request, res: Response) => {
+        try {
+            const dao_id = req.params.daoId;
+            const response = await axios.get(`${this.serviceGithubApp}/getrepos/${dao_id}`);
+            return res.status(200).send({
+                message: 'Get Repos successful',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Get Repos failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from github',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    }
+
+    fetchIssues = async (req: Request, res: Response) => {
+        try {
+            const dao_id: string = req.body.dao_id;
+            const github_repos: string[] = req.body.github_repos;
+            const response = await axios.post(`${this.serviceGithub}/fetchissues`, {
+                dao_id,
+                github_repos,
+            });
+            return res.status(200).send({
+                message: 'Fetch Issues successful',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Fetch Issues failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from github',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    }
+
+    fetchPullRequests = async (req: Request, res: Response) => {
+        try {
+            const dao_id: string = req.body.dao_id;
+            const github_repos: string[] = req.body.github_repos;
+            const response = await axios.post(`${this.serviceGithub}/fetchpullrequests`, {
+                dao_id,
+                github_repos,
+            });
+            return res.status(200).send({
+                message: 'Fetch Pull Requests successful',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Fetch Pull Requests failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from github',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    }
+
+
 }

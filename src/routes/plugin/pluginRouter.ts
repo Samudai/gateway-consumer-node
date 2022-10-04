@@ -26,13 +26,16 @@ export class PluginRouter {
         this.router.post('/notion/getalldatabase', this.notionController.getAllDatabase);
         this.router.post('/notion/getdatabaseproperties', this.notionController.getDatabaseProperties);
         this.router.post('/notion/importdatabase', this.notionController.importDatabase);
-        this.router.post('/notion/exists/:memberId', this.notionController.isExists);
+        this.router.get('/notion/exists/:memberId', this.notionController.isExists);
 
         this.router.post('/github/auth', this.githubController.auth);
-        this.router.post('/github/exists/:memberId', this.githubController.memberExists);
+        this.router.get('/github/exists/:memberId', this.githubController.memberExists);
 
         this.router.post('/githubapp/auth', this.githubController.appauth);
-        this.router.post('/githubapp/exists/:daoId', this.githubController.daoExists);
+        this.router.get('/githubapp/exists/:daoId', this.githubController.daoExists);
+        this.router.get('/githubapp/getrepos/:daoId', this.githubController.getRepos);
+        this.router.post('/githubapp/fetchissues', this.githubController.fetchIssues);
+        this.router.post('/githubapp/fetchpullrequests', this.githubController.fetchPullRequests);
 
         //Gcal
         this.router.post('/gcal/auth', this.gcalController.auth);

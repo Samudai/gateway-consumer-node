@@ -204,22 +204,21 @@ export class DAOProfileController {
         try {
             const dao_id = req.body.daoId;
             const onboarding = req.body.onboarding;
-            const updated_by = req.body.updated_by;
             const member_id = req.body.member_id;
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/onboarding`, {
                 dao_id,
                 onboarding,
             });
 
-            if (onboarding === true && result.status === 201) {
+            if (onboarding === true && result.status === 200) {
                 const project: Project = {
                     link_id: dao_id,
                     type: LinkType.DAO,
                     project_type: ProjectType.INTERNAL,
-                    title: 'Default Project',
-                    description: 'Project Board',
+                    title: 'DAO Project',
+                    description: 'DAO Personal project',
                     visibility: Visibility.PRIVATE,
-                    created_by: updated_by,
+                    created_by: member_id,
                     completed: false,
                 };
 
@@ -240,10 +239,9 @@ export class DAOProfileController {
                 });
 
                 const daoRoles = await axios.get(`${process.env.SERVICE_DAO}/role/list/${dao_id}`);
-
                 let roles: string[] = [];
 
-                daoRoles.data.forEach((role: DAORole) => {
+                daoRoles.data.roles.forEach((role: DAORole) => {
                     roles.push(role.role_id);
                 });
 
@@ -270,6 +268,7 @@ export class DAOProfileController {
                 });
             }
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

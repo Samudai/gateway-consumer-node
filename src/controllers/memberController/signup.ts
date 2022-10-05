@@ -35,14 +35,12 @@ export class SignupController {
                         });
                     }
                 }
-                console.log(discord_data?.data);
                 if (discord_data && discord_data.data) {
                     try {
                         for (let i = 0; i < discord_data.data.length; i++) {
                             const result = await axios.get(
                                 `${process.env.SERVICE_DAO}/dao/byguildid/${discord_data.data[i].guildId}`
                             );
-                            console.log(result.data.dao);
                             if (result.data.dao) {
                                 daoIds.push(result.data.dao.dao_id);
                                 daoRoles[result.data.dao.dao_id] = discord_data.data[i].roles;

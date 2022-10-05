@@ -52,6 +52,8 @@ export class AppConfig {
                     'Origin',
                     'X-Requested-With',
                     'X-CSRF-Token',
+                    'daoId',
+                    'memberId',
                 ],
             })
         );

@@ -35,17 +35,21 @@ export class SignupController {
                         });
                     }
                 }
-
+                console.log(discord_data?.data);
                 if (discord_data && discord_data.data) {
                     try {
                         for (let i = 0; i < discord_data.data.length; i++) {
                             const result = await axios.get(
                                 `${process.env.SERVICE_DAO}/dao/byguildid/${discord_data.data[i].guildId}`
                             );
-                            daoIds.push(result.data.dao.dao_id);
-                            daoRoles[result.data.dao.dao_id] = discord_data.data[i].roles;
+                            console.log(result.data.dao);
+                            if (result.data.dao) {
+                                daoIds.push(result.data.dao.dao_id);
+                                daoRoles[result.data.dao.dao_id] = discord_data.data[i].roles;
+                            }
                         }
                     } catch (err) {
+                        console.log(err);
                         return res.status(500).send({
                             message: 'Error while requesting data from dao',
                             error: JSON.stringify(err),
@@ -155,7 +159,6 @@ export class SignupController {
                         created_by: member.member_id,
                         completed: false,
                     };
-
 
                     const projectResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
                         project,

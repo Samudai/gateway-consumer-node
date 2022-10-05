@@ -16,6 +16,7 @@ export type Discussion = {
 };
 
 export type Participant = {
+    id: string;
     discussion_id: string;
     member_id: string;
 

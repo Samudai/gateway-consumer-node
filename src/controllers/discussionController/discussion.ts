@@ -55,7 +55,14 @@ export class DiscussionController {
 
     close = async (req: Request, res: Response) => {
         try {
-            const response = await axios.get(`${process.env.SERVICE_DISCUSSION}/discussion/close/${req.params.discussionId}`);
+            const discussion_id: string = req.body.discussion_id;
+            const closed: boolean = req.body.closed;
+            const updated_by: string = req.body.updated_by;
+            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/close`, {
+                discussion_id,
+                closed,
+                updated_by
+            });
             return res.status(200).send({
                 message: 'Discussion closed successfully',
                 data: response.data,
@@ -78,7 +85,7 @@ export class DiscussionController {
     getDiscussion = async (req: Request, res: Response) => {
         try {
             // todo: add pagination
-            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/${req.params.daoId}`);
+            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/${req.params.daoId}`, {});
             return res.status(200).send({
                 message: 'Discussion fetched successfully',
                 data: response.data,

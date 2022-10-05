@@ -1,12 +1,13 @@
-import { Response, Request } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
 
 export class GcalController {
+    serviceGcal = `${process.env.SERVICE_PLUGIN}/plugins/gcal`;
     auth = async (req: Request, res: Response) => {
         try {
             const member_id = req.body.member_id;
             const access_token = req.body.access_token;
-            const response = await axios.post(`${process.env.SERVICE_PLUGIN}/plugins/gcal/access`, {
+            const response = await axios.post(`${this.serviceGcal}/access`, {
                 member_id,
                 access_token,
             });
@@ -32,7 +33,7 @@ export class GcalController {
     getCalAccessForMember = async (req: Request, res: Response) => {
         try {
             const member_id = req.params.memberId;
-            const response = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/gcal/access/${member_id}`);
+            const response = await axios.get(`${this.serviceGcal}/access/${member_id}`);
             return res.status(200).send({
                 message: 'Gcal Auth successful',
                 data: response.data,
@@ -55,7 +56,7 @@ export class GcalController {
     deleteGcalAccessForMember = async (req: Request, res: Response) => {
         try {
             const member_id = req.params.memberId;
-            const response = await axios.delete(`${process.env.SERVICE_PLUGIN}/plugins/gcal/${member_id}`);
+            const response = await axios.delete(`${this.serviceGcal}/${member_id}`);
             return res.status(200).send({
                 message: 'Gcal Auth successful',
                 data: response.data,
@@ -78,7 +79,7 @@ export class GcalController {
     memberExists = async (req: Request, res: Response) => {
         try {
             const member_id = req.params.memberId;
-            const response = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/gcal/exists/${member_id}`);
+            const response = await axios.get(`${this.serviceGcal}/exists/${member_id}`);
             return res.status(200).send({
                 message: 'Gcal Auth successful',
                 data: response.data,

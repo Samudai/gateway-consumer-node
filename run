@@ -11,10 +11,9 @@ export SERVICE_PLUGIN="http://localhost:4004"
 export SERVICE_JOB="http://localhost:4005"
 export SERVICE_DAO="http://localhost:4006"
 export SERVICE_DASHBOARD="http://localhost:4007"
+export SERVICE_DISCUSSION="http://localhost:4008"
 export SERVICE_PAYMENT="http://localhost:3002"
 export SERVICE_TWITTER="http://localhost:3003"
-
-# export FRONTEND_URL="http://localhost:3000"
 
 export AWS_ACCESS_KEY_ID="DO00HKE2JY3VB84DMLP2"
 export AWS_SCERET_ACCESS_KEY="JWnC1HKox0vTkow8QRP/+ug6ADN4sH6ajRr63cHNobY"

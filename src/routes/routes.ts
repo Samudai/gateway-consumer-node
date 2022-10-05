@@ -13,6 +13,7 @@ import { PaymentRouter } from './payments/paymentRouter';
 import { PluginRouter } from './plugin/pluginRouter';
 import { ProjectManagementRouter } from './project/projectRouter';
 import { TwitterRouter } from './twitter/twitterRouter';
+import { DiscussionRouter } from './discussion/discussionRouter';
 
 export class Routes {
     app: Express;
@@ -28,6 +29,7 @@ export class Routes {
     uploadRouter: UploadRouter;
     pluginRouter: PluginRouter;
     parcelRouter: ParcelRouter;
+    discussionRouter: DiscussionRouter;
 
     constructor(app: Express) {
         this.app = app;
@@ -43,6 +45,7 @@ export class Routes {
         this.uploadRouter = new UploadRouter(this.app);
         this.pluginRouter = new PluginRouter(this.app);
         this.parcelRouter = new ParcelRouter(this.app);
+        this.discussionRouter = new DiscussionRouter(this.app);
     }
 
     routesConfig = () => {
@@ -58,6 +61,7 @@ export class Routes {
         this.uploadRouter.uploadRouter();
         this.pluginRouter.pluginRouter();
         this.parcelRouter.parcelRouter();
+        this.discussionRouter.discussionRouter();
 
         this.app.get('/health', (req, res) => {
             res.send('Gateway Consumer is running!');

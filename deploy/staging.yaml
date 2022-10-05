@@ -71,6 +71,8 @@ spec:
             value: http://service-plugin
           - name: SERVICE_DASHBOARD
             value: http://service-dashboard
+          - name: SERVICE_DISCUSSION
+            value: http://service-discussion
           - name: AWS_ACCESS_KEY_ID
             valueFrom:
               configMapKeyRef:

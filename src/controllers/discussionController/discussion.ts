@@ -1,0 +1,219 @@
+import axios from 'axios';
+import { Request, Response } from 'express';
+import { Discussion, Message, Participant } from './utils/types';
+
+export class DiscussionController {
+    create = async (req: Request, res: Response) => {
+        try {
+            const discussion: Discussion = req.body.discussion
+            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/create`, {
+                discussion
+            });
+            return res.status(200).send({
+                message: 'Discussion created successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion creation failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    };
+
+    update = async (req: Request, res: Response) => {
+        try {
+            const discussion: Discussion = req.body.discussion
+            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/update`, {
+                discussion
+            });
+            return res.status(200).send({
+                message: 'Discussion updated successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion update failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    };
+
+    close = async (req: Request, res: Response) => {
+        try {
+            const response = await axios.get(`${process.env.SERVICE_DISCUSSION}/discussion/close/${req.params.discussionId}`);
+            return res.status(200).send({
+                message: 'Discussion closed successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion close failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    };
+
+    getDiscussion = async (req: Request, res: Response) => {
+        try {
+            // todo: add pagination
+            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/${req.params.daoId}`);
+            return res.status(200).send({
+                message: 'Discussion fetched successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    }
+
+    createMessage = async (req: Request, res: Response) => {
+        try {
+            const message: Message = req.body.message
+            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/message/create`, {
+                message,
+            });
+            return res.status(200).send({
+                message: 'Message created successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Message creation failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    }
+
+    addParticipant = async (req: Request, res: Response) => {
+        try {
+            const participant: Participant = req.body.participant
+            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/participant/add`, {
+                participant,
+            });
+            return res.status(200).send({
+                message: 'Participant added successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Participant addition failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    }
+
+    removeParticipant = async (req: Request, res: Response) => {
+        try {
+            const participant: Participant = req.body.participant
+            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/participant/remove`, {
+                participant,
+            });
+            return res.status(200).send({
+                message: 'Participant removed successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Participant removal failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    }
+
+    getMessages = async (req: Request, res: Response) => {
+        try {
+            const response = await axios.get(`${process.env.SERVICE_DISCUSSION}/message/${req.params.discussionId}`);
+            return res.status(200).send({
+                message: 'Messages fetched successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Messages fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    };
+
+    getParticipants = async (req: Request, res: Response) => {
+        try {
+            const response = await axios.get(`${process.env.SERVICE_DISCUSSION}/participant/${req.params.discussionId}`);
+            return res.status(200).send({
+                message: 'Participants fetched successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Participants fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    }
+}

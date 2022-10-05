@@ -41,14 +41,14 @@ import { AccessType } from '../controllers/amsController/utils/types';
 
 export const getAccessForRole = async (memberId: string, daoId: string, accessType: AccessType) => {
     try {
-        const accessForMember = await axios.get(`${process.env.SERVICE_DAO}/access/list/${daoId}/${memberId}`);
-        if (accessForMember.data) {
-            const accessRole = accessForMember.data.access.find((access: any) => access.access === accessType);
-            if (accessRole) {
-                return true;
-            } else {
-                return false;
-            }
+        const accessForMember = await axios.post(`${process.env.SERVICE_DAO}/access/formember`, {
+            member_id: memberId,
+            dao_id: daoId,
+        });
+        if (accessForMember.data === accessType) {
+            return true;
+        } else {
+            return false;
         }
     } catch (err: any) {
         console.log('error getting access for role', err);
@@ -56,8 +56,7 @@ export const getAccessForRole = async (memberId: string, daoId: string, accessTy
     }
 };
 
-
-export const getProjectAccess = async (memberId: string, projectId: string, daoId: string) => { 
+export const getProjectAccess = async (memberId: string, projectId: string, daoId: string) => {
     try {
         const accessForMember = await axios.get(`${process.env.SERVICE_DAO}/access/list/${projectId}/${memberId}`);
         if (accessForMember.data) {
@@ -72,4 +71,4 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
         console.log('error getting access for role', err);
         return false;
     }
-}
+};

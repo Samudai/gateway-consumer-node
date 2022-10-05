@@ -11,7 +11,7 @@ export class AccessController {
             });
             return res.status(201).send({
                 message: 'Access created successfully',
-                data: result.data.data,
+                data: result.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -27,10 +27,10 @@ export class AccessController {
     getAccessForDAO = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
-            const result = await axios.get(`${process.env.SERVICE_DAO}/access/listbydaoId/${daoId}`);
+            const result = await axios.get(`${process.env.SERVICE_DAO}/access/listbydaoid/${daoId}`);
             return res.status(200).send({
                 message: 'Access roles fetched successfully',
-                data: result.data.data,
+                data: result.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -64,22 +64,13 @@ export class AccessController {
 
     updateAccessRole = async (req: Request, res: Response) => {
         try {
-            const access = req.body.access;
-            const dao_id = req.params.daoId;
-            const members = req.body.members;
-            const roles = req.body.roles;
-            const accessData = {
-                access,
-                dao_id,
-                members,
-                roles,
-            };
+            const access: DAOAccess = req.body.access;
             const result = await axios.post(`${process.env.SERVICE_DAO}/access/update`, {
-                access: accessData,
+                access,
             });
             return res.status(201).send({
                 message: 'Access role updated successfully',
-                data: result.data.data,
+                data: result.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -97,7 +88,7 @@ export class AccessController {
             const result = await axios.delete(`${process.env.SERVICE_DAO}/access/delete/${req.params.daoId}`);
             return res.status(200).send({
                 message: 'Access role deleted successfully',
-                data: result.data.data,
+                data: result.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -120,7 +111,7 @@ export class AccessController {
             });
             return res.status(200).send({
                 message: 'Access roles fetched successfully',
-                data: result.data.data,
+                data: result.data,
             });
         } catch (err: any) {
             if (err.response) {

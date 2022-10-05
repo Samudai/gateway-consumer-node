@@ -156,7 +156,6 @@ export class SignupController {
                         completed: false,
                     };
 
-                    console.log(project);
 
                     const projectResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
                         project,

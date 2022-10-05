@@ -100,16 +100,11 @@ export class DAORouter {
         //DAO role
         this.router.post('/role/create', requireAuth, verifyAuth, this.daoRoleController.createDaoRole);
         this.router.get('/role/get/:daoId', requireAuth, verifyAuth, this.daoRoleController.getDaoRole);
-        this.router.delete(
-            '/role/delete/:daoId/:roleId',
-            requireAuth,
-            verifyAuth,
-            this.daoRoleController.deleteRole
-        );
+        this.router.delete('/role/delete/:daoId/:roleId', requireAuth, verifyAuth, this.daoRoleController.deleteRole);
         this.router.post('/role/createbulk', requireAuth, verifyAuth, this.daoRoleController.createBulkRole);
         this.router.post('/role/update', requireAuth, verifyAuth, this.daoRoleController.updateDaoRole);
         this.router.post('/role/updatediscord', requireAuth, verifyAuth, this.daoRoleController.updateDiscordRole);
-        this.router.post(
+        this.router.get(
             '/role/get/member/:daoId/:memberId',
             requireAuth,
             verifyAuth,

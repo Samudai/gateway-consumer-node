@@ -1,7 +1,7 @@
 import express, { Express, Router } from 'express';
 import { AccessController } from '../../controllers/amsController/accessRole';
 import { ProjectAccessController } from '../../controllers/amsController/projectAccess';
-import { manageDaoAccess } from '../../middlewares/DAORoleAuth';
+import { manageDaoAccess, manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { requireAuth } from '../../middlewares/requireAuth';
 //import {} from '../../middlewares/DAORoleAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
@@ -24,8 +24,20 @@ export class AccessRouter {
     accessrouter = () => {
         //Access Roles
         this.accessRouter.post('/create', manageDaoAccess, requireAuth, verifyAuth, this.accessController.createAccess);
-        this.accessRouter.get('/get/:daoId', requireAuth, verifyAuth, this.accessController.getAccessForDAO);
-        this.accessRouter.post('/update', requireAuth, verifyAuth, this.accessController.updateAccessRole);
+        this.accessRouter.get(
+            '/get/:daoId',
+            viewAccess,
+            requireAuth,
+            verifyAuth,
+            this.accessController.getAccessForDAO
+        );
+        this.accessRouter.post(
+            '/update',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.accessController.updateAccessRole
+        );
         this.accessRouter.delete(
             '/delete/:daoId',
             manageDaoAccess,
@@ -38,34 +50,34 @@ export class AccessRouter {
         //Project Access
         this.projectAccessRoleRouter.post(
             '/create',
+            manageProjectAccess,
             requireAuth,
             verifyAuth,
             this.projectAccessController.createProjectAccess
         );
         this.projectAccessRoleRouter.get(
             '/get/:projectId',
-
+            viewAccess,
             requireAuth,
             verifyAuth,
             this.projectAccessController.getProjectAccessForId
         );
         this.projectAccessRoleRouter.post(
             '/update',
-
+            manageProjectAccess,
             requireAuth,
             verifyAuth,
             this.projectAccessController.updateProjectAccess
         );
         this.projectAccessRoleRouter.delete(
             '/delete/:projectId',
-
+            manageProjectAccess,
             requireAuth,
             verifyAuth,
             this.projectAccessController.deleteProjectAccess
         );
         this.projectAccessRoleRouter.post(
             '/get/bymember',
-
             requireAuth,
             verifyAuth,
             this.projectAccessController.getProjectAccessForMember

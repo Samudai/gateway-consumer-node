@@ -68,7 +68,7 @@ export const manageDaoAccess = async (req: Request, res: Response, next: NextFun
     }
 };
 
-export const manageProjecAccess = async (req: Request, res: Response, next: NextFunction) => {
+export const manageProjectAccess = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
         const daoId = req.headers.daoId as string;

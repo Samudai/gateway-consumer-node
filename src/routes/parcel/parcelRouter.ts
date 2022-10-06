@@ -1,5 +1,8 @@
 import express, { Express, Router } from 'express';
 import { ParcelController } from '../../controllers/parcelController/parcel';
+import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class ParcelRouter {
     app: Express;
@@ -14,12 +17,30 @@ export class ParcelRouter {
     }
 
     parcelRouter = () => {
-        this.router.post('/parcel/create', this.parcelController.createTx);
-        this.router.post('/parcel/get/balance', this.parcelController.getSafeBalance);
-        this.router.post('/parcel/get/safes', this.parcelController.getSafes);
-        this.router.post('/parcel/get/safeInfo', this.parcelController.getSafeInfo);
-        this.router.post('/parcel/get/status', this.parcelController.getProposalStatus);
-        
+        this.router.post('/parcel/create', manageDaoAccess, requireAuth, verifyAuth, this.parcelController.createTx);
+        this.router.post(
+            '/parcel/get/balance',
+            viewAccess,
+            requireAuth,
+            verifyAuth,
+            this.parcelController.getSafeBalance
+        );
+        this.router.post('/parcel/get/safes', viewAccess, requireAuth, verifyAuth, this.parcelController.getSafes);
+        this.router.post(
+            '/parcel/get/safeInfo',
+            viewAccess,
+            requireAuth,
+            verifyAuth,
+            this.parcelController.getSafeInfo
+        );
+        this.router.post(
+            '/parcel/get/status',
+            viewAccess,
+            requireAuth,
+            verifyAuth,
+            this.parcelController.getProposalStatus
+        );
+
         this.app.use('/api', this.router);
     };
 }

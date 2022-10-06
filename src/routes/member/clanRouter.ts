@@ -15,9 +15,9 @@ export class ClanRouter {
     }
 
     clanRouter = () => {
-        this.router.post('/create', this.clanController.createClan);
-        this.router.post('/addmember', this.clanController.addClanMember);
-        this.router.get('/get/:clanId', this.clanController.getClan);
+        this.router.post('/create', requireAuth, verifyAuth, this.clanController.createClan);
+        this.router.post('/addmember', requireAuth, verifyAuth, this.clanController.addClanMember);
+        this.router.get('/get/:clanId', requireAuth, verifyAuth, this.clanController.getClan);
         this.router.post('/update', requireAuth, verifyAuth, this.clanController.updateClan);
         this.router.delete('/delete/:clanId', requireAuth, verifyAuth, this.clanController.deleteClan);
         this.router.delete(

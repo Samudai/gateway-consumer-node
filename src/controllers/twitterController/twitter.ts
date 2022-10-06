@@ -42,7 +42,7 @@ export class TwitterController {
                 shared: tweetData.data.public_metrics.retweet_count,
                 likes: tweetData.data.public_metrics.like_count,
             };
-            if (tweetData.data.entities.urls.length > 0) {
+            if (tweetData.data.entities && tweetData.data.entities.urls.length > 0) {
                 tweetData.data.entities.urls.forEach((url: any) => {
                     tweet.links.push(url.expanded_url);
                 });
@@ -66,28 +66,38 @@ export class TwitterController {
         try {
             const result = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/get/featured/${req.params.linkId}`);
 
-            const tweetData = result.data.tweet;
-            const tweet: TwitterResponse = {
-                id: tweetData.includes.users[0].username,
-                name: tweetData.includes.users[0].name,
-                img: tweetData.includes.users[0].profile_image_url,
-                text: tweetData.data.text,
-                links: [],
-                date: tweetData.data.created_at,
-                verified: false,
-                comments: tweetData.data.public_metrics.reply_count,
-                shared: tweetData.data.public_metrics.retweet_count,
-                likes: tweetData.data.public_metrics.like_count,
-            };
-            if (tweetData.data.entities.urls.length > 0) {
-                tweetData.data.entities.urls.forEach((url: any) => {
-                    tweet.links.push(url.expanded_url);
+            const tweetsData = result.data.tweets;
+
+            let tweets: TwitterResponse[] = [];
+
+            if (tweetsData) {
+                tweetsData.forEach((tweetData: any) => {
+                    const tweet: TwitterResponse = {
+                        id: tweetData.includes.users[0].username,
+                        name: tweetData.includes.users[0].name,
+                        img: tweetData.includes.users[0].profile_image_url,
+                        text: tweetData.data.text,
+                        links: [],
+                        date: tweetData.data.created_at,
+                        verified: false,
+                        comments: tweetData.data.public_metrics.reply_count,
+                        shared: tweetData.data.public_metrics.retweet_count,
+                        likes: tweetData.data.public_metrics.like_count,
+                    };
+                    if (tweetData.data.entities && tweetData.data.entities.urls.length > 0) {
+                        tweetData.data.entities.urls.forEach((url: any) => {
+                            tweet.links.push(url.expanded_url);
+                        });
+                    } else {
+                        tweet.links = [];
+                    }
+                    tweets.push(tweet);
                 });
             } else {
-                tweet.links = [];
+                tweets = [];
             }
 
-            res.status(201).send({ message: 'Tweet found', data: tweet });
+            res.status(201).send({ message: 'Tweet found', data: tweets });
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({

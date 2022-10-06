@@ -17,6 +17,7 @@ import { TokenGatingController } from '../../controllers/daoControllers/tokengat
 import { requireAuth } from '../../middlewares/requireAuth';
 //import { adminRoleAuth } from '../../middlewares/DAORoleAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
+import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 
 export class DAORouter {
     app: Express;
@@ -60,19 +61,55 @@ export class DAORouter {
     daoRouter = () => {
         //DAOProfile
         this.router.post('/create', requireAuth, verifyAuth, this.daoProfileController.createDaoProfile);
-        this.router.get('/get/:daoId', this.daoProfileController.getDaoProfile);
-        this.router.get('/getbyguildid/:guildId', requireAuth, verifyAuth, this.daoProfileController.getDaobyGuildId);
-        this.router.get('/getformember/:memberId', this.daoProfileController.getDaoForMember);
-        this.router.post('/update', requireAuth, verifyAuth, this.daoProfileController.updateDaoProfile);
-        this.router.delete('/delete/:daoId', this.daoProfileController.deleteDao);
+        this.router.get('/get/:daoId', viewAccess, requireAuth, verifyAuth, this.daoProfileController.getDaoProfile);
+        this.router.get(
+            '/getbyguildid/:guildId',
+            viewAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoProfileController.getDaobyGuildId
+        );
+        this.router.get(
+            '/getformember/:memberId',
+            viewAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoProfileController.getDaoForMember
+        );
+        this.router.post(
+            '/update',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoProfileController.updateDaoProfile
+        );
+        this.router.delete(
+            '/delete/:daoId',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoProfileController.deleteDao
+        );
         this.router.get(
             '/members/:daoId/:access',
             requireAuth,
             verifyAuth,
             this.daoProfileController.getMembersByAccess
         );
-        this.router.get('/getlastestdao/:memberId', this.daoProfileController.getLatestDAOForMember);
-        this.router.post('/update/onboarding', this.daoProfileController.updateOnBoardingForDAO);
+        this.router.get(
+            '/getlastestdao/:memberId',
+            viewAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoProfileController.getLatestDAOForMember
+        );
+        this.router.post(
+            '/update/onboarding',
+            requireAuth,
+            verifyAuth,
+            this.daoProfileController.updateOnBoardingForDAO
+        );
+
         //DAO member
         this.router.post('/member/create', requireAuth, verifyAuth, this.daoMemberController.createDaoMember);
         this.router.get('/member/get/:daoId', requireAuth, verifyAuth, this.daoMemberController.getDaoMember);
@@ -83,8 +120,15 @@ export class DAORouter {
             this.daoMemberController.deleteDaoMember
         );
         this.router.post('/member/createbulk', requireAuth, verifyAuth, this.daoMemberController.createBulkDaoMember);
+
         //snapshot
-        this.router.post('/add/snapshot', requireAuth, verifyAuth, this.daoProfileController.addSnapshot);
+        this.router.post(
+            '/add/snapshot',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoProfileController.addSnapshot
+        );
 
         //DAO partner
         // this.router.post('/partner/create', requireAuth, verifyAuth, this.daoPartnerController.createPartner);
@@ -98,14 +142,33 @@ export class DAORouter {
         // );
 
         //DAO role
-        this.router.post('/role/create', requireAuth, verifyAuth, this.daoRoleController.createDaoRole);
-        this.router.get('/role/get/:daoId', requireAuth, verifyAuth, this.daoRoleController.getDaoRole);
-        this.router.delete('/role/delete/:daoId/:roleId', requireAuth, verifyAuth, this.daoRoleController.deleteRole);
+        this.router.post(
+            '/role/create',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoRoleController.createDaoRole
+        );
+        this.router.get('/role/get/:daoId', viewAccess, requireAuth, verifyAuth, this.daoRoleController.getDaoRole);
+        this.router.delete(
+            '/role/delete/:daoId/:roleId',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoRoleController.deleteRole
+        );
         this.router.post('/role/createbulk', requireAuth, verifyAuth, this.daoRoleController.createBulkRole);
-        this.router.post('/role/update', requireAuth, verifyAuth, this.daoRoleController.updateDaoRole);
+        this.router.post(
+            '/role/update',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoRoleController.updateDaoRole
+        );
         this.router.post('/role/updatediscord', requireAuth, verifyAuth, this.daoRoleController.updateDiscordRole);
         this.router.get(
             '/role/get/member/:daoId/:memberId',
+            viewAccess,
             requireAuth,
             verifyAuth,
             this.daoRoleController.getMemberRole
@@ -113,19 +176,38 @@ export class DAORouter {
 
         //Member Role
 
-        this.router.post('/memberrole/create', requireAuth, verifyAuth, this.daoMemberRoleController.create);
+        this.router.post(
+            '/memberrole/create',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoMemberRoleController.create
+        );
         this.router.delete(
             '/memberrole/delete/:memberRoleId',
+            manageDaoAccess,
             requireAuth,
             verifyAuth,
             this.daoMemberRoleController.delete
         );
 
         //DAO social
-        this.router.post('/social/create', this.daoSocialController.createSocial);
-        this.router.get('/social/get/:daoId', this.daoSocialController.getSocial);
-        this.router.post('/social/update', this.daoSocialController.updateSocial);
-        this.router.delete('/social/delete/:daoId/:socialId', this.daoSocialController.deleteSocial);
+        this.router.post('/social/create', verifyAuth, requireAuth, this.daoSocialController.createSocial);
+        this.router.get('/social/get/:daoId', verifyAuth, requireAuth, this.daoSocialController.getSocial);
+        this.router.post(
+            '/social/update',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoSocialController.updateSocial
+        );
+        this.router.delete(
+            '/social/delete/:daoId/:socialId',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoSocialController.deleteSocial
+        );
 
         //DAO partner social
         // this.router.post('/partnersocial/create', this.DAOPartnerSocialController.createPartnerSocial);
@@ -159,20 +241,34 @@ export class DAORouter {
         this.router.post('/token/update', requireAuth, verifyAuth, this.daoTokenController.update);
 
         //Token Gating
-        this.router.post('/tokengating/create', requireAuth, verifyAuth, this.daoTokenGatingController.create);
+        this.router.post(
+            '/tokengating/create',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoTokenGatingController.create
+        );
         this.router.get(
             '/tokengating/get/:daoId',
+            viewAccess,
             requireAuth,
             verifyAuth,
             this.daoTokenGatingController.getTokenGating
         );
         this.router.delete(
             '/tokengating/delete/:tokenGatingId',
+            manageDaoAccess,
             requireAuth,
             verifyAuth,
             this.daoTokenGatingController.delete
         );
-        this.router.post('/tokengating/update', requireAuth, verifyAuth, this.daoTokenGatingController.update);
+        this.router.post(
+            '/tokengating/update',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoTokenGatingController.update
+        );
 
         //DAO Invite
         this.router.post('/invite/create', requireAuth, verifyAuth, this.daoInviteController.create);
@@ -187,7 +283,13 @@ export class DAORouter {
         );
 
         //DAO Collaboration
-        this.router.post('/collaboration/create', requireAuth, verifyAuth, this.daoCollaborationController.create);
+        this.router.post(
+            '/collaboration/create',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoCollaborationController.create
+        );
         this.router.get(
             '/collaboration/get/:daoId',
             requireAuth,
@@ -196,35 +298,56 @@ export class DAORouter {
         );
         this.router.delete(
             '/collaboration/delete/:collaborationId',
+            manageDaoAccess,
             requireAuth,
             verifyAuth,
             this.daoCollaborationController.deleteCollaboration
         );
 
         //Department
-        this.router.post('/department/create', this.daoDepartmentController.createDepartment);
+        this.router.post(
+            '/department/onboarding/create',
+            requireAuth,
+            verifyAuth,
+            this.daoDepartmentController.createDepartment
+        );
+        this.router.post(
+            '/department/create',
+            manageDaoAccess,
+            verifyAuth,
+            requireAuth,
+            this.daoDepartmentController.createDepartment
+        );
         this.router.get(
             '/department/get/:daoId',
+            viewAccess,
             requireAuth,
             verifyAuth,
             this.daoDepartmentController.listDepartmentForDAO
         );
         this.router.delete(
             '/department/delete/:departmentId',
+            manageDaoAccess,
             requireAuth,
             verifyAuth,
             this.daoDepartmentController.deleteDepartment
         );
 
         // Blogs
-        this.router.post('/blog/create', this.daoBlogController.createBlog);
-        this.router.get('/blog/get/:daoId', this.daoBlogController.listBlogForDAO);
-        this.router.delete('/blog/delete/:blogId', this.daoBlogController.deleteBlog);
+        this.router.post('/blog/create', manageDaoAccess, requireAuth, verifyAuth, this.daoBlogController.createBlog);
+        this.router.get('/blog/get/:daoId', viewAccess, requireAuth, verifyAuth, this.daoBlogController.listBlogForDAO);
+        this.router.delete(
+            '/blog/delete/:blogId',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.daoBlogController.deleteBlog
+        );
 
         // Reviews
-        this.router.post('/review/create', this.daoReviewController.createReview);
-        this.router.get('/review/get/:daoId', this.daoReviewController.listReviewForDAO);
-        this.router.delete('/review/delete/:reviewId', this.daoReviewController.deleteReview);
+        this.router.post('/review/create', requireAuth, verifyAuth, this.daoReviewController.createReview);
+        this.router.get('/review/get/:daoId', requireAuth, verifyAuth, this.daoReviewController.listReviewForDAO);
+        this.router.delete('/review/delete/:reviewId', requireAuth, verifyAuth, this.daoReviewController.deleteReview);
 
         //Adding the router to the app
         this.app.use('/api/dao', this.router);

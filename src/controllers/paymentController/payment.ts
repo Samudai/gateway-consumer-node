@@ -57,7 +57,7 @@ export class PaymentController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from payment',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -80,7 +80,7 @@ export class PaymentController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from payment',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -103,7 +103,7 @@ export class PaymentController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from payment',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -126,7 +126,7 @@ export class PaymentController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from payment',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -154,7 +154,7 @@ export class PaymentController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from payment',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }

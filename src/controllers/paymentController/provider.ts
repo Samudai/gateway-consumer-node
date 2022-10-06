@@ -22,7 +22,7 @@ export class ProviderController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from Provider',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -45,7 +45,7 @@ export class ProviderController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from Provider',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -70,7 +70,7 @@ export class ProviderController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from Provider',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -93,7 +93,7 @@ export class ProviderController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from Provider',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -115,7 +115,7 @@ export class ProviderController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from Chain list',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -138,7 +138,7 @@ export class ProviderController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from Default provider',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -165,7 +165,7 @@ export class ProviderController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from Default provider',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }

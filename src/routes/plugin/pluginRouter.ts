@@ -50,12 +50,7 @@ export class PluginRouter {
 
         //Gcal
         this.router.post('/gcal/auth', this.gcalController.auth);
-        this.router.get(
-            '/gcal/get/access/:memberId',
-            requireAuth,
-            verifyAuth,
-            this.gcalController.getCalAccessForMember
-        );
+        this.router.get('/gcal/get/access/:memberId', this.gcalController.getCalAccessForMember);
         this.router.delete(
             '/gcal/delete/access/:memberId',
             requireAuth,

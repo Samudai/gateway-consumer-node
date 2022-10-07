@@ -27,15 +27,10 @@ export class MemberRouter {
         //this.router.get('/login/nonce', this.loginController.getNonce);
 
         //Signup - 1
-        this.router.post('/linkdiscord', requireAuth, verifyAuth, this.signupController.linkDiscord);
+        this.router.post('/linkdiscord', this.signupController.linkDiscord);
 
         //Onboarding - 1
-        this.router.post(
-            '/completeOnboarding',
-            requireAuth,
-            verifyAuth,
-            this.signupController.completeMemberOnboarding
-        );
+        this.router.post('/completeOnboarding', this.signupController.completeMemberOnboarding);
 
         //Member -
         this.router.post('/fetch', requireAuth, verifyAuth, this.memberController.fetchMember);

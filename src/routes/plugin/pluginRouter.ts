@@ -23,7 +23,7 @@ export class PluginRouter {
 
     pluginRouter = () => {
         // Plugin
-        this.router.post('/notion/auth', requireAuth, verifyAuth, this.notionController.auth);
+        this.router.post('/notion/auth', this.notionController.auth);
         this.router.post('/notion/getalldatabase', requireAuth, verifyAuth, this.notionController.getAllDatabase);
         this.router.post(
             '/notion/getdatabaseproperties',
@@ -34,7 +34,7 @@ export class PluginRouter {
         this.router.post('/notion/importdatabase', requireAuth, verifyAuth, this.notionController.importDatabase);
         this.router.get('/notion/exists/:memberId', requireAuth, verifyAuth, this.notionController.isExists);
 
-        this.router.post('/github/auth', requireAuth, verifyAuth, this.githubController.auth);
+        this.router.post('/github/auth', this.githubController.auth);
         this.router.get('/github/exists/:memberId', requireAuth, verifyAuth, this.githubController.memberExists);
 
         this.router.post('/githubapp/auth', requireAuth, verifyAuth, this.githubController.appauth);
@@ -49,7 +49,7 @@ export class PluginRouter {
         );
 
         //Gcal
-        this.router.post('/gcal/auth', requireAuth, verifyAuth, this.gcalController.auth);
+        this.router.post('/gcal/auth', this.gcalController.auth);
         this.router.get(
             '/gcal/get/access/:memberId',
             requireAuth,

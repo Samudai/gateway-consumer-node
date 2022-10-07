@@ -69,13 +69,7 @@ export class DAORouter {
             verifyAuth,
             this.daoProfileController.getDaobyGuildId
         );
-        this.router.get(
-            '/getformember/:memberId',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
-            this.daoProfileController.getDaoForMember
-        );
+        this.router.get('/getformember/:memberId', requireAuth, verifyAuth, this.daoProfileController.getDaoForMember);
         this.router.post(
             '/update',
             manageDaoAccess,

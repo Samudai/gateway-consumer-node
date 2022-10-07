@@ -17,27 +17,27 @@ export class ParcelRouter {
     }
 
     parcelRouter = () => {
-        this.router.post('/parcel/create', manageDaoAccess, requireAuth, verifyAuth, this.parcelController.createTx);
+        this.router.post('/parcel/create', this.parcelController.createTx);
         this.router.post(
             '/parcel/get/balance',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
+            // viewAccess,
+            // requireAuth,
+            // verifyAuth,
             this.parcelController.getSafeBalance
         );
-        this.router.post('/parcel/get/safes', viewAccess, requireAuth, verifyAuth, this.parcelController.getSafes);
+        this.router.post('/parcel/get/safes', this.parcelController.getSafes);
         this.router.post(
             '/parcel/get/safeInfo',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
+            // viewAccess,
+            // requireAuth,
+            // verifyAuth,
             this.parcelController.getSafeInfo
         );
         this.router.post(
             '/parcel/get/status',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
+            // viewAccess,
+            // requireAuth,
+            // verifyAuth,
             this.parcelController.getProposalStatus
         );
 

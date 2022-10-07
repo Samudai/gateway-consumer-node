@@ -27,3 +27,10 @@ export type DAOAccess = {
     created_at?: string;
     updated_at?: string;
 };
+
+export type AccessResponse = {
+    manage_dao: boolean;
+    view: boolean;
+    create_task: boolean;
+    manage_project: boolean;
+};

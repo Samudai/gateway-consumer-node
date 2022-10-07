@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { AccessType } from '../controllers/amsController/utils/types';
+import { AccessResponse, AccessType } from '../controllers/amsController/utils/types';
 
 // export const mapRolesToUsers = async (discordGuilds: any) => {
 //   //const roles: Roles[]
@@ -39,20 +39,57 @@ import { AccessType } from '../controllers/amsController/utils/types';
 
 // };
 
-export const getAccessForRole = async (memberId: string, daoId: string, accessType: AccessType) => {
+export const getAccessForRole = async (memberId: string, daoId: string): Promise<AccessResponse> => {
     try {
         const accessForMember = await axios.post(`${process.env.SERVICE_DAO}/access/formember`, {
             member_id: memberId,
             dao_id: daoId,
         });
-        if (accessForMember.data === accessType) {
-            return true;
+        console.log(accessForMember.data);
+        if (accessForMember.data === AccessType.MANAGE_DAO) {
+            return {
+                manage_dao: true,
+                view: true,
+                create_task: true,
+                manage_project: true,
+            };
+        } else if (accessForMember.data === AccessType.MANAGE_PROJECT) {
+            return {
+                manage_dao: false,
+                view: true,
+                create_task: true,
+                manage_project: true,
+            };
+        } else if (accessForMember.data === AccessType.VIEW) {
+            return {
+                manage_dao: false,
+                view: true,
+                create_task: false,
+                manage_project: false,
+            };
+        } else if (accessForMember.data === AccessType.CREATE_TASK) {
+            return {
+                manage_dao: false,
+                view: true,
+                create_task: true,
+                manage_project: false,
+            };
         } else {
-            return false;
+            return {
+                manage_dao: false,
+                view: false,
+                create_task: false,
+                manage_project: false,
+            };
         }
     } catch (err: any) {
         console.log('error getting access for role', err);
-        return false;
+        return {
+            manage_dao: false,
+            view: false,
+            create_task: false,
+            manage_project: false,
+        };
     }
 };
 

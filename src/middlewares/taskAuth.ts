@@ -55,7 +55,7 @@ export const taskAccessAuth = async (req: Request, res: Response, next: NextFunc
         const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${taskId}`);
         const { assignee } = result.data;
         const { member_id } = payload;
-        const roleAccess = await getAccessForRole(member_id, daoId, AccessType.MANAGE_DAO);
+        const roleAccess = await getAccessForRole(member_id, daoId);
         if (assignee.includes(member_id) || roleAccess) {
             next();
         } else {

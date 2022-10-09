@@ -2,6 +2,8 @@ import axios from 'axios';
 import { Request, Response } from 'express';
 import { FetchMemberType } from '../memberController/utils/enums';
 import { DAODetail, IMember, Project, ProjectColumn, ProjectResponse } from './utils/types';
+import { LinkType } from './utils/enums';
+import { AccessType, DAOAccess, ProjectAccess } from '../amsController/utils/types';
 
 export class ProjectController {
     createProject = async (req: Request, res: Response) => {
@@ -22,7 +24,6 @@ export class ProjectController {
                         type: FetchMemberType.MEMBER_ID,
                         member_id: project.poc_member_id,
                     });
-                    console.log(result.data);
                     const poc_member: IMember = {
                         member_id: result.data.member.member_id,
                         username: result.data.member.username,
@@ -33,12 +34,43 @@ export class ProjectController {
                         type: FetchMemberType.MEMBER_ID,
                         member_id: project.captain,
                     });
-                    console.log(result.data);
                     const captain: IMember = {
                         member_id: result.data.member.member_id,
                         username: result.data.member.username,
                     };
                     projectResponse.captain_member = captain;
+                }
+
+                if (project.type === LinkType.DAO) {
+                    const access = await axios.get(`${process.env.SERVICE_DAO}/access/listbydaoid/${project.link_id}`);
+                    const accessData = access.data;
+
+                    const manageProjectAccess = accessData.filter(
+                        (access: DAOAccess) => access.access === AccessType.MANAGE_PROJECT
+                    );
+
+                    const createTaskAccess = accessData.filter(
+                        (access: DAOAccess) => access.access === AccessType.CREATE_TASK
+                    );
+
+                    const projectAccess: ProjectAccess[] = [
+                        {
+                            project_id: project.project_id!,
+                            access: AccessType.MANAGE_PROJECT,
+                            members: [],
+                            roles: manageProjectAccess[0].roles,
+                        },
+                        {
+                            project_id: project.project_id!,
+                            access: AccessType.CREATE_TASK,
+                            members: [],
+                            roles: createTaskAccess[0].roles,
+                        },
+                    ];
+
+                    const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/create`, {
+                        access: projectAccess,
+                    });
                 }
             }
             res.status(201).send({ message: 'Project created successfully', data: projectResponse! });
@@ -104,7 +136,6 @@ export class ProjectController {
                     type: FetchMemberType.MEMBER_ID,
                     member_id: project.poc_member_id,
                 });
-                console.log(result.data);
                 const poc_member: IMember = {
                     member_id: result.data.member.member_id,
                     username: result.data.member.username,
@@ -117,7 +148,6 @@ export class ProjectController {
                     type: FetchMemberType.MEMBER_ID,
                     member_id: project.captain,
                 });
-                console.log(result.data);
                 const captain: IMember = {
                     member_id: result.data.member.member_id,
                     username: result.data.member.username,
@@ -132,7 +162,6 @@ export class ProjectController {
             };
             res.status(200).send({ message: 'Project fetched successfully', data: data });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -306,6 +335,29 @@ export class ProjectController {
                 return res
                     .status(err.response.status)
                     .send({ message: 'Something went wrong while updating project status', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updateProjectVisibility = async (req: Request, res: Response) => {
+        try {
+            const project_id: string = req.body.projectId;
+            const visibility: string = req.body.visibility;
+            const updated_by = req.body.updated_by;
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/update/visibility`, {
+                project_id: project_id,
+                visibility: visibility,
+                updated_by: updated_by,
+            });
+            res.status(200).send({ message: 'Project visibility updated successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while updating project visibility',
+                    error: err.response.data,
+                });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

@@ -64,7 +64,6 @@ export const manageDaoAccess = async (req: Request, res: Response, next: NextFun
 
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
         const result: AccessResponse = await getAccessForRole(payload.member_id, daoId);
-        console.log(result);
         if (!result.manage_dao) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {

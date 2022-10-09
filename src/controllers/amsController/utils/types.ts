@@ -7,7 +7,7 @@ export enum AccessType {
 }
 
 export type ProjectAccess = {
-    id: string;
+    id?: string;
     project_id: string;
     access: AccessType;
     members: string[];

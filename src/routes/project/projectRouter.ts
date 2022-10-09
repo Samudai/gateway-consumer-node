@@ -61,9 +61,9 @@ export class ProjectManagementRouter {
         this.projectRouter.get('/getall', viewAccess, requireAuth, verifyAuth, this.projectController.getAllProjects);
         this.projectRouter.get(
             '/:projectId',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
+            // viewAccess,
+            // requireAuth,
+            // verifyAuth,
             this.projectController.getProjectById
         );
 
@@ -116,6 +116,13 @@ export class ProjectManagementRouter {
             requireAuth,
             verifyAuth,
             this.projectController.updateProjectStatus
+        );
+        this.projectRouter.post(
+            '/update/visibility',
+            manageProjectAccess,
+            requireAuth,
+            verifyAuth,
+            this.projectController.updateProjectVisibility
         );
         //Tags
         this.projectRouter.get('/list/tags', requireAuth, verifyAuth, this.projectController.listTags);

@@ -83,6 +83,14 @@ export class AccessRouter {
             this.projectAccessController.getProjectAccessForMember
         );
 
+        this.projectAccessRoleRouter.post(
+            '/update/access',
+            manageProjectAccess,
+            requireAuth,
+            verifyAuth,
+            this.projectAccessController.updateProjectAccessVisbility
+        );
+
         //Adding the accessRoleRouter to the app
         this.app.use('/api/access', this.accessRouter);
         this.app.use('/api/projectaccess', this.projectAccessRoleRouter);

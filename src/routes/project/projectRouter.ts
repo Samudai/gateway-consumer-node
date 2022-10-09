@@ -61,9 +61,9 @@ export class ProjectManagementRouter {
         this.projectRouter.get('/getall', viewAccess, requireAuth, verifyAuth, this.projectController.getAllProjects);
         this.projectRouter.get(
             '/:projectId',
-            // viewAccess,
-            // requireAuth,
-            // verifyAuth,
+            viewAccess,
+            requireAuth,
+            verifyAuth,
             this.projectController.getProjectById
         );
 

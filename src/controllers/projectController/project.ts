@@ -66,6 +66,12 @@ export class ProjectController {
                             members: [],
                             roles: createTaskAccess[0].roles,
                         },
+                        {
+                            project_id: project.project_id!,
+                            access: AccessType.VIEW,
+                            members: [],
+                            roles: [],
+                        },
                     ];
 
                     const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/create`, {

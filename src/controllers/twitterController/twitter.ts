@@ -6,9 +6,9 @@ export class TwitterController {
     verifyTwitterUser = async (req: Request, res: Response) => {
         try {
             const result = await axios.post(`${process.env.SERVICE_TWITTER}/twitter/verify`, {
-                userName: req.body.username,
-                message: req.body.message,
-                account: req.body.account,
+                username: req.body.username,
+                id: req.body.linkId,
+                address: req.body.address,
             });
             res.status(201).send({ message: 'Twitter user verified successfully', data: result.data });
         } catch (err: any) {

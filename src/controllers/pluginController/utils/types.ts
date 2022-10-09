@@ -24,4 +24,5 @@ export type NotionDatabase = {
 export type Plugin = {
     pluginType: PluginType;
     connected: boolean;
+    value?: string;
 };

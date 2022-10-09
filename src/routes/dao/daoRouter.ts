@@ -90,19 +90,8 @@ export class DAORouter {
             verifyAuth,
             this.daoProfileController.getMembersByAccess
         );
-        this.router.get(
-            '/getlastestdao/:memberId',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
-            this.daoProfileController.getLatestDAOForMember
-        );
-        this.router.post(
-            '/update/onboarding',
-            requireAuth,
-            verifyAuth,
-            this.daoProfileController.updateOnBoardingForDAO
-        );
+        this.router.get('/getlastestdao/:memberId', this.daoProfileController.getLatestDAOForMember);
+        this.router.post('/update/onboarding', this.daoProfileController.updateOnBoardingForDAO);
 
         //DAO member
         this.router.post('/member/create', requireAuth, verifyAuth, this.daoMemberController.createDaoMember);
@@ -123,6 +112,8 @@ export class DAORouter {
             verifyAuth,
             this.daoProfileController.addSnapshot
         );
+
+        this.router.post('/add/onboarding/snapshot', this.daoProfileController.addSnapshot);
 
         //DAO partner
         // this.router.post('/partner/create', requireAuth, verifyAuth, this.daoPartnerController.createPartner);
@@ -299,12 +290,7 @@ export class DAORouter {
         );
 
         //Department
-        this.router.post(
-            '/department/onboarding/create',
-            requireAuth,
-            verifyAuth,
-            this.daoDepartmentController.createDepartment
-        );
+        this.router.post('/department/onboarding/create', this.daoDepartmentController.createDepartment);
         this.router.post(
             '/department/create',
             manageDaoAccess,

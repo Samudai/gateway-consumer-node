@@ -39,7 +39,7 @@ import { AccessResponse, AccessType } from '../controllers/amsController/utils/t
 
 // };
 
-export const getAccessForRole = async (memberId: string, daoId: string): Promise<AccessResponse> => {
+export const  getAccessForRole = async (memberId: string, daoId: string): Promise<AccessResponse> => {
     try {
         const accessForMember = await axios.post(`${process.env.SERVICE_DAO}/access/formember`, {
             member_id: memberId,

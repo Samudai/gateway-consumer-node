@@ -6,20 +6,22 @@ import { Plugin } from './utils/types';
 export class PluginController {
     getPluginList = async (req: Request, res: Response) => {
         try {
-            const link_id = req.params.link_id;
+            const link_id = req.params.linkId;
             const pluginList: Plugin[] = [];
 
             //notion
             const notionResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/notion/exists/${link_id}`);
+            console.log('Notion', notionResult.data);
             pluginList.push({
                 pluginType: PluginType.NOTION,
-                connected: notionResult.data,
+                connected: notionResult.data.exists,
             });
 
             const gcalResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/gcal/exists/${link_id}`);
+            console.log('Gcal', gcalResult.data);
             pluginList.push({
                 pluginType: PluginType.GCAL,
-                connected: gcalResult.data,
+                connected: gcalResult.data.exists,
             });
 
             // const githubResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/github/exists/${link_id}`);
@@ -28,7 +30,8 @@ export class PluginController {
             //     connected: githubResult.data,
             // });
 
-            const twitterResult = await axios.get(`${process.env.SERVICE_TWITTER}/plugins/twitter/verified/${link_id}`);
+            const twitterResult = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/verified/${link_id}`);
+            console.log('Twitter', twitterResult.data);
             if (twitterResult.data.verified) {
                 pluginList.push({
                     pluginType: PluginType.TWITTER,
@@ -42,19 +45,22 @@ export class PluginController {
             }
 
             const daoResult = await axios.get(`${process.env.SERVICE_DAO}/dao/${link_id}`);
-            daoResult.data.guild_id
+            console.log('DAO', daoResult.data);
+            daoResult.data.dao.guild_id !== ''
                 ? pluginList.push({
                       pluginType: PluginType.DISCORD,
                       connected: true,
+                      value: daoResult.data.dao.name,
                   })
                 : pluginList.push({
                       pluginType: PluginType.DISCORD,
                       connected: false,
                   });
-            daoResult.data.snapshot
+            daoResult.data.dao.snapshot
                 ? pluginList.push({
                       pluginType: PluginType.SNAPSHOT,
                       connected: true,
+                      value: daoResult.data.dao.snapshot,
                   })
                 : pluginList.push({
                       pluginType: PluginType.SNAPSHOT,

@@ -210,13 +210,15 @@ export class DAOProfileController {
                 onboarding,
             });
 
+            console.log(result);
+
             if (onboarding === true && result.status === 200) {
                 const project: Project = {
                     link_id: dao_id,
                     type: LinkType.DAO,
                     project_type: ProjectType.INTERNAL,
-                    title: 'DAO Project',
-                    description: 'DAO Personal project',
+                    title: 'DAO Internal Project Board',
+                    description: 'DAO Internal project Board',
                     visibility: Visibility.PRIVATE,
                     created_by: member_id,
                     completed: false,

@@ -21,6 +21,9 @@ export SPACES_ENDPOINT="ams3.digitaloceanspaces.com"
 export SPACES_REGION="us-east-1"
 export PARCEL_APP_TOKEN='Samudai.Staging.5ca71d47-8344-4764-aa2f-2ffe6bcc9828'
 
+GOOGLE_CLIENT_ID='638227802322-2d94ngncvm6lk2mlbpb37se0alm2ni3l.apps.googleusercontent.com'
+GOOGLE_CLIENT_SECRET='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'
+GOOGLE_API_KEY='AIzaSyAMBmD0Kp8aA3PyIAN2CESY7ciKAs_p3jA'
 export PORT=5001
 
 npm run dev

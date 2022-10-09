@@ -43,6 +43,10 @@ export class LoginController {
             //   return;
             // }
             try {
+
+                
+
+
                 existingMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                     type: FetchMemberType.WALLET_ADDRESS,
                     wallet_address,

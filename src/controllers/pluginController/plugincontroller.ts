@@ -32,10 +32,11 @@ export class PluginController {
 
             const twitterResult = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/verified/${link_id}`);
             console.log('Twitter', twitterResult.data);
-            if (twitterResult.data.verified) {
+            if (twitterResult.data.data.twitter.verification) {
                 pluginList.push({
                     pluginType: PluginType.TWITTER,
                     connected: true,
+                    value: twitterResult.data.data.twitter.username,
                 });
             } else {
                 pluginList.push({
@@ -72,6 +73,7 @@ export class PluginController {
                 data: pluginList,
             });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res.status(400).send({
                     message: 'Plugin List failed!',
@@ -80,7 +82,7 @@ export class PluginController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from Plugins',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }

@@ -39,7 +39,7 @@ export class PluginRouter {
         this.router.post('/github/auth', this.githubController.auth);
         this.router.get('/github/exists/:memberId', requireAuth, verifyAuth, this.githubController.memberExists);
 
-        this.router.post('/githubapp/auth', requireAuth, verifyAuth, this.githubController.appauth);
+        this.router.post('/githubapp/auth', this.githubController.appauth);
         this.router.get('/githubapp/exists/:daoId', requireAuth, verifyAuth, this.githubController.daoExists);
         this.router.get('/githubapp/getrepos/:daoId', requireAuth, verifyAuth, this.githubController.getRepos);
         this.router.post('/githubapp/fetchissues', requireAuth, verifyAuth, this.githubController.fetchIssues);

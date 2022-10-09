@@ -38,12 +38,12 @@ export class GithubController {
         try {
             const dao_id: string = req.body.dao_id;
             const code: string = req.body.code;
-            const installation_id: string = req.body.installation_id;
+            const installation_id: number = req.body.installation_id;
             const setup_action: string = req.body.setup_action;
             const state: string = req.body.state;
             const redirect_uri: string = req.body.redirectUri;
 
-            const response = await axios.post(`${this.serviceGithubApp}/appauth`, {
+            const response = await axios.post(`${this.serviceGithubApp}/auth`, {
                 dao_id,
                 code,
                 installation_id,

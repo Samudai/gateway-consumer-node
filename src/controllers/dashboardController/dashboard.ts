@@ -10,7 +10,11 @@ export class DashBoardController {
             const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboard/create`, {
                 dashboard: dashboard,
             });
-            let dashboardResponse: DashboardResponse = { ...dashboard, widgets: [] };
+            let dashboardResponse: DashboardResponse = {
+                ...dashboard,
+                widgets: [],
+                dashboard_id: result.data.dashboard_id,
+            };
             dashboardResponse.dashboard_id = result.data.dashboard_id;
 
             if (result.status === 200) {
@@ -38,6 +42,7 @@ export class DashBoardController {
 
     listDashboardForDAO = async (req: Request, res: Response) => {
         try {
+            //console.log(res.locals.access);
             const result = await axios.get(`${process.env.SERVICE_DASHBOARD}/dashboard/list/${req.params.daoId}`);
             res.status(200).send({ message: 'Dashboard list successfully', data: result.data });
         } catch (err: any) {
@@ -97,12 +102,10 @@ export class DashBoardController {
             res.status(200).send({ message: 'Dashboard visibility updated successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({
-                        message: 'Something went wrong while updating dashboard visibility',
-                        error: err.response.data,
-                    });
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while updating dashboard visibility',
+                    error: err.response.data,
+                });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

@@ -1,7 +1,7 @@
 import { WidgetList } from './enums';
 
 export type Dashboard = {
-    dashboard_id: string;
+    dashboard_id?: string;
     dao_id: string;
     dashboard_name: string;
     description: string;

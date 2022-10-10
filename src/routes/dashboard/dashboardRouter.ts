@@ -1,7 +1,7 @@
 import express, { Express, Router } from 'express';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 import { requireAuth } from '../../middlewares/requireAuth';
-import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { accessForMember, manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { DashBoardController } from '../../controllers/dashboardController/dashboard';
 import { DashBoardWidgetController } from '../../controllers/dashboardController/dashboardWidgetController';
 
@@ -37,9 +37,9 @@ export class DashboardRouter {
         );
         this.dashboardRouter.get(
             '/list/:daoId',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
+            // accessForMember,
+            // requireAuth,
+            // verifyAuth,
             this.dashboardController.listDashboardForDAO
         );
         this.dashboardRouter.delete(
@@ -57,6 +57,8 @@ export class DashboardRouter {
             this.dashboardController.updateDashboardVisibility
         );
 
+        //Widgets
+
         this.dashboardRouter.post(
             '/widget/create',
             manageDaoAccess,
@@ -73,9 +75,9 @@ export class DashboardRouter {
         );
         this.dashboardRouter.get(
             '/widget/list/:dashboardId',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
+            // viewAccess,
+            // requireAuth,
+            // verifyAuth,
             this.dashboardWidgetController.listWidgetsForDashboard
         );
         this.dashboardRouter.delete(

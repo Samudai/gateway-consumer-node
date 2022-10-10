@@ -2,6 +2,7 @@ import axios from 'axios';
 import { Request, Response } from 'express';
 import { getDaoForMember } from '../../lib/dao';
 import { AccessType, DAOAccess } from '../amsController/utils/types';
+import { Dashboard } from '../dashboardController/utils/types';
 import { LinkType, Visibility, ProjectType } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
 import { DAO, DAORole, MemberDAOView } from './utils/types';
@@ -228,36 +229,48 @@ export class DAOProfileController {
                     project,
                 });
 
-                const access: DAOAccess = {
-                    id: '',
+                // const access: DAOAccess = {
+                //     id: '',
+                //     dao_id: dao_id,
+                //     access: AccessType.MANAGE_DAO,
+                //     members: [member_id],
+                //     roles: [],
+                // };
+
+                // const accessResult = await axios.post(`${process.env.SERVICE_DAO}/access/create`, {
+                //     access,
+                // });
+
+                // const daoRoles = await axios.get(`${process.env.SERVICE_DAO}/role/list/${dao_id}`);
+                // let roles: string[] = [];
+
+                // daoRoles.data.roles.forEach((role: DAORole) => {
+                //     roles.push(role.role_id);
+                // });
+
+                // const viewAccess: DAOAccess = {
+                //     id: '',
+                //     dao_id: dao_id,
+                //     access: AccessType.VIEW,
+                //     members: [member_id],
+                //     roles: roles,
+                // };
+
+                // const viewAccessResult = await axios.post(`${process.env.SERVICE_DAO}/access/create`, {
+                //     access: viewAccess,
+                // });
+
+                const daoDashboard: Dashboard = { 
                     dao_id: dao_id,
-                    access: AccessType.MANAGE_DAO,
-                    members: [member_id],
-                    roles: [],
-                };
+                    dashboard_name: 'DAO Dashboard',
+                    description: 'DAO Default Dashboard',
+                    default: true,
+                    visibility: "public",
+                }
 
-                const accessResult = await axios.post(`${process.env.SERVICE_DAO}/access/create`, {
-                    access,
-                });
-
-                const daoRoles = await axios.get(`${process.env.SERVICE_DAO}/role/list/${dao_id}`);
-                let roles: string[] = [];
-
-                daoRoles.data.roles.forEach((role: DAORole) => {
-                    roles.push(role.role_id);
-                });
-
-                const viewAccess: DAOAccess = {
-                    id: '',
-                    dao_id: dao_id,
-                    access: AccessType.VIEW,
-                    members: [member_id],
-                    roles: roles,
-                };
-
-                const viewAccessResult = await axios.post(`${process.env.SERVICE_DAO}/access/create`, {
-                    access: viewAccess,
-                });
+                const dashboardResult = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboard/create`, {
+                    dashboard: daoDashboard,
+                })
 
                 return res.status(201).send({
                     message: 'Onboarding updated successfully',

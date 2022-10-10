@@ -120,7 +120,7 @@ export class ProjectAccessController {
             const project_id: string = req.body.projectId;
             const updated_by = req.body.updatedBy;
 
-            const visibiltyResult = await axios.post(`${process.env.SERVICE_PROJECT}/access/updatevisibility`, {
+            const visibiltyResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/update/visibility`, {
                 visibility: visibility,
                 project_id: project_id,
                 updated_by: updated_by,

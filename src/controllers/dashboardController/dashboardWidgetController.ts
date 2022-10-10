@@ -26,6 +26,7 @@ export class DashBoardWidgetController {
             const result = await axios.get(
                 `${process.env.SERVICE_DASHBOARD}/dashboardwidget/list/${req.params.dashboardId}`
             );
+            console.log(result.data);
             res.status(200).send({ message: 'Widgets list successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {

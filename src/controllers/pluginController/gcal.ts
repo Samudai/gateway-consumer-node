@@ -3,13 +3,16 @@ import { Request, Response } from 'express';
 
 export class GcalController {
     serviceGcal = `${process.env.SERVICE_PLUGIN}/plugins/gcal`;
+
     auth = async (req: Request, res: Response) => {
         try {
-            const member_id = req.body.member_id;
-            const access_token = req.body.access_token;
+            const link_id = req.body.linkId;
+            const code = req.body.access_token;
+            const redirect_uri = req.body.redirectUri;
             const response = await axios.post(`${this.serviceGcal}/access`, {
-                member_id,
-                access_token,
+                link_id,
+                code,
+                redirect_uri,
             });
             return res.status(200).send({
                 message: 'Gcal Auth successful',
@@ -32,8 +35,8 @@ export class GcalController {
 
     getCalAccessForMember = async (req: Request, res: Response) => {
         try {
-            const member_id = req.params.memberId;
-            const response = await axios.get(`${this.serviceGcal}/access/${member_id}`);
+            const link_id = req.params.linkId;
+            const response = await axios.get(`${this.serviceGcal}/access/${link_id}`);
             return res.status(200).send({
                 message: 'Gcal Auth successful',
                 data: response.data,
@@ -55,8 +58,8 @@ export class GcalController {
 
     deleteGcalAccessForMember = async (req: Request, res: Response) => {
         try {
-            const member_id = req.params.memberId;
-            const response = await axios.delete(`${this.serviceGcal}/${member_id}`);
+            const link_id = req.params.linkId;
+            const response = await axios.delete(`${this.serviceGcal}/${link_id}`);
             return res.status(200).send({
                 message: 'Gcal Auth successful',
                 data: response.data,
@@ -76,10 +79,10 @@ export class GcalController {
         }
     };
 
-    memberExists = async (req: Request, res: Response) => {
+    linkExists = async (req: Request, res: Response) => {
         try {
-            const member_id = req.params.memberId;
-            const response = await axios.get(`${this.serviceGcal}/exists/${member_id}`);
+            const link_id = req.params.linkId;
+            const response = await axios.get(`${this.serviceGcal}/exists/${link_id}`);
             return res.status(200).send({
                 message: 'Gcal Auth successful',
                 data: response.data,

@@ -43,7 +43,7 @@ export class GithubController {
             const state: string = req.body.state;
             const redirect_uri: string = req.body.redirectUri;
 
-            const response = await axios.post(`${this.serviceGithubApp}/auth`, {
+            const response = await axios.post(`${process.env.SERVICE_PLUGIN}/plugins/githubapp/auth`, {
                 dao_id,
                 code,
                 installation_id,
@@ -96,7 +96,7 @@ export class GithubController {
     daoExists = async (req: Request, res: Response) => {
         try {
             const dao_id = req.params.daoId;
-            const response = await axios.get(`${this.serviceGithubApp}/exists/${dao_id}`);
+            const response = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/githubapp/exists/${dao_id}`);
             return res.status(200).send({
                 message: 'Dao exists successful',
                 data: response.data,
@@ -119,7 +119,7 @@ export class GithubController {
     getRepos = async (req: Request, res: Response) => {
         try {
             const dao_id = req.params.daoId;
-            const response = await axios.get(`${this.serviceGithubApp}/getrepos/${dao_id}`);
+            const response = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/githubapp/getrepos/${dao_id}`);
             return res.status(200).send({
                 message: 'Get Repos successful',
                 data: response.data,
@@ -143,7 +143,7 @@ export class GithubController {
         try {
             const dao_id: string = req.body.dao_id;
             const github_repos: string[] = req.body.github_repos;
-            const response = await axios.post(`${this.serviceGithub}/fetchissues`, {
+            const response = await axios.post(`${process.env.SERVICE_PLUGIN}/plugins/githubapp/fetchissues`, {
                 dao_id,
                 github_repos,
             });
@@ -170,7 +170,7 @@ export class GithubController {
         try {
             const dao_id: string = req.body.dao_id;
             const github_repos: string[] = req.body.github_repos;
-            const response = await axios.post(`${this.serviceGithub}/fetchpullrequests`, {
+            const response = await axios.post(`${process.env.SERVICE_PLUGIN}/plugins/githubapp/fetchpullrequests`, {
                 dao_id,
                 github_repos,
             });

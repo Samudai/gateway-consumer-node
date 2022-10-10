@@ -35,7 +35,7 @@ export const projectManageAccess = async (req: Request, res: Response, next: Nex
 
         const result: AccessResponse = await getProjectAccess(payload.member_id, projectId, daoId);
 
-        if (!result.manage_dao) {
+        if (!result.manage_project) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
             next();

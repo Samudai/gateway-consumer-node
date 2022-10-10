@@ -126,7 +126,7 @@ export class ProjectAccessController {
                 updated_by: updated_by,
             });
 
-            const projectAccessResult = await axios.put(`${process.env.SERVICE_PROJECT}/access/update`, {
+            const projectAccessResult = await axios.post(`${process.env.SERVICE_PROJECT}/access/update`, {
                 access: projectAccess,
             });
 
@@ -137,7 +137,7 @@ export class ProjectAccessController {
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({
-                    message: 'Something went wrong while deleting a project access',
+                    message: 'Something went wrong while creating a project access',
                     error: err.response.data,
                 });
             } else {

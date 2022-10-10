@@ -39,7 +39,7 @@ import { AccessResponse, AccessType } from '../controllers/amsController/utils/t
 
 // };
 
-export const  getAccessForRole = async (memberId: string, daoId: string): Promise<AccessResponse> => {
+export const getAccessForRole = async (memberId: string, daoId: string): Promise<AccessResponse> => {
     try {
         const accessForMember = await axios.post(`${process.env.SERVICE_DAO}/access/formember`, {
             member_id: memberId,
@@ -93,19 +93,70 @@ export const  getAccessForRole = async (memberId: string, daoId: string): Promis
     }
 };
 
-export const getProjectAccess = async (memberId: string, projectId: string, daoId: string) => {
+export const getProjectAccess = async (memberId: string, projectId: string, daoId: string): Promise<AccessResponse> => {
     try {
-        const accessForMember = await axios.get(`${process.env.SERVICE_DAO}/access/list/${projectId}/${memberId}`);
-        if (accessForMember.data) {
-            const accessRole = accessForMember.data.access.find((access: any) => access.access === 'project');
-            if (accessRole) {
-                return true;
-            } else {
-                return false;
-            }
+        const roles = await getRolesForMember(memberId, daoId);
+
+        const accessForMember = await axios.post(`${process.env.SERVICE_PROJECT}/access/bymemberid`, {
+            project_id: projectId,
+            member_id: memberId,
+            roles: roles,
+        });
+        if (accessForMember.data === AccessType.MANAGE_PROJECT) {
+            return {
+                manage_dao: false,
+                manage_project: true,
+                view: true,
+                create_task: true,
+            };
+        } else if (accessForMember.data === AccessType.VIEW) {
+            return {
+                manage_dao: false,
+                manage_project: false,
+                view: true,
+                create_task: false,
+            };
+        } else if (accessForMember.data === AccessType.CREATE_TASK) {
+            return {
+                manage_dao: false,
+                manage_project: false,
+                view: true,
+                create_task: true,
+            };
+        } else {
+            return {
+                manage_dao: false,
+                manage_project: false,
+                view: false,
+                create_task: false,
+            };
         }
     } catch (err: any) {
         console.log('error getting access for role', err);
-        return false;
+        return {
+            manage_dao: false,
+            view: false,
+            create_task: false,
+            manage_project: false,
+        };
+    }
+};
+
+export const getRolesForMember = async (memberId: string, daoId: string) => {
+    try {
+        const roleData = await axios.get(`${process.env.SERVICE_DAO}/role/listbymemberid/${daoId}/${memberId}`);
+
+        let roles: string[] = [];
+
+        if (roleData.data) {
+            roles = roleData.data.roles.map((role: any) => role.role_id);
+        } else {
+            roles = [];
+        }
+
+        return roles;
+    } catch (err) {
+        console.log('error getting roles for member', err);
+        return [];
     }
 };

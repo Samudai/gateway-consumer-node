@@ -8,6 +8,7 @@ import { requireAuth } from '../../middlewares/requireAuth';
 import { createTaskAccess, manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { taskReviewAuth } from '../../middlewares/taskAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
+import { projectManageAccess, projectViewAccess, taskCreateAccess } from '../../middlewares/ProjectRoleAuth';
 
 export class ProjectManagementRouter {
     app: Express;
@@ -53,7 +54,7 @@ export class ProjectManagementRouter {
         );
         this.projectRouter.post(
             '/update',
-            manageProjectAccess,
+            projectManageAccess,
             requireAuth,
             verifyAuth,
             this.projectController.updateProject
@@ -61,7 +62,7 @@ export class ProjectManagementRouter {
         this.projectRouter.get('/getall', viewAccess, requireAuth, verifyAuth, this.projectController.getAllProjects);
         this.projectRouter.get(
             '/:projectId',
-            viewAccess,
+            projectViewAccess,
             requireAuth,
             verifyAuth,
             this.projectController.getProjectById
@@ -84,42 +85,42 @@ export class ProjectManagementRouter {
         );
         this.projectRouter.delete(
             '/delete/:projectId',
-            manageProjectAccess,
+            projectManageAccess,
             requireAuth,
             verifyAuth,
             this.projectController.deleteProject
         );
         this.projectRouter.delete(
             '/link/github',
-            manageProjectAccess,
+            projectManageAccess,
             requireAuth,
             verifyAuth,
             this.projectController.deleteProject
         );
         this.projectRouter.get(
             '/contributor/:projectId',
-            viewAccess,
+            projectViewAccess,
             requireAuth,
             verifyAuth,
             this.projectController.getContributorByProjectId
         );
         this.projectRouter.post(
             '/update/columns',
-            manageProjectAccess,
+            projectManageAccess,
             requireAuth,
             verifyAuth,
             this.projectController.updateProjectColumn
         );
         this.projectRouter.post(
             '/update/status',
-            manageProjectAccess,
+            projectManageAccess,
             requireAuth,
             verifyAuth,
             this.projectController.updateProjectStatus
         );
         this.projectRouter.post(
             '/update/visibility',
-            manageProjectAccess,
+            projectManageAccess,
             requireAuth,
             verifyAuth,
             this.projectController.updateProjectVisibility
@@ -128,40 +129,28 @@ export class ProjectManagementRouter {
         this.projectRouter.get('/list/tags', requireAuth, verifyAuth, this.projectController.listTags);
 
         //Task
-        this.taskRouter.post('/create', createTaskAccess, requireAuth, verifyAuth, this.taskController.createTask);
-        this.taskRouter.post('/update', manageProjectAccess, requireAuth, verifyAuth, this.taskController.updateTask);
+        this.taskRouter.post('/create', taskCreateAccess, requireAuth, verifyAuth, this.taskController.createTask);
+        this.taskRouter.post('/update', projectManageAccess, requireAuth, verifyAuth, this.taskController.updateTask);
         this.taskRouter.post('/feedback', requireAuth, verifyAuth, this.taskController.addFeedBack);
         this.taskRouter.get(
             '/alltask/:projectId',
-            viewAccess,
+            projectViewAccess,
             requireAuth,
             verifyAuth,
             this.taskController.getTaskForProject
         );
-        this.taskRouter.get('/:taskId', viewAccess, requireAuth, verifyAuth, this.taskController.getTaskById);
+        this.taskRouter.get('/:taskId', projectViewAccess, requireAuth, verifyAuth, this.taskController.getTaskById);
         this.taskRouter.delete(
             '/:taskId',
-            manageProjectAccess,
+            projectManageAccess,
             requireAuth,
             verifyAuth,
             this.taskController.deleteTask
         );
-        this.taskRouter.post('/assign', manageProjectAccess, requireAuth, verifyAuth, this.taskController.assignTask);
-        this.taskRouter.post(
-            '/update/column',
-            manageProjectAccess,
-            requireAuth,
-            verifyAuth,
-            this.taskController.updateTaskColumn
-        );
+        this.taskRouter.post('/assign', projectManageAccess, requireAuth, verifyAuth, this.taskController.assignTask);
+        this.taskRouter.post('/update/column', requireAuth, verifyAuth, this.taskController.updateTaskColumn);
         this.taskRouter.post('/review', taskReviewAuth, requireAuth, verifyAuth, this.taskController.reviewTask);
-        this.taskRouter.post(
-            '/update/position',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
-            this.taskController.updateTaskPosition
-        );
+        this.taskRouter.post('/update/position', requireAuth, verifyAuth, this.taskController.updateTaskPosition);
         this.taskRouter.get(
             '/get/personaltask/:memberId',
             requireAuth,

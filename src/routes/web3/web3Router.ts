@@ -27,9 +27,9 @@ export class Web3Router {
         );
         this.router.get(
             '/api/web3/tokengating/get/:daoId',
-            // viewAccess,
-            // requireAuth,
-            // verifyAuth,
+            viewAccess,
+            requireAuth,
+            verifyAuth,
             this.tokenGatingController.getTokenGating
         );
         this.router.delete(

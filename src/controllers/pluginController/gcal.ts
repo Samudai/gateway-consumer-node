@@ -7,7 +7,7 @@ export class GcalController {
     auth = async (req: Request, res: Response) => {
         try {
             const link_id = req.body.linkId;
-            const code = req.body.access_token;
+            const code = req.body.code;
             const redirect_uri = req.body.redirectUri;
             const response = await axios.post(`${this.serviceGcal}/access`, {
                 link_id,

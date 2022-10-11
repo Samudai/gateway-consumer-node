@@ -73,6 +73,8 @@ spec:
             value: http://service-dashboard
           - name: SERVICE_DISCUSSION
             value: http://service-discussion
+          - name: SERVICE_WEB3
+            value: http://service-web3
           - name: AWS_ACCESS_KEY_ID
             valueFrom:
               configMapKeyRef:

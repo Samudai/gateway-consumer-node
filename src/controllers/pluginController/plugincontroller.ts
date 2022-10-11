@@ -11,14 +11,12 @@ export class PluginController {
 
             //notion
             const notionResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/notion/exists/${link_id}`);
-            console.log('Notion', notionResult.data);
             pluginList.push({
                 pluginType: PluginType.NOTION,
                 connected: notionResult.data.exists,
             });
 
             const gcalResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/gcal/exists/${link_id}`);
-            console.log('Gcal', gcalResult.data);
             pluginList.push({
                 pluginType: PluginType.GCAL,
                 connected: gcalResult.data.exists,
@@ -31,8 +29,7 @@ export class PluginController {
             // });
 
             const twitterResult = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/verified/${link_id}`);
-            console.log('Twitter', twitterResult.data);
-            if (twitterResult.data.data.twitter.verification) {
+            if (twitterResult.data.data) {
                 pluginList.push({
                     pluginType: PluginType.TWITTER,
                     connected: true,
@@ -46,7 +43,6 @@ export class PluginController {
             }
 
             const daoResult = await axios.get(`${process.env.SERVICE_DAO}/dao/${link_id}`);
-            console.log('DAO', daoResult.data);
             daoResult.data.dao.guild_id !== ''
                 ? pluginList.push({
                       pluginType: PluginType.DISCORD,
@@ -68,12 +64,35 @@ export class PluginController {
                       connected: false,
                   });
 
+            const daoProviders = await axios.get(`${process.env.SERVICE_PAYMENT}/provider/get/dao/${link_id}`);
+            if (daoProviders.data.data.length > 0) {
+                const gnosisProvider = daoProviders.data.data.find(
+                    (provider: any) => provider.provider_type === 'gnosis'
+                );
+                if (gnosisProvider) {
+                    pluginList.push({
+                        pluginType: PluginType.GNOSIS,
+                        connected: true,
+                        value: gnosisProvider.address,
+                    });
+                } else {
+                    pluginList.push({
+                        pluginType: PluginType.GNOSIS,
+                        connected: false,
+                    });
+                }
+            } else {
+                pluginList.push({
+                    pluginType: PluginType.GNOSIS,
+                    connected: false,
+                });
+            }
+
             return res.status(200).send({
                 message: 'Plugin List',
                 data: pluginList,
             });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res.status(400).send({
                     message: 'Plugin List failed!',

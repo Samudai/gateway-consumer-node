@@ -2,7 +2,7 @@ import axios from 'axios';
 import { Request, Response } from 'express';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
-import { Discord, Member, Onboarding, Social } from './utils/types';
+import { Discord, GuildForMember, GuildInfo, MapDiscordParams, Member, Onboarding, Social } from './utils/types';
 
 export class SignupController {
     linkDiscord = async (req: Request, res: Response) => {
@@ -11,9 +11,6 @@ export class SignupController {
             const memberId = req.body.memberId;
             let discord_data;
             let dao_data;
-            let daoIds: string[] = [];
-            let daoRoles: string[] = [];
-            let personal_project_id: string;
 
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/creatediscord`, {
                 member_id: memberId,
@@ -37,57 +34,24 @@ export class SignupController {
                 }
                 if (discord_data && discord_data.data) {
                     try {
-                        for (let i = 0; i < discord_data.data.length; i++) {
-                            const result = await axios.get(
-                                `${process.env.SERVICE_DAO}/dao/byguildid/${discord_data.data[i].guildId}`
-                            );
-                            if (result.data.dao) {
-                                daoIds.push(result.data.dao.dao_id);
-                                daoRoles[result.data.dao.dao_id] = discord_data.data[i].roles;
+                        const data: GuildForMember[] = discord_data.data;
+                        let guilds: GuildInfo[] = [];
+                        data.forEach((member: GuildForMember) => {
+                            const guild: GuildInfo = {
+                                guild_id: member.guild_id,
+                                discord_roles: member.roles,
                             }
+                            guilds.push(guild);
+                        });
+                        const payload: MapDiscordParams = {
+                            member_id: memberId,
+                            guild_info: guilds,
                         }
+                        const result = await axios.post(`${process.env.SERVICE_DAO}/member/mapdiscord`, payload);
                     } catch (err) {
                         console.log(err);
                         return res.status(500).send({
                             message: 'Error while requesting data from dao',
-                            error: JSON.stringify(err),
-                        });
-                    }
-
-                    try {
-                        const members: any = [];
-                        daoIds.map((daoId: any) => {
-                            members.push({
-                                dao_id: daoId,
-                                member_id: memberId,
-                            });
-                        });
-
-                        const result = await axios.post(`${process.env.SERVICE_DAO}/member/createbulk`, {
-                            members,
-                        });
-                    } catch (err) {
-                        return res.status(500).send({
-                            message: 'Error while requesting data from dao member',
-                            error: JSON.stringify(err),
-                        });
-                    }
-
-                    try {
-                        const daoMemberRoles: any = [];
-                        daoIds.map((daoId: any) => {
-                            daoMemberRoles.push({
-                                dao_id: daoId,
-                                member_id: memberId,
-                                discord_role_id: daoRoles[daoId],
-                            });
-                        });
-                        const result = await axios.post(`${process.env.SERVICE_DAO}/memberrole/creatediscord`, {
-                            dao_member_roles: daoMemberRoles,
-                        });
-                    } catch (err) {
-                        return res.status(500).send({
-                            message: 'Error while requesting data from dao member role',
                             error: JSON.stringify(err),
                         });
                     }
@@ -115,6 +79,7 @@ export class SignupController {
                 });
             }
         } catch (err: any) {
+            console.log(err)
             if (err.response) {
                 return res.status(404).send({ message: 'Failed to link discord', error: err.response.data });
             } else {

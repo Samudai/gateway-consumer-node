@@ -34,6 +34,14 @@ export class TwitterRouter {
             this.twitterController.getFeaturedTweet
         );
 
+        this.router.post(
+            '/api/twitter/update/featured',
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
+            this.twitterController.updateFeaturedTweet
+        );
+
         this.app.use(this.router);
     };
 }

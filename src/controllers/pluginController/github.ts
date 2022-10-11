@@ -192,4 +192,50 @@ export class GithubController {
             }
         }
     };
+
+    deleteGithubForMember = async (req: Request, res: Response) => {
+        try {
+            const member_id = req.params.memberId;
+            const response = await axios.delete(`${this.serviceGithub}/${member_id}`);
+            return res.status(200).send({
+                message: 'Delete Github for Member successful',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Delete Github for Member failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from github',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    deleteGithubApp = async (req: Request, res: Response) => {
+        try {
+            const dao_id = req.params.daoId;
+            const response = await axios.delete(`${process.env.SERVICE_PLUGIN}/plugins/githubapp/${dao_id}`);
+            return res.status(200).send({
+                message: 'Delete Github App successful',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Delete Github App failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from github',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
 }

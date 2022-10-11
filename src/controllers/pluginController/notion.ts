@@ -186,4 +186,27 @@ export class NotionController {
             }
         }
     };
+
+    deleteNotion = async (req: Request, res: Response) => {
+        try {
+            const member_id: string = req.params.memberId;
+            const result = await axios.delete(`${this.serviceNotion}/${member_id}`);
+            return res.status(200).send({
+                message: 'Delete notion account successful',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Delete notion account failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from notion',
+                    error: JSON.stringify(err.request),
+                });
+            }
+        }
+    };
 }

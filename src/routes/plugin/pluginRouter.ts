@@ -35,9 +35,16 @@ export class PluginRouter {
         );
         this.router.post('/notion/importdatabase', requireAuth, verifyAuth, this.notionController.importDatabase);
         this.router.get('/notion/exists/:memberId', requireAuth, verifyAuth, this.notionController.isExists);
+        this.router.delete('/notion/delete/:memberId', requireAuth, verifyAuth, this.notionController.deleteNotion);
 
         this.router.post('/github/auth', this.githubController.auth);
         this.router.get('/github/exists/:memberId', requireAuth, verifyAuth, this.githubController.memberExists);
+        this.router.delete(
+            '/github/delete/:memberId',
+            requireAuth,
+            verifyAuth,
+            this.githubController.deleteGithubForMember
+        );
 
         this.router.post('/githubapp/auth', this.githubController.appauth);
         this.router.get('/githubapp/exists/:daoId', requireAuth, verifyAuth, this.githubController.daoExists);
@@ -49,12 +56,13 @@ export class PluginRouter {
             verifyAuth,
             this.githubController.fetchPullRequests
         );
+        this.router.delete('/githubapp/delete/:daoId', requireAuth, verifyAuth, this.githubController.deleteGithubApp);
 
         //Gcal
         this.router.post('/gcal/auth', this.gcalController.auth);
         this.router.get('/gcal/get/access/:linkId', this.gcalController.getCalAccessForMember);
         this.router.delete(
-            '/gcal/delete/access/:linkId',
+            '/gcal/delete/:linkId',
             requireAuth,
             verifyAuth,
             this.gcalController.deleteGcalAccessForMember

@@ -109,4 +109,44 @@ export class TwitterController {
             }
         }
     };
+
+    updateFeaturedTweet = async (req: Request, res: Response) => {
+        try {
+            const result = await axios.put(`${process.env.SERVICE_TWITTER}/twitter/update/featured`, {
+                tweetId: req.body.tweetId,
+                linkId: req.body.linkId,
+            });
+
+            const tweetData = result.data.tweet;
+            const tweet: TwitterResponse = {
+                id: tweetData.includes.users[0].username,
+                name: tweetData.includes.users[0].name,
+                img: tweetData.includes.users[0].profile_image_url,
+                text: tweetData.data.text,
+                links: [],
+                date: tweetData.data.created_at,
+                verified: false,
+                comments: tweetData.data.public_metrics.reply_count,
+                shared: tweetData.data.public_metrics.retweet_count,
+                likes: tweetData.data.public_metrics.like_count,
+            };
+            if (tweetData.data.entities && tweetData.data.entities.urls.length > 0) {
+                tweetData.data.entities.urls.forEach((url: any) => {
+                    tweet.links.push(url.expanded_url);
+                });
+            } else {
+                tweet.links = [];
+            }
+            res.status(201).send({ message: 'Tweet updated successfully', data: tweet });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while updating a tweet from featured',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

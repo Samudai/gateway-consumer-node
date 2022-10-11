@@ -13,8 +13,9 @@ export class TokenGatingController {
                 accessControlConditions,
                 resourceId,
             });
-            res.status(201).json({ message: 'Token Gating creating Successfully', data: result });
+            res.status(201).json({ message: 'Token Gating creating Successfully', data: result.data.data });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -29,7 +30,7 @@ export class TokenGatingController {
         try {
             const dao_id: string = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_WEB3}/web3/tokengating/get/${dao_id}`);
-            res.status(200).json({ message: 'Token Gating fetched Successfully', data: result });
+            res.status(200).json({ message: 'Token Gating fetched Successfully', data: result.data.data });
         } catch (err: any) {
             if (err.response) {
                 return res

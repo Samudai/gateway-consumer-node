@@ -58,6 +58,8 @@ export class AppConfig {
                     'daoId',
                     'memberId',
                     'projectId',
+                    'taskid',
+                    'taskId',
                 ],
             })
         );

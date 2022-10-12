@@ -4,6 +4,7 @@ import { FetchMemberType } from '../memberController/utils/enums';
 import { DAODetail, IMember, Project, ProjectColumn, ProjectResponse } from './utils/types';
 import { LinkType } from './utils/enums';
 import { AccessType, DAOAccess, ProjectAccess } from '../amsController/utils/types';
+import { combineTwoArrays } from '../../lib/utils';
 
 export class ProjectController {
     createProject = async (req: Request, res: Response) => {
@@ -53,12 +54,18 @@ export class ProjectController {
                         (access: DAOAccess) => access.access === AccessType.CREATE_TASK
                     );
 
+                    const manageDaoAccess = accessData.filter(
+                        (access: DAOAccess) => access.access === AccessType.MANAGE_DAO
+                    );
+
+                    const manageProjectRoles = combineTwoArrays(manageProjectAccess[0].roles, manageDaoAccess[0].roles);
+
                     const projectAccess: ProjectAccess[] = [
                         {
                             project_id: project.project_id!,
                             access: AccessType.MANAGE_PROJECT,
                             members: [],
-                            roles: manageProjectAccess[0].roles,
+                            roles: manageProjectRoles,
                         },
                         {
                             project_id: project.project_id!,
@@ -70,7 +77,7 @@ export class ProjectController {
                             project_id: project.project_id!,
                             access: AccessType.VIEW,
                             members: [],
-                            roles: [],
+                            roles: manageProjectRoles,
                         },
                     ];
 
@@ -81,6 +88,7 @@ export class ProjectController {
             }
             res.status(201).send({ message: 'Project created successfully', data: projectResponse! });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

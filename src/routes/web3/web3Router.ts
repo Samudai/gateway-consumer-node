@@ -20,9 +20,9 @@ export class Web3Router {
         //Project
         this.router.post(
             '/api/web3/tokengating/add',
-            manageDaoAccess,
-            requireAuth,
-            verifyAuth,
+            // manageDaoAccess,
+            // requireAuth,
+            // verifyAuth,
             this.tokenGatingController.addTokenGating
         );
         this.router.get(
@@ -34,9 +34,9 @@ export class Web3Router {
         );
         this.router.delete(
             '/api/web3/tokengating/delete/:daoId',
-            manageDaoAccess,
-            requireAuth,
-            verifyAuth,
+            // manageDaoAccess,
+            // requireAuth,
+            // verifyAuth,
             this.tokenGatingController.deleteTokenGating
         );
 

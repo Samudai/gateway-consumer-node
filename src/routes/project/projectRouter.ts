@@ -47,9 +47,9 @@ export class ProjectManagementRouter {
         //Project
         this.projectRouter.post(
             '/create',
-            manageProjectAccess,
-            requireAuth,
-            verifyAuth,
+            // manageProjectAccess,
+            // requireAuth,
+            // verifyAuth,
             this.projectController.createProject
         );
         this.projectRouter.post(

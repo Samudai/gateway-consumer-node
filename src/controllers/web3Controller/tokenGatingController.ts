@@ -13,6 +13,16 @@ export class TokenGatingController {
                 accessControlConditions,
                 resourceId,
             });
+            if (result.status === 201) {
+                const result = await axios.post(`${process.env.SERVICE_DAO}/tokengating/create`, {
+                    dao_id: dao_id,
+                    type: accessControlConditions.standardContractType,
+                    contract_address: accessControlConditions.contractAddress,
+                    minimum_value: accessControlConditions.returnValueTest.value,
+                    chain_id: 10,
+                    jwt: 'jwt',
+                });
+            }
             res.status(201).json({ message: 'Token Gating creating Successfully', data: result.data.data });
         } catch (err: any) {
             console.log(err);
@@ -46,7 +56,7 @@ export class TokenGatingController {
         try {
             const dao_id: string = req.params.daoId;
             const result = await axios.delete(`${process.env.SERVICE_WEB3}/web3/tokengating/delete/${dao_id}`);
-            res.status(200).json({ message: 'Token Gating deleted Successfully', data: result });
+            res.status(200).json({ message: 'Token Gating deleted Successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {
                 return res

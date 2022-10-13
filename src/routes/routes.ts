@@ -15,6 +15,7 @@ import { ProjectManagementRouter } from './project/projectRouter';
 import { TwitterRouter } from './twitter/twitterRouter';
 import { DiscussionRouter } from './discussion/discussionRouter';
 import { Web3Router } from './web3/web3Router';
+import { ActivityRouter } from './activity/activityRouter';
 
 export class Routes {
     app: Express;
@@ -32,6 +33,7 @@ export class Routes {
     parcelRouter: ParcelRouter;
     discussionRouter: DiscussionRouter;
     web3Router: Web3Router;
+    activityRouter: ActivityRouter;
 
     constructor(app: Express) {
         this.app = app;
@@ -49,6 +51,7 @@ export class Routes {
         this.parcelRouter = new ParcelRouter(this.app);
         this.discussionRouter = new DiscussionRouter(this.app);
         this.web3Router = new Web3Router(this.app);
+        this.activityRouter = new ActivityRouter(this.app);
     }
 
     routesConfig = () => {
@@ -66,6 +69,7 @@ export class Routes {
         this.parcelRouter.parcelRouter();
         this.discussionRouter.discussionRouter();
         this.web3Router.web3Router();
+        this.activityRouter.activityRouter();
 
         this.app.get('/health', (req, res) => {
             res.send('Gateway Consumer is running!');

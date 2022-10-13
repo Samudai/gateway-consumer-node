@@ -35,8 +35,8 @@ export class DAORouter {
     private daoInviteController: DAOInviteController;
     private daoCollaborationController: DAOCollaborationController;
     private daoDepartmentController: DAODepartmentController;
-    private daoBlogController = new DAOBlogController();
-    private daoReviewController = new DAOReviewController();
+    private daoBlogController: DAOBlogController;
+    private daoReviewController: DAOReviewController;
 
     constructor(app: Express) {
         this.app = app;

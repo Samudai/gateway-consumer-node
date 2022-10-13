@@ -34,7 +34,6 @@ export const projectManageAccess = async (req: Request, res: Response, next: Nex
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
 
         const result: AccessResponse = await getProjectAccess(payload.member_id, projectId, daoId);
-
         if (!result.manage_project) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {

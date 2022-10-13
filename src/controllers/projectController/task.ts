@@ -193,11 +193,15 @@ export class TaskController {
                 taskResponse = { ...task, assignees: assigned_members };
             }
             if (task.poc_member_id) {
-                const memberResult = await axios.get(`${process.env.SERVICE_MEMBER}/member/${task.poc_member_id}`);
+                const memberResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                    type: 'member_id',
+                    member_id: task.poc_member_id,
+                });
+                console.log(memberResult.data);
                 poc_member = {
-                    member_id: memberResult.data.member_id,
-                    username: memberResult.data.username,
-                    profile_picture: memberResult.data.profile_picture,
+                    member_id: memberResult.data.member.member_id,
+                    username: memberResult.data.member.username,
+                    profile_picture: memberResult.data.member.profile_picture,
                 };
                 taskResponse = { ...taskResponse, poc_member: poc_member };
             }

@@ -94,7 +94,7 @@ export class SubTaskController {
     updateSubtaskStatus = async (req: Request, res: Response) => {
         try {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/status`, {
-                subtask_id: req.params.subtaskId,
+                subtask_id: req.body.subtaskId,
                 completed: req.body.completed,
             });
 

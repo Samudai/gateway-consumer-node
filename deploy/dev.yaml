@@ -90,6 +90,8 @@ spec:
             value: http://service-web3
           - name: SERVICE_ACTIVITY
             value: http://service-activity
+          - name: SERVICE_FORMS
+            value: http://service-forms
           - name: AWS_ACCESS_KEY_ID
             valueFrom:
               configMapKeyRef:

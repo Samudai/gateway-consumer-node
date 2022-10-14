@@ -6,7 +6,7 @@ export class FormController {
     createForm = async (req: Request, res: Response) => {
         try {
             const form: Form = req.body.form;
-            const response = await axios.post(`${process.env.SERVICE_FORM}/deal/questions/create`, {
+            const response = await axios.post(`${process.env.SERVICE_FORMS}/deal/questions/create`, {
                 form,
             });
             return res.status(200).send({
@@ -31,7 +31,7 @@ export class FormController {
     updateForm = async (req: Request, res: Response) => {
         try {
             const form: Form = req.body.form;
-            const response = await axios.put(`${process.env.SERVICE_FORM}/deal/questions/update`, {
+            const response = await axios.put(`${process.env.SERVICE_FORMS}/deal/questions/update`, {
                 form,
             });
             return res.status(200).send({
@@ -56,7 +56,7 @@ export class FormController {
     getForm = async (req: Request, res: Response) => {
         try {
             const form_id = req.params.formId;
-            const response = await axios.get(`${process.env.SERVICE_FORM}/deal/questions/${form_id}`);
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/${form_id}`);
             return res.status(200).send({
                 message: 'Form fetched successfully',
                 data: response.data,
@@ -79,7 +79,7 @@ export class FormController {
     deleteForm = async (req: Request, res: Response) => {
         try {
             const form_id = req.params.formId;
-            const response = await axios.delete(`${process.env.SERVICE_FORM}/deal/questions/${form_id}`);
+            const response = await axios.delete(`${process.env.SERVICE_FORMS}/deal/questions/${form_id}`);
             return res.status(200).send({
                 message: 'Form deleted successfully',
                 data: response.data,

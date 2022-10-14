@@ -6,7 +6,7 @@ export class FormResponseController {
     createResponse = async (req: Request, res: Response) => {
         try {
             const formResponse: FormResponse = req.body.formResponse;
-            const response = await axios.post(`${process.env.SERVICE_FORM}/deal/response/create`, {
+            const response = await axios.post(`${process.env.SERVICE_FORMS}/deal/response/create`, {
                 response: formResponse,
             });
             return res.status(200).send({
@@ -31,7 +31,7 @@ export class FormResponseController {
     getFormResponse = async (req: Request, res: Response) => {
         try {
             const response_id = req.params.responseId;
-            const response = await axios.get(`${process.env.SERVICE_FORM}/deal/response/${response_id}`);
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/${response_id}`);
             return res.status(200).send({
                 message: 'Response fetched successfully',
                 data: response.data,
@@ -54,7 +54,7 @@ export class FormResponseController {
     getFormResponseForForm = async (req: Request, res: Response) => {
         try {
             const form_id = req.params.formId;
-            const response = await axios.get(`${process.env.SERVICE_FORM}/deal/response/byform/${form_id}`);
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
             return res.status(200).send({
                 message: 'Response fetched successfully',
                 data: response.data,
@@ -77,7 +77,7 @@ export class FormResponseController {
     deleteResponse = async (req: Request, res: Response) => {
         try {
             const response_id = req.params.responseId;
-            const response = await axios.delete(`${process.env.SERVICE_FORM}/deal/response/${response_id}`);
+            const response = await axios.delete(`${process.env.SERVICE_FORMS}/deal/response/${response_id}`);
             return res.status(200).send({
                 message: 'Response deleted successfully',
                 data: response.data,

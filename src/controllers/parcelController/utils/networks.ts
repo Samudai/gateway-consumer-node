@@ -9,4 +9,9 @@ export const Networks = [
         chainId: 4,
         url: 'https://integrations-api-staging.parcel.money/api/v1',
     },
+    {
+        name: 'Ethereum Goerli',
+        chainId: 5,
+        url: 'https://integrations-api-staging.parcel.money/api/v1',
+    },
 ];

@@ -10,6 +10,7 @@ export class ProjectController {
     createProject = async (req: Request, res: Response) => {
         try {
             const project: Project = req.body.project;
+            console.log(project);
             let projectResponse: ProjectResponse;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
                 project: project,

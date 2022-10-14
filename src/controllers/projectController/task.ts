@@ -351,4 +351,24 @@ export class TaskController {
             }
         }
     };
+
+    updateColumnBulk = async (req: Request, res: Response) => {
+        try {
+            const tasks = req.body.tasks;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/columnbulk`, {
+                tasks: tasks,
+            });
+
+            res.status(201).send({ message: 'Task Status Updated Successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating task status', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

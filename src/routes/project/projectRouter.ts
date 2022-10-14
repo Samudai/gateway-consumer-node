@@ -47,9 +47,9 @@ export class ProjectManagementRouter {
         //Project
         this.projectRouter.post(
             '/create',
-            manageProjectAccess,
-            requireAuth,
-            verifyAuth,
+            // manageProjectAccess,
+            // requireAuth,
+            // verifyAuth,
             this.projectController.createProject
         );
         this.projectRouter.post(
@@ -149,6 +149,7 @@ export class ProjectManagementRouter {
         );
         this.taskRouter.post('/assign', projectManageAccess, requireAuth, verifyAuth, this.taskController.assignTask);
         this.taskRouter.post('/update/column', requireAuth, verifyAuth, this.taskController.updateTaskColumn);
+        this.taskRouter.post('/update/column/bulk', requireAuth, verifyAuth, this.taskController.updateColumnBulk);
         this.taskRouter.post('/review', taskReviewAuth, requireAuth, verifyAuth, this.taskController.reviewTask);
         this.taskRouter.post('/update/position', requireAuth, verifyAuth, this.taskController.updateTaskPosition);
         this.taskRouter.get(

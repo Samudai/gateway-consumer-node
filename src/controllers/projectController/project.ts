@@ -1,10 +1,10 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { FetchMemberType } from '../memberController/utils/enums';
-import { DAODetail, IMember, Project, ProjectColumn, ProjectResponse } from './utils/types';
-import { LinkType } from './utils/enums';
-import { AccessType, DAOAccess, ProjectAccess } from '../amsController/utils/types';
 import { combineTwoArrays } from '../../lib/utils';
+import { AccessType, DAOAccess, ProjectAccess } from '../amsController/utils/types';
+import { FetchMemberType } from '../memberController/utils/enums';
+import { LinkType } from './utils/enums';
+import { DAODetail, IMember, Project, ProjectColumn, ProjectResponse } from './utils/types';
 
 export class ProjectController {
     createProject = async (req: Request, res: Response) => {
@@ -317,10 +317,12 @@ export class ProjectController {
             const project_id: string = req.body.projectId;
             const columns: ProjectColumn[] = req.body.columns;
             const updated_by = req.body.updatedBy;
+            const total_col = req.body.totalCol;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/update/columns`, {
                 project_id: project_id,
                 columns: columns,
                 updated_by: updated_by,
+                total_col: total_col,
             });
             res.status(200).send({ message: 'Project columns updated successfully', data: result.data });
         } catch (err: any) {

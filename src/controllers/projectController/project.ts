@@ -316,7 +316,7 @@ export class ProjectController {
         try {
             const project_id: string = req.body.projectId;
             const columns: ProjectColumn[] = req.body.columns;
-            const updated_by = req.body.updated_by;
+            const updated_by = req.body.updatedBy;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/update/columns`, {
                 project_id: project_id,
                 columns: columns,

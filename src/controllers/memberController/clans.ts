@@ -2,7 +2,6 @@ import axios from 'axios';
 import { Request, Response } from 'express';
 import { ClanRole, FetchMemberType } from './utils/enums';
 import { Clan, ClanInvite, ClanMember, ClanMemberInfo, ClanProjectInfo, ClanResponse, ClanView } from './utils/types';
-import { Project } from '../projectController/utils/types';
 export class ClansController {
     createClan = async (req: Request, res: Response) => {
         try {
@@ -131,7 +130,7 @@ export class ClansController {
                     data: clanResponse!,
                 });
             } else {
-                res.status(404).send({
+                res.status(400).send({
                     message: 'Clan not found',
                     data: null,
                 });

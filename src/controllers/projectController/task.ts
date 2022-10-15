@@ -1,7 +1,7 @@
-import { Response, Request } from 'express';
 import axios from 'axios';
-import { IMember, Task, TaskAssign, TaskResponse } from './utils/types';
+import { Request, Response } from 'express';
 import { ClanView, Member } from '../memberController/utils/types';
+import { IMember, Task, TaskAssign, TaskResponse } from './utils/types';
 
 export class TaskController {
     createTask = async (req: Request, res: Response) => {
@@ -140,7 +140,7 @@ export class TaskController {
             if (result.data.tasks) {
                 res.status(200).send({ message: 'Task Found Successfully', data: result.data.tasks });
             } else {
-                res.status(404).send({ message: 'Task Not Found', data: [] });
+                res.status(400).send({ message: 'Task Not Found', data: [] });
             }
         } catch (err: any) {
             if (err.response) {

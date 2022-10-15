@@ -84,10 +84,8 @@ export class SignupController {
                 });
             }
         } catch (err: any) {
-            console.log(err);
-            console.log(err);
             if (err.response) {
-                return res.status(404).send({ message: 'Failed to link discord', error: err.response.data });
+                return res.status(400).send({ message: 'Failed to link discord', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });
             }
@@ -153,8 +151,7 @@ export class SignupController {
             });
         } catch (err: any) {
             if (err.response) {
-                return res
-                    .status(404)
+                return res.status(400)
                     .send({ message: 'Failed to complete member onboarding', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });

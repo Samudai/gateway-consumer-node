@@ -49,28 +49,28 @@ export class LoginController {
                     wallet_address,
                 });
 
-                const onboardingResult = await axios.get(
-                    `${process.env.SERVICE_MEMBER}/member/onboarding/${existingMember.data.member_id}`
-                );
-                if (!onboardingResult.data) {
-                    if (
-                        onboardingResult.data.onboarding.admin === false &&
-                        onboardingResult.data.onboarding.member === false
-                    ) {
-                        onboardingStatus = false;
-                    } else if (
-                        onboardingResult.data.onboarding.admin === true ||
-                        onboardingResult.data.onboarding.member === true
-                    ) {
-                        onboardingStatus = true;
-                    } else {
-                        onboardingStatus = false;
-                    }
-                } else {
-                    onboardingStatus = false;
-                }
+                // const onboardingResult = await axios.get(
+                //     `${process.env.SERVICE_MEMBER}/member/onboarding/${existingMember.data.member_id}`
+                // );
+                // if (!onboardingResult.data) {
+                //     if (
+                //         onboardingResult.data.onboarding.admin === false &&
+                //         onboardingResult.data.onboarding.member === false
+                //     ) {
+                //         onboardingStatus = false;
+                //     } else if (
+                //         onboardingResult.data.onboarding.admin === true ||
+                //         onboardingResult.data.onboarding.member === true
+                //     ) {
+                //         onboardingStatus = true;
+                //     } else {
+                //         onboardingStatus = false;
+                //     }
+                // } else {
+                //     onboardingStatus = false;
+                // }
 
-                console.log('onboarding', onboardingStatus);
+                //console.log('onboarding', onboardingStatus);
             } catch (err: any) {
                 if (err.response) {
                     newMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
@@ -86,7 +86,7 @@ export class LoginController {
                 }
             }
 
-            if (existingMember && onboardingStatus) {
+            if (existingMember) {
                 try {
                     dao_data = await axios.get(
                         `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`

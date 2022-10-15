@@ -1,4 +1,4 @@
-import { CommentType, LinkType, ProjectType, Visibility } from './enums';
+import { CommentType, LinkType, ProjectType, ResponseType, Visibility } from './enums';
 
 interface Metadata {
     [key: string]: string;
@@ -157,7 +157,7 @@ export type ProjectResponse = {
     updated_by?: string;
     department?: string;
     columns?: ProjectColumn[];
-    total_col?: number; 
+    total_col?: number;
 
     github_repos?: string[];
     poc_member_id?: string;
@@ -207,6 +207,24 @@ export type TaskResponse = {
     files?: TaskFile[];
     subtasks?: SubTask[];
     comments?: Comment[];
+
+    created_at?: string;
+    updated_at?: string;
+};
+
+export type FormResponseTask = {
+    response_id: string;
+    project_id: string;
+    response_type: ResponseType;
+    mongo_object: string;
+    title: string;
+    col: number;
+    position: number;
+
+    discussion_id?: string;
+    assignee_member?: string[];
+    assignee_clan?: string[];
+    updated_by?: string;
 
     created_at?: string;
     updated_at?: string;

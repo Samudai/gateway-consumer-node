@@ -33,3 +33,6 @@ export enum ApplicantType {
     CALN = 'clan',
 }
 
+export enum ResponseType {
+    DEAL = 'deal',
+}

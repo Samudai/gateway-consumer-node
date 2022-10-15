@@ -55,8 +55,8 @@ export class FormController {
 
     getForm = async (req: Request, res: Response) => {
         try {
-            const form_id = req.params.formId;
-            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/${form_id}`);
+            const dao_id = req.params.daoId;
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/${dao_id}`);
             return res.status(200).send({
                 message: 'Form fetched successfully',
                 data: response.data,

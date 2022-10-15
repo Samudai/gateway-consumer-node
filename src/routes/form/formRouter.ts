@@ -1,7 +1,7 @@
 import express, { Express, Router } from 'express';
 
-import { FormResponseController } from '../../controllers/formController/formResponse';
 import { FormController } from '../../controllers/formController/form';
+import { FormResponseController } from '../../controllers/formController/formResponse';
 
 export class FormRouter {
     app: Express;
@@ -21,7 +21,7 @@ export class FormRouter {
     formRouter = () => {
         // Form Routes
         this.router.post('/deal/create', this.formController.createForm);
-        this.router.get('/deal/get/:formId', this.formController.getForm);
+        this.router.get('/deal/get/:daoId', this.formController.getForm);
         this.router.post('/deal/update', this.formController.updateForm);
         this.router.delete('/deal/delete/:formId', this.formController.deleteForm);
 

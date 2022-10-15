@@ -4,12 +4,13 @@ export type Discussion = {
     discussion_id: string;
     dao_id: string;
     topic: string;
-    description?: string;
-    created_by: string;
-    updated_by?: string;
+    closed: boolean;
     category: DiscussionCategory;
     category_id?: string;
-    closed: boolean;
+
+    description?: string;
+    created_by?: string;
+    updated_by?: string;
 
     created_at?: string;
     updated_at?: string;
@@ -27,6 +28,7 @@ export type Message = {
     message_id: string;
     discussion_id: string;
     type: MessageType;
+
     content?: string;
     sender_id: string;
     attachment_link?: string;

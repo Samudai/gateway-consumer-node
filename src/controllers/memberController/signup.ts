@@ -28,10 +28,12 @@ export class SignupController {
                     } else if (err.request) {
                         return res.status(500).send({
                             message: 'Error while requesting data from discord',
-                            error: JSON.stringify(err.request),
+                            error: JSON.stringify(err),
                         });
                     }
                 }
+
+                console.log(discord_data);
                 if (discord_data && discord_data.data) {
                     try {
                         const data: GuildForMember[] = discord_data.data;
@@ -40,14 +42,17 @@ export class SignupController {
                             const guild: GuildInfo = {
                                 guild_id: member.guild_id,
                                 discord_roles: member.roles,
-                            }
+                            };
                             guilds.push(guild);
                         });
+
+                        console.log(guilds);
                         const payload: MapDiscordParams = {
                             member_id: memberId,
                             guild_info: guilds,
-                        }
+                        };
                         const result = await axios.post(`${process.env.SERVICE_DAO}/member/mapdiscord`, payload);
+                        console.log(result)
                     } catch (err) {
                         console.log(err);
                         return res.status(500).send({
@@ -79,7 +84,8 @@ export class SignupController {
                 });
             }
         } catch (err: any) {
-            console.log(err)
+            console.log(err);
+            console.log(err);
             if (err.response) {
                 return res.status(404).send({ message: 'Failed to link discord', error: err.response.data });
             } else {

@@ -26,6 +26,7 @@ export class LoginController {
         let existingMember: any;
         let newMember: any;
         let dao_data: any;
+        let onboardingStatus: boolean = false;
         try {
             // if (!req.body.message || !req.body.signature) {
             //   res.status(422).json({
@@ -43,14 +44,33 @@ export class LoginController {
             //   return;
             // }
             try {
-
-                
-
-
                 existingMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                     type: FetchMemberType.WALLET_ADDRESS,
                     wallet_address,
                 });
+
+                const onboardingResult = await axios.get(
+                    `${process.env.SERVICE_MEMBER}/member/onboarding/${existingMember.data.member_id}`
+                );
+                if (!onboardingResult.data) {
+                    if (
+                        onboardingResult.data.onboarding.admin === false &&
+                        onboardingResult.data.onboarding.member === false
+                    ) {
+                        onboardingStatus = false;
+                    } else if (
+                        onboardingResult.data.onboarding.admin === true ||
+                        onboardingResult.data.onboarding.member === true
+                    ) {
+                        onboardingStatus = true;
+                    } else {
+                        onboardingStatus = false;
+                    }
+                } else {
+                    onboardingStatus = false;
+                }
+
+                console.log('onboarding', onboardingStatus);
             } catch (err: any) {
                 if (err.response) {
                     newMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
@@ -65,8 +85,8 @@ export class LoginController {
                     });
                 }
             }
-            
-            if (existingMember) {
+
+            if (existingMember && onboardingStatus) {
                 try {
                     dao_data = await axios.get(
                         `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`

@@ -137,8 +137,8 @@ export class TaskController {
     getTaskForProject = async (req: Request, res: Response) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/alltask/${req.params.projectId}`);
-            if (result.data) {
-                res.status(200).send({ message: 'Task Found Successfully', data: result.data });
+            if (result.data.tasks) {
+                res.status(200).send({ message: 'Task Found Successfully', data: result.data.tasks });
             } else {
                 res.status(404).send({ message: 'Task Not Found', data: [] });
             }

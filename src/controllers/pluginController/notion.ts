@@ -26,43 +26,44 @@ export class NotionController {
             const daos = await getDaoForMember(member_id);
 
             console.log(daos);
-            if (daos) {
-                const memberDao: DaoDetailParam[] = [];
-                daos.forEach((value: MemberDAOView) => {
-                    const rolesArr: string[] = value.roles.map((value: DAORole) => value.role_id);
-                    memberDao.push({
-                        dao_id: value.dao_id,
-                        roles: rolesArr,
-                    });
-                });
-                // Get all possible tasks imported from notion
-                const tasks = await getNotionTasks(member_id, memberDao);
-                if (tasks) {
-                    for (const task of tasks) {
-                        const page = await getPageByID(task.notion_page);
-                        const property = page.properties[task.notion_property];
-                        // check if user is assigned to any
-                        let assigned: boolean = false;
-                        if (property.type == 'people' && property.people?.length > 0) {
-                            property.people.forEach((value) => {
-                                if (value.id == result.owner.id) {
-                                    assigned = true;
-                                }
-                            });
-                        }
-                        // Assign member to task on samudai
-                        if (assigned) {
-                            await assignMemberToNotionTask(task.task_id, member_id);
-                        }
-                    }
-                }
-            }
+            // if (daos) {
+            //     const memberDao: DaoDetailParam[] = [];
+            //     daos.forEach((value: MemberDAOView) => {
+            //         const rolesArr: string[] = value.roles.map((value: DAORole) => value.role_id);
+            //         memberDao.push({
+            //             dao_id: value.dao_id,
+            //             roles: rolesArr,
+            //         });
+            //     });
+            //     // Get all possible tasks imported from notion
+            //     const tasks = await getNotionTasks(member_id, memberDao);
+            //     if (tasks) {
+            //         for (const task of tasks) {
+            //             const page = await getPageByID(task.notion_page);
+            //             const property = page.properties[task.notion_property];
+            //             // check if user is assigned to any
+            //             let assigned: boolean = false;
+            //             if (property.type == 'people' && property.people?.length > 0) {
+            //                 property.people.forEach((value) => {
+            //                     if (value.id == result.owner.id) {
+            //                         assigned = true;
+            //                     }
+            //                 });
+            //             }
+            //             // Assign member to task on samudai
+            //             if (assigned) {
+            //                 await assignMemberToNotionTask(task.task_id, member_id);
+            //             }
+            //         }
+            //     }
+            // }
 
             return res.status(200).send({
                 message: 'Github Auth successful',
                 data: result,
             });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res.status(400).send({
                     message: 'Github Auth failed!',
@@ -71,7 +72,7 @@ export class NotionController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from github',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -94,7 +95,7 @@ export class NotionController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from github',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -118,7 +119,7 @@ export class NotionController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from github',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -158,7 +159,7 @@ export class NotionController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from notion',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -204,7 +205,7 @@ export class NotionController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from notion',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
                 });
             }
         }

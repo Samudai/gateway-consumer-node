@@ -22,8 +22,8 @@ export class FormRouter {
         // Form Routes
         this.router.post('/deal/create', this.formController.createForm);
         this.router.get('/deal/get/:formId', this.formController.getForm);
-        this.router.post('/deal/form/update', this.formController.updateForm);
-        this.router.delete('/deal/form/delete/:formId', this.formController.deleteForm);
+        this.router.post('/deal/update', this.formController.updateForm);
+        this.router.delete('/deal/delete/:formId', this.formController.deleteForm);
 
         // Form Response Routes
         this.router.post('/deal/response/create', this.formResponseController.createResponse);

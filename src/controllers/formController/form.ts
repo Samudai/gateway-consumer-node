@@ -31,7 +31,7 @@ export class FormController {
     updateForm = async (req: Request, res: Response) => {
         try {
             const form: Form = req.body.form;
-            const response = await axios.put(`${process.env.SERVICE_FORMS}/deal/questions/update`, {
+            const response = await axios.post(`${process.env.SERVICE_FORMS}/deal/questions/update`, {
                 form,
             });
             return res.status(200).send({

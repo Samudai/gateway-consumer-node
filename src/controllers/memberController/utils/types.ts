@@ -256,11 +256,11 @@ export type GuildData = {
 };
 
 export type MapDiscordParams = {
-    member_id: string
-    guild_info: GuildInfo[]
-}
+    member_id: string;
+    guild_info: GuildInfo[];
+};
 
 export type GuildInfo = {
     guild_id: string;
     discord_roles: string[];
-}
+};

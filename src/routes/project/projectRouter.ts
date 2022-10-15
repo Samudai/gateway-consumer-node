@@ -134,9 +134,9 @@ export class ProjectManagementRouter {
         this.taskRouter.post('/feedback', requireAuth, verifyAuth, this.taskController.addFeedBack);
         this.taskRouter.get(
             '/alltask/:projectId',
-            projectViewAccess,
-            requireAuth,
-            verifyAuth,
+            // projectViewAccess,
+            // requireAuth,
+            // verifyAuth,
             this.taskController.getTaskForProject
         );
         this.taskRouter.get('/:taskId', projectViewAccess, requireAuth, verifyAuth, this.taskController.getTaskById);

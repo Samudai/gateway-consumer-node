@@ -4,6 +4,7 @@ import { FileController } from '../../controllers/projectController/fileUpload';
 import { ProjectController } from '../../controllers/projectController/project';
 import { SubTaskController } from '../../controllers/projectController/subtask';
 import { TaskController } from '../../controllers/projectController/task';
+import { TaskFormResponseController } from '../../controllers/projectController/taskFormResponse';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { createTaskAccess, manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { taskReviewAuth } from '../../middlewares/taskAuth';
@@ -16,13 +17,13 @@ export class ProjectManagementRouter {
     private taskRouter: Router;
     private subTaskRouter: Router;
     private commentRouter: Router;
-    private fileRouter: Router;
+    private taskFormResponseRouter: Router;
 
     private projectController: ProjectController;
     private taskController: TaskController;
     private subtaskController: SubTaskController;
     private commentController: CommentsController;
-    private fileController: FileController;
+    private taskFormResponseController: TaskFormResponseController;
 
     constructor(app: Express) {
         this.app = app;
@@ -39,17 +40,17 @@ export class ProjectManagementRouter {
         this.commentRouter = express.Router();
         this.commentController = new CommentsController();
 
-        this.fileRouter = express.Router();
-        this.fileController = new FileController();
+        this.taskFormResponseRouter = express.Router();
+        this.taskFormResponseController = new TaskFormResponseController();
     }
 
     projectManagementRouter = () => {
         //Project
         this.projectRouter.post(
             '/create',
-            // manageProjectAccess,
-            // requireAuth,
-            // verifyAuth,
+            manageProjectAccess,
+            requireAuth,
+            verifyAuth,
             this.projectController.createProject
         );
         this.projectRouter.post(
@@ -178,6 +179,50 @@ export class ProjectManagementRouter {
         this.commentRouter.get('/list/linkId', requireAuth, verifyAuth, this.commentController.listComment);
         this.commentRouter.post('/update', requireAuth, verifyAuth, this.commentController.updateComment);
         this.commentRouter.delete('/delete/:commentId', requireAuth, verifyAuth, this.commentController.deleteComment);
+
+        //Task Form Response
+        this.taskFormResponseRouter.post(
+            '/create',
+            requireAuth,
+            verifyAuth,
+            this.taskFormResponseController.createTaskFormResponse
+        );
+        this.taskFormResponseRouter.get(
+            '/get/project/:projectId',
+            requireAuth,
+            verifyAuth,
+            this.taskFormResponseController.getAllResponseForProject
+        );
+        this.taskFormResponseRouter.get(
+            '/get/:responseId',
+            requireAuth,
+            verifyAuth,
+            this.taskFormResponseController.getTaskFormResponse
+        );
+        this.taskFormResponseRouter.post(
+            '/update/column',
+            requireAuth,
+            verifyAuth,
+            this.taskFormResponseController.updateTaskFormResponseColumn
+        );
+        this.taskFormResponseRouter.post(
+            '/update/position',
+            requireAuth,
+            verifyAuth,
+            this.taskFormResponseController.updateTaskFormResponsePosition
+        );
+        this.taskFormResponseRouter.post(
+            '/update/column/bulk',
+            requireAuth,
+            verifyAuth,
+            this.taskFormResponseController.updateTaskFormResponseColumnBulk
+        );
+        this.taskFormResponseRouter.post(
+            '/update/discussion',
+            requireAuth,
+            verifyAuth,
+            this.taskFormResponseController.updateTaskFormResponseDiscussion
+        );
 
         // //projectfile
         // this.fileRouter.post(

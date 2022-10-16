@@ -86,6 +86,17 @@ export class MemberRouter {
         this.router.get('/connection/sender/:memberId', requireAuth, verifyAuth, this.memberController.listbySender);
         this.router.post('/connection/update', requireAuth, verifyAuth, this.memberController.updateConnection);
 
+        //Review
+        this.router.post('/review/create', requireAuth, verifyAuth, this.memberController.createReview);
+        this.router.get('/review/get/:memberId', requireAuth, verifyAuth, this.memberController.listReview);
+        this.router.post(
+            '/review/get/byreviewer/:reviewerId',
+            requireAuth,
+            verifyAuth,
+            this.memberController.listByReviewerId
+        );
+        this.router.delete('/review/delete/:reviewId', requireAuth, verifyAuth, this.memberController.deleteReview);
+
         this.app.use('/api/member', this.router);
     };
 }

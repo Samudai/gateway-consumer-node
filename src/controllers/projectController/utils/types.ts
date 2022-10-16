@@ -1,4 +1,4 @@
-import { CommentType, LinkType, ProjectType, ResponseType, Visibility } from './enums';
+import { ApplicantType, CommentType, LinkType, ProjectType, ResponseType, Visibility } from './enums';
 
 interface Metadata {
     [key: string]: string;
@@ -228,4 +228,25 @@ export type FormResponseTask = {
 
     created_at?: string;
     updated_at?: string;
+};
+
+export type UpdateResponseColumn = {
+    response_id: string;
+    col: number;
+    updated_by: string;
+};
+
+export type AssignResponse = {
+    type: ApplicantType;
+    response_id: string;
+    assignee_member?: string[];
+    assignee_clan?: string[];
+    updated_by: string;
+};
+
+export type UpdateResponsePosition = {
+    response_id: string;
+    position: number;
+    updated_by: string;
+    project_id: string;
 };

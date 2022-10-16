@@ -2,6 +2,7 @@ import axios from 'axios';
 import { Request, Response } from 'express';
 import { generateNonce } from 'siwe';
 import { generateJWT } from '../../lib/jwt';
+import { OnboardingFlow, OnboardingFlowStep } from '../../utils/enums';
 import { FetchMemberType } from './utils/enums';
 import { Member } from './utils/types';
 
@@ -49,44 +50,63 @@ export class LoginController {
                     wallet_address,
                 });
 
-                // const onboardingResult = await axios.get(
-                //     `${process.env.SERVICE_MEMBER}/member/onboarding/${existingMember.data.member_id}`
-                // );
-                // if (!onboardingResult.data) {
-                //     if (
-                //         onboardingResult.data.onboarding.admin === false &&
-                //         onboardingResult.data.onboarding.member === false
-                //     ) {
-                //         onboardingStatus = false;
-                //     } else if (
-                //         onboardingResult.data.onboarding.admin === true ||
-                //         onboardingResult.data.onboarding.member === true
-                //     ) {
-                //         onboardingStatus = true;
-                //     } else {
-                //         onboardingStatus = false;
-                //     }
-                // } else {
-                //     onboardingStatus = false;
-                // }
+                const onboardingResult = await axios.get(
+                    `${process.env.SERVICE_MEMBER}/onboarding/${existingMember.data.member.member_id}`
+                );
 
-                //console.log('onboarding', onboardingStatus);
+                console.log(onboardingResult.data);
+                if (onboardingResult.data) {
+                    if (
+                        onboardingResult.data.onboarding.admin === false &&
+                        onboardingResult.data.onboarding.contributor === false
+                    ) {
+                        onboardingStatus = false;
+                    } else if (
+                        onboardingResult.data.onboarding.admin === true ||
+                        onboardingResult.data.onboarding.contributor === true
+                    ) {
+                        onboardingStatus = true;
+                    } else {
+                        onboardingStatus = false;
+                    }
+                } else {
+                    onboardingStatus = false;
+                }
+
+                console.log('onboarding', onboardingStatus);
             } catch (err: any) {
+                console.log(err);
                 if (err.response) {
                     newMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
                         member,
                         chain_id,
                         wallet_address,
                     });
+
+                    console.log(newMember);
+
+                    if (newMember.status === 200) {
+                        const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
+                            member_id: newMember.data.member_id,
+                            step_id: OnboardingFlowStep.LOGIN,
+                            value: {
+                                wallet_address,
+                                chain_id,
+                                member,
+                            },
+                        });
+                    }
                 } else if (err.request) {
                     return res.status(500).send({
                         message: 'Error while requesting data from member',
-                        error: JSON.stringify(err.request),
+                        error: JSON.stringify(err),
                     });
                 }
             }
 
-            if (existingMember) {
+            //console.log('existingMember', existingMember);
+
+            if (existingMember && onboardingStatus) {
                 try {
                     dao_data = await axios.get(
                         `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`
@@ -108,15 +128,41 @@ export class LoginController {
                     message: 'Successfully fetched member',
                     data: { member: existingMember.data.member, daoData: dao_data?.data.dao, jwt: memberJWT },
                 });
-            } else {
-                const memberJWT = generateJWT(wallet_address, newMember.data.member_id);
+            } else if (existingMember && !onboardingStatus) {
+                const onboardingStep = await axios.get(
+                    `${process.env.SERVICE_ACTIVITY}/onboarding/member/get/${existingMember.data.member.member_id}`
+                );
+
+                const onboardingStepValue = onboardingStep.data.data.steps.length;
+
+                const nextStep = OnboardingFlow[onboardingStepValue];
 
                 res.status(200).send({
-                    message: 'Successfully created member',
-                    data: { member: newMember.data, jwt: memberJWT },
+                    message: 'Member not onboarded',
+                    data: {
+                        goTo: nextStep,
+                        member: existingMember.data.member,
+                        onboardingData: onboardingStep.data.data,
+                    },
                 });
+
+                console.log('getOnboardingStep', onboardingStep.data.data.steps);
+            } else {
+                {
+                    const memberJWT = generateJWT(wallet_address, newMember.data.member_id);
+
+                    res.status(200).send({
+                        message: 'Successfully created member',
+                        data: { member: newMember.data, jwt: memberJWT },
+                    });
+                }
             }
+            // res.status(200).send({
+            //     message: 'Successfully created member',
+            //     data: { member: newMember.data, jwt: 'jwt' },
+            // });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

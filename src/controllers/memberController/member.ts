@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import axios from 'axios';
-import { ProfilePicture } from '../../utils/enums';
+import { OnboardingFlowStep, ProfilePicture } from '../../utils/enums';
 import { upload } from '../../lib/profilePhotoUpload';
 import { UploadedFile } from 'express-fileupload';
 import {
@@ -217,7 +217,7 @@ export class MemberController {
 
     createProfilePicture = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const memberId = req.body.memberId;
+            const member_id = req.body.memberId;
             const nftProfileLink = req.body.nftProfileLink;
             const typeOfProfilePicture: string = req.body.typeOfProfilePicture;
             let profilePicture;
@@ -235,9 +235,18 @@ export class MemberController {
             }
 
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/profilepicture`, {
-                member_id: memberId,
+                member_id: member_id,
                 url: profilePictureUrl,
             });
+
+            const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
+                member_id: member_id,
+                step_id: OnboardingFlowStep.PROFILE_PICTURE_USERNAME,
+                value: {
+                    profile_picture: profilePictureUrl,
+                },
+            });
+
             return res.status(201).send({
                 message: 'Member profile picture created successfully',
                 data: profilePictureUrl,
@@ -344,6 +353,15 @@ export class MemberController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/social/create`, {
                 socials: socials,
             });
+
+            // const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
+            //     member_id: socials[0].member_id,
+            //     step_id: OnboardingFlowStep.PROFILE_PICTURE_USERNAME,
+            //     value: {
+            //         socials: socials,
+            //     },
+            // });
+
             return res.status(201).send({
                 message: 'Member social created successfully',
                 data: result.data,
@@ -620,6 +638,29 @@ export class MemberController {
                 return res
                     .status(err.response.status)
                     .send({ message: 'Something went wrong while discovering a member', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updateCeramicStream = async (req: Request, res: Response) => {
+        try {
+            const member_id = req.body.memberId;
+            const ceramic_stream = req.body.streamId;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/ceramicstream`, {
+                member_id: member_id,
+                ceramic_stream: ceramic_stream,
+            });
+            return res.status(200).send({
+                message: 'Ceramic stream updated successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating ceramic stream', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

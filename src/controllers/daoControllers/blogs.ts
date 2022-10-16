@@ -1,11 +1,20 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { Blog } from './utils/types';
+import ogs from 'open-graph-scraper';
 
 export class DAOBlogController {
     createBlog = async (req: Request, res: Response) => {
         try {
             const blog: Blog = req.body.blog;
+
+            const options = { url: blog.link };
+            const scrapperInfo = await ogs(options);
+
+            //console.log(scrapperInfo.result);
+
+            blog.metadata = scrapperInfo.result;
+
             const result = await axios.post(`${process.env.SERVICE_DAO}/blog/create`, {
                 blog,
             });
@@ -61,5 +70,4 @@ export class DAOBlogController {
             }
         }
     };
-
 }

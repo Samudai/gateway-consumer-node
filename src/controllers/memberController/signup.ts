@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
+import { OnboardingFlowStep } from '../../utils/enums';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
 import { Discord, GuildForMember, GuildInfo, MapDiscordParams, Member, Onboarding, Social } from './utils/types';
@@ -52,7 +53,7 @@ export class SignupController {
                             guild_info: guilds,
                         };
                         const result = await axios.post(`${process.env.SERVICE_DAO}/member/mapdiscord`, payload);
-                        console.log(result)
+                        console.log(result);
                     } catch (err) {
                         console.log(err);
                         return res.status(500).send({
@@ -73,6 +74,15 @@ export class SignupController {
                             });
                         }
                     }
+
+                    const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
+                        member_id: memberId,
+                        step_id: OnboardingFlowStep.INTEGRATIONS,
+                        value: {
+                            daoData: dao_data?.data.dao,
+                            discord: discord,
+                        },
+                    });
                 }
 
                 return res.status(201).send({
@@ -139,6 +149,16 @@ export class SignupController {
                     });
                 }
             }
+
+            const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
+                member_id: socials[0].member_id,
+                step_id: OnboardingFlowStep.ONBOARDING_COMPLETE,
+                value: {
+                    member: member,
+                    socials: socials,
+                    onBoarding: onBoarding,
+                },
+            });
 
             return res.status(201).send({
                 message: 'Member onboarding completed successfully',

@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
+import { OnboardingFlowStep } from '../../utils/enums';
 
 export class GithubController {
     serviceGithub = `${process.env.SERVICE_PLUGIN}/plugins/github`;
@@ -15,6 +16,18 @@ export class GithubController {
                 code,
                 redirect_uri,
             });
+
+            const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
+                member_id: member_id,
+                step_id: OnboardingFlowStep.INTEGRATIONS,
+                value: {
+                    github: {
+                        code: code,
+                        redirect_uri: redirect_uri,
+                    },
+                },
+            });
+
             return res.status(200).send({
                 message: 'Github Auth successful',
                 data: response.data,

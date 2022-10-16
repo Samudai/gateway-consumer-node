@@ -66,32 +66,32 @@ spec:
               configMapKeyRef:
                 name: gateway-consumer
                 key: jwt-key
-          - name: PARCEL_APP_TOKEN
-            value: Samudai.Staging.5ca71d47-8344-4764-aa2f-2ffe6bcc9828
-          - name: SERVICE_PROJECT
-            value: http://service-project
-          - name: SERVICE_DISCORD
-            value: http://service-discord
           - name: SERVICE_MEMBER
             value: http://service-member
-          - name: FRONTEND_URL
-            value: https://dev.samudai.xyz
-          - name: SERVICE_DAO
-            value: http://service-dao
-          - name: SERVICE_JOB
-            value: http://service-job
+          - name: SERVICE_DISCORD
+            value: http://service-discord
+          - name: SERVICE_PROJECT
+            value: http://service-project
           - name: SERVICE_PLUGIN
             value: http://service-plugin
+          - name: SERVICE_JOB
+            value: http://service-job
+          - name: SERVICE_DAO
+            value: http://service-dao
           - name: SERVICE_DASHBOARD
             value: http://service-dashboard
           - name: SERVICE_DISCUSSION
             value: http://service-discussion
-          - name: SERVICE_WEB3
-            value: http://service-web3
-          - name: SERVICE_ACTIVITY
-            value: http://service-activity
           - name: SERVICE_FORMS
             value: http://service-forms
+          - name: SERVICE_PAYMENT
+            value: http://service-payment
+          - name: SERVICE_TWITTER
+            value: http://service-twitter
+          - name: SERVICE_ACTIVITY
+            value: http://service-activity
+          - name: SERVICE_WEB3
+            value: http://service-web3
           - name: AWS_ACCESS_KEY_ID
             valueFrom:
               configMapKeyRef:
@@ -112,10 +112,11 @@ spec:
               configMapKeyRef:
                 name: gateway-consumer
                 key: spaces-region
-          - name: SERVICE_TWITTER
-            value: http://service-twitter
-          - name: SERVICE_PAYMENT
-            value: http://service-payment
+          - name: PARCEL_APP_TOKEN
+            valueFrom:
+              configMapKeyRef:
+                name: gateway-consumer
+                key: parcel-app-token
           - name: ELASTIC_APM_SERVICE_NAME
             value: gateway-consumer
           - name: ELASTIC_APM_SERVER_URL

@@ -5,6 +5,7 @@ import { AccessRouter } from './accessManagement/accessRouter';
 import { ActivityRouter } from './dao/activity/activityRouter';
 import { DAORouter } from './dao/daoRouter';
 import { DashboardRouter } from './dashboard/dashboardRouter';
+import { DiscordRouter } from './discord/discordRouter';
 import { DiscussionRouter } from './discussion/discussionRouter';
 import { UploadRouter } from './fileUpload/fileuploadRouter';
 import { FormRouter } from './form/formRouter';
@@ -36,6 +37,7 @@ export class Routes {
     web3Router: Web3Router;
     activityRouter: ActivityRouter;
     formRouter: FormRouter;
+    discordRouter: DiscordRouter;
 
     constructor(app: Express) {
         this.app = app;
@@ -55,6 +57,7 @@ export class Routes {
         this.web3Router = new Web3Router(this.app);
         this.activityRouter = new ActivityRouter(this.app);
         this.formRouter = new FormRouter(this.app);
+        this.discordRouter = new DiscordRouter(this.app);
     }
 
     routesConfig = () => {
@@ -74,6 +77,7 @@ export class Routes {
         this.web3Router.web3Router();
         this.activityRouter.activityRouter();
         this.formRouter.formRouter();
+        this.discordRouter.discordRouter();
 
         this.app.get('/health', (req, res) => {
             res.send('Gateway Consumer is running!');

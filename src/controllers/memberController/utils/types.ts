@@ -18,6 +18,7 @@ export type Member = {
     about?: string;
     skills: string[];
     profile_picture?: string;
+    ceramic_stream?: string;
 
     created_at?: string;
     updated_at?: string;
@@ -37,6 +38,7 @@ export type MemberResponse = {
     skills: string[];
     profile_picture?: string;
     socials?: MemberSocial[];
+    ceramic_stream?: string;
 
     discord: Discord;
     wallets: WalletView[];

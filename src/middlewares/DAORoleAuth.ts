@@ -5,7 +5,6 @@ import { AccessResponse, AccessType } from '../controllers/amsController/utils/t
 import { NotAuthorisedError } from '../errors/authError';
 
 interface MemberPayload {
-    wallet_address: string;
     member_id: string;
 }
 

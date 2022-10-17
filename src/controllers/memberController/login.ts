@@ -122,7 +122,7 @@ export class LoginController {
                     }
                 }
 
-                const memberJWT = generateJWT(wallet_address, existingMember!.data.member.member_id);
+                const memberJWT = generateJWT(existingMember!.data.member.member_id);
 
                 res.status(200).send({
                     message: 'Successfully fetched member',
@@ -149,7 +149,7 @@ export class LoginController {
                 console.log('getOnboardingStep', onboardingStep.data.data.steps);
             } else {
                 {
-                    const memberJWT = generateJWT(wallet_address, newMember.data.member_id);
+                    const memberJWT = generateJWT(newMember.data.member_id);
 
                     res.status(200).send({
                         message: 'Successfully created member',

@@ -4,14 +4,13 @@ import { NotAuthorisedError } from '../errors/authError';
 import { SiweMessage } from 'siwe';
 
 interface MemberPayload {
-    wallet_address: string;
-    member_id: string;
+    member_id?: string;
 }
 
 declare global {
     namespace Express {
         interface Request {
-            currentMember: MemberPayload;
+            member?: MemberPayload;
         }
     }
 }
@@ -44,7 +43,7 @@ export const verifyAuth = (req: Request, res: Response, next: NextFunction) => {
         //   throw new NotAuthorisedError('Invalid token, User is not Authorized');
         // }
 
-        req.currentMember = payload;
+        req.member = payload;
     } catch (err) {
         throw new NotAuthorisedError('Invalid token, User is not Authorized');
     }

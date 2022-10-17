@@ -151,7 +151,7 @@ export class SignupController {
             }
 
             const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-                member_id: socials[0].member_id,
+                member_id: member.member_id,
                 step_id: OnboardingFlowStep.ONBOARDING_COMPLETE,
                 value: {
                     member: member,
@@ -170,8 +170,10 @@ export class SignupController {
                 },
             });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
-                return res.status(400)
+                return res
+                    .status(400)
                     .send({ message: 'Failed to complete member onboarding', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });

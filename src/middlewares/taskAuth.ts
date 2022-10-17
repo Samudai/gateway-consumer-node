@@ -7,7 +7,6 @@ import { AccessType } from '../controllers/amsController/utils/types';
 // import { getAccessRoles } from '../lib/helpers';
 
 interface MemberPayload {
-    wallet_address: string;
     member_id: string;
 }
 

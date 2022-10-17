@@ -2,9 +2,12 @@ import { Express } from 'express';
 import { NotFoundError } from '../errors/notFoundError';
 import { errorHandler } from '../middlewares/errorHandler';
 import { AccessRouter } from './accessManagement/accessRouter';
+import { ActivityRouter } from './dao/activity/activityRouter';
 import { DAORouter } from './dao/daoRouter';
 import { DashboardRouter } from './dashboard/dashboardRouter';
+import { DiscussionRouter } from './discussion/discussionRouter';
 import { UploadRouter } from './fileUpload/fileuploadRouter';
+import { FormRouter } from './form/formRouter';
 import { JobsRouter } from './jobs/jobsRouter';
 import { ClanRouter } from './member/clanRouter';
 import { MemberRouter } from './member/memberRouter';
@@ -13,10 +16,7 @@ import { PaymentRouter } from './payments/paymentRouter';
 import { PluginRouter } from './plugin/pluginRouter';
 import { ProjectManagementRouter } from './project/projectRouter';
 import { TwitterRouter } from './twitter/twitterRouter';
-import { DiscussionRouter } from './discussion/discussionRouter';
 import { Web3Router } from './web3/web3Router';
-import { ActivityRouter } from './activity/activityRouter';
-import { FormRouter } from './form/formRouter';
 
 export class Routes {
     app: Express;

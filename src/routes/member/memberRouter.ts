@@ -89,7 +89,7 @@ export class MemberRouter {
         //Review
         this.router.post('/review/create', requireAuth, verifyAuth, this.memberController.createReview);
         this.router.get('/review/get/:memberId', requireAuth, verifyAuth, this.memberController.listReview);
-        this.router.post(
+        this.router.get(
             '/review/get/byreviewer/:reviewerId',
             requireAuth,
             verifyAuth,

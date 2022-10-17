@@ -1,9 +1,9 @@
 import express, { Express, Router } from 'express';
-import { DAOActivityController } from '../../controllers/activityController/daoActivity';
-import { ProjectActivityController } from '../../controllers/activityController/projectActivity';
-import { TaskActivityController } from '../../controllers/activityController/taskActivity';
-import { MemberActivityController } from '../../controllers/activityController/userActivity';
-import { OnboardingController } from '../../controllers/activityController/onboarding';
+import { DAOActivityController } from '../../../controllers/activityController/daoActivity';
+import { OnboardingController } from '../../../controllers/activityController/onboarding';
+import { ProjectActivityController } from '../../../controllers/activityController/projectActivity';
+import { TaskActivityController } from '../../../controllers/activityController/taskActivity';
+import { MemberActivityController } from '../../../controllers/activityController/userActivity';
 
 export class ActivityRouter {
     app: Express;

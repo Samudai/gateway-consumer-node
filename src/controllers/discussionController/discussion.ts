@@ -174,7 +174,31 @@ export class DiscussionController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from discussion',
-                    error: JSON.stringify(err.request),
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    isParticipant = async (req: Request, res: Response) => {
+        try {
+            const discussionId: string = req.params.discussionId;
+            const memberId: string = req.params.memberId;
+            const response = await axios.get(`${process.env.SERVICE_DISCUSSION}/participant/isparticipant/${discussionId}/${memberId}`);
+            return res.status(200).send({
+                message: 'Participant check successful',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Participant check failed!',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({
+                    message: 'Error occurred discussion',
+                    error: JSON.stringify(err),
                 });
             }
         }
@@ -193,7 +217,7 @@ export class DiscussionController {
                     message: 'Messages fetch failed!',
                     error: err.response.data,
                 });
-            } else if (err.request) {
+            } else if (err) {
                 return res.status(500).send({
                     message: 'Error while requesting data from discussion',
                     error: JSON.stringify(err),
@@ -217,7 +241,7 @@ export class DiscussionController {
                     message: 'Participants fetch failed!',
                     error: err.response.data,
                 });
-            } else if (err.request) {
+            } else if (err) {
                 return res.status(500).send({
                     message: 'Error while requesting data from discussion',
                     error: JSON.stringify(err),

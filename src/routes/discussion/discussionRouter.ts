@@ -23,6 +23,7 @@ export class DiscussionRouter {
 
         this.router.post('/participant/add', this.discussionController.addParticipant);
         this.router.post('/participant/remove', this.discussionController.removeParticipant);
+        this.router.get('/isparticipant/:discussionId/:memberId', this.discussionController.isParticipant);
         this.router.get('/participant/:discussionId', this.discussionController.getParticipants);
 
         this.app.use('/api/discussion', this.router);

@@ -10,6 +10,8 @@ export class PaymentController {
             const response = await axios.post(`${process.env.SERVICE_WEB3}/web3/payment/add`, {
                 payment,
             });
+
+            console.log(response);
             if (response.status === 201) {
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                     type: FetchMemberType.MEMBER_ID,
@@ -23,7 +25,7 @@ export class PaymentController {
             }
             res.status(200).send({
                 message: 'Payment added successfully',
-                data: response.data,
+                data: response.data.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -46,7 +48,7 @@ export class PaymentController {
             const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/${daoId}`);
             res.status(200).send({
                 message: 'Payments retrieved successfully',
-                data: response.data,
+                data: response.data.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -69,7 +71,7 @@ export class PaymentController {
             const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/member/${memberId}`);
             res.status(200).send({
                 message: 'Payments retrieved successfully',
-                data: response.data,
+                data: response.data.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -98,7 +100,7 @@ export class PaymentController {
             if (err.response) {
                 return res.status(400).send({
                     message: 'Payments could not be retrieved!',
-                    error: err.response.data,
+                    error: err.response.data.data,
                 });
             } else if (err.request) {
                 return res.status(500).send({
@@ -115,7 +117,7 @@ export class PaymentController {
             const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/payment/${paymentId}`);
             res.status(200).send({
                 message: 'Payment retrieved successfully',
-                data: response.data,
+                data: response.data.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -143,7 +145,7 @@ export class PaymentController {
             });
             res.status(200).send({
                 message: 'Payment updated successfully',
-                data: response.data,
+                data: response.data.data,
             });
         } catch (err: any) {
             if (err.response) {

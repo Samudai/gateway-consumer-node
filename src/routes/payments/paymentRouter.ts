@@ -20,7 +20,7 @@ export class PaymentRouter {
 
     paymentRouter = () => {
         //Payment
-        this.router.post('/payment/add', manageDaoAccess, requireAuth, verifyAuth, this.paymentController.addPayment);
+        this.router.post('/payment/add', this.paymentController.addPayment);
         this.router.get(
             '/payment/get/dao/:daoId',
             viewAccess,

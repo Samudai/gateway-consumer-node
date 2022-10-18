@@ -7,6 +7,7 @@ export class OnboardingController {
             const member_id: string = req.body.memberId;
             const step_id: string = req.body.stepId;
             const value: any = req.body.value;
+            
             const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
                 member_id,
                 step_id,

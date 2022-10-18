@@ -126,12 +126,19 @@ export class LoginController {
 
                 res.status(200).send({
                     message: 'Successfully fetched member',
-                    data: { member: existingMember.data.member, daoData: dao_data?.data.dao, jwt: memberJWT },
+                    data: {
+                        inOnboarded: true,
+                        member: existingMember.data.member,
+                        daoData: dao_data?.data.dao,
+                        jwt: memberJWT,
+                    },
                 });
             } else if (existingMember && !onboardingStatus) {
                 const onboardingStep = await axios.get(
                     `${process.env.SERVICE_ACTIVITY}/onboarding/member/get/${existingMember.data.member.member_id}`
                 );
+
+                const memberJWT = generateJWT(existingMember!.data.member.member_id);
 
                 const onboardingStepValue = onboardingStep.data.data.steps.length;
 
@@ -141,8 +148,10 @@ export class LoginController {
                     message: 'Member not onboarded',
                     data: {
                         goTo: nextStep,
+                        isOnboarded: false,
                         member: existingMember.data.member,
                         onboardingData: onboardingStep.data.data,
+                        jwt: memberJWT,
                     },
                 });
 
@@ -153,7 +162,7 @@ export class LoginController {
 
                     res.status(200).send({
                         message: 'Successfully created member',
-                        data: { member: newMember.data, jwt: memberJWT },
+                        data: { isOnboarded: false, goTo: OnboardingFlow[1], member: newMember.data, jwt: memberJWT },
                     });
                 }
             }

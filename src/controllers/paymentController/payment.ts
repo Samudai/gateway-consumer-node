@@ -7,7 +7,7 @@ export class PaymentController {
     addPayment = async (req: Request, res: Response) => {
         try {
             const payment: Payment = req.body.payment;
-            const response = await axios.post(`${process.env.SERVICE_PAYMENT}/payment/add`, {
+            const response = await axios.post(`${process.env.SERVICE_WEB3}/web3/payment/add`, {
                 payment,
             });
             if (response.status === 201) {
@@ -43,7 +43,7 @@ export class PaymentController {
     getPlatformPaymentsForDAO = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
-            const response = await axios.get(`${process.env.SERVICE_PAYMENT}/payment/get/dao/${daoId}`);
+            const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/${daoId}`);
             res.status(200).send({
                 message: 'Payments retrieved successfully',
                 data: response.data,
@@ -66,7 +66,7 @@ export class PaymentController {
     getPlatformPaymentsForMemember = async (req: Request, res: Response) => {
         try {
             const memberId = req.params.memberId;
-            const response = await axios.get(`${process.env.SERVICE_PAYMENT}/payment/get/member/${memberId}`);
+            const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/member/${memberId}`);
             res.status(200).send({
                 message: 'Payments retrieved successfully',
                 data: response.data,
@@ -89,7 +89,7 @@ export class PaymentController {
     getPaymentForTask = async (req: Request, res: Response) => {
         try {
             const taskId = req.params.taskId;
-            const response = await axios.get(`${process.env.SERVICE_PAYMENT}/payment/get/task/${taskId}`);
+            const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/task/${taskId}`);
             res.status(200).send({
                 message: 'Payments retrieved successfully',
                 data: response.data,
@@ -112,7 +112,7 @@ export class PaymentController {
     getPayment = async (req: Request, res: Response) => {
         try {
             const paymentId = req.params.paymentId;
-            const response = await axios.get(`${process.env.SERVICE_PAYMENT}/payment/get/payment/${paymentId}`);
+            const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/payment/${paymentId}`);
             res.status(200).send({
                 message: 'Payment retrieved successfully',
                 data: response.data,
@@ -134,11 +134,11 @@ export class PaymentController {
 
     updateStatus = async (req: Request, res: Response) => {
         try {
-            const { paymentId, completedAt, updatedAt, status } = req.body.payment;
-            const response = await axios.post(`${process.env.SERVICE_PAYMENT}/payment/update/status`, {
-                paymentId,
-                completedAt,
-                updatedAt,
+            const { paymentId, completedAt, updatedBy, status } = req.body.payment;
+            const response = await axios.post(`${process.env.SERVICE_WEB3}/web3/payment/update/status`, {
+                payment_id: paymentId,
+                completed_at: completedAt,
+                updated_by: updatedBy,
                 status,
             });
             res.status(200).send({

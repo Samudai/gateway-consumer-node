@@ -177,20 +177,20 @@ export class DAOProfileController {
             const daos: MemberDAOView[] = result.data.dao;
             console.log(daos);
 
-            if (daos.length > 0) {
+            if (daos && daos.length > 0) {
                 const dao_id = daos.find((dao) => dao.onboarding === false)?.dao_id;
 
                 return res.status(200).send({
                     message: 'DAO fetched successfully',
                     data: dao_id,
                 });
-            } else {
-                return res.status(200).send({
-                    message: 'DAO fetched successfully',
-                    data: null,
-                });
             }
+            return res.status(200).send({
+                message: 'DAO fetched successfully',
+                data: null,
+            });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -260,17 +260,17 @@ export class DAOProfileController {
                 //     access: viewAccess,
                 // });
 
-                const daoDashboard: Dashboard = { 
+                const daoDashboard: Dashboard = {
                     dao_id: dao_id,
                     dashboard_name: 'DAO Dashboard',
                     description: 'DAO Default Dashboard',
                     default: true,
-                    visibility: "public",
-                }
+                    visibility: 'public',
+                };
 
                 const dashboardResult = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboard/create`, {
                     dashboard: daoDashboard,
-                })
+                });
 
                 return res.status(201).send({
                     message: 'Onboarding updated successfully',

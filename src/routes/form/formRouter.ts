@@ -2,6 +2,8 @@ import express, { Express, Router } from 'express';
 
 import { FormController } from '../../controllers/formController/form';
 import { FormResponseController } from '../../controllers/formController/formResponse';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class FormRouter {
     app: Express;
@@ -20,10 +22,11 @@ export class FormRouter {
 
     formRouter = () => {
         // Form Routes
-        this.router.post('/deal/create', this.formController.createForm);
-        this.router.get('/deal/get/:daoId', this.formController.getForm);
-        this.router.post('/deal/update', this.formController.updateForm);
-        this.router.delete('/deal/delete/:formId', this.formController.deleteForm);
+        this.router.post('/deal/create', requireAuth, verifyAuth, this.formController.createForm);
+        this.router.get('/deal/get/dao/:daoId', requireAuth, verifyAuth, this.formController.getFormByDAO);
+        this.router.get('/deal/get/:formId', requireAuth, verifyAuth, this.formController.getFormById);
+        this.router.post('/deal/update', requireAuth, verifyAuth, this.formController.updateForm);
+        this.router.delete('/deal/delete/:formId', requireAuth, verifyAuth, this.formController.deleteForm);
 
         // Form Response Routes
         this.router.post('/deal/response/create', this.formResponseController.createResponse);

@@ -53,10 +53,10 @@ export class FormController {
         }
     };
 
-    getForm = async (req: Request, res: Response) => {
+    getFormByDAO = async (req: Request, res: Response) => {
         try {
             const dao_id = req.params.daoId;
-            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/${dao_id}`);
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/bydao/${dao_id}`);
             return res.status(200).send({
                 message: 'Form fetched successfully',
                 data: response.data,
@@ -88,6 +88,29 @@ export class FormController {
             if (err.response) {
                 return res.status(400).send({
                     message: 'Form deletion failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from form',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    getFormById = async (req: Request, res: Response) => {
+        try {
+            const form_id = req.params.formId;
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/${form_id}`);
+            return res.status(200).send({
+                message: 'Form fetched successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Form fetch failed!',
                     error: err.response.data,
                 });
             } else if (err.request) {

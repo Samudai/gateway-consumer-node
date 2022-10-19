@@ -109,6 +109,7 @@ export class SignupController {
             const socials: Social[] = req.body.socials;
             const onBoarding: Onboarding = req.body.onBoarding;
             let project_id: string = '';
+            console.log(member, socials, onBoarding);
 
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update`, {
                 member,

@@ -127,7 +127,7 @@ export class LoginController {
                 res.status(200).send({
                     message: 'Successfully fetched member',
                     data: {
-                        inOnboarded: true,
+                        isOnboarded: true,
                         member: existingMember.data.member,
                         daoData: dao_data?.data.dao,
                         jwt: memberJWT,

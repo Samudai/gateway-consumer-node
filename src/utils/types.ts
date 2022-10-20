@@ -1,38 +1,23 @@
-export type Project = {
-    project_id: string;
-    title: string;
-    description: string | null;
-    visibility: string;
-    poc_member_id: string;
-    github: string | null;
-    deadline: string | null;
-    created_by: string;
-    updated_by: string;
-    discord_channel: string | null;
-    dao_id: string;
-    guild_id: string;
-    discord_id: string;
-}
+import { CreateBucketCommandOutput, S3Client } from '@aws-sdk/client-s3';
+import { PartialUserObjectResponse } from './notionApiEndpoint';
 
+export type AWSInit = {
+    s3Client: S3Client;
+    data: CreateBucketCommandOutput;
+};
 
-export type Task = {
-    task_id: string;
-    title: string;
-    description: string | null;
-    status: string;
-    project_id: string;
-    poc_member_id: string;
-    github: string | null;
-    tags: string[];
-    deadline: string | null;
-    created_by: string;
-    updated_by: string;
-    assignee: string[]
-}
+export type AuthResponse = {
+    access_token: string;
+    token_type: string;
+    bot_id: string;
+    workspace_name: string;
+    workspace_icon: string;
+    workspace_id: string;
+    owner: PartialUserObjectResponse;
+};
 
-export type SubTask = {
-    subtask_id: string;
-    title: string;
-    completed: boolean;
-    task_id: string;
-}
+export type NotionTaskResponse = {
+  task_id: string;
+  notion_page: string;
+  notion_property: string;
+};

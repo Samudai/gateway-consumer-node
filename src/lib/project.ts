@@ -1,0 +1,143 @@
+import axios from 'axios';
+import { CreateNotionTaskParam } from '../controllers/pluginController/utils/types';
+import { LinkType, ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
+import { Project, Task } from '../controllers/projectController/utils/types';
+import { NotionTaskResponse } from '../utils/types';
+import { getMemberIDs } from './notion';
+
+const projectService = process.env.SERVICE_PROJECT;
+
+export type DaoDetailParam = {
+    dao_id: string;
+    roles: string[];
+};
+
+export const createProjectFromNotion = async (
+    database: any,
+    member_id: string,
+    dao_id: string,
+    department: string
+): Promise<string> => {
+    try {
+        const description = `Imported from Notion - ${database.url}`;
+        const project: Project = {
+            project_id: '',
+            link_id: dao_id,
+            type: LinkType.DAO,
+            project_type: ProjectType.DEFAULT,
+            title: database.title[0].plain_text,
+            description: description,
+            visibility: Visibility.PRIVATE,
+            created_by: member_id,
+            department: department,
+            completed: false,
+        };
+        const result = await axios.post(`${projectService}/project/create`, {
+            project,
+        });
+        return result.data.project_id;
+    } catch (err: any) {
+        throw err;
+    }
+};
+
+export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages: any) => {
+    try {
+        // !beware internal error are sometimes not catched here
+        const magicNumber = 65536.0;
+        let backlogCount = 1.0,
+            todoCount = 1.0,
+            inProgressCount = 1.0,
+            inReviewCount = 1.0,
+            doneCount = 1.0;
+        const tasks: string[] = [];
+        for (const page of pages) {
+            const task: Task = {
+                task_id: '',
+                project_id: params.project_id,
+                description: `Imported from Notion - ${page.url}`,
+                col: 1,
+                created_by: params.member_id,
+                title: '',
+                position: 1.0,
+                notion_page: page.id,
+                assignee_member: [],
+                payout: []
+            };
+
+            for (const [property, value] of Object.entries(page.properties)) {
+                const data: any = value;
+                if (data.type == 'title') {
+                    if (data.title ? Object.values(data.title).length : 0 > 0) {
+                        task.title = data.title[0].plain_text;
+                    }
+                } else if (data.type == 'select' && property == params.notion_property) {
+                    params.property.forEach((notionProperty) => {
+                        console.log(notionProperty);
+                        if (data.select?.name == notionProperty.value) {
+                            if (notionProperty.field == TaskStatus.BACKLOG) {
+                                task.col = 1;
+                                task.position = magicNumber * backlogCount;
+                                backlogCount += 1.0;
+                            } else if (notionProperty.field == TaskStatus.TODO) {
+                                task.col = 2;
+                                task.position = magicNumber * todoCount;
+                                todoCount += 1.0;
+                            } else if (notionProperty.field == TaskStatus.IN_PROGRESS) {
+                                task.col = 3;
+                                task.position = magicNumber * inProgressCount;
+                                inProgressCount += 1.0;
+                            } else if (notionProperty.field == TaskStatus.IN_REVIEW) {
+                                task.col = 4;
+                                task.position = magicNumber * inReviewCount;
+                                inReviewCount += 1.0;
+                            } else if (notionProperty.field == TaskStatus.DONE) {
+                                task.col = 5;
+                                task.position = magicNumber * doneCount;
+                                doneCount += 1.0;
+                            }
+                        }
+                    });
+                } else if (data.type == 'people' && property == params.notion_property && data.people.length > 0) {
+                    const members = await getMemberIDs(data.people);
+                    task.assignee_member = members;
+                }
+            }
+
+            const result = await axios.post(`${projectService}/task/create`, {
+                task,
+            });
+            tasks.push(result.data.task_id);
+        }
+        return tasks;
+    } catch (err: any) {
+        throw new Error(err);
+    }
+};
+
+export const getNotionTasks = async (member_id: string, memberDao: DaoDetailParam[]): Promise<NotionTaskResponse[]> => {
+    try {
+        const result = await axios.get(`${projectService}/notion/getnotiontasks`, {
+            params: {
+                member_id,
+                daos: memberDao,
+            },
+        });
+        return result.data;
+    } catch (err: any) {
+        throw err;
+    }
+};
+
+export const assignMemberToNotionTask = async (task_id: string, member_id: string) => {
+    try {
+        const result = await axios.post(`${projectService}/task/notion/assignee`, {
+            task_id,
+            assignee: member_id,
+            updated_by: member_id,
+        });
+        return result.data;
+    } catch (err: any) {
+        throw err;
+    }
+};

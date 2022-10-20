@@ -3,33 +3,50 @@ import jwt from 'jsonwebtoken';
 import { NotAuthorisedError } from '../errors/authError';
 import { SiweMessage } from 'siwe';
 
-interface UserPayload {
-  wallet_address: string;
-  discord_id: string;
-  siwe: SiweMessage;
+interface MemberPayload {
+    member_id?: string;
 }
 
 declare global {
-  namespace Express {
-    interface Request {
-      currentMember: UserPayload;
+    namespace Express {
+        interface Request {
+            member?: MemberPayload;
+        }
     }
-  }
 }
 
 export const verifyAuth = (req: Request, res: Response, next: NextFunction) => {
-  const jwt = req.cookies.jwt;
+    // const jwtToken = req.session?.member?.jwt;
 
-  if (!jwt) {
-    return next();
-  }
+    // try {
+    //   const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
 
-  try {
-    const payload = jwt.verify(jwt, process.env.JWT_KEY!) as UserPayload;
-    req.currentMember = payload;
-  } catch (err) {
-    throw new NotAuthorisedError('Invalid token, User is not Authorized');
-  }
+    //   // if (payload.siwe.expirationTime && Date.parse(payload.siwe.expirationTime) >= Date.now()) {
+    //   //   throw new NotAuthorisedError('Invalid token, User is not Authorized');
+    //   // }
 
-  next();
+    //   req.currentMember = payload;
+    // } catch (err) {
+    //   throw new NotAuthorisedError('Invalid token, User is not Authorized');
+    // }
+
+    let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
+
+    if (jwtToken.startsWith('Bearer ')) {
+        jwtToken = jwtToken.slice(7, jwtToken.length);
+    }
+
+    try {
+        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
+
+        // if (payload.siwe.expirationTime && Date.parse(payload.siwe.expirationTime) >= Date.now()) {
+        //   throw new NotAuthorisedError('Invalid token, User is not Authorized');
+        // }
+
+        req.member = payload;
+    } catch (err) {
+        throw new NotAuthorisedError('Invalid token, User is not Authorized');
+    }
+
+    next();
 };

@@ -1,0 +1,66 @@
+import { Response, Request } from 'express';
+import axios from 'axios';
+import { Department } from './utils/types';
+
+export class DAODepartmentController {
+    createDepartment = async (req: Request, res: Response) => {
+        try {
+            const dao_id = req.body.daoId;
+            const departments: string[] = req.body.departments;
+            const result = await axios.post(`${process.env.SERVICE_DAO}/department/create`, {
+                dao_id,
+                departments,
+            });
+            return res.status(200).send({
+                message: 'Department created successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while creating a department', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    listDepartmentForDAO = async (req: Request, res: Response) => {
+        try {
+            const daoId = req.params.daoId;
+            const result = await axios.get(`${process.env.SERVICE_DAO}/department/list/${daoId}`);
+            return res.status(200).send({
+                message: 'Department fetched successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching a department', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    deleteDepartment = async (req: Request, res: Response) => {
+        try {
+            const departmentId = req.params.departmentId;
+            const result = await axios.delete(`${process.env.SERVICE_DAO}/department/delete/${departmentId}`);
+            return res.status(200).send({
+                message: 'Department deleted successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while deleting a department', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+}

@@ -1,0 +1,115 @@
+import { Request, Response } from 'express';
+import axios from 'axios';
+import { SubTask } from './utils/types';
+
+export class SubTaskController {
+    createSubtask = async (req: Request, res: Response) => {
+        try {
+            const subtask: SubTask = req.body.subtask;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/create`, {
+                subtask: subtask,
+            });
+
+            res.status(201).send({ message: 'Subtask Created Successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while creating subtask', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updateSubtask = async (req: Request, res: Response) => {
+        try {
+            const subtask: SubTask = req.body.subtask;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update`, {
+                subtask: subtask,
+            });
+
+            res.status(201).send({ message: 'Subtask Updated Successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating subtask', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    getAllSubtasks = async (req: Request, res: Response) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/allsubtask/${req.params.taskId}`);
+
+            res.status(201).send({ message: 'Subtasks fetched successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching subtasks', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    getSubtask = async (req: Request, res: Response) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/${req.params.subtaskId}`);
+
+            res.status(201).send({ message: 'Subtask fetched successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching subtask', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    deleteSubtask = async (req: Request, res: Response) => {
+        try {
+            const result = await axios.delete(`${process.env.SERVICE_PROJECT}/subtask/${req.params.subtaskId}`);
+
+            res.status(201).send({ message: 'Subtask deleted successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while deleting subtask', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updateSubtaskStatus = async (req: Request, res: Response) => {
+        try {
+            console.log(req.body);
+            const subtask_id: string = req.body.subtaskId;
+            const completed: boolean = req.body.completed;
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/status`, {
+                subtask_id: subtask_id,
+                completed: completed,
+            });
+
+            res.status(201).send({ message: 'Subtask status updated successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating subtask status', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+}

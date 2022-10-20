@@ -74,12 +74,18 @@ export class MemberController {
     updateMember = async (req: Request, res: Response) => {
         try {
             const member: Member = req.body.member;
-            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update`, {
+            const socials: Social[] = req.body.socials;
+            const memberUpdateResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/update`, {
                 member,
             });
+
+            const socialUpdateResult = await axios.post(`${process.env.SERVICE_MEMBER}/social/update`, {
+                socials,
+            });
+
             return res.status(201).send({
                 message: 'Member updated successfully',
-                data: result.data,
+                data: { member: member, socials: socials },
             });
         } catch (err: any) {
             if (err.response) {

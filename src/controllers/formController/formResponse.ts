@@ -10,7 +10,7 @@ export class FormResponseController {
     magicNumber: number = 65536;
     createResponse = async (req: Request, res: Response) => {
         try {
-            const formResponse: FormResponse = req.body.formResponse;
+            const formResponse: FormResponse = req.body.response;
             const daoId: string = req.body.daoId;
             const response = await axios.post(`${process.env.SERVICE_FORMS}/deal/response/create`, {
                 response: formResponse,
@@ -49,12 +49,12 @@ export class FormResponseController {
                 discussion,
             });
 
-            const updateResponse = await axios.put(`${process.env.SERVICE_PROJECT}/response/update/discussion`, {
-                response: {
-                    response_id: createResponse.data.response_id,
-                    discussion_id: createDiscussion.data.discussion_id
-                }
-            });
+            // const updateResponse = await axios.put(`${process.env.SERVICE_PROJECT}/response/update/discussion`, {
+            //     response: {
+            //         response_id: createResponse.data.response_id,
+            //         discussion_id: createDiscussion.data.discussion_id
+            //     }
+            // });
 
 
             return res.status(200).send({
@@ -78,8 +78,8 @@ export class FormResponseController {
 
     getFormResponse = async (req: Request, res: Response) => {
         try {
-            const response_id = req.params.responseId;
-            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/${response_id}`);
+            const form_id = req.params.formId;
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
             return res.status(200).send({
                 message: 'Response fetched successfully',
                 data: response.data,

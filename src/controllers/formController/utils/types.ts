@@ -17,6 +17,10 @@ export type FormResponse = {
     response_id: string;
     form_id: string;
     wallet: string;
+    responses: Answer[];
+};
+
+export type Answer = {
     question: string;
     type: QuestionType;
     select: string[];

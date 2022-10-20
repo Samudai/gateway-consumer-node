@@ -37,9 +37,9 @@ export class DashboardRouter {
         );
         this.dashboardRouter.get(
             '/list/:daoId',
-            // accessForMember,
-            // requireAuth,
-            // verifyAuth,
+            viewAccess,
+            requireAuth,
+            verifyAuth,
             this.dashboardController.listDashboardForDAO
         );
         this.dashboardRouter.delete(

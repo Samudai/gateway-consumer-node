@@ -72,7 +72,6 @@ export class LoginController {
                 } else {
                     onboardingStatus = false;
                 }
-
                 console.log('onboarding', onboardingStatus);
             } catch (err: any) {
                 console.log(err);

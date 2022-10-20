@@ -1,7 +1,7 @@
 import { DiscussionCategory, MessageType } from './enums';
 
 export type Discussion = {
-    discussion_id: string;
+    discussion_id?: string;
     dao_id: string;
     topic: string;
     closed: boolean;

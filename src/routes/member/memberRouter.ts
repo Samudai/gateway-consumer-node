@@ -84,7 +84,19 @@ export class MemberRouter {
             this.memberController.listbyReceiver
         );
         this.router.get('/connection/sender/:memberId', requireAuth, verifyAuth, this.memberController.listbySender);
+        this.router.get(
+            '/connection/list/:memberId',
+            requireAuth,
+            verifyAuth,
+            this.memberController.getConnectionsByMemberId
+        );
         this.router.post('/connection/update', requireAuth, verifyAuth, this.memberController.updateConnection);
+        this.router.delete(
+            '/connection/delete/:senderId/:receiverId',
+            requireAuth,
+            verifyAuth,
+            this.memberController.deleteConnection
+        );
 
         //Review
         this.router.post('/review/create', requireAuth, verifyAuth, this.memberController.createReview);

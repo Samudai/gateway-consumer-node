@@ -18,6 +18,7 @@ import { PluginRouter } from './plugin/pluginRouter';
 import { ProjectManagementRouter } from './project/projectRouter';
 import { TwitterRouter } from './twitter/twitterRouter';
 import { Web3Router } from './web3/web3Router';
+import { SearchRouter } from './search/searchRouter';
 
 export class Routes {
     app: Express;
@@ -38,6 +39,7 @@ export class Routes {
     activityRouter: ActivityRouter;
     formRouter: FormRouter;
     discordRouter: DiscordRouter;
+    searchRouter: SearchRouter;
 
     constructor(app: Express) {
         this.app = app;
@@ -58,6 +60,7 @@ export class Routes {
         this.activityRouter = new ActivityRouter(this.app);
         this.formRouter = new FormRouter(this.app);
         this.discordRouter = new DiscordRouter(this.app);
+        this.searchRouter = new SearchRouter(this.app);
     }
 
     routesConfig = () => {
@@ -78,6 +81,7 @@ export class Routes {
         this.activityRouter.activityRouter();
         this.formRouter.formRouter();
         this.discordRouter.discordRouter();
+        this.searchRouter.searchRouter();
 
         this.app.get('/health', (req, res) => {
             res.send('Gateway Consumer is running!');

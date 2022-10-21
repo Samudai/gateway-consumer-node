@@ -4,16 +4,16 @@ import axios from 'axios';
 export class SearchController {
     memberSearch = async (req: Request, res: Response) => {
         try {
+            const query = req.params.query;
+            let querySkills: string = req.query.skills as string;
 
-            const query = req.params.query
-            const skills: string[] = req.query.skills as string[];
-            const team: string[] = req.query.team as string[];
-
-            const memberSearchResult = await axios.post(`${process.env.SERVICE_MEMBER}/search/member/${query}`, {
+            const skills = querySkills ? querySkills.split(',') : [];
+            const memberSearchResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/search/${query}`, {
                 skills: skills,
-                team: team,
-            })
+                team: [],
+            });
 
+            res.status(200).send({ message: 'Member search successful', data: memberSearchResult.data });
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({
@@ -26,8 +26,71 @@ export class SearchController {
         }
     };
 
+    daoSearch = async (req: Request, res: Response) => {
+        try {
+            const query = req.params.query;
 
-    daoSearch = async (req: Request, res: Response) => { 
+            const daoSearchResult = await axios.get(`${process.env.SERVICE_DAO}/dao/search/${query}`);
 
-    }
+            res.status(200).send({ message: 'DAO search successful', data: daoSearchResult.data.daos });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while searching',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    daoMemberSearch = async (req: Request, res: Response) => {
+        try {
+            //Get the DAO ID from the request
+            const daoId = req.params.daoId;
+            const query = req.query.query;
+
+            //Get the uuids for the users in the DAO
+
+            const daoMembersResult = await axios.get(`${process.env.SERVICE_DAO}/member/listuuid/${daoId}`);
+
+            const daoMembers = daoMembersResult.data;
+
+            const daoMemberSearchResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/search/${query}`, {
+                skills: [],
+                team: daoMembers,
+            });
+
+            res.status(200).send({ message: 'DAO Member search successful', data: daoMemberSearchResult.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while searching',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    projectSearch = async (req: Request, res: Response) => {
+        try {
+            const query = req.params.query;
+
+            const projectSearchResult = await axios.get(`${process.env.SERVICE_PROJECT}/project/search/${query}`);
+
+            res.status(200).send({ message: 'Project search successful', data: projectSearchResult.data.projects });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while searching',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

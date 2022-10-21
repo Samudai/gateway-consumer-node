@@ -1,4 +1,4 @@
-import { InviteStatus } from './enums';
+import { DAOType, InviteStatus } from './enums';
 
 interface Requirements {
     [key: string]: string;
@@ -14,7 +14,7 @@ export type DAO = {
     snapshot?: string;
     owner_id?: string;
     onboarding: boolean;
-
+    dao_type: DAOType;
     created_at?: string;
     updated_at?: string;
 };
@@ -58,6 +58,9 @@ export type DAOView = {
     contract_address?: string;
     wallet_address?: string;
     owner_id?: string;
+    snapshot?: string;
+
+    dao_type: DAOType;
 
     members: string[];
     roles: string[];
@@ -86,13 +89,16 @@ export type MemberDAOView = {
     name: string;
     guild_id: string;
     onboarding: boolean;
+    dao_type: DAOType;
 
     about?: string;
     profile_picture?: string;
     owner_id?: string;
+    snapshot: string;
 
     roles: DAORole[];
     access: string;
+    token_gating: boolean;
 
     created_at?: string;
     updated_at?: string;

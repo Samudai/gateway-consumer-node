@@ -57,6 +57,8 @@ export class LoginController {
                 console.log(onboardingResult);
 
                 console.log(onboardingResult.data);
+
+                console.log(onboardingResult.data);
                 if (onboardingResult.data) {
                     if (
                         onboardingResult.data.onboarding.admin === false &&

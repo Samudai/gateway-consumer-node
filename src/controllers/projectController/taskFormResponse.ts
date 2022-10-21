@@ -75,7 +75,7 @@ export class TaskFormResponseController {
 
     updateTaskFormResponseColumn = async (req: Request, res: Response) => {
         try {
-            const response_id = req.params.responseId;
+            const response_id = req.body.responseId;
             const col = req.body.col;
             const updated_by = req.body.updatedBy;
             const result = await axios.patch(`${process.env.SERVICE_PROJECT}/response/update/column`, {

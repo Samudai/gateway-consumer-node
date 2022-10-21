@@ -263,5 +263,6 @@ export class ProjectManagementRouter {
         this.app.use('/api/task', this.taskRouter);
         this.app.use('/api/subtask', this.subTaskRouter);
         this.app.use('/api/comment', this.commentRouter);
+        this.app.use('/api/taskformresponse', this.taskFormResponseRouter);
     };
 }

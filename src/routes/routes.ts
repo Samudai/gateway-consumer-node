@@ -2,7 +2,7 @@ import { Express } from 'express';
 import { NotFoundError } from '../errors/notFoundError';
 import { errorHandler } from '../middlewares/errorHandler';
 import { AccessRouter } from './accessManagement/accessRouter';
-import { ActivityRouter } from './dao/activity/activityRouter';
+import { ActivityRouter } from './activity/activityRouter';
 import { DAORouter } from './dao/daoRouter';
 import { DashboardRouter } from './dashboard/dashboardRouter';
 import { DiscordRouter } from './discord/discordRouter';

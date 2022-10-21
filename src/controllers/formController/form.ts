@@ -9,9 +9,14 @@ export class FormController {
             const response = await axios.post(`${process.env.SERVICE_FORMS}/deal/questions/create`, {
                 form,
             });
+
+            const form_id = response.data.data.form_id;
+
+            form.form_id = form_id;
+
             return res.status(200).send({
                 message: 'Form created successfully',
-                data: response.data,
+                data: form,
             });
         } catch (err: any) {
             if (err.response) {
@@ -102,7 +107,7 @@ export class FormController {
     getFormById = async (req: Request, res: Response) => {
         try {
             const form_id = req.params.formId;
-            const response = await axios.post(`${process.env.SERVICE_FORMS}/deal/questions/${form_id}`);
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/${form_id}`);
             return res.status(200).send({
                 message: 'Form fetched successfully',
                 data: response.data,

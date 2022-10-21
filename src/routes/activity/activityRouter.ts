@@ -1,9 +1,9 @@
 import express, { Express, Router } from 'express';
-import { DAOActivityController } from '../../../controllers/activityController/daoActivity';
-import { OnboardingController } from '../../../controllers/activityController/onboarding';
-import { ProjectActivityController } from '../../../controllers/activityController/projectActivity';
-import { TaskActivityController } from '../../../controllers/activityController/taskActivity';
-import { MemberActivityController } from '../../../controllers/activityController/userActivity';
+import { DAOActivityController } from '../../controllers/activityController/daoActivity';
+import { OnboardingController } from '../../controllers/activityController/onboarding';
+import { ProjectActivityController } from '../../controllers/activityController/projectActivity';
+import { TaskActivityController } from '../../controllers/activityController/taskActivity';
+import { MemberActivityController } from '../../controllers/activityController/userActivity';
 
 export class ActivityRouter {
     app: Express;
@@ -27,12 +27,11 @@ export class ActivityRouter {
 
     activityRouter = () => {
         //DAOActivity
-        this.router.post('/dao/add', this.daoActivityController.createActivity);
-        4;
-        this.router.get('/dao/get/:daoId', this.daoActivityController.getDAOActivity);
-        this.router.get('/dao/getbyaccess/:daoId/:access', this.daoActivityController.getDAOActivityByAccess);
+        this.router.post('/activity/dao/add', this.daoActivityController.createActivity);
+        this.router.get('/activity/dao/get/:daoId', this.daoActivityController.getDAOActivity);
+        this.router.get('/activity/dao/getbyaccess/:daoId/:access', this.daoActivityController.getDAOActivityByAccess);
         this.router.get(
-            '/dao/getbyvisibility/:daoId/:visibility',
+            '/activity/dao/getbyvisibility/:daoId/:visibility',
             this.daoActivityController.getDAOActivityByVisibility
         );
 

@@ -528,7 +528,12 @@ export class MemberController {
 
     createConnection = async (req: Request, res: Response) => {
         try {
-            const connection: ConnectionRequest = req.body.connection;
+            const { sender_id, receiver_id, status } = req.body;
+            const connection = {
+                sender_id: sender_id,
+                receiver_id: receiver_id,
+                status: status,
+            };
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/connection/create`, {
                 connection: connection,
             });
@@ -585,6 +590,25 @@ export class MemberController {
         }
     };
 
+    getConnectionsByMemberId = async (req: Request, res: Response) => {
+        try {
+            const memberId = req.params.memberId;
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/connection/list/${memberId}`);
+            return res.status(200).send({
+                message: 'Connection fetched successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching a connection', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
     updateConnection = async (req: Request, res: Response) => {
         try {
             const connection: ConnectionRequest = req.body.connection;
@@ -600,6 +624,28 @@ export class MemberController {
                 return res
                     .status(err.response.status)
                     .send({ message: 'Something went wrong while updating a connection', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    deleteConnection = async (req: Request, res: Response) => {
+        try {
+            const senderId = req.params.senderId;
+            const receiverId = req.params.receiverId;
+            const result = await axios.delete(
+                `${process.env.SERVICE_MEMBER}/connection/delete/${senderId}/${receiverId}`
+            );
+            return res.status(200).send({
+                message: 'Connection deleted successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while deleting a connection', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

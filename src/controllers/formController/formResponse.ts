@@ -2,25 +2,25 @@ import axios from 'axios';
 import { Request, Response } from 'express';
 import { DiscussionCategory } from '../discussionController/utils/enums';
 import { Discussion } from '../discussionController/utils/types';
-import { ResponseType } from "../projectController/utils/enums";
+import { ResponseType } from '../projectController/utils/enums';
 import { FormResponseTask } from '../projectController/utils/types';
-import { FormResponse } from "./utils/types";
+import { FormResponse } from './utils/types';
 
 export class FormResponseController {
     magicNumber: number = 65536;
     createResponse = async (req: Request, res: Response) => {
         try {
-            const formResponse: FormResponse = req.body.formResponse;
+            const formResponse: FormResponse = req.body.response;
             const daoId: string = req.body.daoId;
             const response = await axios.post(`${process.env.SERVICE_FORMS}/deal/response/create`, {
                 response: formResponse,
             });
 
-            const investment = await axios.get(`${process.env.SERVICE_PROJECT}/investment/${daoId}`);
+            const investment = await axios.get(`${process.env.SERVICE_PROJECT}/project/investment/${daoId}`);
             const projectId: string = investment.data.project_id;
 
-            const getresponses = await axios.get(`${process.env.SERVICE_PROJECT}/response/allresponse/${projectId}`)
-            const count: number = getresponses.data.total
+            const getresponses = await axios.get(`${process.env.SERVICE_PROJECT}/response/allresponse/${projectId}`);
+            const count: number = getresponses.data.total;
 
             const formResponseTask: FormResponseTask = {
                 response_id: '',
@@ -29,33 +29,30 @@ export class FormResponseController {
                 mongo_object: response.data.response_id,
                 title: formResponse.wallet,
                 col: 1,
-                position: (count + 1) * this.magicNumber
-            }
+                position: (count + 1) * this.magicNumber,
+            };
 
             const createResponse = await axios.post(`${process.env.SERVICE_PROJECT}/response/create`, {
                 response: formResponseTask,
             });
 
             const discussion: Discussion = {
-                discussion_id: '',
+                //discussion_id: '',
                 dao_id: daoId,
                 topic: `Response ${count + 1}`,
                 category: DiscussionCategory.FORMRESPONSE,
                 category_id: createResponse.data.response_id,
-                closed: false
-            }
+                closed: false,
+            };
 
             const createDiscussion = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/create`, {
                 discussion,
             });
 
-            const updateResponse = await axios.put(`${process.env.SERVICE_PROJECT}/response/update/discussion`, {
-                response: {
-                    response_id: createResponse.data.response_id,
-                    discussion_id: createDiscussion.data.discussion_id
-                }
+            const updateResponse = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/discussion`, {
+                response_id: createResponse.data.response_id,
+                discussion_id: createDiscussion.data.discussion_id,
             });
-
 
             return res.status(200).send({
                 message: 'Response created successfully',
@@ -78,8 +75,8 @@ export class FormResponseController {
 
     getFormResponse = async (req: Request, res: Response) => {
         try {
-            const response_id = req.params.responseId;
-            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/${response_id}`);
+            const form_id = req.params.formId;
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
             return res.status(200).send({
                 message: 'Response fetched successfully',
                 data: response.data,

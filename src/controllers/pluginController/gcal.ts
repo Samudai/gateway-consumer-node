@@ -16,16 +16,16 @@ export class GcalController {
                 redirect_uri,
             });
 
-            const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-                member_id: link_id,
-                step_id: OnboardingFlowStep.INTEGRATIONS,
-                value: {
-                    gcal: {
-                        code: code,
-                        redirect_uri: redirect_uri,
-                    },
-                },
-            });
+            // const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
+            //     member_id: link_id,
+            //     step_id: OnboardingFlowStep.INTEGRATIONS,
+            //     value: {
+            //         gcal: {
+            //             code: code,
+            //             redirect_uri: redirect_uri,
+            //         },
+            //     },
+            // });
 
             return res.status(200).send({
                 message: 'Gcal Auth successful',

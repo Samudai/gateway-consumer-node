@@ -24,7 +24,7 @@ export class MemberController {
             let username = '';
             let wallet_address = '';
             let discord_user_id = '';
-            let memberResult: MemberResponse;
+            let memberResult: any;
             if (member.type === FetchMemberType.MEMBER_ID) {
                 member_id = member.value;
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
@@ -54,7 +54,13 @@ export class MemberController {
                 });
                 memberResult = result.data;
             }
-
+            if (memberResult) {
+                const socialsResult = await axios.get(
+                    `${process.env.SERVICE_MEMBER}/social/list/${memberResult.member.member_id}`
+                );
+                console.log(socialsResult);
+                memberResult.socials = socialsResult.data.socials;
+            }
             return res.status(200).send({
                 message: 'Member fetched successfully',
                 data: memberResult!,

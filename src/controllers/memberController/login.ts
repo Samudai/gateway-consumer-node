@@ -54,6 +54,8 @@ export class LoginController {
                     `${process.env.SERVICE_MEMBER}/onboarding/${existingMember.data.member.member_id}`
                 );
 
+                console.log(onboardingResult);
+
                 console.log(onboardingResult.data);
                 if (onboardingResult.data) {
                     if (
@@ -72,6 +74,7 @@ export class LoginController {
                 } else {
                     onboardingStatus = false;
                 }
+
                 console.log('onboarding', onboardingStatus);
             } catch (err: any) {
                 console.log(err);

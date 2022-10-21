@@ -136,9 +136,9 @@ export class PaymentController {
 
     updateStatus = async (req: Request, res: Response) => {
         try {
-            const { paymentId, completedAt, updatedBy, status } = req.body.payment;
+            const { paymentId, completedAt, updatedBy, status } = req.body;
             const response = await axios.post(`${process.env.SERVICE_WEB3}/web3/payment/update/status`, {
-                payment_id: paymentId,
+                paymentId: paymentId,
                 completed_at: completedAt,
                 updated_by: updatedBy,
                 status,

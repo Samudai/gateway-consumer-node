@@ -32,6 +32,7 @@ export class FormRouter {
         this.router.post('/deal/response/create', this.formResponseController.createResponse);
         this.router.get('/deal/response/get/:responseId', this.formResponseController.getFormResponse);
         this.router.get('/deal/response/getbyform/:formId', this.formResponseController.getFormResponse);
+        this.router.get('/deal/response/getbydao/:daoId', this.formResponseController.getResponseByDAOId);
         this.router.delete('/deal/response/delete/:responseId', this.formResponseController.deleteResponse);
 
         this.app.use('/api/form', this.router);

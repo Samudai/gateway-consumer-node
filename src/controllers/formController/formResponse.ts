@@ -119,6 +119,38 @@ export class FormResponseController {
         }
     };
 
+    getResponseByDAOId = async (req: Request, res: Response) => {
+        try {
+            const daoId = req.params.daoId;
+
+            const formResult = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/bydao/${daoId}`);
+
+            console.log(formResult.data.form.form_id);
+
+            // const response = await axios.get(
+            //     `${process.env.SERVICE_FORMS}/deal/response/byform/${formResult.data.form.form_id}`
+            // );
+
+            // console.log(response.data);
+            return res.status(200).send({
+                message: 'Response fetched successfully',
+                data: formResult.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Response fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from form',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
     deleteResponse = async (req: Request, res: Response) => {
         try {
             const response_id = req.params.responseId;

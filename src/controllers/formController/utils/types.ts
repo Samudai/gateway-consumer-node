@@ -17,13 +17,13 @@ export type FormResponse = {
     response_id: string;
     form_id: string;
     wallet: string;
-    responses: Answer[];
+    responses: Response[];
 };
 
-export type Answer = {
+export type Response = {
     question: string;
     type: QuestionType;
     select: string[];
-    answer: string;
+    answer: string[];
     attachment: string;
 };

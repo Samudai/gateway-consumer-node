@@ -20,6 +20,7 @@ export class PluginController {
             pluginList.push({
                 pluginType: PluginType.GCAL,
                 connected: gcalResult.data.exists,
+                value: gcalResult.data.email,
             });
 
             // const githubResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/github/exists/${link_id}`);

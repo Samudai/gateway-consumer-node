@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Discussion, Message, Participant } from './utils/types';
+import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
+import { Discussion, DiscussionResponse, Message, MessageResponse, Participant } from './utils/types';
 
 export class DiscussionController {
     create = async (req: Request, res: Response) => {
@@ -84,11 +85,31 @@ export class DiscussionController {
 
     getDiscussion = async (req: Request, res: Response) => {
         try {
-            // todo: add pagination
-            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/${req.params.daoId}`, {});
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 10;
+            const offset = (parseInt(page) - 1) * limit;
+            let discussionResponse: DiscussionResponse[] = [];
+            const discussionResult = await axios.post(
+                `${process.env.SERVICE_DISCUSSION}/discussion/${req.params.daoId}`,
+                {
+                    offset,
+                    limit,
+                }
+            );
+
+            if (discussionResult.data && discussionResult.data.length > 0) {
+                for (let discussion of discussionResult.data) {
+                    const participants = await bulkMemberMap(discussion.participants);
+                    discussion.participants = participants;
+                    discussionResponse.push({
+                        ...discussion,
+                    });
+                }
+            }
+
             return res.status(200).send({
                 message: 'Discussion fetched successfully',
-                data: response.data,
+                data: discussionResponse,
             });
         } catch (err: any) {
             if (err.response) {
@@ -184,7 +205,9 @@ export class DiscussionController {
         try {
             const discussionId: string = req.params.discussionId;
             const memberId: string = req.params.memberId;
-            const response = await axios.get(`${process.env.SERVICE_DISCUSSION}/participant/isparticipant/${discussionId}/${memberId}`);
+            const response = await axios.get(
+                `${process.env.SERVICE_DISCUSSION}/participant/isparticipant/${discussionId}/${memberId}`
+            );
             return res.status(200).send({
                 message: 'Participant check successful',
                 data: response.data,
@@ -206,10 +229,31 @@ export class DiscussionController {
 
     getMessages = async (req: Request, res: Response) => {
         try {
-            const response = await axios.get(`${process.env.SERVICE_DISCUSSION}/message/${req.params.discussionId}`);
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 50;
+            const offset = (parseInt(page) - 1) * limit;
+
+            let messageResponse: MessageResponse[] = [];
+
+            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/message/${req.params.discussionId}`, {
+                offset,
+                limit,
+            });
+
+            if (response.data && response.data.length > 0) {
+                for (let message of response.data) {
+                    const member = await mapMemberToUsername(message.sender_id);
+                    const messageData: MessageResponse = {
+                        ...message,
+                    };
+                    messageData.sender = member;
+                    messageResponse.push(messageData);
+                }
+            }
+
             return res.status(200).send({
                 message: 'Messages fetched successfully',
-                data: response.data,
+                data: messageResponse,
             });
         } catch (err: any) {
             if (err.response) {

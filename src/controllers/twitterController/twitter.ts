@@ -68,6 +68,7 @@ export class TwitterController {
 
             const tweetsData = result.data.data;
 
+            console.log(tweetsData);
             //let tweets: TwitterResponse[] = [];
 
             // if (tweetsData) {

@@ -378,4 +378,20 @@ export class ProjectController {
             }
         }
     };
+
+    getWorkprogressForDAO = async (req: Request, res: Response) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/workprogress/${req.params.daoId}`);
+            res.status(200).send({ message: 'Work progress fetched successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching work progress',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

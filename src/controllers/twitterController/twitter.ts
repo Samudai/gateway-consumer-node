@@ -66,10 +66,8 @@ export class TwitterController {
         try {
             const result = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/get/featured/${req.params.linkId}`);
 
-            const tweetsData = result.data.data;
+            const tweetsData = result.data;
 
-            console.log(tweetsData);
-            //let tweets: TwitterResponse[] = [];
 
             // if (tweetsData) {
             //     tweetsData.forEach((tweetData: any) => {

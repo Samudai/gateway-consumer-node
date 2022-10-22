@@ -19,7 +19,6 @@ export const getNextStep = async (member_id: string) => {
         let onboardingStepValue = onboardingStep.data.data.steps.length;
 
         const member_type = onboardingStep.data.data.steps[1] ? onboardingStep.data.data.steps[1].value[0].user : null;
-        console.log('member_type', member_type);
 
         if (member_type && member_type === 'contributor') {
             if (
@@ -32,7 +31,6 @@ export const getNextStep = async (member_id: string) => {
                 const integrations = getKeysFromArrayofObjects(
                     onboardingStep.data.data.steps[onboardingStepValue].value
                 );
-                console.log('integrations', integrations);
 
                 integrations.map((integration) => {
                     onboardingIntegration.push({
@@ -54,7 +52,6 @@ export const getNextStep = async (member_id: string) => {
                 const integrations = getKeysFromArrayofObjects(
                     onboardingStep.data.data.steps[onboardingStepValue].value
                 );
-                console.log('integrations', integrations);
                 integrations.map((integration) => {
                     onboardingIntegration.push({
                         [integration]: true,

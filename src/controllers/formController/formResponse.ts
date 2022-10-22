@@ -125,7 +125,6 @@ export class FormResponseController {
 
             const formResult = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/bydao/${daoId}`);
             const form_id = formResult.data.form.form_id;
-            console.log(form_id);
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
 
             //console.log(response.data);

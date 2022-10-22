@@ -58,7 +58,6 @@ export class MemberController {
                 const socialsResult = await axios.get(
                     `${process.env.SERVICE_MEMBER}/social/list/${memberResult.member.member_id}`
                 );
-                console.log(socialsResult);
                 memberResult.socials = socialsResult.data.socials;
             }
             return res.status(200).send({
@@ -66,7 +65,6 @@ export class MemberController {
                 data: memberResult!,
             });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -241,7 +239,6 @@ export class MemberController {
             if (parseInt(typeOfProfilePicture) === ProfilePicture.Photo && profilePicture) {
                 const result = await upload(profilePicture);
                 profilePictureUrl = result!;
-                console.log('profilePictureUrl', profilePictureUrl);
             } else {
                 profilePictureUrl = nftProfileLink;
             }
@@ -264,7 +261,6 @@ export class MemberController {
                 data: profilePictureUrl,
             });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res.status(err.response.status).send({
                     message: 'Something went wrong while creating a member profile picture',
@@ -290,7 +286,6 @@ export class MemberController {
             if (parseInt(typeOfProfilePicture) === ProfilePicture.Photo && profilePicture) {
                 const result = await upload(profilePicture);
                 profilePictureUrl = result!;
-                console.log('profilePictureUrl', profilePictureUrl);
             } else {
                 profilePictureUrl = nftProfileLink;
             }
@@ -305,7 +300,6 @@ export class MemberController {
                 data: profilePictureUrl,
             });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res.status(err.response.status).send({
                     message: 'Something went wrong while creating a member profile picture',

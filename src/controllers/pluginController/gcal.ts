@@ -32,7 +32,6 @@ export class GcalController {
                 data: response.data,
             });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res.status(400).send({
                     message: 'Gcal Auth failed!',

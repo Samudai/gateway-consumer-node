@@ -75,9 +75,7 @@ export class LoginController {
                     onboardingStatus = false;
                 }
 
-                console.log('onboarding', onboardingStatus);
             } catch (err: any) {
-                console.log(err);
                 if (err.response) {
                     newMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
                         member,
@@ -85,7 +83,6 @@ export class LoginController {
                         wallet_address,
                     });
 
-                    console.log(newMember);
 
                     if (newMember.status === 200) {
                         const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
@@ -142,7 +139,6 @@ export class LoginController {
                     existingMember.data.member.member_id
                 );
 
-                console.log('nextStep', nextStep);
 
                 res.status(200).send({
                     message: 'Member not onboarded',
@@ -178,7 +174,6 @@ export class LoginController {
             //     data: { member: newMember.data, jwt: 'jwt' },
             // });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

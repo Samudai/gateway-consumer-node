@@ -6,7 +6,7 @@ export class ProjectActivityController {
     createActivity = async (req: Request, res: Response) => {
         try {
             const activity: Activity = req.body.activity;
-            const projectId = req.body.projectId;
+            const projectId = req.body.project_id;
             const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/activity/project/add`, {
                 activity: activity,
                 project_id: projectId,

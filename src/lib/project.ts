@@ -73,7 +73,6 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
                     }
                 } else if (data.type == 'select' && property == params.notion_property) {
                     params.property.forEach((notionProperty) => {
-                        console.log(notionProperty);
                         if (data.select?.name == notionProperty.value) {
                             if (notionProperty.field == TaskStatus.BACKLOG) {
                                 task.col = 1;

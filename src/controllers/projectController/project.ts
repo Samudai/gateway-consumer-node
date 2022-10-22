@@ -10,7 +10,6 @@ export class ProjectController {
     createProject = async (req: Request, res: Response) => {
         try {
             const project: Project = req.body.project;
-            console.log(project);
             let projectResponse: ProjectResponse;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
                 project: project,
@@ -89,7 +88,6 @@ export class ProjectController {
             }
             res.status(201).send({ message: 'Project created successfully', data: projectResponse! });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

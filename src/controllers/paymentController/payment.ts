@@ -11,7 +11,6 @@ export class PaymentController {
                 payment,
             });
 
-            console.log(response);
             if (response.status === 201) {
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                     type: FetchMemberType.MEMBER_ID,

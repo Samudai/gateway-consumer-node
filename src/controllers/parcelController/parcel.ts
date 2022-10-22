@@ -81,7 +81,6 @@ export class ParcelController {
             const safeAddress: string = req.body.safeAddress;
             const network = Networks.find((network) => network.chainId === chainId);
             const url = network?.url;
-            console.log(url);
             const response = await axios.post(
                 `${url}/safes/transaction/${safeAddress}`,
                 {
@@ -101,7 +100,6 @@ export class ParcelController {
             );
             res.status(200).json({ message: 'Transaction created successfully', data: response.data });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

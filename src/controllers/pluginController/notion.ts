@@ -22,11 +22,9 @@ export class NotionController {
             const code: string = req.body.code;
             const redirect_uri: string = req.body.redirectUri;
             const result = await auth(member_id, code, redirect_uri);
-            console.log(result);
             // fetch Daos of member
             const daos = await getDaoForMember(member_id);
 
-            console.log(daos);
             // if (daos) {
             //     const memberDao: DaoDetailParam[] = [];
             //     daos.forEach((value: MemberDAOView) => {
@@ -75,7 +73,6 @@ export class NotionController {
                 data: result,
             });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res.status(400).send({
                     message: 'Github Auth failed!',

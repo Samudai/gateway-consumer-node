@@ -34,7 +34,6 @@ export class SignupController {
                     }
                 }
 
-                console.log(discord_data);
                 if (discord_data && discord_data.data) {
                     try {
                         const data: GuildForMember[] = discord_data.data;
@@ -47,15 +46,12 @@ export class SignupController {
                             guilds.push(guild);
                         });
 
-                        console.log(guilds);
                         const payload: MapDiscordParams = {
                             member_id: memberId,
                             guild_info: guilds,
                         };
                         const result = await axios.post(`${process.env.SERVICE_DAO}/member/mapdiscord`, payload);
-                        console.log(result);
                     } catch (err) {
-                        console.log(err);
                         return res.status(500).send({
                             message: 'Error while requesting data from dao',
                             error: JSON.stringify(err),
@@ -93,7 +89,6 @@ export class SignupController {
                 });
             }
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res.status(400).send({ message: 'Failed to link discord', error: err.response.data });
             } else {
@@ -109,13 +104,11 @@ export class SignupController {
             const socials: Social[] = req.body.socials;
             const onBoarding: Onboarding = req.body.onBoarding;
             let project_id: string = '';
-            console.log(member, socials, onBoarding);
 
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update`, {
                 member,
             });
 
-            console.log(result.status);
 
             if (result.status === 200) {
                 try {
@@ -165,7 +158,6 @@ export class SignupController {
                 },
             });
         } catch (err: any) {
-            console.log(err);
 
             if (err.response) {
                 return res

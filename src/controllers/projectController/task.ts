@@ -197,7 +197,6 @@ export class TaskController {
                     type: 'member_id',
                     member_id: task.poc_member_id,
                 });
-                console.log(memberResult.data);
                 poc_member = {
                     member_id: memberResult.data.member.member_id,
                     username: memberResult.data.member.username,
@@ -207,7 +206,6 @@ export class TaskController {
             }
             res.status(200).send({ message: 'Task Fetched Successfully', data: taskResponse });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

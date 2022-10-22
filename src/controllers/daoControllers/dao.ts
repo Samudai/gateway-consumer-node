@@ -175,7 +175,6 @@ export class DAOProfileController {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/bymemberid/${memberId}`);
             const daos: MemberDAOView[] = result.data.dao;
-            console.log(daos);
 
             if (daos && daos.length > 0) {
                 const dao_id = daos.find((dao) => dao.onboarding === false)?.dao_id;
@@ -190,8 +189,8 @@ export class DAOProfileController {
                 data: null,
             });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
+                console.log(err.res)
                 return res
                     .status(err.response.status)
                     .send({ message: 'Something went wrong while fetching a dao', error: err.response.data });
@@ -211,7 +210,6 @@ export class DAOProfileController {
                 onboarding,
             });
 
-            console.log(result);
 
             if (onboarding === true && result.status === 200) {
                 const project: Project = {
@@ -283,7 +281,6 @@ export class DAOProfileController {
                 });
             }
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

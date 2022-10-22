@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { OnboardingFlowStep } from '../../utils/enums';
+import { MemberOnboardingFlowStep } from '../../utils/enums';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
 import { Discord, GuildForMember, GuildInfo, MapDiscordParams, Member, Onboarding, Social } from './utils/types';
@@ -74,16 +74,15 @@ export class SignupController {
                             });
                         }
                     }
-
-                    const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-                        member_id: memberId,
-                        step_id: OnboardingFlowStep.INTEGRATIONS,
-                        value: {
-                            daoData: dao_data?.data.dao,
-                            discord: discord,
-                        },
-                    });
                 }
+
+                const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
+                    member_id: memberId,
+                    step_id: MemberOnboardingFlowStep.INTEGRATIONS,
+                    value: {
+                        discord: discord,
+                    },
+                });
 
                 return res.status(201).send({
                     message: 'Discord linked successfully',
@@ -94,6 +93,7 @@ export class SignupController {
                 });
             }
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res.status(400).send({ message: 'Failed to link discord', error: err.response.data });
             } else {
@@ -149,17 +149,11 @@ export class SignupController {
                         error: JSON.stringify(err),
                     });
                 }
-            }
 
-            const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-                member_id: member.member_id,
-                step_id: OnboardingFlowStep.ONBOARDING_COMPLETE,
-                value: {
-                    member: member,
-                    socials: socials,
-                    onBoarding: onBoarding,
-                },
-            });
+                const deleteOnboarding = await axios.delete(
+                    `${process.env.SERVICE_ACTIVITY}/onboarding/member/delete/${member.member_id}`
+                );
+            }
 
             return res.status(201).send({
                 message: 'Member onboarding completed successfully',
@@ -172,6 +166,7 @@ export class SignupController {
             });
         } catch (err: any) {
             console.log(err);
+
             if (err.response) {
                 return res
                     .status(400)

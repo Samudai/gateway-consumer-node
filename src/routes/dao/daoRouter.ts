@@ -290,7 +290,7 @@ export class DAORouter {
         );
 
         //Department
-        this.router.post('/department/onboarding/create', this.daoDepartmentController.createDepartment);
+        this.router.post('/department/onboarding/create', this.daoDepartmentController.createDepartmentOnboarding);
         this.router.post(
             '/department/create',
             manageDaoAccess,

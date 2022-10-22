@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import axios from 'axios';
-import { OnboardingFlowStep, ProfilePicture } from '../../utils/enums';
+import { MemberOnboardingFlowStep, ProfilePicture } from '../../utils/enums';
 import { upload } from '../../lib/profilePhotoUpload';
 import { UploadedFile } from 'express-fileupload';
 import {
@@ -253,10 +253,51 @@ export class MemberController {
 
             const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
                 member_id: member_id,
-                step_id: OnboardingFlowStep.PROFILE_PICTURE_USERNAME,
+                step_id: MemberOnboardingFlowStep.PROFILE_PICTURE_USERNAME,
                 value: {
                     profile_picture: profilePictureUrl,
                 },
+            });
+
+            return res.status(201).send({
+                message: 'Member profile picture created successfully',
+                data: profilePictureUrl,
+            });
+        } catch (err: any) {
+            console.log(err);
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while creating a member profile picture',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updateProfilePicture = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const member_id = req.body.memberId;
+            const nftProfileLink = req.body.nftProfileLink;
+            const typeOfProfilePicture: string = req.body.typeOfProfilePicture;
+            let profilePicture;
+            if (req.files) {
+                profilePicture = req.files.file;
+            }
+
+            let profilePictureUrl: string = '';
+            if (parseInt(typeOfProfilePicture) === ProfilePicture.Photo && profilePicture) {
+                const result = await upload(profilePicture);
+                profilePictureUrl = result!;
+                console.log('profilePictureUrl', profilePictureUrl);
+            } else {
+                profilePictureUrl = nftProfileLink;
+            }
+
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/profilepicture`, {
+                member_id: member_id,
+                url: profilePictureUrl,
             });
 
             return res.status(201).send({

@@ -9,7 +9,7 @@ import {
     DaoDetailParam,
     getNotionTasks,
 } from '../../lib/project';
-import { OnboardingFlowStep } from '../../utils/enums';
+import { MemberOnboardingFlowStep } from '../../utils/enums';
 import { DAORole, MemberDAOView } from '../daoControllers/utils/types';
 import { CreateNotionTaskParam, PropertyValue } from './utils/types';
 
@@ -61,7 +61,7 @@ export class NotionController {
 
             const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
                 member_id: member_id,
-                step_id: OnboardingFlowStep.INTEGRATIONS,
+                step_id: MemberOnboardingFlowStep.INTEGRATIONS,
                 value: {
                     notion: {
                         code: code,
@@ -69,7 +69,6 @@ export class NotionController {
                     },
                 },
             });
-            
 
             return res.status(200).send({
                 message: 'Github Auth successful',

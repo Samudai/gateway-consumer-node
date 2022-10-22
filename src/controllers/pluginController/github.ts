@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { OnboardingFlowStep } from '../../utils/enums';
+import { MemberOnboardingFlowStep } from '../../utils/enums';
 
 export class GithubController {
     serviceGithub = `${process.env.SERVICE_PLUGIN}/plugins/github`;
@@ -19,7 +19,7 @@ export class GithubController {
 
             const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
                 member_id: member_id,
-                step_id: OnboardingFlowStep.INTEGRATIONS,
+                step_id: MemberOnboardingFlowStep.INTEGRATIONS,
                 value: {
                     github: {
                         code: code,

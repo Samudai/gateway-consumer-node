@@ -124,17 +124,14 @@ export class FormResponseController {
             const daoId = req.params.daoId;
 
             const formResult = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/bydao/${daoId}`);
+            const form_id = formResult.data.form.form_id;
+            console.log(form_id);
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
 
-            console.log(formResult.data.form.form_id);
-
-            // const response = await axios.get(
-            //     `${process.env.SERVICE_FORMS}/deal/response/byform/${formResult.data.form.form_id}`
-            // );
-
-            // console.log(response.data);
+            //console.log(response.data);
             return res.status(200).send({
                 message: 'Response fetched successfully',
-                data: formResult.data,
+                data: response.data,
             });
         } catch (err: any) {
             if (err.response) {

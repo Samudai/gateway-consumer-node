@@ -205,7 +205,7 @@ export type ReviewResponse = {
 export type Analytics = {
     dao_id: string;
     member_id: string;
-    visitor_id: string;
+    visitor_ip: string;
 };
 
 export type DataPoint = {

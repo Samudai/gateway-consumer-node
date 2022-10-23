@@ -1,16 +1,18 @@
-import { Request, Response } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
 import { Analytics } from './utils/types';
 
 export class DAOAnalyticsController {
     addAnalytics = async (req: Request, res: Response) => {
         try {
             const analytics: Analytics = req.body.analytics;
-            analytics.visitor_id = req.socket.remoteAddress as string;
+            analytics.visitor_ip = req.socket.remoteAddress as string;
+
+            console.log('analytics', analytics);
 
             const result = await axios.post(`${process.env.SERVICE_DAO}/analytics/add`, {
                 dao_id: analytics.dao_id,
-                visitor_id: analytics.visitor_id,
+                visitor_ip: analytics.visitor_ip,
                 member_id: analytics.member_id,
             });
 

@@ -5,6 +5,7 @@ metadata:
   labels:
     app: gateway-consumer-node
   annotations:
+    externalTrafficPolicy: Local
     nginx.ingress.kubernetes.io/enable-cors: "true"
 spec:
   type: LoadBalancer

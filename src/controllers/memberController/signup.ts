@@ -109,7 +109,6 @@ export class SignupController {
                 member,
             });
 
-
             if (result.status === 200) {
                 try {
                     const socialResult = await axios.post(`${process.env.SERVICE_MEMBER}/social/create`, {
@@ -158,7 +157,6 @@ export class SignupController {
                 },
             });
         } catch (err: any) {
-
             if (err.response) {
                 return res
                     .status(400)

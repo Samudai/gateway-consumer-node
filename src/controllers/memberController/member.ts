@@ -311,6 +311,29 @@ export class MemberController {
         }
     };
 
+    updateSubdomainForMember = async (req: Request, res: Response) => {
+        try {
+            const memberId = req.body.memberId;
+            const subdomain = req.body.subdomain;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/subdomain`, {
+                member_id: memberId,
+                subdomain: subdomain,
+            });
+            return res.status(201).send({
+                message: 'Member subdomain updated successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating a member', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
     //Skills
 
     createMemberSkill = async (req: Request, res: Response) => {

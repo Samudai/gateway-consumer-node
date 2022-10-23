@@ -25,7 +25,7 @@ export class GcalController {
                 member_id: link_id,
                 step_id: MemberOnboardingFlowStep.INTEGRATIONS,
                 value: {
-                    gcal: {
+                    'google calendar': {
                         code: code,
                         redirect_uri: redirect_uri,
                     },

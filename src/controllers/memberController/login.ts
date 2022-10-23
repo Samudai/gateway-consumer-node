@@ -74,7 +74,6 @@ export class LoginController {
                 } else {
                     onboardingStatus = false;
                 }
-
             } catch (err: any) {
                 if (err.response) {
                     newMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
@@ -82,7 +81,6 @@ export class LoginController {
                         chain_id,
                         wallet_address,
                     });
-
 
                     if (newMember.status === 200) {
                         const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
@@ -135,10 +133,9 @@ export class LoginController {
             } else if (existingMember && !onboardingStatus) {
                 const memberJWT = generateJWT(existingMember!.data.member.member_id);
 
-                const { nextStep, onboardingData, member_type, onboardingIntegration } = await getNextStep(
+                const { nextStep, onboardingData, member_type, onboardingIntegration, discord_bot } = await getNextStep(
                     existingMember.data.member.member_id
                 );
-
 
                 res.status(200).send({
                     message: 'Member not onboarded',
@@ -149,6 +146,7 @@ export class LoginController {
                         onboardingIntegration: onboardingIntegration,
                         member: existingMember.data.member,
                         onboardingData: onboardingData,
+                        discord_bot: discord_bot,
                         jwt: memberJWT,
                     },
                 });

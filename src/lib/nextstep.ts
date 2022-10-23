@@ -14,6 +14,7 @@ export const getNextStep = async (member_id: string) => {
         //Get onboarding step
         let nextStep;
         let onboardingIntegration: { [key: string]: boolean }[] = [];
+        let discord_bot = null;
         const onboardingStep = await axios.get(`${process.env.SERVICE_ACTIVITY}/onboarding/member/get/${member_id}`);
 
         let onboardingStepValue = onboardingStep.data.data.steps.length;
@@ -57,6 +58,10 @@ export const getNextStep = async (member_id: string) => {
                         [integration]: true,
                     });
                 });
+
+                discord_bot = onboardingStep.data.data.steps[onboardingStepValue].value[1];
+
+                //setting value of discord bot to dao_id for admin
             } else {
                 onboardingStepValue = onboardingStep.data.data.steps.length;
             }
@@ -70,6 +75,7 @@ export const getNextStep = async (member_id: string) => {
             onboardingData: onboardingStep.data.data,
             onboardingIntegration: onboardingIntegration,
             member_type: member_type,
+            discord_bot: discord_bot,
         };
     } catch (err: any) {
         return err;

@@ -106,7 +106,7 @@ export class DAORouter {
             this.daoMemberController.deleteDaoMember
         );
         this.router.post('/member/createbulk', requireAuth, verifyAuth, this.daoMemberController.createBulkDaoMember);
-
+        this.router.get('/member/getall/:daoId', this.daoMemberController.listmemberforDAOUUID);
         //snapshot
         this.router.post(
             '/add/snapshot',

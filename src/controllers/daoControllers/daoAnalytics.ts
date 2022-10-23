@@ -8,9 +8,10 @@ export class DAOAnalyticsController {
             const analytics: Analytics = req.body.analytics;
             analytics.visitor_id = req.socket.remoteAddress as string;
 
-            console.log('analytics', analytics);
             const result = await axios.post(`${process.env.SERVICE_DAO}/analytics/add`, {
-                analytics: analytics,
+                dao_id: analytics.dao_id,
+                visitor_id: analytics.visitor_id,
+                member_id: analytics.member_id,
             });
 
             return res.status(200).send({

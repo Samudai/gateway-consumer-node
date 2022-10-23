@@ -92,6 +92,11 @@ spec:
             value: http://service-activity
           - name: SERVICE_WEB3
             value: http://service-web3
+          - name: REDIS_URL 
+            valueFrom:
+              configMapKeyRef:
+                name: gateway-consumer
+                key: redis-database-url
           - name: AWS_ACCESS_KEY_ID
             valueFrom:
               configMapKeyRef:

@@ -206,7 +206,6 @@ export type Analytics = {
     dao_id: string;
     member_id: string;
     visitor_id: string;
-    time: string;
 };
 
 export type DataPoint = {

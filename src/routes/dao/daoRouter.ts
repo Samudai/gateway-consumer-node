@@ -18,6 +18,7 @@ import { requireAuth } from '../../middlewares/requireAuth';
 //import { adminRoleAuth } from '../../middlewares/DAORoleAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { DAOAnalyticsController } from '../../controllers/daoControllers/daoAnalytics';
 
 export class DAORouter {
     app: Express;
@@ -37,6 +38,7 @@ export class DAORouter {
     private daoDepartmentController: DAODepartmentController;
     private daoBlogController: DAOBlogController;
     private daoReviewController: DAOReviewController;
+    private analyticsController: DAOAnalyticsController;
 
     constructor(app: Express) {
         this.app = app;
@@ -56,6 +58,7 @@ export class DAORouter {
         this.daoDepartmentController = new DAODepartmentController();
         this.daoBlogController = new DAOBlogController();
         this.daoReviewController = new DAOReviewController();
+        this.analyticsController = new DAOAnalyticsController();
     }
 
     daoRouter = () => {
@@ -329,6 +332,9 @@ export class DAORouter {
         this.router.get('/review/get/:daoId', requireAuth, verifyAuth, this.daoReviewController.listReviewForDAO);
         this.router.delete('/review/delete/:reviewId', requireAuth, verifyAuth, this.daoReviewController.deleteReview);
 
+        //alaytics
+        this.router.get('/analytics/dao/:daoId', this.analyticsController.getAnalyticsForDAO);
+        this.router.post('/analytics/dao/add', this.analyticsController.addAnalytics);
         //Adding the router to the app
         this.app.use('/api/dao', this.router);
     };

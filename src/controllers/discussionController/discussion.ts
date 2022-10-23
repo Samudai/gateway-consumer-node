@@ -101,10 +101,26 @@ export class DiscussionController {
                 for (let discussion of discussionResult.data) {
                     const participants = await bulkMemberMap(discussion.participants);
                     discussion.participants = participants;
+
+                    if (discussion.messages.length > 0) {
+                        let messageResponse: MessageResponse[] = [];
+                        for (let message of discussion.messages) {
+                            const messageSender = await mapMemberToUsername(message.sender_id);
+                            messageResponse.push({
+                                ...message,
+                                sender: messageSender,
+                            });
+                        }
+                        discussion.messages = messageResponse;
+                    }
+
                     discussionResponse.push({
                         ...discussion,
                     });
                 }
+            }
+
+            for (let discussion of discussionResponse) {
             }
 
             return res.status(200).send({

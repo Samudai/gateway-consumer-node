@@ -1,3 +1,4 @@
+import { IMember } from '../../projectController/utils/types';
 import { DAOType, InviteStatus } from './enums';
 
 interface Requirements {
@@ -189,4 +190,26 @@ export type Review = {
     rating?: number;
 
     created_at?: string;
+};
+
+export type ReviewResponse = {
+    id: number;
+    dao_id: string;
+    member_id: string;
+    content: string;
+    rating?: number;
+    member: IMember;
+    created_at?: string;
+};
+
+export type Analytics = {
+    dao_id: string;
+    member_id: string;
+    visitor_id: string;
+    time: string;
+};
+
+export type DataPoint = {
+    date: string;
+    value: number;
 };

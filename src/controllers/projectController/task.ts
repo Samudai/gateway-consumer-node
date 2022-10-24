@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
+import { bulkMemberMap } from '../../lib/memberUtils';
 import { ClanView, Member } from '../memberController/utils/types';
 import { IMember, Task, TaskAssign, TaskResponse } from './utils/types';
 
@@ -164,16 +165,8 @@ export class TaskController {
 
             if (task.assignee_member || task.assignee_clan) {
                 if (task.assignee_member && task.assignee_member.length > 0) {
-                    const memberResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkbyid`, {
-                        member_ids: task.assignee_member,
-                    });
-                    memberResult.data.members.forEach((member: Member) => {
-                        assigned_members.push({
-                            member_id: member.member_id,
-                            username: member.username,
-                            profile_picture: member.profile_picture,
-                        });
-                    });
+                    const members = await bulkMemberMap(task.assignee_member);
+                    assigned_members = members;
                 } else if (task.assignee_clan && task.assignee_clan.length > 0) {
                     let clans: ClanView[] = [];
 

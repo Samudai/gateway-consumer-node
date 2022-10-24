@@ -99,6 +99,7 @@ export class MemberRouter {
             verifyAuth,
             this.memberController.deleteConnection
         );
+        this.router.get('/connection/status/:viewerId/:memberId', requireAuth, verifyAuth, this.memberController.getConnectionStatus);
 
         //Review
         this.router.post('/review/create', requireAuth, verifyAuth, this.memberController.createReview);

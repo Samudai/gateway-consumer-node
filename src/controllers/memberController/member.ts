@@ -737,6 +737,30 @@ export class MemberController {
         }
     };
 
+    getConnectionStatus = async (req: Request, res: Response) => {
+        try {
+            const viewerId = req.params.viewerId;
+            const memberId = req.params.memberId;
+
+            const result = await axios.get(
+                `${process.env.SERVICE_MEMBER}/connection/status/${viewerId}/${memberId}`
+            );
+            return res.status(200).send({
+                message: 'Connection status fetched successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching a connection status', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+
     //discovery
 
     discoverCaptain = async (req: Request, res: Response) => {

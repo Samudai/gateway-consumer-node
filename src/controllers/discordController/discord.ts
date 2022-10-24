@@ -14,12 +14,12 @@ export class DiscordController {
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({
-                    message: 'Discussion creation failed!',
+                    message: 'Something went wrong while fetching events',
                     error: err.response.data,
                 });
             } else if (err) {
                 return res.status(500).send({
-                    message: 'Error while requesting data from discussion',
+                    message: 'Internal server error',
                     error: JSON.stringify(err),
                 });
             }
@@ -52,12 +52,12 @@ export class DiscordController {
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({
-                    message: 'Discussion update failed!',
+                    message: 'Something went wrong while fetching events',
                     error: err.response.data,
                 });
             } else if (err) {
                 return res.status(500).send({
-                    message: 'Error while requesting data from discussion',
+                    message: 'Internal server error',
                     error: JSON.stringify(err),
                 });
             }

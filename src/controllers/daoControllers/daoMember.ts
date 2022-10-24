@@ -30,35 +30,40 @@ export class DAOMemberController {
     getDaoMember = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
+            const query = req.query.query;
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 50;
+            const offset = (parseInt(page) - 1) * limit;
             const result = await axios.post(`${process.env.SERVICE_DAO}/member/list/${daoId}`, {
-                limit: 100,
-                offset: 0,
+                offset: offset,
             });
 
-            const memerIds = result.data.map((member: MemberDAOView) => member.member_id);
+            const memerIds = result.data.members.map((member: MemberDAOView) => member.member_id);
 
             const memberList = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkbyid`, {
                 member_ids: memerIds,
+                query: query,
             });
 
             const teamTaskCount = await axios.get(`${process.env.SERVICE_PROJECT}/task/team/assigned/${daoId}`);
 
-            const team: TeamMember[] = result.data.map((member: MemberDAOView) => {
-                const memberDetails = memberList.data.members.find((m: Member) => m.member_id === member.member_id);
+            const team: TeamMember[] = memberList.data.members.map((member: Member) => {
+                const daoStats = result.data.members.find((m: MemberDAOView) => m.member_id === member.member_id);
+                console.log('daoStats', daoStats);
                 const taskCount = teamTaskCount.data.find((t: any) => t.member_id === member.member_id);
+                console.log('taskCount', taskCount);
                 return {
                     member_id: member.member_id,
-                    dao_id: member.dao_id,
-                    name: memberDetails.name,
-                    username: memberDetails.username,
-                    profile_picture: memberDetails.profile_picture,
-                    roles: member.roles,
-                    access: member.access,
+                    dao_id: daoStats.dao_id,
+                    name: member?.name,
+                    username: member?.username,
+                    profile_picture: member?.profile_picture,
+                    roles: daoStats.roles,
+                    access: daoStats.access,
                     task_count: taskCount ? taskCount.value : 0,
-                    member_joined: member.member_joined,
+                    member_joined: daoStats.member_joined,
                 };
             });
-
 
             return res.status(200).send({
                 message: 'DAO member fetched successfully',
@@ -123,7 +128,7 @@ export class DAOMemberController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/member/listuuid/${daoId}`);
-            
+
 
             return res.status(200).send({
                 message: 'DAO member fetched successfully',

@@ -85,15 +85,18 @@ export class DiscussionController {
 
     getDiscussion = async (req: Request, res: Response) => {
         try {
+            const daoId: string = req.params.daoId;
+            const empty: boolean = req.query.empty?.toString() === 'true';
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;
             const offset = (parseInt(page) - 1) * limit;
             let discussionResponse: DiscussionResponse[] = [];
             const discussionResult = await axios.post(
-                `${process.env.SERVICE_DISCUSSION}/discussion/${req.params.daoId}`,
+                `${process.env.SERVICE_DISCUSSION}/discussion/${daoId}`,
                 {
-                    offset,
-                    limit,
+                    empty: empty,
+                    offset: offset,
+                    limit: limit,
                 }
             );
 

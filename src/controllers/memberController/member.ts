@@ -1,20 +1,16 @@
-import { NextFunction, Request, Response } from 'express';
 import axios from 'axios';
-import { MemberOnboardingFlowStep, ProfilePicture } from '../../utils/enums';
+import { NextFunction, Request, Response } from 'express';
 import { upload } from '../../lib/profilePhotoUpload';
-import { UploadedFile } from 'express-fileupload';
+import { MemberOnboardingFlowStep, ProfilePicture } from '../../utils/enums';
+import { FetchMemberType } from './utils/enums';
 import {
     ConnectionRequest,
     Member,
     MemberFetch,
-    MemberFilter,
-    MemberResponse,
-    MemberSocial,
-    Onboarding,
+    MemberFilter, Onboarding,
     Social,
-    Wallet,
+    Wallet
 } from './utils/types';
-import { FetchMemberType } from './utils/enums';
 
 export class MemberController {
     fetchMember = async (req: Request, res: Response) => {
@@ -74,6 +70,8 @@ export class MemberController {
             }
         }
     };
+
+
 
     updateMember = async (req: Request, res: Response) => {
         try {
@@ -328,6 +326,29 @@ export class MemberController {
                 return res
                     .status(err.response.status)
                     .send({ message: 'Something went wrong while updating a member', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updateSkillsForMember = async (req: Request, res: Response) => {
+        try {
+            const memberId: string = req.body.memberId;
+            const skills: string[] = req.body.skills;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/skills`, {
+                member_id: memberId,
+                skills: skills,
+            });
+            return res.status(200).send({
+                message: 'Member skills updated successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating member skills', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

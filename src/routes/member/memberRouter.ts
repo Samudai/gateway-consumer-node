@@ -42,6 +42,7 @@ export class MemberRouter {
         this.router.post('/discovermember', requireAuth, verifyAuth, this.memberController.discoverMember);
         this.router.post('/update/ceramic', requireAuth, verifyAuth, this.memberController.updateCeramicStream);
         this.router.post('/update/subdomain', requireAuth, verifyAuth, this.memberController.updateSubdomainForMember);
+        this.router.post('/update/skills', requireAuth, verifyAuth, this.memberController.updateSkillsForMember);
 
         //skill
         //this.router.post('/skill/create', this.memberController.createMemberSkill);

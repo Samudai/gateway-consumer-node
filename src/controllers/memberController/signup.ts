@@ -42,6 +42,7 @@ export class SignupController {
                             const guild: GuildInfo = {
                                 guild_id: member.guild_id,
                                 discord_roles: member.roles,
+                                joined_at: member.joined_at,
                             };
                             guilds.push(guild);
                         });

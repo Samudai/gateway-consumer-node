@@ -1,6 +1,4 @@
-import { Activity } from '../../activityController/utils/types';
-import { Member, MemberResponse } from '../../memberController/utils/types';
-import { IMember, Project, ProjectResponse } from '../../projectController/utils/types';
+import { IMember, ProjectResponse } from '../../projectController/utils/types';
 import { DAOType, InviteStatus } from './enums';
 
 interface Requirements {
@@ -103,8 +101,9 @@ export type MemberDAOView = {
     access: string;
     token_gating: boolean;
 
-    created_at?: string;
-    updated_at?: string;
+    dao_created?: string;
+    dao_updated?: string;
+    member_joined?: string;
 };
 
 export type DAOSocial = {
@@ -220,4 +219,19 @@ export type TeamMemberResponse = {
     projects: ProjectResponse[];
     role: DAORole[];
     last_activity: any;
+};
+
+export type TeamMember = {
+    member_id: string;
+    name?: string;
+    username: string;
+    profile_picture?: string;
+
+    dao_id: string;
+    roles?: DAORole[];
+    access?: string;
+
+    task_count: number;
+
+    member_joined?: string;
 };

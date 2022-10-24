@@ -4,7 +4,7 @@ export interface MemberSocial {
     [key: string]: string;
 }
 
-//Member
+// Member
 export type Member = {
     member_id: string;
     username: string;
@@ -265,6 +265,7 @@ export type MapDiscordParams = {
 export type GuildInfo = {
     guild_id: string;
     discord_roles: string[];
+    joined_at: string;
 };
 
 export type Review = {

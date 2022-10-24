@@ -1,6 +1,8 @@
 import { Request, Response } from 'express';
 import axios from 'axios';
-import { DAOMember } from './utils/types';
+import { DAOMember, DAORole, TeamMemberResponse } from './utils/types';
+import { Activity } from '../activityController/utils/types';
+import { mapMemberToUsername } from '../../lib/memberUtils';
 
 export class DAOMemberController {
     createDaoMember = async (req: Request, res: Response) => {
@@ -101,6 +103,54 @@ export class DAOMemberController {
             return res.status(200).send({
                 message: 'DAO member fetched successfully',
                 data: memberList.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching a dao member', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    getTeamMemberInfo = async (req: Request, res: Response) => {
+        try {
+            const daoId = req.params.daoId;
+            const memberId = req.params.memberId;
+
+            const memberInfo = await mapMemberToUsername(memberId);
+
+            const rolesResult = await axios.get(`${process.env.SERVICE_DAO}/role/listbymemberid/${daoId}/${memberId}`);
+            let roleIds = rolesResult.data.roles.map((role: DAORole) => role.role_id);
+
+            const memberProjectsResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymember`, {
+                member_id: memberId,
+                daos: [
+                    {
+                        dao_id: daoId,
+                        roles: roleIds,
+                    },
+                ],
+            });
+
+            const activityResult = await axios.get(
+                `${process.env.SERVICE_ACTIVITY}/activity/member/${daoId}/${memberId}`
+            );
+
+            const activity: Activity = activityResult.data.data;
+
+            let teamMemberResponse: TeamMemberResponse = {
+                member: memberInfo,
+                projects: memberProjectsResult.data.projects,
+                last_activity: activity,
+                role: rolesResult.data.roles,
+            };
+
+            return res.status(200).send({
+                message: 'Team member fetched successfully',
+                data: teamMemberResponse,
             });
         } catch (err: any) {
             if (err.response) {

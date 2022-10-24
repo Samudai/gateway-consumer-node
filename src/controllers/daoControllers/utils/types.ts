@@ -1,4 +1,6 @@
-import { IMember } from '../../projectController/utils/types';
+import { Activity } from '../../activityController/utils/types';
+import { Member, MemberResponse } from '../../memberController/utils/types';
+import { IMember, Project, ProjectResponse } from '../../projectController/utils/types';
 import { DAOType, InviteStatus } from './enums';
 
 interface Requirements {
@@ -211,4 +213,11 @@ export type Analytics = {
 export type DataPoint = {
     date: string;
     value: number;
+};
+
+export type TeamMemberResponse = {
+    member: IMember;
+    projects: ProjectResponse[];
+    role: DAORole[];
+    last_activity: any;
 };

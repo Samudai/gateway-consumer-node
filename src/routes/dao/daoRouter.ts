@@ -115,6 +115,7 @@ export class DAORouter {
             verifyAuth,
             this.daoProfileController.addSnapshot
         );
+        this.router.get('/member/team/:daoId/:memberId', this.daoMemberController.getTeamMemberInfo);
 
         this.router.post('/add/onboarding/snapshot', this.daoProfileController.addSnapshot);
 

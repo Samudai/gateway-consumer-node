@@ -49,25 +49,25 @@ export class DAOMemberController {
 
             const team: TeamMember[] = memberList.data.members.map((member: Member) => {
                 const daoStats = result.data.members.find((m: MemberDAOView) => m.member_id === member.member_id);
-                console.log('daoStats', daoStats);
-                const taskCount = teamTaskCount.data.find((t: any) => t.member_id === member.member_id);
-                console.log('taskCount', taskCount);
-                return {
-                    member_id: member.member_id,
-                    dao_id: daoStats.dao_id,
-                    name: member?.name,
-                    username: member?.username,
-                    profile_picture: member?.profile_picture,
-                    roles: daoStats.roles,
-                    access: daoStats.access,
-                    task_count: taskCount ? taskCount.value : 0,
-                    member_joined: daoStats.member_joined,
-                };
+                if (daoStats) {
+                    const taskCount = teamTaskCount.data.find((t: any) => t.member_id === member.member_id);
+                    return {
+                        member_id: member.member_id,
+                        dao_id: daoStats.dao_id,
+                        name: member?.name,
+                        username: member?.username,
+                        profile_picture: member?.profile_picture,
+                        roles: daoStats.roles,
+                        access: daoStats.access,
+                        task_count: taskCount ? taskCount.value : 0,
+                        member_joined: daoStats.member_joined,
+                    };
+                }
             });
 
             return res.status(200).send({
                 message: 'DAO member fetched successfully',
-                data: team,
+                data: team.slice(0, limit),
             });
         } catch (err: any) {
             if (err.response) {

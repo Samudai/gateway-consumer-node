@@ -16,7 +16,7 @@ export class NotificationRouter {
 
     notificationRouter = () => {
         //Notification
-        this.router.post('/notification/task/:taskId', requireAuth, verifyAuth, this.taskController.getTaskById);
+        this.router.get('/notification/task/:taskId', this.taskController.getTaskById);
 
         this.app.use('/api', this.router);
     };

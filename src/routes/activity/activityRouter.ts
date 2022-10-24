@@ -1,71 +1,36 @@
 import express, { Express, Router } from 'express';
-import { DAOActivityController } from '../../controllers/activityController/daoActivity';
+
 import { OnboardingController } from '../../controllers/activityController/onboarding';
-import { ProjectActivityController } from '../../controllers/activityController/projectActivity';
-import { TaskActivityController } from '../../controllers/activityController/taskActivity';
-import { MemberActivityController } from '../../controllers/activityController/userActivity';
+import { ActivityController } from '../../controllers/activityController/activity';
 
 export class ActivityRouter {
     app: Express;
     private router: Router;
 
-    private daoActivityController: DAOActivityController;
-    private projectActivityController: ProjectActivityController;
-    private taskActivityController: TaskActivityController;
-    private memberActivityController: MemberActivityController;
+    private ActivityController: ActivityController;
     private onboardingController: OnboardingController;
 
     constructor(app: Express) {
         this.app = app;
         this.router = express.Router();
-        this.daoActivityController = new DAOActivityController();
-        this.projectActivityController = new ProjectActivityController();
-        this.taskActivityController = new TaskActivityController();
-        this.memberActivityController = new MemberActivityController();
+        this.ActivityController = new ActivityController();
         this.onboardingController = new OnboardingController();
     }
 
     activityRouter = () => {
         //DAOActivity
-        this.router.post('/activity/dao/add', this.daoActivityController.createActivity);
-        this.router.get('/activity/dao/get/:daoId', this.daoActivityController.getDAOActivity);
-        this.router.get('/activity/dao/getbyaccess/:daoId/:access', this.daoActivityController.getDAOActivityByAccess);
-        this.router.get(
-            '/activity/dao/getbyvisibility/:daoId/:visibility',
-            this.daoActivityController.getDAOActivityByVisibility
-        );
 
-        //ProjectActivity
-        this.router.post('/activity/project/add', this.projectActivityController.createActivity);
-        this.router.get('/activity/project/get/:projectId', this.projectActivityController.getProjectActivity);
-        this.router.get(
-            '/activity/project/getbyaccess/:projectId/:access',
-            this.projectActivityController.getProjectActivityByAccess
-        );
-        this.router.get(
-            '/activity/project/getbyvisibility/:projectId/:visibility',
-            this.projectActivityController.getProjectActivityByVisibility
-        );
+        this.router.post('/activity/add', this.ActivityController.createActivity);
+        this.router.get('/activity/dao/:daoId', this.ActivityController.getActivityByDAO);
+        this.router.get('/activity/action/:daoId/:action', this.ActivityController.getActivitybyActionForDAO);
+        this.router.get('/activity/member/:daoId/:memberId', this.ActivityController.getActivitybyMemberForDAO);
+        this.router.get('/activity/visibility/:daoId/:visibility', this.ActivityController.getActivityByVisibility);
 
-        //TaskRouter
-        this.router.post('/activity/task/add', this.taskActivityController.createActivity);
-        this.router.get('/activity/task/get/:projectId/:taskId', this.taskActivityController.getTaskActivity);
-        this.router.get(
-            '/activity/task/getbyaccess/:projectId/:taskId/:access',
-            this.taskActivityController.getTaskActivityByAccess
-        );
-        this.router.get(
-            '/activity/task/getbyvisibility/:projectId/:taskId/:visibility',
-            this.taskActivityController.getTaskActivityByVisibility
-        );
+        this.router.get('/activity/project/:projectId', this.ActivityController.getActivityByProject);
+        this.router.get('/activity/task/:taskId', this.ActivityController.getActivityByTask);
+        this.router.get('/activity/discussion/:discussionId', this.ActivityController.getDiscussionActivity);
 
-        //MemberActivity
-        this.router.post('/activity/member/add', this.memberActivityController.createActivity);
-        this.router.get('/activity/member/get/:projectId/:memberId', this.memberActivityController.getMemberActivity);
-        this.router.get(
-            '/activity/member/getbycontext/:memberId/:context',
-            this.memberActivityController.getMemberActivityByContext
-        );
+        this.router.get('/activity/get/member/:memberId', this.ActivityController.getActivityForMember);
 
         //Onboarding
         this.router.post('/onboarding/member/add', this.onboardingController.addStep);

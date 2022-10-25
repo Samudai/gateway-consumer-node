@@ -1,5 +1,5 @@
 export const combineTwoArrays = (arr1: any[], arr2: any[]) => {
-   
+
     if (arr1 && arr2) {
         const combinedArray = arr1.concat(arr2);
         const uniqueArray = combinedArray.filter((item, index) => {
@@ -28,3 +28,13 @@ export const getKeysFromArrayofObjects = (arr: any[]) => {
 
     return keys;
 };
+
+export const randString = (length: number) => {
+    let result = '';
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    const charactersLength = characters.length;
+    for (let i = 0; i < length; i++) {
+        result += characters.charAt(Math.floor(Math.random() * charactersLength));
+    }
+    return result;
+}

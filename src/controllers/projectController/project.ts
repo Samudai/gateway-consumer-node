@@ -295,10 +295,29 @@ export class ProjectController {
 
     getContributorByProjectId = async (req: Request, res: Response) => {
         try {
-            const result = await axios.get(
-                `${process.env.SERVICE_PROJECT}/project/contributor/${req.params.projectId}`
-            );
-            res.status(200).send({ message: 'Contributors fetched successfully', data: result.data });
+            interface IContributor {
+                [key: string]: number;
+            }
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/contributor/${req.params.projectId}`);
+            const taskCount: IContributor = result.data;
+            const memberIds = Object.keys(result.data);
+            const memberList = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkbyid`, {
+                member_ids: memberIds,
+            });
+
+            const contributors = memberList.data.members.map((m: any) => {
+                console.log(m)
+                // todo: fix datatype here
+                return {
+                    member_id: m.member_id,
+                    name: m.name,
+                    username: m.username,
+                    profile_picture: m.profile_picture,
+                    task_count: taskCount[m.member_id]
+                }
+            })
+
+            res.status(200).send({ message: 'Contributors fetched successfully', data: contributors });
         } catch (err: any) {
             if (err.response) {
                 return res

@@ -100,7 +100,7 @@ export class ProjectManagementRouter {
         );
         this.projectRouter.get(
             '/contributor/:projectId',
-            projectViewAccess,
+            // projectViewAccess,
             requireAuth,
             verifyAuth,
             this.projectController.getContributorByProjectId

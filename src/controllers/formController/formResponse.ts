@@ -40,7 +40,7 @@ export class FormResponseController {
                 //discussion_id: '',
                 dao_id: daoId,
                 topic: `Response ${count + 1}`,
-                category: DiscussionCategory.FORMRESPONSE,
+                category: DiscussionCategory.INVESTMENT,
                 category_id: createResponse.data.response_id,
                 closed: false,
             };

@@ -8,7 +8,7 @@ export class DAOAnalyticsController {
             const analytics: Analytics = req.body.analytics;
             analytics.visitor_ip = req.socket.remoteAddress as string;
 
-            console.log('analytics', analytics);
+            // console.log('analytics', analytics);
 
             const result = await axios.post(`${process.env.SERVICE_DAO}/analytics/add`, {
                 dao_id: analytics.dao_id,

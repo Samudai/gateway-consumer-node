@@ -11,7 +11,7 @@ export class DAOBlogController {
             const options = { url: blog.link };
             const scrapperInfo = await ogs(options);
 
-            //console.log(scrapperInfo.result);
+            // console.log(scrapperInfo.result);
 
             blog.metadata = scrapperInfo.result;
 

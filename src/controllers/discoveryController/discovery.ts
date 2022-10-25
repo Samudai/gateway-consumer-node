@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { DiscoverDAOResponse, DiscoverMemberResponse } from './utils/types';
+import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent } from './utils/types';
 
 export class DiscoveryController {
     discoverDao = async (req: Request, res: Response) => {
@@ -35,15 +35,12 @@ export class DiscoveryController {
 
     discoverMember = async (req: Request, res: Response) => {
         try {
+            // todo: optimize this
             const memberSearchResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/search`, {});
-            console.log('memberSearchResult', memberSearchResult.data);
             const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/member`, {});
-            console.log('discovery', discovery.data);
             let discoveryList: DiscoverMemberResponse[] = [];
             memberSearchResult.data?.forEach((member: any) => {
-                console.log('member', member);
                 const discoveryMember = discovery.data?.find((d: DiscoverMemberResponse) => d.member_id === member.member_id);
-                console.log('discoveryMember', discoveryMember);
                 discoveryList.push({
                     member_id: member.member_id,
                     name: member.name,
@@ -66,4 +63,40 @@ export class DiscoveryController {
             }
         }
     };
+
+    createDaoEvent = async (req: Request, res: Response) => {
+        try {
+            const event: DAOEvent = req.body.event;
+            const result = await axios.post(`${process.env.SERVICE_DISCOVERY}/events/dao/create`, {
+                event: event,
+            });
+            res.status(200).send({ message: 'Discovery event created Successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Could not create discovery event', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
+
+    createMemberEvent = async (req: Request, res: Response) => {
+        try {
+            const event: MemberEvent = req.body.event;
+            const result = await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
+                event: event,
+            });
+            res.status(200).send({ message: 'Discovery event created Successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Could not create discovery event', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
 }

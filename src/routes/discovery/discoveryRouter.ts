@@ -23,6 +23,14 @@ export class DiscoveryRouter {
             '/member',
             this.discoveryController.discoverMember
         );
+        this.router.post(
+            '/dao/event/create',
+            this.discoveryController.createDaoEvent
+        )
+        this.router.post(
+            '/member/event/create',
+            this.discoveryController.createMemberEvent
+        )
 
         this.app.use('/api/discovery', this.router);
     };

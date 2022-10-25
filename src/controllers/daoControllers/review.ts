@@ -39,7 +39,21 @@ export class DAOReviewController {
                 const reviewData: ReviewResponse = {
                     ...review,
                 };
-                reviewData.member = member;
+                if (member) {
+                    reviewData.member = {
+                        member_id: member.member_id,
+                        username: member.username,
+                        profile_picture: member.profile_picture,
+                        name: member.name,
+                    };
+                } else {
+                    reviewData.member = {
+                        member_id: review.member_id,
+                        username: 'Unknown',
+                        profile_picture: '',
+                        name: 'Unknown',
+                    };
+                }
                 reviewResponse.push({
                     ...reviewData,
                 });

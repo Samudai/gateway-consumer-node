@@ -113,10 +113,13 @@ export class DiscussionController {
                         }
                         discussion.messages = messageResponse;
                     }
-
                     const createdBy = await mapMemberToUsername(discussion.created_by);
-
-                    discussion.created_by = createdBy;
+                    discussion.created_by = {
+                        member_id: createdBy?.member_id,
+                        username: createdBy?.username,
+                        profile_picture: createdBy?.profile_picture,
+                        name: createdBy?.name,
+                    };
 
                     discussionResponse.push({
                         ...discussion,
@@ -263,7 +266,22 @@ export class DiscussionController {
                     const messageData: MessageResponse = {
                         ...message,
                     };
-                    messageData.sender = member;
+                    if (member) {
+                        messageData.sender = {
+                            name: member.name,
+                            username: member.username,
+                            member_id: member.member_id,
+                            profile_picture: member.profile_picture,
+                        };
+                    } else {
+                        messageData.sender = {
+                            name: 'Unknown',
+                            username: 'Unknown',
+                            member_id: message.sender_id,
+                            profile_picture: '',
+                        };
+                    }
+
                     messageResponse.push(messageData);
                 }
             }

@@ -129,7 +129,6 @@ export class DAOMemberController {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/member/listuuid/${daoId}`);
 
-
             return res.status(200).send({
                 message: 'DAO member fetched successfully',
                 data: result.data,
@@ -171,17 +170,41 @@ export class DAOMemberController {
 
             const activity: Activity = activityResult.data.data;
 
-            let teamMemberResponse: TeamMemberResponse = {
-                member: memberInfo,
-                projects: memberProjectsResult.data.projects,
-                last_activity: activity,
-                role: rolesResult.data.roles,
-            };
-
-            return res.status(200).send({
-                message: 'Team member fetched successfully',
-                data: teamMemberResponse,
-            });
+            if (memberInfo) {
+                let teamMemberResponse: TeamMemberResponse = {
+                    member: {
+                        member_id: memberInfo.member_id,
+                        username: memberInfo.username,
+                        profile_picture: memberInfo.profile_picture,
+                        name: memberInfo.name,
+                    },
+                    projects: memberProjectsResult.data.projects,
+                    last_activity: activity,
+                    role: rolesResult.data.roles,
+                    skills: memberInfo.skills,
+                };
+                return res.status(200).send({
+                    message: 'Team member fetched successfully',
+                    data: teamMemberResponse,
+                });
+            } else {
+                let teamMemberResponse: TeamMemberResponse = {
+                    member: {
+                        member_id: memberId,
+                        username: 'Unknown',
+                        profile_picture: '',
+                        name: 'Unknown',
+                    },
+                    projects: memberProjectsResult.data.projects,
+                    last_activity: activity,
+                    role: rolesResult.data.roles,
+                    skills: [],
+                };
+                return res.status(200).send({
+                    message: 'Team member fetched successfully',
+                    data: teamMemberResponse,
+                });
+            }
         } catch (err: any) {
             if (err.response) {
                 return res

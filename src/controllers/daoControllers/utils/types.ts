@@ -219,6 +219,8 @@ export type TeamMemberResponse = {
     projects: ProjectResponse[];
     role: DAORole[];
     last_activity: any;
+    skills: string[];
+    member_since?: string;
 };
 
 export type TeamMember = {

@@ -127,6 +127,8 @@ export class ProjectManagementRouter {
             this.projectController.updateProjectVisibility
         );
         this.projectRouter.get('/get/workprogress/:daoId', this.projectController.getWorkprogressForDAO);
+        this.projectRouter.get('/invite/access/:inviteCode/:memberId', this.projectController.addInviteForProject);
+
         //Tags
         this.projectRouter.get('/list/tags', requireAuth, verifyAuth, this.projectController.listTags);
 

@@ -91,14 +91,11 @@ export class DiscussionController {
             const limit = 10;
             const offset = (parseInt(page) - 1) * limit;
             let discussionResponse: DiscussionResponse[] = [];
-            const discussionResult = await axios.post(
-                `${process.env.SERVICE_DISCUSSION}/discussion/${daoId}`,
-                {
-                    empty: empty,
-                    offset: offset,
-                    limit: limit,
-                }
-            );
+            const discussionResult = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/${daoId}`, {
+                empty: empty,
+                offset: offset,
+                limit: limit,
+            });
 
             if (discussionResult.data && discussionResult.data.length > 0) {
                 for (let discussion of discussionResult.data) {
@@ -117,13 +114,14 @@ export class DiscussionController {
                         discussion.messages = messageResponse;
                     }
 
+                    const createdBy = await mapMemberToUsername(discussion.created_by);
+
+                    discussion.created_by = createdBy;
+
                     discussionResponse.push({
                         ...discussion,
                     });
                 }
-            }
-
-            for (let discussion of discussionResponse) {
             }
 
             return res.status(200).send({

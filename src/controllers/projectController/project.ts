@@ -394,4 +394,27 @@ export class ProjectController {
             }
         }
     };
+
+    addInviteForProject = async (req: Request, res: Response) => {
+        try {
+            const invite_code = req.params.inviteCode;
+            const member_id = req.params.memberId;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/byinvite`, {
+                invite_code: invite_code,
+                member_id: member_id,
+            });
+
+            res.status(200).send({ message: 'Invite added successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while adding invite',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

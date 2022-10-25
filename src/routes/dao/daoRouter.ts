@@ -16,9 +16,9 @@ import { DAOTokenController } from '../../controllers/daoControllers/token';
 import { TokenGatingController } from '../../controllers/daoControllers/tokengating';
 import { requireAuth } from '../../middlewares/requireAuth';
 //import { adminRoleAuth } from '../../middlewares/DAORoleAuth';
-import { verifyAuth } from '../../middlewares/verifyAuth';
-import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { DAOAnalyticsController } from '../../controllers/daoControllers/daoAnalytics';
+import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class DAORouter {
     app: Express;

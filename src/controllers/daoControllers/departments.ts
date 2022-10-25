@@ -1,6 +1,5 @@
-import { Response, Request } from 'express';
 import axios from 'axios';
-import { Department } from './utils/types';
+import { Request, Response } from 'express';
 
 export class DAODepartmentController {
     createDepartmentOnboarding = async (req: Request, res: Response) => {

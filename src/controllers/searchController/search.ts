@@ -1,5 +1,5 @@
-import { Response, Request } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
 
 export class SearchController {
     memberSearch = async (req: Request, res: Response) => {

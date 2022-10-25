@@ -1,9 +1,8 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { generateNonce } from 'siwe';
 import { generateJWT } from '../../lib/jwt';
 import { getNextStep } from '../../lib/nextstep';
-import { MemberIntegrations, MemberOnboardingFlow, MemberOnboardingFlowStep } from '../../utils/enums';
+import { MemberOnboardingFlow, MemberOnboardingFlowStep } from '../../utils/enums';
 import { FetchMemberType } from './utils/enums';
 import { Member } from './utils/types';
 

@@ -1,12 +1,12 @@
 import express, { Express, Router } from 'express';
+import { MemberConnectionController } from '../../controllers/memberController/connections';
+import { MemberDiscoveryController } from '../../controllers/memberController/discovery';
 import { LoginController } from '../../controllers/memberController/login';
 import { MemberController } from '../../controllers/memberController/member';
-import { SignupController } from '../../controllers/memberController/signup';
-import { MemberWalletController } from '../../controllers/memberController/wallet';
-import { MemberDiscoveryController } from '../../controllers/memberController/discovery';
-import { MemberConnectionController } from '../../controllers/memberController/connections';
-import { MemberSocialsController } from '../../controllers/memberController/socials';
 import { MemberReviewController } from '../../controllers/memberController/reviews';
+import { SignupController } from '../../controllers/memberController/signup';
+import { MemberSocialsController } from '../../controllers/memberController/socials';
+import { MemberWalletController } from '../../controllers/memberController/wallet';
 
 import { requireAuth } from '../../middlewares/requireAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';

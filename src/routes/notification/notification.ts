@@ -1,7 +1,5 @@
 import express, { Express, Router } from 'express';
 import { TaskController } from '../../controllers/projectController/task';
-import { requireAuth } from '../../middlewares/requireAuth';
-import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class NotificationRouter {
     app: Express;

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { FetchMemberType } from '../memberController/utils/enums';
-import { Payment, IMember } from './utils/types';
+import { IMember, Payment } from './utils/types';
 
 export class PaymentController {
     addPayment = async (req: Request, res: Response) => {

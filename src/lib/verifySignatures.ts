@@ -1,12 +1,11 @@
-import e from 'express';
+import bs58 from "bs58";
 import { SiweMessage } from 'siwe';
 import { sign } from 'tweetnacl';
 import { WalletType } from '../utils/enums';
-import bs58 from "bs58"
 
 export const verifySignature = async (
   message: string,
-  signature: string ,
+  signature: string,
   userAddress: string,
   walletType: WalletType
 ): Promise<string | null> => {

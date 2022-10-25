@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { bulkMemberMap } from '../../lib/memberUtils';
-import { ClanView, Member } from '../memberController/utils/types';
+import { ClanView } from '../memberController/utils/types';
 import { IMember, Task, TaskAssign, TaskResponse } from './utils/types';
 
 export class TaskController {

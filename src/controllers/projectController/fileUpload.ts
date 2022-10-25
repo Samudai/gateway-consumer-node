@@ -1,6 +1,6 @@
 import axios from 'axios';
-import { Response, Request } from 'express';
-import { Project, ProjectFile, TaskFile } from './utils/types';
+import { Request, Response } from 'express';
+import { ProjectFile, TaskFile } from './utils/types';
 
 export class FileController {
     uploadProjectFile = async (req: Request, res: Response) => {

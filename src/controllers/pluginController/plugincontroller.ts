@@ -46,24 +46,24 @@ export class PluginController {
             const daoResult = await axios.get(`${process.env.SERVICE_DAO}/dao/${link_id}`);
             daoResult.data.dao.guild_id !== ''
                 ? pluginList.push({
-                      pluginType: PluginType.DISCORD,
-                      connected: true,
-                      value: daoResult.data.dao.name,
-                  })
+                    pluginType: PluginType.DISCORD,
+                    connected: true,
+                    value: daoResult.data.dao.name,
+                })
                 : pluginList.push({
-                      pluginType: PluginType.DISCORD,
-                      connected: false,
-                  });
+                    pluginType: PluginType.DISCORD,
+                    connected: false,
+                });
             daoResult.data.dao.snapshot
                 ? pluginList.push({
-                      pluginType: PluginType.SNAPSHOT,
-                      connected: true,
-                      value: daoResult.data.dao.snapshot,
-                  })
+                    pluginType: PluginType.SNAPSHOT,
+                    connected: true,
+                    value: daoResult.data.dao.snapshot,
+                })
                 : pluginList.push({
-                      pluginType: PluginType.SNAPSHOT,
-                      connected: false,
-                  });
+                    pluginType: PluginType.SNAPSHOT,
+                    connected: false,
+                });
 
             const daoProviders = await axios.get(`${process.env.SERVICE_PAYMENT}/provider/get/dao/${link_id}`);
             if (daoProviders.data.data.length > 0) {

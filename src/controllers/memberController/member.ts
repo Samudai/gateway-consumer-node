@@ -3,7 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import { upload } from '../../lib/profilePhotoUpload';
 import { MemberOnboardingFlowStep, ProfilePicture } from '../../utils/enums';
 import { FetchMemberType } from './utils/enums';
-import { ConnectionRequest, Member, MemberFetch, MemberFilter, Onboarding, Social, Wallet } from './utils/types';
+import { Member, MemberFetch, MemberFilter, Onboarding, Social } from './utils/types';
 
 export class MemberController {
     fetchMember = async (req: Request, res: Response) => {

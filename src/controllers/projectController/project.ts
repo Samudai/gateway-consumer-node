@@ -301,6 +301,7 @@ export class ProjectController {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/contributor/${req.params.projectId}`);
             const taskCount: IContributor = result.data;
             const memberIds = Object.keys(result.data);
+            // todo - optimise with member cache
             const memberList = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkbyid`, {
                 member_ids: memberIds,
             });

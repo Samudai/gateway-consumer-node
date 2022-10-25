@@ -2,10 +2,10 @@ import express, { Express, Router } from 'express';
 import { GcalController } from '../../controllers/pluginController/gcal';
 import { GithubController } from '../../controllers/pluginController/github';
 import { NotionController } from '../../controllers/pluginController/notion';
-import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { PluginController } from '../../controllers/pluginController/plugincontroller';
+import { viewAccess } from '../../middlewares/DAORoleAuth';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
-import { PluginController } from '../../controllers/pluginController/plugincontroller';
 export class PluginRouter {
     app: Express;
     private router: Router;

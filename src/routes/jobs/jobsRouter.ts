@@ -8,7 +8,6 @@ import { SkillConroller } from '../../controllers/jobsController/skill';
 import { SubmissionController } from '../../controllers/jobsController/submissions';
 import { TagController } from '../../controllers/jobsController/tag';
 import { requireAuth } from '../../middlewares/requireAuth';
-import {} from '../../middlewares/DAORoleAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class JobsRouter {

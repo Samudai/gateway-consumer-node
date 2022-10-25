@@ -1,9 +1,9 @@
 import express, { Express, Router } from 'express';
-import { verifyAuth } from '../../middlewares/verifyAuth';
-import { requireAuth } from '../../middlewares/requireAuth';
-import { accessForMember, manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { DashBoardController } from '../../controllers/dashboardController/dashboard';
 import { DashBoardWidgetController } from '../../controllers/dashboardController/dashboardWidgetController';
+import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class DashboardRouter {
     app: Express;

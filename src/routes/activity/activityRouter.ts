@@ -1,7 +1,7 @@
 import express, { Express, Router } from 'express';
 
-import { OnboardingController } from '../../controllers/activityController/onboarding';
 import { ActivityController } from '../../controllers/activityController/activity';
+import { OnboardingController } from '../../controllers/activityController/onboarding';
 
 export class ActivityRouter {
     app: Express;

@@ -1,15 +1,14 @@
 import express, { Express, Router } from 'express';
 import { CommentsController } from '../../controllers/projectController/comments';
-import { FileController } from '../../controllers/projectController/fileUpload';
 import { ProjectController } from '../../controllers/projectController/project';
 import { SubTaskController } from '../../controllers/projectController/subtask';
 import { TaskController } from '../../controllers/projectController/task';
 import { TaskFormResponseController } from '../../controllers/projectController/taskFormResponse';
+import { viewAccess } from '../../middlewares/DAORoleAuth';
+import { projectManageAccess, projectViewAccess, taskCreateAccess } from '../../middlewares/ProjectRoleAuth';
 import { requireAuth } from '../../middlewares/requireAuth';
-import { createTaskAccess, manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { taskReviewAuth } from '../../middlewares/taskAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
-import { projectManageAccess, projectViewAccess, taskCreateAccess } from '../../middlewares/ProjectRoleAuth';
 
 export class ProjectManagementRouter {
     app: Express;

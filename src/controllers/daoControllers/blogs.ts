@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Blog } from './utils/types';
 import ogs from 'open-graph-scraper';
+import { Blog } from './utils/types';
 
 export class DAOBlogController {
     createBlog = async (req: Request, res: Response) => {

@@ -1,10 +1,10 @@
 import express, { Express, Router } from 'express';
-import { verifyAuth } from '../../middlewares/verifyAuth';
-import { requireAuth } from '../../middlewares/requireAuth';
 import { TokenGatingController } from '../../controllers/web3Controller/tokenGatingController';
 import { VerifiableCredController } from '../../controllers/web3Controller/verifiableCredController';
-import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { Web3Controller } from '../../controllers/web3Controller/web3Controller';
+import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class Web3Router {
     app: Express;

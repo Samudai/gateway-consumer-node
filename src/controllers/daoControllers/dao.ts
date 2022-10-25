@@ -1,11 +1,10 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { getDaoForMember } from '../../lib/dao';
-import { AccessType, DAOAccess } from '../amsController/utils/types';
 import { Dashboard } from '../dashboardController/utils/types';
-import { LinkType, Visibility, ProjectType } from '../projectController/utils/enums';
+import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
-import { DAO, DAORole, MemberDAOView } from './utils/types';
+import { DAO, MemberDAOView } from './utils/types';
 
 export class DAOProfileController {
     createDaoProfile = async (req: Request, res: Response) => {

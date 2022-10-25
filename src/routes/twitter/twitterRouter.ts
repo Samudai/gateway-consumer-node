@@ -1,8 +1,7 @@
 import express, { Express, Router } from 'express';
-import { verifyAuth } from '../../middlewares/verifyAuth';
-import { requireAuth } from '../../middlewares/requireAuth';
 import { TwitterController } from '../../controllers/twitterController/twitter';
-import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class TwitterRouter {
     app: Express;

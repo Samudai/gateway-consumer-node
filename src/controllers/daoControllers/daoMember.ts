@@ -39,7 +39,7 @@ export class DAOMemberController {
             });
 
             const memerIds = result.data.members.map((member: MemberDAOView) => member.member_id);
-
+            // todo - optimise with member cache
             const memberList = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkbyid`, {
                 member_ids: memerIds,
                 query: query,

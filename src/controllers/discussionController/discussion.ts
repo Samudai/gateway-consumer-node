@@ -106,20 +106,36 @@ export class DiscussionController {
                         let messageResponse: MessageResponse[] = [];
                         for (let message of discussion.messages) {
                             const messageSender = await mapMemberToUsername(message.sender_id);
+
                             messageResponse.push({
                                 ...message,
-                                sender: messageSender,
+                                sender: {
+                                    name: messageSender ? messageSender.name : 'Unknown',
+                                    username: messageSender ? messageSender.username : 'Unknown',
+                                    profile_picture: messageSender ? messageSender.profile_picture : '',
+                                    member_id: message.sender_id,
+                                },
                             });
                         }
                         discussion.messages = messageResponse;
                     }
                     const createdBy = await mapMemberToUsername(discussion.created_by);
-                    discussion.created_by = {
-                        member_id: createdBy?.member_id,
-                        username: createdBy?.username,
-                        profile_picture: createdBy?.profile_picture,
-                        name: createdBy?.name,
-                    };
+
+                    if (createdBy) {
+                        discussion.created_by = {
+                            member_id: createdBy?.member_id,
+                            username: createdBy?.username,
+                            profile_picture: createdBy?.profile_picture,
+                            name: createdBy?.name,
+                        };
+                    } else {
+                        discussion.created_by = {
+                            member_id: discussion.created_by,
+                            username: '',
+                            profile_picture: '',
+                            name: '',
+                        };
+                    }
 
                     discussionResponse.push({
                         ...discussion,

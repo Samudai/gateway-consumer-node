@@ -1,11 +1,12 @@
 export enum DiscussionCategory {
-  PROPOSAL = 'proposal',
-  PROJECT = 'project',
-  FORMRESPONSE = 'form-response',
+    PROPOSAL = 'proposal',
+    PROJECT = 'project',
+    FORMRESPONSE = 'form-response',
+    INVESTMENT = 'investment',
+    COMMUNITY = 'community',
 }
 
 export enum MessageType {
-  TEXT = 'text',
-  FILE = 'file',
+    TEXT = 'text',
+    FILE = 'file',
 }
-

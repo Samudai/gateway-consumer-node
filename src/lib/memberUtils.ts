@@ -9,34 +9,19 @@ export const mapMemberToUsername = async (memberId: string): Promise<MemberRespo
         //Check if in members cache
 
         const memberData = await redis.get(`member:${memberId}`);
-        await redis.del(`member:${memberId}`);
+        //await redis.del(`member:${memberId}`);
         if (memberData) {
             const memberObj = JSON.parse(memberData);
-            // const member: IMember = {
-            //     member_id: memberObj.member_id,
-            //     username: memberObj.username,
-            //     profile_picture: memberObj.profile_picture,
-            // };
             return memberObj;
-        } else {
-            const memberResponse = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                type: FetchMemberType.MEMBER_ID,
-                member_id: memberId,
-            });
-
-            //with expiry of 15mins
-            await redis.setex(`member:${memberId}`, 900, JSON.stringify(memberResponse.data.member));
-            //await redis.set(memberId, JSON.stringify(member));
-            // const member: IMember = {
-            //     member_id: memberResponse.data.member.member_id,
-            //     username: memberResponse.data.member.username,
-            //     profile_picture: memberResponse.data.member.profile_picture,
-            // };
-
-            // console.log(memberResponse.data.member);
-
-            return memberResponse.data.member;
         }
+        const memberResponse = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+            type: FetchMemberType.MEMBER_ID,
+            member_id: memberId,
+        });
+
+        //with expiry of 15mins
+        await redis.setex(`member:${memberId}`, 900, JSON.stringify(memberResponse.data.member));
+        return memberResponse.data.member;
 
         //If not in cache, fetch from db and add to cache
     } catch (err) {

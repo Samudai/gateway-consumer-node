@@ -271,6 +271,8 @@ export class DAORouter {
             this.daoInviteController.getByReceiverId
         );
 
+        this.router.get('/sharelink/:twitter', this.daoInviteController.getDashboardByShareLink);
+
         //DAO Collaboration
         this.router.post(
             '/collaboration/create',

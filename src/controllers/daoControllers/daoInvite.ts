@@ -1,5 +1,5 @@
-import { Response, Request } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
 import { DAOInvite } from './utils/types';
 
 export class DAOInviteController {
@@ -101,4 +101,28 @@ export class DAOInviteController {
       }
     }
   };
+
+  getDashboardByShareLink = async (req: Request, res: Response) => {
+    try {
+      const twitter: string = req.params.twitter;
+      const twitterResult = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/byusername/${twitter}`);
+
+      const daoId: string = twitterResult.data.data._id;
+      const result = await axios.get(`${process.env.SERVICE_DASHBOARD}/dashboard/list/${daoId}`);
+      res.status(200).send({
+        message: 'Dashboard list successfully', data: {
+          "dao_id": daoId,
+          "dashboard_id": result.data.dashboards[0].dashboard_id
+        }
+      });
+    } catch (err: any) {
+      if (err.response) {
+        return res
+          .status(err.response.status)
+          .send({ message: 'Something went wrong while fetching a dao invite dashboard', error: err.response.data });
+      } else {
+        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+      }
+    }
+  }
 }

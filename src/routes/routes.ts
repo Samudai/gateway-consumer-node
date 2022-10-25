@@ -6,20 +6,21 @@ import { ActivityRouter } from './activity/activityRouter';
 import { DAORouter } from './dao/daoRouter';
 import { DashboardRouter } from './dashboard/dashboardRouter';
 import { DiscordRouter } from './discord/discordRouter';
+import { DiscoveryRouter } from './discovery/discoveryRouter';
 import { DiscussionRouter } from './discussion/discussionRouter';
 import { UploadRouter } from './fileUpload/fileuploadRouter';
 import { FormRouter } from './form/formRouter';
 import { JobsRouter } from './jobs/jobsRouter';
 import { ClanRouter } from './member/clanRouter';
 import { MemberRouter } from './member/memberRouter';
+import { NotificationRouter } from './notification/notification';
 import { ParcelRouter } from './parcel/parcelRouter';
 import { PaymentRouter } from './payments/paymentRouter';
 import { PluginRouter } from './plugin/pluginRouter';
 import { ProjectManagementRouter } from './project/projectRouter';
+import { SearchRouter } from './search/searchRouter';
 import { TwitterRouter } from './twitter/twitterRouter';
 import { Web3Router } from './web3/web3Router';
-import { SearchRouter } from './search/searchRouter';
-import { NotificationRouter } from './notification/notification';
 
 export class Routes {
     app: Express;
@@ -42,6 +43,7 @@ export class Routes {
     discordRouter: DiscordRouter;
     searchRouter: SearchRouter;
     notificationRouter: NotificationRouter;
+    discoveryRouter: DiscoveryRouter
 
     constructor(app: Express) {
         this.app = app;
@@ -64,6 +66,7 @@ export class Routes {
         this.discordRouter = new DiscordRouter(this.app);
         this.searchRouter = new SearchRouter(this.app);
         this.notificationRouter = new NotificationRouter(this.app);
+        this.discoveryRouter = new DiscoveryRouter(this.app);
     }
 
     routesConfig = () => {
@@ -86,6 +89,7 @@ export class Routes {
         this.discordRouter.discordRouter();
         this.searchRouter.searchRouter();
         this.notificationRouter.notificationRouter();
+        this.discoveryRouter.discoveryRouter();
 
         this.app.get('/health', (req, res) => {
             res.send('Gateway Consumer is running!');

@@ -30,7 +30,7 @@ export class SearchController {
         try {
             const query = req.params.query;
 
-            const daoSearchResult = await axios.get(`${process.env.SERVICE_DAO}/dao/search/${query}`);
+            const daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search/${query}`, {});
 
             res.status(200).send({ message: 'DAO search successful', data: daoSearchResult.data.daos });
         } catch (err: any) {

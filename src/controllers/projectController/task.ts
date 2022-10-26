@@ -21,15 +21,10 @@ export class TaskController {
                     event_type: MemberEventType.TASK_CREATED,
                     event_context: MemberEventContext.TASK,
                 };
-                const eventCreateResult = await await axios.post(
-                    `${process.env.SERVICE_DISCOVERY}/events/member/create`,
-                    {
-                        event: memberEvent,
-                    }
-                );
-                if (eventCreateResult.status === 200) {
-                    res.status(201).send({ message: 'Task Created Successfully', data: result.data });
-                }
+                await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
+                    event: memberEvent,
+                });
+                res.status(201).send({ message: 'Task Created Successfully', data: result.data });
             }
         } catch (err: any) {
             if (err.response) {
@@ -250,9 +245,21 @@ export class TaskController {
 
     deleteTask = async (req: Request, res: Response) => {
         try {
-            const result = await axios.delete(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);
+            const taskId: string = req.params.taskId;
+            const createdBy: string = req.query.createdBy ? req.query.createdBy.toString() : '';
+            const result = await axios.delete(`${process.env.SERVICE_PROJECT}/task/${taskId}`);
 
-            res.status(201).send({ message: 'Task Deleted Successfully', data: result.data });
+            if (result.status === 200) {
+                const memberEvent: MemberEvent = {
+                    member_id: createdBy,
+                    event_type: MemberEventType.TASK_DELETED,
+                    event_context: MemberEventContext.TASK,
+                };
+                await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
+                    event: memberEvent,
+                });
+                res.status(201).send({ message: 'Task Deleted Successfully', data: result.data });
+            }
         } catch (err: any) {
             if (err.response) {
                 return res
@@ -283,6 +290,17 @@ export class TaskController {
                     task_id: taskId,
                     status: 'done',
                 });
+
+                if (result.status === 200) {
+                    const memberEvent: MemberEvent = {
+                        member_id: updated_by,
+                        event_type: MemberEventType.TASK_COMPLETED,
+                        event_context: MemberEventContext.TASK,
+                    };
+                    await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
+                        event: memberEvent,
+                    });
+                }
 
                 //based on completion we can dispurse the reward later based on payment mode selection
                 return res.status(201).send({ message: 'Task Reviewed Successfully', data: result.data });

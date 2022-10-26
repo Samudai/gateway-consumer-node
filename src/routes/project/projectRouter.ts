@@ -4,7 +4,7 @@ import { ProjectController } from '../../controllers/projectController/project';
 import { SubTaskController } from '../../controllers/projectController/subtask';
 import { TaskController } from '../../controllers/projectController/task';
 import { TaskFormResponseController } from '../../controllers/projectController/taskFormResponse';
-import { viewAccess } from '../../middlewares/DAORoleAuth';
+import { manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { projectManageAccess, projectViewAccess, taskCreateAccess } from '../../middlewares/ProjectRoleAuth';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { taskReviewAuth } from '../../middlewares/taskAuth';
@@ -47,9 +47,9 @@ export class ProjectManagementRouter {
         //Project
         this.projectRouter.post(
             '/create',
-            // manageProjectAccess,
-            // requireAuth,
-            // verifyAuth,
+            manageProjectAccess,
+            requireAuth,
+            verifyAuth,
             this.projectController.createProject
         );
         this.projectRouter.post(
@@ -116,7 +116,7 @@ export class ProjectManagementRouter {
             projectManageAccess,
             requireAuth,
             verifyAuth,
-            this.projectController.updateProjectStatus
+            this.projectController.updateProjectCompleted
         );
         this.projectRouter.post(
             '/update/visibility',

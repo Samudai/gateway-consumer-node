@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { CreateNotionTaskParam } from '../controllers/pluginController/utils/types';
 import { LinkType, ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
-import { Project, Task } from '../controllers/projectController/utils/types';
+import { Project, Task, TaskFormResponse, TaskResponse } from '../controllers/projectController/utils/types';
 import { NotionTaskResponse } from '../utils/types';
 import { getMemberIDs } from './notion';
 
@@ -62,7 +62,7 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
                 position: 1.0,
                 notion_page: page.id,
                 assignee_member: [],
-                payout: []
+                payout: [],
             };
 
             for (const [property, value] of Object.entries(page.properties)) {
@@ -139,4 +139,34 @@ export const assignMemberToNotionTask = async (task_id: string, member_id: strin
     } catch (err: any) {
         throw err;
     }
+};
+
+export const mapTaskFormResponseToTask = (formTaskResponse: TaskFormResponse): TaskResponse => {
+    const taskResponse: TaskResponse = {
+        task_id: '',
+        project_id: formTaskResponse.project_id,
+        title: formTaskResponse.title,
+        description: '',
+        col: formTaskResponse.col,
+        created_by: '',
+        updated_by: formTaskResponse.updated_by,
+
+        assignee_member: formTaskResponse.assignee_member,
+        assignee_clan: formTaskResponse.assignee_clan,
+        position: formTaskResponse.position,
+        payout: [],
+
+        //assignees?: IMember[];
+
+        created_at: formTaskResponse.created_at,
+        updated_at: formTaskResponse.updated_at,
+
+        //Formresponse optional fields
+        response_id: formTaskResponse.response_id,
+        response_type: formTaskResponse.response_type,
+        mongo_object: formTaskResponse.mongo_object,
+        discussion_id: formTaskResponse.discussion_id,
+    };
+
+    return taskResponse;
 };

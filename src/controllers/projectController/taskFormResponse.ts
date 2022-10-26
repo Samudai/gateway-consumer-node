@@ -1,11 +1,18 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { AssignResponse, FormResponseTask, UpdateResponseColumn, UpdateResponsePosition } from './utils/types';
+import { mapTaskFormResponseToTask } from '../../lib/project';
+import {
+    AssignResponse,
+    TaskFormResponse,
+    TaskResponse,
+    UpdateResponseColumn,
+    UpdateResponsePosition,
+} from './utils/types';
 
 export class TaskFormResponseController {
     createTaskFormResponse = async (req: Request, res: Response) => {
         try {
-            const formResponseTask: FormResponseTask = req.body.formResponseTask;
+            const formResponseTask: TaskFormResponse = req.body.formResponseTask;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/create`, {
                 response: formResponseTask,
             });
@@ -26,7 +33,13 @@ export class TaskFormResponseController {
         try {
             const projectId = req.params.projectId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/response/allresponse/${projectId}`);
-            res.status(200).send({ message: 'All Response for Project', data: result.data });
+            let taskFormResponses: TaskResponse[] = [];
+
+            result.data.responses.forEach((response: TaskFormResponse) => {
+                taskFormResponses.push(mapTaskFormResponseToTask(response));
+            });
+
+            res.status(200).send({ message: 'All Response for Project', data: taskFormResponses });
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({
@@ -43,7 +56,9 @@ export class TaskFormResponseController {
         try {
             const responseId = req.params.responseId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/response/${responseId}`);
-            res.status(200).send({ message: 'Task Form Response', data: result.data });
+            let taskFormResponse: TaskResponse = mapTaskFormResponseToTask(result.data);
+            console.log(taskFormResponse);
+            res.status(200).send({ message: 'Task Form Response', data: taskFormResponse });
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({

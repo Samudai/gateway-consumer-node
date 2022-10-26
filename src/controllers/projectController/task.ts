@@ -1,6 +1,8 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { bulkMemberMap } from '../../lib/memberUtils';
+import { MemberEventContext, MemberEventType } from '../discoveryController/utils/enums';
+import { MemberEvent } from '../discoveryController/utils/types';
 import { ClanView } from '../memberController/utils/types';
 import { IMember, Task, TaskAssign, TaskResponse } from './utils/types';
 
@@ -13,7 +15,22 @@ export class TaskController {
                 task: task,
             });
 
-            res.status(201).send({ message: 'Task Created Successfully', data: result.data });
+            if (result.status === 200) {
+                const memberEvent: MemberEvent = {
+                    member_id: task.created_by,
+                    event_type: MemberEventType.TASK_CREATED,
+                    event_context: MemberEventContext.TASK,
+                };
+                const eventCreateResult = await await axios.post(
+                    `${process.env.SERVICE_DISCOVERY}/events/member/create`,
+                    {
+                        event: memberEvent,
+                    }
+                );
+                if (eventCreateResult.status === 200) {
+                    res.status(201).send({ message: 'Task Created Successfully', data: result.data });
+                }
+            }
         } catch (err: any) {
             if (err.response) {
                 return res

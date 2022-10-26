@@ -3,7 +3,7 @@ import { Request, Response } from 'express';
 import { DiscussionCategory } from '../discussionController/utils/enums';
 import { Discussion } from '../discussionController/utils/types';
 import { ResponseType } from '../projectController/utils/enums';
-import { FormResponseTask } from '../projectController/utils/types';
+import { TaskFormResponse } from '../projectController/utils/types';
 import { FormResponse } from './utils/types';
 
 export class FormResponseController {
@@ -22,7 +22,7 @@ export class FormResponseController {
             const getresponses = await axios.get(`${process.env.SERVICE_PROJECT}/response/allresponse/${projectId}`);
             const count: number = getresponses.data.total;
 
-            const formResponseTask: FormResponseTask = {
+            const taskFormResponse: TaskFormResponse = {
                 response_id: '',
                 project_id: projectId,
                 response_type: ResponseType.DEAL,
@@ -33,7 +33,7 @@ export class FormResponseController {
             };
 
             const createResponse = await axios.post(`${process.env.SERVICE_PROJECT}/response/create`, {
-                response: formResponseTask,
+                response: taskFormResponse,
             });
 
             const discussion: Discussion = {

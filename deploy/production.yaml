@@ -93,6 +93,8 @@ spec:
             value: http://service-activity
           - name: SERVICE_WEB3
             value: http://service-web3
+          - name: SERVICE_DISCOVERY
+            value: http://service-discovery
           - name: REDIS_URL 
             valueFrom:
               configMapKeyRef:

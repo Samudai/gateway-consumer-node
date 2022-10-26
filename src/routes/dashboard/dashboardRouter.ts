@@ -1,7 +1,7 @@
 import express, { Express, Router } from 'express';
 import { DashBoardController } from '../../controllers/dashboardController/dashboard';
 import { DashBoardWidgetController } from '../../controllers/dashboardController/dashboardWidgetController';
-import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { dashbhoardViewAccess, manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 
@@ -37,7 +37,7 @@ export class DashboardRouter {
         );
         this.dashboardRouter.get(
             '/list/:daoId',
-            viewAccess,
+            dashbhoardViewAccess,
             requireAuth,
             verifyAuth,
             this.dashboardController.listDashboardForDAO

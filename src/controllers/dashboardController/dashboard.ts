@@ -42,9 +42,17 @@ export class DashBoardController {
 
     listDashboardForDAO = async (req: Request, res: Response) => {
         try {
-            //console.log(res.locals.access);
             const result = await axios.get(`${process.env.SERVICE_DASHBOARD}/dashboard/list/${req.params.daoId}`);
-            res.status(200).send({ message: 'Dashboard list successfully', data: result.data });
+            if (res.locals.default) {
+                return res.status(200).send({ message: 'Dashboard list successfully', data: result.data });
+            } else {
+                const dashboardList = result.data.dashboards.filter((dashboard: any) => {
+                    return dashboard.default === true && dashboard.visibility === 'public';
+                });
+                return res
+                    .status(200)
+                    .send({ message: 'Dashboard list successfully', data: { dashboards: dashboardList } });
+            }
         } catch (err: any) {
             if (err.response) {
                 return res

@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import { getAccessForRole } from '../lib/helpers';
 import { AccessResponse, AccessType } from '../controllers/amsController/utils/types';
 import { NotAuthorisedError } from '../errors/authError';
+import { generateJWT } from '../lib/jwt';
 
 interface MemberPayload {
     member_id: string;
@@ -190,6 +191,34 @@ export const accessForMember = async (req: Request, res: Response, next: NextFun
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
             res.locals.access = result;
+            next();
+        }
+    } catch (err) {
+        return res.status(401).send({ message: 'Member does not have access for this action' });
+    }
+};
+
+export const dashbhoardViewAccess = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
+
+        const daoId = req.headers.daoid as string;
+        if (jwtToken.startsWith('Bearer ')) {
+            jwtToken = jwtToken.slice(7, jwtToken.length);
+        }
+
+        if (!jwtToken || !daoId) {
+            throw new NotAuthorisedError('Token/DAO not provided');
+        }
+
+        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
+        const result = await getAccessForRole(payload.member_id, daoId);
+        if (!result.view) {
+            //throw new NotAuthorisedError('Member does not have access for this action');
+            res.locals.default = false;
+            next();
+        } else {
+            res.locals.default = true;
             next();
         }
     } catch (err) {

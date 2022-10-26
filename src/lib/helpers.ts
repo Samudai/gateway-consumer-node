@@ -45,7 +45,6 @@ export const getAccessForRole = async (memberId: string, daoId: string): Promise
             member_id: memberId,
             dao_id: daoId,
         });
-        console.log(accessForMember.data);
         if (accessForMember.data === AccessType.MANAGE_DAO) {
             return {
                 manage_dao: true,
@@ -83,7 +82,6 @@ export const getAccessForRole = async (memberId: string, daoId: string): Promise
             };
         }
     } catch (err: any) {
-        console.log('error getting access for role', err);
         return {
             manage_dao: false,
             view: false,
@@ -132,7 +130,6 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
             };
         }
     } catch (err: any) {
-        console.log('error getting access for role', err);
         return {
             manage_dao: false,
             view: false,
@@ -156,7 +153,6 @@ export const getRolesForMember = async (memberId: string, daoId: string) => {
 
         return roles;
     } catch (err) {
-        console.log('error getting roles for member', err);
         return [];
     }
 };

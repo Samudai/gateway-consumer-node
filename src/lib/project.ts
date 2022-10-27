@@ -31,6 +31,7 @@ export const createProjectFromNotion = async (
             created_by: member_id,
             department: department,
             completed: false,
+            pinned: false,
         };
         const result = await axios.post(`${projectService}/project/create`, {
             project,

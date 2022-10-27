@@ -13,7 +13,6 @@ import { DAOFavouriteController } from '../../controllers/daoControllers/favouri
 import { MemberRoleController } from '../../controllers/daoControllers/memberRole';
 import { DAOReviewController } from '../../controllers/daoControllers/review';
 import { DAOTokenController } from '../../controllers/daoControllers/token';
-import { TokenGatingController } from '../../controllers/daoControllers/tokengating';
 import { requireAuth } from '../../middlewares/requireAuth';
 //import { adminRoleAuth } from '../../middlewares/DAORoleAuth';
 import { DAOAnalyticsController } from '../../controllers/daoControllers/daoAnalytics';
@@ -31,7 +30,6 @@ export class DAORouter {
     private daoSocialController: DAOSocialController;
     private daoFavouriteController: DAOFavouriteController;
     private daoTokenController: DAOTokenController;
-    private daoTokenGatingController: TokenGatingController;
     private daoMemberRoleController: MemberRoleController;
     private daoInviteController: DAOInviteController;
     private daoCollaborationController: DAOCollaborationController;
@@ -51,7 +49,6 @@ export class DAORouter {
         //this.DAOPartnerSocialController = new DAOPartnerSocialController();
         this.daoFavouriteController = new DAOFavouriteController();
         this.daoTokenController = new DAOTokenController();
-        this.daoTokenGatingController = new TokenGatingController();
         this.daoMemberRoleController = new MemberRoleController();
         this.daoInviteController = new DAOInviteController();
         this.daoCollaborationController = new DAOCollaborationController();
@@ -228,36 +225,6 @@ export class DAORouter {
         this.router.get('/token/get/:daoId', requireAuth, verifyAuth, this.daoTokenController.getToken);
         this.router.delete('/token/delete/:tokenId', requireAuth, verifyAuth, this.daoTokenController.delete);
         this.router.post('/token/update', requireAuth, verifyAuth, this.daoTokenController.update);
-
-        //Token Gating
-        this.router.post(
-            '/tokengating/create',
-            manageDaoAccess,
-            requireAuth,
-            verifyAuth,
-            this.daoTokenGatingController.create
-        );
-        this.router.get(
-            '/tokengating/get/:daoId',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
-            this.daoTokenGatingController.getTokenGating
-        );
-        this.router.delete(
-            '/tokengating/delete/:tokenGatingId',
-            manageDaoAccess,
-            requireAuth,
-            verifyAuth,
-            this.daoTokenGatingController.delete
-        );
-        this.router.post(
-            '/tokengating/update',
-            manageDaoAccess,
-            requireAuth,
-            verifyAuth,
-            this.daoTokenGatingController.update
-        );
 
         //DAO Invite
         this.router.post('/invite/create', requireAuth, verifyAuth, this.daoInviteController.create);

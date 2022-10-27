@@ -30,6 +30,7 @@ export type Project = {
     department?: string;
     columns?: ProjectColumn[];
     total_col?: number;
+    pinned: boolean;
 
     github_repos?: string[];
     poc_member_id?: string;
@@ -159,6 +160,7 @@ export type ProjectResponse = {
     department?: string;
     columns?: ProjectColumn[];
     total_col?: number;
+    pinned: boolean;
 
     github_repos?: string[];
     poc_member_id?: string;
@@ -256,4 +258,11 @@ export type UpdateResponsePosition = {
     position: number;
     updated_by: string;
     project_id: string;
+};
+
+export type UpdateProjectPinned = {
+    project_id: string;
+    pinned: boolean;
+    updated_by: string;
+    link_id: string;
 };

@@ -446,4 +446,29 @@ export class ProjectController {
             }
         }
     };
+
+    updatePinnedProject = async (req: Request, res: Response) => {
+        try {
+            const project_id: string = req.body.projectId;
+            const link_id = req.body.linkId;
+            const pinned: boolean = req.body.pinned;
+            const updated_by = req.body.updatedBy;
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/update/pinned`, {
+                project_id: project_id,
+                pinned: pinned,
+                updated_by: updated_by,
+                link_id: link_id,
+            });
+            res.status(200).send({ message: 'Project pinned updated successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while updating project pinned',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

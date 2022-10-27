@@ -129,6 +129,7 @@ export class SignupController {
                         visibility: Visibility.PRIVATE,
                         created_by: member.member_id,
                         completed: false,
+                        pinned: true,
                     };
 
                     const projectResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {

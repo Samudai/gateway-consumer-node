@@ -128,6 +128,7 @@ export class ProjectManagementRouter {
         this.projectRouter.get('/get/workprogress/:daoId', this.projectController.getWorkprogressForDAO);
         this.projectRouter.get('/invite/access/:inviteCode/:memberId', this.projectController.addInviteForProject);
         this.projectRouter.post('/get/investment/:daoId', this.projectController.addInviteForProject);
+        this.projectRouter.post('/update/pinned', this.projectController.updatePinnedProject);
 
         //Tags
         this.projectRouter.get('/list/tags', requireAuth, verifyAuth, this.projectController.listTags);

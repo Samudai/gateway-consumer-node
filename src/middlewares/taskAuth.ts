@@ -4,6 +4,7 @@ import { TaskStatus } from '../controllers/projectController/utils/enums';
 import jwt from 'jsonwebtoken';
 import { getDAOAccessForRole } from '../lib/helpers';
 import { AccessType } from '../controllers/amsController/utils/types';
+import { NotAuthorisedError } from '../errors/authError';
 // import { getAccessRoles } from '../lib/helpers';
 
 interface MemberPayload {
@@ -42,14 +43,20 @@ export const taskReviewAuth = async (req: Request, res: Response, next: NextFunc
 
 export const taskAccessAuth = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const jwt = req.headers.authorization || req.headers['x-access-token'] || req.body.jwt;
-        if (!jwt) {
-            res.status(401).send({ message: 'Unauthorized', error: 'No JWT Provided' });
-        }
-        const payload = jwt.verify(jwt, process.env.JWT_KEY!) as MemberPayload;
+        let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
 
+        const daoId = req.headers.daoid as string;
+        if (jwtToken.startsWith('Bearer ')) {
+            jwtToken = jwtToken.slice(7, jwtToken.length);
+        }
+
+        if (!jwtToken || !daoId) {
+            throw new NotAuthorisedError('Token/DAO not provided');
+        }
+
+        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
+        
         const { taskId } = req.params;
-        const daoId = req.query.daoId as string;
 
         const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${taskId}`);
         const { assignee } = result.data;

@@ -275,7 +275,9 @@ export class ProjectController {
             interface IContributor {
                 [key: string]: number;
             }
-            const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/contributor/${req.params.projectId}`);
+            const result = await axios.get(
+                `${process.env.SERVICE_PROJECT}/project/contributor/${req.params.projectId}`
+            );
             const taskCount: IContributor = result.data;
             const memberIds = Object.keys(result.data);
             // todo - optimise with member cache
@@ -284,16 +286,16 @@ export class ProjectController {
             });
 
             const contributors = memberList.data.members.map((m: any) => {
-                console.log(m)
+                console.log(m);
                 // todo: fix datatype here
                 return {
                     member_id: m.member_id,
                     name: m.name,
                     username: m.username,
                     profile_picture: m.profile_picture,
-                    task_count: taskCount[m.member_id]
-                }
-            })
+                    task_count: taskCount[m.member_id],
+                };
+            });
 
             res.status(200).send({ message: 'Contributors fetched successfully', data: contributors });
         } catch (err: any) {
@@ -420,6 +422,23 @@ export class ProjectController {
             if (err.response) {
                 return res.status(err.response.status).send({
                     message: 'Something went wrong while adding invite',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    getInvestmentProjectForDAO = async (req: Request, res: Response) => {
+        try {
+            const daoId = req.params.daoId;
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/investment/${daoId}`);
+            res.status(200).send({ message: 'Investment project fetched successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching investment project',
                     error: err.response.data,
                 });
             } else {

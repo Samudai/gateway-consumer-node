@@ -83,7 +83,31 @@ export class DiscussionController {
         }
     };
 
-    getDiscussion = async (req: Request, res: Response) => {
+    getDiscussionById = async (req: Request, res: Response) => {
+        try {
+            const discussion_id: string = req.params.discussionId;
+            const response = await axios.get(`${process.env.SERVICE_DISCUSSION}/discussion/${discussion_id}`);
+
+            return res.status(200).send({
+                message: 'Discussion fetched successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    getDiscussionbyDAO = async (req: Request, res: Response) => {
         try {
             const daoId: string = req.params.daoId;
             const empty: boolean = req.query.empty?.toString() === 'true';
@@ -91,7 +115,7 @@ export class DiscussionController {
             const limit = 10;
             const offset = (parseInt(page) - 1) * limit;
             let discussionResponse: DiscussionResponse[] = [];
-            const discussionResult = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/${daoId}`, {
+            const discussionResult = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/bydao/${daoId}`, {
                 empty: empty,
                 offset: offset,
                 limit: limit,

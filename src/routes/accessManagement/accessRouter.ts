@@ -57,9 +57,9 @@ export class AccessRouter {
         );
         this.projectAccessRoleRouter.get(
             '/get/:projectId',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
+            // viewAccess,
+            // requireAuth,
+            // verifyAuth,
             this.projectAccessController.getProjectAccessForId
         );
         this.projectAccessRoleRouter.post(

@@ -142,8 +142,8 @@ export const assignMemberToNotionTask = async (task_id: string, member_id: strin
     }
 };
 
-export const mapTaskFormResponseToTask = (formTaskResponse: TaskFormResponse): TaskResponse => {
-    const taskResponse: TaskResponse = {
+export const mapTaskFormResponseToTask = (formTaskResponse: TaskFormResponse): Task => {
+    const taskResponse: Task = {
         task_id: '',
         project_id: formTaskResponse.project_id,
         title: formTaskResponse.title,

@@ -3,6 +3,7 @@ import { Request, Response } from 'express';
 import { mapTaskFormResponseToTask } from '../../lib/project';
 import {
     AssignResponse,
+    Task,
     TaskFormResponse,
     TaskResponse,
     UpdateResponseColumn,
@@ -56,7 +57,7 @@ export class TaskFormResponseController {
         try {
             const responseId = req.params.responseId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/response/${responseId}`);
-            let taskFormResponse: TaskResponse = mapTaskFormResponseToTask(result.data);
+            let taskFormResponse: Task = mapTaskFormResponseToTask(result.data);
             console.log(taskFormResponse);
             res.status(200).send({ message: 'Task Form Response', data: taskFormResponse });
         } catch (err: any) {

@@ -459,6 +459,8 @@ export class ProjectController {
                 updated_by: updated_by,
                 link_id: link_id,
             });
+            
+            console.log(result.data);
             res.status(200).send({ message: 'Project pinned updated successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {

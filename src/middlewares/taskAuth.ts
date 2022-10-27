@@ -2,7 +2,7 @@ import { Response, Request, NextFunction } from 'express';
 import axios from 'axios';
 import { TaskStatus } from '../controllers/projectController/utils/enums';
 import jwt from 'jsonwebtoken';
-import { getAccessForRole } from '../lib/helpers';
+import { getDAOAccessForRole } from '../lib/helpers';
 import { AccessType } from '../controllers/amsController/utils/types';
 // import { getAccessRoles } from '../lib/helpers';
 
@@ -54,7 +54,7 @@ export const taskAccessAuth = async (req: Request, res: Response, next: NextFunc
         const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${taskId}`);
         const { assignee } = result.data;
         const { member_id } = payload;
-        const roleAccess = await getAccessForRole(member_id, daoId);
+        const roleAccess = await getDAOAccessForRole(member_id, daoId);
         if (assignee.includes(member_id) || roleAccess) {
             next();
         } else {

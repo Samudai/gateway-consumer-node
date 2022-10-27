@@ -17,14 +17,18 @@ export class TaskController {
 
             if (result.status === 200) {
                 const memberEvent: MemberEvent = {
-                    member_id: task.created_by,
+                    member_id: '',
                     event_type: MemberEventType.TASK_CREATED,
                     event_context: MemberEventContext.TASK,
                 };
-                await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
-                    event: memberEvent,
-                });
-                res.status(201).send({ message: 'Task Created Successfully', data: result.data });
+                try {
+                    await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
+                        event: memberEvent,
+                    });
+                    res.status(201).send({ message: 'Task Created Successfully', data: result.data });
+                } catch (err: any) {
+                    res.status(201).send({ message: 'Task Created Successfully', data: result.data });
+                }
             }
         } catch (err: any) {
             if (err.response) {

@@ -13,28 +13,29 @@ export type DiscoverDAOResponse = {
 
     projects_ongoing: number;
     projects_completed: number;
-}
+};
 
 export type DiscoverMemberResponse = {
     member_id: string;
     username: string;
     name: string;
     profile_picture?: string;
+    skills: string[];
 
     badges_earned?: number;
 
     tasks_ongoing?: number;
     tasks_completed?: number;
-}
+};
 
 export type DAOEvent = {
     dao_id: string;
     event_type: DAOEventType;
     event_context: DAOEventContext;
-}
+};
 
 export type MemberEvent = {
     member_id: string;
     event_type: MemberEventType;
     event_context: MemberEventContext;
-}
+};

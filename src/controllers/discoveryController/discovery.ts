@@ -17,9 +17,8 @@ export class DiscoveryController {
                     profile_picture: dao.profile_picture,
                     projects_ongoing: discoveryDao?.projects_ongoing ? discoveryDao.projects_ongoing : 0,
                     projects_completed: discoveryDao?.projects_completed ? discoveryDao.projects_completed : 0,
-                })
+                });
             });
-
 
             res.status(200).send({ message: 'Discovery fetched Successfully', data: discoveryList });
         } catch (err: any) {
@@ -40,16 +39,19 @@ export class DiscoveryController {
             const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/member`, {});
             let discoveryList: DiscoverMemberResponse[] = [];
             memberSearchResult.data?.forEach((member: any) => {
-                const discoveryMember = discovery.data?.find((d: DiscoverMemberResponse) => d.member_id === member.member_id);
+                const discoveryMember = discovery.data?.find(
+                    (d: DiscoverMemberResponse) => d.member_id === member.member_id
+                );
                 discoveryList.push({
                     member_id: member.member_id,
                     name: member.name,
                     profile_picture: member.profile_picture,
                     username: member.username,
+                    skills: member.skills,
                     tasks_ongoing: discoveryMember?.tasks_ongoing ? discoveryMember.tasks_ongoing : 0,
                     tasks_completed: discoveryMember?.tasks_completed ? discoveryMember.tasks_completed : 0,
                     badges_earned: discoveryMember?.badges_earned ? discoveryMember.badges_earned : 0,
-                })
+                });
             });
 
             res.status(200).send({ message: 'Discovery fetched Successfully', data: discoveryList });
@@ -80,7 +82,7 @@ export class DiscoveryController {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
+    };
 
     createMemberEvent = async (req: Request, res: Response) => {
         try {
@@ -98,5 +100,5 @@ export class DiscoveryController {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
+    };
 }

@@ -16,7 +16,8 @@ export class DiscussionRouter {
         this.router.post('/create', this.discussionController.create);
         this.router.post('/update', this.discussionController.update);
         this.router.post('/close', this.discussionController.close);
-        this.router.post('/getall/:daoId', this.discussionController.getDiscussion);
+        this.router.get('/getall/:daoId', this.discussionController.getDiscussion);
+        this.router.get('/getfor/:memberId', this.discussionController.getDiscussionForMember);
 
         this.router.post('/message/create', this.discussionController.createMessage);
         this.router.get('/message/:discussionId', this.discussionController.getMessages);

@@ -162,6 +162,89 @@ export class DiscussionController {
         }
     };
 
+    getDiscussionForMember = async (req: Request, res: Response) => {
+        try {
+            const memberId: string = req.params.memberId;
+            const daoId: string = req.query.daoId ? req.query.daoId.toString() : '';
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 10;
+            const offset = (parseInt(page) - 1) * limit;
+            console.log('daoId', daoId);
+            console.log('memberId', memberId);
+
+            let discussionResponse: DiscussionResponse[] = [];
+            const discussionResult = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/formember`, {
+                dao_id: daoId,
+                member_id: memberId,
+                offset: offset,
+                limit: limit,
+            });
+
+            if (discussionResult.data && discussionResult.data.length > 0) {
+                for (let discussion of discussionResult.data) {
+                    const participants = await bulkMemberMap(discussion.participants);
+                    discussion.participants = participants;
+
+                    if (discussion.messages.length > 0) {
+                        let messageResponse: MessageResponse[] = [];
+                        for (let message of discussion.messages) {
+                            const messageSender = await mapMemberToUsername(message.sender_id);
+
+                            messageResponse.push({
+                                ...message,
+                                sender: {
+                                    name: messageSender ? messageSender.name : 'Unknown',
+                                    username: messageSender ? messageSender.username : 'Unknown',
+                                    profile_picture: messageSender ? messageSender.profile_picture : '',
+                                    member_id: message.sender_id,
+                                },
+                            });
+                        }
+                        discussion.messages = messageResponse;
+                    }
+                    const createdBy = await mapMemberToUsername(discussion.created_by);
+
+                    if (createdBy) {
+                        discussion.created_by = {
+                            member_id: createdBy?.member_id,
+                            username: createdBy?.username,
+                            profile_picture: createdBy?.profile_picture,
+                            name: createdBy?.name,
+                        };
+                    } else {
+                        discussion.created_by = {
+                            member_id: discussion.created_by,
+                            username: '',
+                            profile_picture: '',
+                            name: '',
+                        };
+                    }
+
+                    discussionResponse.push({
+                        ...discussion,
+                    });
+                }
+            }
+
+            return res.status(200).send({
+                message: 'Discussion fetched successfully',
+                data: discussionResponse,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
     createMessage = async (req: Request, res: Response) => {
         try {
             const message: Message = req.body.message;

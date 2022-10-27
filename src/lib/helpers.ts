@@ -103,6 +103,7 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
     try {
         const roles = await getRolesForMember(memberId, daoId);
         let memberAccessLevel = '';
+
         const projectAccessForMember = await axios.post(`${process.env.SERVICE_PROJECT}/access/bymemberid`, {
             project_id: projectId,
             member_id: memberId,
@@ -114,23 +115,33 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
             dao_id: daoId,
         });
 
-        const highestAccessLevel = getAccessLevel(memberAccessForMember.data, projectAccessForMember.data);
+        let projectAccessLevel = '';
 
-        if (highestAccessLevel === AccessType.MANAGE_PROJECT || highestAccessLevel === AccessType.MANAGE_DAO) {
+        if (projectAccessForMember.data === '') {
+            projectAccessLevel = AccessType.VIEW;
+            const highestAccessLevel = getAccessLevel(memberAccessForMember.data, 'view');
+            memberAccessLevel = highestAccessLevel;
+        } else {
+            projectAccessLevel = projectAccessForMember.data;
+            const highestAccessLevel = getAccessLevel(memberAccessForMember.data, projectAccessForMember.data);
+            memberAccessLevel = highestAccessLevel;
+        }
+
+        if (memberAccessLevel === AccessType.MANAGE_PROJECT || memberAccessLevel === AccessType.MANAGE_DAO) {
             return {
                 manage_dao: false,
                 manage_project: true,
                 view: true,
                 create_task: true,
             };
-        } else if (highestAccessLevel === AccessType.CREATE_TASK) {
+        } else if (memberAccessLevel === AccessType.CREATE_TASK) {
             return {
                 manage_dao: false,
                 manage_project: false,
                 view: true,
                 create_task: true,
             };
-        } else if (highestAccessLevel === AccessType.VIEW) {
+        } else if (memberAccessLevel === AccessType.VIEW) {
             return {
                 manage_dao: false,
                 manage_project: false,
@@ -173,10 +184,7 @@ export const getRolesForMember = async (memberId: string, daoId: string) => {
     }
 };
 
-export const getAccessLevel = (
-    daoAccessLevel: keyof typeof AccessLevels,
-    projectAccessLevel: keyof typeof AccessLevels
-) => {
+const getAccessLevel = (daoAccessLevel: keyof typeof AccessLevels, projectAccessLevel: keyof typeof AccessLevels) => {
     if (AccessLevels[daoAccessLevel] > AccessLevels[projectAccessLevel]) {
         return daoAccessLevel;
     } else {

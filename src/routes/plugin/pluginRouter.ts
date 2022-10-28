@@ -68,7 +68,19 @@ export class PluginRouter {
             this.gcalController.deleteGcalAccessForMember
         );
 
-        this.router.get('/list/:linkId', viewAccess, requireAuth, verifyAuth, this.pluginController.getPluginList);
+        this.router.get(
+            '/list/dao/:linkId',
+            viewAccess,
+            requireAuth,
+            verifyAuth,
+            this.pluginController.getPluginListForDAO
+        );
+        this.router.get(
+            '/list/member/:memberId',
+            requireAuth,
+            verifyAuth,
+            this.pluginController.getPluginListForMember
+        );
 
         this.app.use('/api/plugin', this.router);
     };

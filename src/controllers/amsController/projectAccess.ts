@@ -86,7 +86,7 @@ export class ProjectAccessController {
     updateProjectAccess = async (req: Request, res: Response) => {
         try {
             const projectAccess: ProjectAccess[] = req.body.projectAccess;
-            const result = await axios.put(`${process.env.SERVICE_PROJECT}/access/update`, {
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/update`, {
                 access: projectAccess,
             });
             return res.status(200).send({

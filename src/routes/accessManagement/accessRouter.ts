@@ -64,9 +64,9 @@ export class AccessRouter {
         );
         this.projectAccessRoleRouter.post(
             '/update',
-            manageProjectAccess,
-            requireAuth,
-            verifyAuth,
+            // manageProjectAccess,
+            // requireAuth,
+            // verifyAuth,
             this.projectAccessController.updateProjectAccess
         );
         this.projectAccessRoleRouter.delete(

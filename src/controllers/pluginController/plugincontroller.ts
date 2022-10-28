@@ -1,10 +1,11 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
+import { mapMemberToUsername } from '../../lib/memberUtils';
 import { PluginType } from './utils/enums';
 import { Plugin } from './utils/types';
 
 export class PluginController {
-    getPluginList = async (req: Request, res: Response) => {
+    getPluginListForDAO = async (req: Request, res: Response) => {
         try {
             const link_id = req.params.linkId;
             const pluginList: Plugin[] = [];
@@ -46,24 +47,24 @@ export class PluginController {
             const daoResult = await axios.get(`${process.env.SERVICE_DAO}/dao/${link_id}`);
             daoResult.data.dao.guild_id !== ''
                 ? pluginList.push({
-                    pluginType: PluginType.DISCORD,
-                    connected: true,
-                    value: daoResult.data.dao.name,
-                })
+                      pluginType: PluginType.DISCORD,
+                      connected: true,
+                      value: daoResult.data.dao.name,
+                  })
                 : pluginList.push({
-                    pluginType: PluginType.DISCORD,
-                    connected: false,
-                });
+                      pluginType: PluginType.DISCORD,
+                      connected: false,
+                  });
             daoResult.data.dao.snapshot
                 ? pluginList.push({
-                    pluginType: PluginType.SNAPSHOT,
-                    connected: true,
-                    value: daoResult.data.dao.snapshot,
-                })
+                      pluginType: PluginType.SNAPSHOT,
+                      connected: true,
+                      value: daoResult.data.dao.snapshot,
+                  })
                 : pluginList.push({
-                    pluginType: PluginType.SNAPSHOT,
-                    connected: false,
-                });
+                      pluginType: PluginType.SNAPSHOT,
+                      connected: false,
+                  });
 
             const daoProviders = await axios.get(`${process.env.SERVICE_PAYMENT}/provider/get/dao/${link_id}`);
             if (daoProviders.data.data.length > 0) {
@@ -88,6 +89,74 @@ export class PluginController {
                     connected: false,
                 });
             }
+
+            return res.status(200).send({
+                message: 'Plugin List',
+                data: pluginList,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Plugin List failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from Plugins',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    getPluginListForMember = async (req: Request, res: Response) => {
+        try {
+            const member_id = req.params.memberId;
+            const pluginList: Plugin[] = [];
+
+            //notion
+            const notionResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/notion/exists/${member_id}`);
+            pluginList.push({
+                pluginType: PluginType.NOTION,
+                connected: notionResult.data.exists,
+            });
+
+            const gcalResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/gcal/exists/${member_id}`);
+            pluginList.push({
+                pluginType: PluginType.GCAL,
+                connected: gcalResult.data.exists,
+                value: gcalResult.data.email,
+            });
+
+            const githubResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/github/exists/${member_id}`);
+            pluginList.push({
+                pluginType: PluginType.GITHUB,
+                connected: githubResult.data.exists,
+                value: githubResult.data.username,
+            });
+
+            const memberInfo = await mapMemberToUsername(member_id);
+            if (memberInfo) {
+                pluginList.push({
+                    pluginType: PluginType.DISCORD,
+                    connected: true,
+                    value: memberInfo.discord.username,
+                });
+            }
+
+            // const twitterResult = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/verified/${link_id}`);
+            // if (twitterResult.data.data) {
+            //     pluginList.push({
+            //         pluginType: PluginType.TWITTER,
+            //         connected: true,
+            //         value: twitterResult.data.data.twitter.username,
+            //     });
+            // } else {
+            //     pluginList.push({
+            //         pluginType: PluginType.TWITTER,
+            //         connected: false,
+            //     });
+            // }
 
             return res.status(200).send({
                 message: 'Plugin List',

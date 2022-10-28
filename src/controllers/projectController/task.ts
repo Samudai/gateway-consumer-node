@@ -183,10 +183,10 @@ export class TaskController {
 
     updateTaskColumn = async (req: Request, res: Response) => {
         try {
-            const { taskId, col, updated_by } = req.body;
+            const { task_id, col, updated_by } = req.body;
 
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/column`, {
-                task_id: taskId,
+                task_id: task_id,
                 col: col,
                 updated_by: updated_by,
             });

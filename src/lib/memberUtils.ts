@@ -43,6 +43,7 @@ export const bulkMemberMap = async (memberIds: string[]): Promise<IMember[]> => 
                 name: member!.name,
             });
         }
+        console.log(members);
         return members;
     } catch (err: any) {
         return [];

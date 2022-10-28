@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
+import { bulkMemberMap } from '../../lib/memberUtils';
 import { DAOEventContext, DAOEventType } from '../discoveryController/utils/enums';
 import { DAOEvent } from '../discoveryController/utils/types';
 import { FetchMemberType } from '../memberController/utils/enums';
@@ -278,14 +279,15 @@ export class ProjectController {
             const result = await axios.get(
                 `${process.env.SERVICE_PROJECT}/project/contributor/${req.params.projectId}`
             );
+
+            console.log(result.data);
             const taskCount: IContributor = result.data;
             const memberIds = Object.keys(result.data);
+            console.log(memberIds);
             // todo - optimise with member cache
-            const memberList = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkbyid`, {
-                member_ids: memberIds,
-            });
-
-            const contributors = memberList.data.members.map((m: any) => {
+            const memberList = await bulkMemberMap(memberIds);
+            console.log(memberList);
+            const contributors = memberList.map((m: any) => {
                 console.log(m);
                 // todo: fix datatype here
                 return {

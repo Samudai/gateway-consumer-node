@@ -54,7 +54,7 @@ export class DAOSocialController {
     updateSocial = async (req: Request, res: Response) => {
         try {
             const daoSocial: DAOSocial[] = req.body.daoSocial;
-            const result = await axios.put(`${process.env.SERVICE_DAO}/social/update`, {
+            const result = await axios.post(`${process.env.SERVICE_DAO}/social/update`, {
                 social: daoSocial,
             });
             return res.status(200).send({

@@ -6,7 +6,7 @@ export class ProviderController {
     create = async (req: Request, res: Response) => {
         try {
             const provider: Provider = req.body.provider;
-            const response = await axios.post(`${process.env.SERVICE_PAYMENT}/provider/add`, {
+            const response = await axios.post(`${process.env.SERVICE_DAO}/provider/create`, {
                 provider,
             });
             res.status(200).send({
@@ -31,7 +31,7 @@ export class ProviderController {
     getProviderForDao = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
-            const response = await axios.get(`${process.env.SERVICE_PAYMENT}/provider/get/dao/${daoId}`);
+            const response = await axios.get(`${process.env.SERVICE_DAO}/provider/list/${daoId}`);
             res.status(200).send({
                 message: 'Providers retrieved successfully',
                 data: response.data,
@@ -54,7 +54,7 @@ export class ProviderController {
     updateProvider = async (req: Request, res: Response) => {
         try {
             const provider: Provider = req.body.provider;
-            const response = await axios.post(`${process.env.SERVICE_PAYMENT}/provider/update`, {
+            const response = await axios.post(`${process.env.SERVICE_DAO}/provider/update`, {
                 provider,
             });
             res.status(200).send({
@@ -79,7 +79,7 @@ export class ProviderController {
     deleteProvider = async (req: Request, res: Response) => {
         try {
             const providerId = req.params.providerId;
-            const response = await axios.delete(`${process.env.SERVICE_PAYMENT}/provider/delete/${providerId}`);
+            const response = await axios.delete(`${process.env.SERVICE_DAO}/provider/delete/${providerId}`);
             res.status(200).send({
                 message: 'Provider deleted successfully',
                 data: response.data,
@@ -124,7 +124,7 @@ export class ProviderController {
     getDAODefaultProvider = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
-            const response = await axios.get(`${process.env.SERVICE_PAYMENT}/provider/get/default/${daoId}`);
+            const response = await axios.get(`${process.env.SERVICE_DAO}/provider/default/${daoId}`);
             res.status(200).send({
                 message: 'Default provider retrieved successfully',
                 data: response.data.data[0],
@@ -146,11 +146,13 @@ export class ProviderController {
 
     updateDefaultProvider = async (req: Request, res: Response) => {
         try {
-            const daoId = req.body.daoId;
-            const providerId = req.body.providerId;
-            const response = await axios.post(`${process.env.SERVICE_PAYMENT}/provider/update/default`, {
-                daoId,
-                providerId,
+            const dao_id = req.body.daoId;
+            const provider_id = req.body.providerId;
+            const is_default = true;
+            const response = await axios.post(`${process.env.SERVICE_DAO}/provider/update/default`, {
+                dao_id,
+                provider_id,
+                is_default,
             });
             res.status(200).send({
                 message: 'Default provider updated successfully',

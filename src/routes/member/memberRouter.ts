@@ -69,6 +69,7 @@ export class MemberRouter {
 
         //Profile photo
         this.router.post('/uploadProfilePicture', this.memberController.createProfilePicture);
+        this.router.post('/update/pfp', requireAuth, verifyAuth, this.memberController.updateProfilePicture);
 
         this.router.post('/onboarding', this.memberController.updateOnBoarding);
         //Adding the router to the app

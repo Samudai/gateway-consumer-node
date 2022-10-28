@@ -5,6 +5,7 @@ import { SubTaskController } from '../../controllers/projectController/subtask';
 import { TaskController } from '../../controllers/projectController/task';
 import { TaskFormResponseController } from '../../controllers/projectController/taskFormResponse';
 import { manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { UpdateController } from '../../controllers/projectController/updatesTaskAndTaskResponse';
 import { projectManageAccess, projectViewAccess, taskCreateAccess } from '../../middlewares/ProjectRoleAuth';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { taskReviewAuth } from '../../middlewares/taskAuth';
@@ -17,12 +18,14 @@ export class ProjectManagementRouter {
     private subTaskRouter: Router;
     private commentRouter: Router;
     private taskFormResponseRouter: Router;
+    private updateRouter: Router;
 
     private projectController: ProjectController;
     private taskController: TaskController;
     private subtaskController: SubTaskController;
     private commentController: CommentsController;
     private taskFormResponseController: TaskFormResponseController;
+    private updateController: UpdateController;
 
     constructor(app: Express) {
         this.app = app;
@@ -41,6 +44,9 @@ export class ProjectManagementRouter {
 
         this.taskFormResponseRouter = express.Router();
         this.taskFormResponseController = new TaskFormResponseController();
+
+        this.updateRouter = express.Router();
+        this.updateController = new UpdateController();
     }
 
     projectManagementRouter = () => {
@@ -257,11 +263,35 @@ export class ProjectManagementRouter {
         //     this.fileController.deleteTaskFile
         // );
 
+        //Combined update endpoints for task and task response forms
+        this.updateRouter.post(
+            '/column',
+            projectManageAccess,
+            requireAuth,
+            verifyAuth,
+            this.updateController.updateColumn
+        );
+        this.updateRouter.post(
+            '/column/bulk',
+            projectManageAccess,
+            requireAuth,
+            verifyAuth,
+            this.updateController.updateColumnBulk
+        );
+        this.updateRouter.post(
+            '/position',
+            projectManageAccess,
+            requireAuth,
+            verifyAuth,
+            this.updateController.updatePosition
+        );
+
         //Adding the router to the app
         this.app.use('/api/project', this.projectRouter);
         this.app.use('/api/task', this.taskRouter);
         this.app.use('/api/subtask', this.subTaskRouter);
         this.app.use('/api/comment', this.commentRouter);
         this.app.use('/api/taskformresponse', this.taskFormResponseRouter);
+        this.app.use('/api/update', this.updateRouter);
     };
 }

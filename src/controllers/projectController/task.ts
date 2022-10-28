@@ -281,7 +281,6 @@ export class TaskController {
             const project_id = req.body.project_id;
             const task_id = req.body.task_id;
             const position = req.body.position;
-            const status = req.body.col;
             const updated_by = req.body.updated_by;
 
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/position`, {
@@ -289,7 +288,6 @@ export class TaskController {
                 position: position,
                 updated_by: updated_by,
                 project_id: project_id,
-                status: status,
             });
 
             res.status(201).send({ message: 'Task Position Updated Successfully', data: result.data });

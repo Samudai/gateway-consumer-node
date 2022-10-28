@@ -53,7 +53,19 @@ export class DiscoveryController {
     discoverMember = async (req: Request, res: Response) => {
         try {
             // todo: optimize this
-            const memberSearchResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/search`, {});
+            const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
+            let querySkills: string = req.query.skills as string;
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 50;
+            const offset = (parseInt(page) - 1) * limit;
+            const skills = querySkills ? querySkills.split(',') : [];
+            const memberSearchResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/search`, {
+                query,
+                skills: skills,
+                team: [],
+                limit,
+                offset,
+            });
             const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/member`, {});
             let discoveryList: DiscoverMemberResponse[] = [];
             memberSearchResult.data?.forEach((member: any) => {

@@ -6,7 +6,25 @@ export class DiscoveryController {
     discoverDao = async (req: Request, res: Response) => {
         try {
             // todo: optimize this
-            const daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {});
+            const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 50;
+            const offset = (parseInt(page) - 1) * limit;
+            let daoSearchResult;
+            if (query === '') {
+                daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
+                    query: query,
+                    limit: limit,
+                    offset: offset,
+                });
+            } else {
+                daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
+                    query: query,
+                    limit: limit,
+                    offset: offset,
+                });
+            }
+
             const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/dao`, {});
             let discoveryList: DiscoverDAOResponse[] = [];
             daoSearchResult.data?.daos.forEach((dao: any) => {

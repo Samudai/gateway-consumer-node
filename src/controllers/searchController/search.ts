@@ -37,7 +37,8 @@ export class SearchController {
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;
             const offset = (parseInt(page) - 1) * limit;
-            const daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search/${query}`, {
+            const daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
+                query: query,
                 limit: limit,
                 offset: offset,
             });

@@ -459,9 +459,18 @@ export class ProjectController {
                 updated_by: updated_by,
                 link_id: link_id,
             });
-            
+
+            if (pinned && result.data.updated) {
+                return res.status(200).send({ message: 'Project pinned updated successfully', data: result.data });
+            } else if (!pinned && result.data.updated) {
+                return res.status(200).send({ message: 'Project pinned updated successfully', data: result.data });
+            } else if (pinned && !result.data.updated) {
+                return res.status(400).send({ message: 'Cannot pin more than 4 projects', data: result.data });
+            } else {
+                return res.status(400).send({ message: 'Cannot unpin project', data: result.data });
+            }
+
             console.log(result.data);
-            res.status(200).send({ message: 'Project pinned updated successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({

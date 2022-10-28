@@ -158,7 +158,7 @@ export class ProviderController {
             const is_default = true;
             const response = await axios.post(`${process.env.SERVICE_DAO}/provider/update/default`, {
                 dao_id,
-                provider_id,
+                provider_id: provider_id.toString(),
                 is_default,
             });
             res.status(200).send({

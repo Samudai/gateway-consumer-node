@@ -154,7 +154,10 @@ export class TaskFormResponseController {
         try {
             const updatedPosition: UpdateResponsePosition = req.body.taskResponsePosition;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/position`, {
-                updatedPosition,
+                project_id: updatedPosition.project_id,
+                response_id: updatedPosition.response_id,
+                position: updatedPosition.position,
+                updated_by: updatedPosition.updated_by,
             });
             res.status(200).send({ message: 'Task Form Response Position Updated Successfully', data: result.data });
         } catch (err: any) {
@@ -171,8 +174,8 @@ export class TaskFormResponseController {
 
     updateTaskFormResponseDiscussion = async (req: Request, res: Response) => {
         try {
-            const discussion_id = req.body.discussionId;
-            const response_id = req.body.responseId;
+            const discussion_id = req.body.discussion_id;
+            const response_id = req.body.response_id;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/discussion`, {
                 discussion_id,
                 response_id,

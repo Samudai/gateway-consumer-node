@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { DAOAccess } from './utils/types';
+import { bulkMemberMap } from '../../lib/memberUtils';
+import { DAOAccess, DAOAccessResponse } from './utils/types';
 
 export class AccessController {
     createAccess = async (req: Request, res: Response) => {
@@ -28,9 +29,27 @@ export class AccessController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/access/listbydaoid/${daoId}`);
+            let daoAccessResponse: DAOAccessResponse[] = [];
+            const daoAccess = result.data;
+
+            for (const access of daoAccess) {
+                if (access.members) {
+                    const members = await bulkMemberMap(access.members);
+                    daoAccessResponse.push({
+                        ...access,
+                        members,
+                    });
+                } else {
+                    daoAccessResponse.push({
+                        ...access,
+                        members: [],
+                    });
+                }
+            }
+
             return res.status(200).send({
                 message: 'Access roles fetched successfully',
-                data: result.data,
+                data: daoAccessResponse,
             });
         } catch (err: any) {
             if (err.response) {

@@ -32,10 +32,17 @@ export class ProviderController {
         try {
             const daoId = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_DAO}/provider/list/${daoId}`);
-            res.status(200).send({
-                message: 'Providers retrieved successfully',
-                data: response.data,
-            });
+            if (response.data.provider_list !== null) {
+                return res.status(200).send({
+                    message: 'Providers retrieved successfully',
+                    data: { data: response.data.provider_list },
+                });
+            } else {
+                return res.status(200).send({
+                    message: 'No Providers found',
+                    data: { data: [] },
+                });
+            }
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({
@@ -127,7 +134,7 @@ export class ProviderController {
             const response = await axios.get(`${process.env.SERVICE_DAO}/provider/default/${daoId}`);
             res.status(200).send({
                 message: 'Default provider retrieved successfully',
-                data: response.data.data[0],
+                data: response.data.provider,
             });
         } catch (err: any) {
             if (err.response) {

@@ -280,10 +280,8 @@ export class ProjectController {
                 `${process.env.SERVICE_PROJECT}/project/contributor/${req.params.projectId}`
             );
 
-            console.log(result.data);
             const taskCount: IContributor = result.data;
             const memberIds = Object.keys(result.data);
-            console.log(memberIds);
             // todo - optimise with member cache
             const memberList = await bulkMemberMap(memberIds);
             console.log(memberList);

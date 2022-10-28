@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { bulkMemberMap } from '../../lib/memberUtils';
+import { getTaskContributors } from '../../lib/project';
 import { MemberEventContext, MemberEventType } from '../discoveryController/utils/enums';
 import { MemberEvent } from '../discoveryController/utils/types';
 import { ClanView } from '../memberController/utils/types';
@@ -111,11 +112,15 @@ export class TaskController {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/alltask/${req.params.projectId}`);
 
-            // const contributors = await
+            const contributors = await getTaskContributors(req.params.projectId);
             if (result.data.tasks) {
-                res.status(200).send({ message: 'Task Found Successfully', data: result.data.tasks });
+                res.status(200).send({
+                    message: 'Task Found Successfully',
+                    data: result.data.tasks,
+                    contributors: contributors,
+                });
             } else {
-                res.status(400).send({ message: 'Task Not Found', data: [] });
+                res.status(400).send({ message: 'Task Not Found', data: [], contributors: contributors });
             }
         } catch (err: any) {
             if (err.response) {

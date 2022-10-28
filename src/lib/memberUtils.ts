@@ -36,14 +36,15 @@ export const bulkMemberMap = async (memberIds: string[]): Promise<IMember[]> => 
         const newMemberIds = [...new Set(memberIds)];
         for (const memberId of newMemberIds) {
             const member = await mapMemberToUsername(memberId);
-            members.push({
-                member_id: member!.member_id,
-                username: member!.username,
-                profile_picture: member!.profile_picture,
-                name: member!.name,
-            });
+            if (member) {
+                members.push({
+                    member_id: member!.member_id,
+                    username: member!.username,
+                    profile_picture: member!.profile_picture,
+                    name: member!.name,
+                });
+            }
         }
-        console.log(members);
         return members;
     } catch (err: any) {
         return [];

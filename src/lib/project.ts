@@ -1,8 +1,9 @@
 import axios from 'axios';
 import { CreateNotionTaskParam } from '../controllers/pluginController/utils/types';
 import { LinkType, ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
-import { Project, Task, TaskFormResponse, TaskResponse } from '../controllers/projectController/utils/types';
+import { IMember, Project, Task, TaskFormResponse, TaskResponse } from '../controllers/projectController/utils/types';
 import { NotionTaskResponse } from '../utils/types';
+import { bulkMemberMap } from './memberUtils';
 import { getMemberIDs } from './notion';
 
 const projectService = process.env.SERVICE_PROJECT;
@@ -170,4 +171,32 @@ export const mapTaskFormResponseToTask = (formTaskResponse: TaskFormResponse): T
     };
 
     return taskResponse;
+};
+
+export const getTaskContributors = async (project_id: string): Promise<IMember[]> => {
+    try {
+        interface IContributor {
+            [key: string]: number;
+        }
+        const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/contributor/${project_id}`);
+
+        const taskCount: IContributor = result.data;
+        const memberIds = Object.keys(result.data);
+        // todo - optimise with member cache
+        const memberList = await bulkMemberMap(memberIds);
+
+        const contributors: IMember[] = memberList.map((m: any) => {
+            // todo: fix datatype here
+            return {
+                member_id: m.member_id,
+                name: m.name,
+                username: m.username,
+                profile_picture: m.profile_picture,
+            };
+        });
+
+        return contributors;
+    } catch (err: any) {
+        throw err;
+    }
 };

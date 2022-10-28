@@ -94,7 +94,7 @@ export class TaskFormResponseController {
             const response_id = req.body.response_id;
             const col = req.body.col;
             const updated_by = req.body.updated_by;
-            const result = await axios.patch(`${process.env.SERVICE_PROJECT}/response/update/column`, {
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/column`, {
                 response_id,
                 col,
                 updated_by,
@@ -115,7 +115,7 @@ export class TaskFormResponseController {
     updateTaskFormResponseColumnBulk = async (req: Request, res: Response) => {
         try {
             const taskFormResponses: UpdateResponseColumn[] = req.body.taskFormResponses;
-            const result = await axios.patch(`${process.env.SERVICE_PROJECT}/response/update/columnbulk`, {
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/columnbulk`, {
                 responses: taskFormResponses,
             });
             res.status(200).send({ message: 'Task Form Response Column Updated Successfully', data: result.data });
@@ -134,7 +134,7 @@ export class TaskFormResponseController {
     updateAssignee = async (req: Request, res: Response) => {
         try {
             const assignee: AssignResponse = req.body.assignee;
-            const result = await axios.patch(`${process.env.SERVICE_PROJECT}/response/update/assignee`, {
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/assignee`, {
                 assignee,
             });
             res.status(200).send({ message: 'Task Form Response Assignee Updated Successfully', data: result.data });
@@ -153,7 +153,7 @@ export class TaskFormResponseController {
     updateTaskFormResponsePosition = async (req: Request, res: Response) => {
         try {
             const updatedPosition: UpdateResponsePosition = req.body.taskResponsePosition;
-            const result = await axios.patch(`${process.env.SERVICE_PROJECT}/response/update/position`, {
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/position`, {
                 updatedPosition,
             });
             res.status(200).send({ message: 'Task Form Response Position Updated Successfully', data: result.data });
@@ -173,7 +173,7 @@ export class TaskFormResponseController {
         try {
             const discussion_id = req.body.discussionId;
             const response_id = req.body.responseId;
-            const result = await axios.patch(`${process.env.SERVICE_PROJECT}/response/update/discussion`, {
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/discussion`, {
                 discussion_id,
                 response_id,
             });

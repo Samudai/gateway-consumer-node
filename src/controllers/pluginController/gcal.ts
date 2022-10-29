@@ -11,25 +11,10 @@ export class GcalController {
             const code = req.body.code;
             const redirect_uri = req.body.redirectUri;
 
-            console.log('link_id', link_id);
-            console.log('code', code);
-            console.log('redirect_uri', redirect_uri);
-
             const response = await axios.post(`${this.serviceGcal}/auth`, {
                 link_id,
                 code,
                 redirect_uri,
-            });
-
-            const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-                member_id: link_id,
-                step_id: MemberOnboardingFlowStep.INTEGRATIONS,
-                value: {
-                    'google calendar': {
-                        code: code,
-                        redirect_uri: redirect_uri,
-                    },
-                },
             });
 
             return res.status(200).send({

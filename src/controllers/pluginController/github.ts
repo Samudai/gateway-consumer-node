@@ -16,17 +16,40 @@ export class GithubController {
                 code,
                 redirect_uri,
             });
+            let onboardingStatus = false;
 
-            const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-                member_id: member_id,
-                step_id: MemberOnboardingFlowStep.INTEGRATIONS,
-                value: {
-                    github: {
-                        code: code,
-                        redirect_uri: redirect_uri,
+            const onboardingResult = await axios.get(`${process.env.SERVICE_MEMBER}/onboarding/${member_id}`);
+
+            if (onboardingResult.data) {
+                if (
+                    onboardingResult.data.onboarding.admin === false &&
+                    onboardingResult.data.onboarding.contributor === false
+                ) {
+                    onboardingStatus = false;
+                } else if (
+                    onboardingResult.data.onboarding.admin === true ||
+                    onboardingResult.data.onboarding.contributor === true
+                ) {
+                    onboardingStatus = true;
+                } else {
+                    onboardingStatus = false;
+                }
+            } else {
+                onboardingStatus = false;
+            }
+
+            if (!onboardingStatus) {
+                const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
+                    member_id: member_id,
+                    step_id: MemberOnboardingFlowStep.INTEGRATIONS,
+                    value: {
+                        github: {
+                            code: code,
+                            redirect_uri: redirect_uri,
+                        },
                     },
-                },
-            });
+                });
+            }
 
             return res.status(200).send({
                 message: 'Github Auth successful',

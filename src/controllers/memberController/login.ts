@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { generateNonce } from 'siwe';
 import { generateJWT } from '../../lib/jwt';
-import { OnboardingFlow, OnboardingFlowStep } from '../../utils/enums';
+import { getNextStep } from '../../lib/nextstep';
+import { MemberOnboardingFlow, MemberOnboardingFlowStep } from '../../utils/enums';
 import { FetchMemberType } from './utils/enums';
 import { Member } from './utils/types';
 
@@ -28,6 +28,8 @@ export class LoginController {
         let newMember: any;
         let dao_data: any;
         let onboardingStatus: boolean = false;
+        //let onboardingStepValue = 0;
+        let member_type = '';
         try {
             // if (!req.body.message || !req.body.signature) {
             //   res.status(422).json({
@@ -54,7 +56,6 @@ export class LoginController {
                     `${process.env.SERVICE_MEMBER}/onboarding/${existingMember.data.member.member_id}`
                 );
 
-                console.log(onboardingResult.data);
                 if (onboardingResult.data) {
                     if (
                         onboardingResult.data.onboarding.admin === false &&
@@ -72,9 +73,7 @@ export class LoginController {
                 } else {
                     onboardingStatus = false;
                 }
-                console.log('onboarding', onboardingStatus);
             } catch (err: any) {
-                console.log(err);
                 if (err.response) {
                     newMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
                         member,
@@ -82,12 +81,10 @@ export class LoginController {
                         wallet_address,
                     });
 
-                    console.log(newMember);
-
                     if (newMember.status === 200) {
                         const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
                             member_id: newMember.data.member_id,
-                            step_id: OnboardingFlowStep.LOGIN,
+                            step_id: MemberOnboardingFlowStep.LOGIN,
                             value: {
                                 wallet_address,
                                 chain_id,
@@ -133,35 +130,39 @@ export class LoginController {
                     },
                 });
             } else if (existingMember && !onboardingStatus) {
-                const onboardingStep = await axios.get(
-                    `${process.env.SERVICE_ACTIVITY}/onboarding/member/get/${existingMember.data.member.member_id}`
-                );
-
                 const memberJWT = generateJWT(existingMember!.data.member.member_id);
 
-                const onboardingStepValue = onboardingStep.data.data.steps.length;
-
-                const nextStep = OnboardingFlow[onboardingStepValue];
+                const { nextStep, onboardingData, member_type, onboardingIntegration, discord_bot } = await getNextStep(
+                    existingMember.data.member.member_id
+                );
 
                 res.status(200).send({
                     message: 'Member not onboarded',
                     data: {
                         goTo: nextStep,
                         isOnboarded: false,
+                        member_type: member_type,
+                        onboardingIntegration: onboardingIntegration,
                         member: existingMember.data.member,
-                        onboardingData: onboardingStep.data.data,
+                        onboardingData: onboardingData,
+                        discord_bot: discord_bot,
                         jwt: memberJWT,
                     },
                 });
 
-                console.log('getOnboardingStep', onboardingStep.data.data.steps);
+                //console.log('getOnboardingStep', onboardingStep.data.data.steps);
             } else {
                 {
                     const memberJWT = generateJWT(newMember.data.member_id);
 
                     res.status(200).send({
                         message: 'Successfully created member',
-                        data: { isOnboarded: false, goTo: OnboardingFlow[1], member: newMember.data, jwt: memberJWT },
+                        data: {
+                            isOnboarded: false,
+                            goTo: MemberOnboardingFlow[1],
+                            member: newMember.data,
+                            jwt: memberJWT,
+                        },
                     });
                 }
             }
@@ -170,7 +171,6 @@ export class LoginController {
             //     data: { member: newMember.data, jwt: 'jwt' },
             // });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

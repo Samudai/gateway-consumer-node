@@ -1,5 +1,5 @@
-import { Response, Request } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
 
 export class VerifiableCredController {
     addVerifiableCred = async (req: Request, res: Response) => {

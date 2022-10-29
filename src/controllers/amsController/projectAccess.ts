@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { ProjectAccess } from './utils/types';
+import { bulkMemberMap } from '../../lib/memberUtils';
+import { ProjectAccess, ProjectAccessResponse } from './utils/types';
 
 export class ProjectAccessController {
     createProjectAccess = async (req: Request, res: Response) => {
@@ -25,13 +26,24 @@ export class ProjectAccessController {
         }
     };
 
-    getProjectAccessForId = async (req: Request, res: Response) => {
+    getProjectAccessForProjectId = async (req: Request, res: Response) => {
         try {
             const projectId = req.params.projectId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/access/listbyprojectid/${projectId}`);
+            let projectAccessResponse: ProjectAccessResponse[] = [];
+            const projectAccess: ProjectAccess[] = result.data;
+
+            for (const access of projectAccess) {
+                const members = await bulkMemberMap(access.members);
+                projectAccessResponse.push({
+                    ...access,
+                    members,
+                });
+            }
+
             return res.status(200).send({
                 message: 'Project access fetched successfully',
-                data: result.data,
+                data: projectAccessResponse,
             });
         } catch (err: any) {
             if (err.response) {
@@ -74,7 +86,7 @@ export class ProjectAccessController {
     updateProjectAccess = async (req: Request, res: Response) => {
         try {
             const projectAccess: ProjectAccess[] = req.body.projectAccess;
-            const result = await axios.put(`${process.env.SERVICE_PROJECT}/access/update`, {
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/update`, {
                 access: projectAccess,
             });
             return res.status(200).send({

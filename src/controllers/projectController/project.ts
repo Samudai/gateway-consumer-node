@@ -1,16 +1,15 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { combineTwoArrays } from '../../lib/utils';
-import { AccessType, DAOAccess, ProjectAccess } from '../amsController/utils/types';
+import { bulkMemberMap } from '../../lib/memberUtils';
+import { DAOEventContext, DAOEventType } from '../discoveryController/utils/enums';
+import { DAOEvent } from '../discoveryController/utils/types';
 import { FetchMemberType } from '../memberController/utils/enums';
-import { LinkType } from './utils/enums';
 import { DAODetail, IMember, Project, ProjectColumn, ProjectResponse } from './utils/types';
 
 export class ProjectController {
     createProject = async (req: Request, res: Response) => {
         try {
             const project: Project = req.body.project;
-            console.log(project);
             let projectResponse: ProjectResponse;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
                 project: project,
@@ -43,53 +42,17 @@ export class ProjectController {
                     projectResponse.captain_member = captain;
                 }
 
-                if (project.type === LinkType.DAO) {
-                    const access = await axios.get(`${process.env.SERVICE_DAO}/access/listbydaoid/${project.link_id}`);
-                    const accessData = access.data;
-
-                    const manageProjectAccess = accessData.filter(
-                        (access: DAOAccess) => access.access === AccessType.MANAGE_PROJECT
-                    );
-
-                    const createTaskAccess = accessData.filter(
-                        (access: DAOAccess) => access.access === AccessType.CREATE_TASK
-                    );
-
-                    const manageDaoAccess = accessData.filter(
-                        (access: DAOAccess) => access.access === AccessType.MANAGE_DAO
-                    );
-
-                    const manageProjectRoles = combineTwoArrays(manageProjectAccess[0].roles, manageDaoAccess[0].roles);
-
-                    const projectAccess: ProjectAccess[] = [
-                        {
-                            project_id: project.project_id!,
-                            access: AccessType.MANAGE_PROJECT,
-                            members: [],
-                            roles: manageProjectRoles,
-                        },
-                        {
-                            project_id: project.project_id!,
-                            access: AccessType.CREATE_TASK,
-                            members: [],
-                            roles: createTaskAccess[0].roles,
-                        },
-                        {
-                            project_id: project.project_id!,
-                            access: AccessType.VIEW,
-                            members: [],
-                            roles: manageProjectRoles,
-                        },
-                    ];
-
-                    const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/create`, {
-                        access: projectAccess,
-                    });
-                }
+                const daoEvent: DAOEvent = {
+                    dao_id: project.link_id,
+                    event_type: DAOEventType.PROJECT_CREATED,
+                    event_context: DAOEventContext.PROJECT,
+                };
+                await axios.post(`${process.env.SERVICE_DISCOVERY}/events/dao/create`, {
+                    event: daoEvent,
+                });
             }
             res.status(201).send({ message: 'Project created successfully', data: projectResponse! });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -248,7 +211,20 @@ export class ProjectController {
 
     deleteProject = async (req: Request, res: Response) => {
         try {
-            const result = await axios.delete(`${process.env.SERVICE_PROJECT}/project/${req.params.projectId}`);
+            const projectId: string = req.params.projectId;
+            const daoId: string = req.query.daoId ? req.query.daoId.toString() : '';
+            const result = await axios.delete(`${process.env.SERVICE_PROJECT}/project/${daoId}`);
+
+            if (result.status === 200) {
+                const daoEvent: DAOEvent = {
+                    dao_id: projectId,
+                    event_type: DAOEventType.PROJECT_CREATED,
+                    event_context: DAOEventContext.PROJECT,
+                };
+                await axios.post(`${process.env.SERVICE_DISCOVERY}/events/dao/create`, {
+                    event: daoEvent,
+                });
+            }
             res.status(200).send({ message: 'Project deleted successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {
@@ -297,10 +273,31 @@ export class ProjectController {
 
     getContributorByProjectId = async (req: Request, res: Response) => {
         try {
+            interface IContributor {
+                [key: string]: number;
+            }
             const result = await axios.get(
                 `${process.env.SERVICE_PROJECT}/project/contributor/${req.params.projectId}`
             );
-            res.status(200).send({ message: 'Contributors fetched successfully', data: result.data });
+
+            const taskCount: IContributor = result.data;
+            const memberIds = Object.keys(result.data);
+            // todo - optimise with member cache
+            const memberList = await bulkMemberMap(memberIds);
+            console.log(memberList);
+            const contributors = memberList.map((m: any) => {
+                console.log(m);
+                // todo: fix datatype here
+                return {
+                    member_id: m.member_id,
+                    name: m.name,
+                    username: m.username,
+                    profile_picture: m.profile_picture,
+                    task_count: taskCount[m.member_id],
+                };
+            });
+
+            res.status(200).send({ message: 'Contributors fetched successfully', data: contributors });
         } catch (err: any) {
             if (err.response) {
                 return res
@@ -336,16 +333,29 @@ export class ProjectController {
         }
     };
 
-    updateProjectStatus = async (req: Request, res: Response) => {
+    updateProjectCompleted = async (req: Request, res: Response) => {
         try {
-            const project_id: string = req.body.projectId;
+            const daoId: string = req.body.daoId;
+            const projectId: string = req.body.projectId;
             const completed: string = req.body.completed;
-            const updated_by = req.body.updated_by;
+            const updatedBy = req.body.updated_by;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/update/completed`, {
-                project_id: project_id,
+                project_id: projectId,
                 completed: completed,
-                updated_by: updated_by,
+                updated_by: updatedBy,
             });
+
+            if (result.status === 200) {
+                const daoEvent: DAOEvent = {
+                    dao_id: daoId,
+                    event_type: DAOEventType.PROJECT_COMPLETED,
+                    event_context: DAOEventContext.PROJECT,
+                };
+                await axios.post(`${process.env.SERVICE_DISCOVERY}/events/dao/create`, {
+                    event: daoEvent,
+                });
+            }
+
             res.status(200).send({ message: 'Project status updated successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {
@@ -373,6 +383,98 @@ export class ProjectController {
             if (err.response) {
                 return res.status(err.response.status).send({
                     message: 'Something went wrong while updating project visibility',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    getWorkprogressForDAO = async (req: Request, res: Response) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/workprogress/${req.params.daoId}`);
+            res.status(200).send({ message: 'Work progress fetched successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching work progress',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    addInviteForProject = async (req: Request, res: Response) => {
+        try {
+            const invite_code = req.params.inviteCode;
+            const member_id = req.params.memberId;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/byinvite`, {
+                invite_code: invite_code,
+                member_id: member_id,
+            });
+
+            res.status(200).send({ message: 'Invite added successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while adding invite',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    getInvestmentProjectForDAO = async (req: Request, res: Response) => {
+        try {
+            const daoId = req.params.daoId;
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/investment/${daoId}`);
+            res.status(200).send({ message: 'Investment project fetched successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching investment project',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updatePinnedProject = async (req: Request, res: Response) => {
+        try {
+            const project_id: string = req.body.projectId;
+            const link_id = req.body.linkId;
+            const pinned: boolean = req.body.pinned;
+            const updated_by = req.body.updatedBy;
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/update/pinned`, {
+                project_id: project_id,
+                pinned: pinned,
+                updated_by: updated_by,
+                link_id: link_id,
+            });
+
+            if (pinned && result.data.updated) {
+                return res.status(200).send({ message: 'Project pinned updated successfully', data: result.data });
+            } else if (!pinned && result.data.updated) {
+                return res.status(200).send({ message: 'Project pinned updated successfully', data: result.data });
+            } else if (pinned && !result.data.updated) {
+                return res.status(400).send({ message: 'Cannot pin more than 4 projects', data: result.data });
+            } else {
+                return res.status(400).send({ message: 'Cannot unpin project', data: result.data });
+            }
+
+            console.log(result.data);
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while updating project pinned',
                     error: err.response.data,
                 });
             } else {

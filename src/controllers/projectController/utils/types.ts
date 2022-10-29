@@ -8,6 +8,7 @@ export interface IMember {
     member_id: string;
     username: string;
     profile_picture?: string;
+    name?: string;
 }
 
 export interface IExtras {
@@ -29,6 +30,7 @@ export type Project = {
     department?: string;
     columns?: ProjectColumn[];
     total_col?: number;
+    pinned: boolean;
 
     github_repos?: string[];
     poc_member_id?: string;
@@ -75,6 +77,12 @@ export type Task = {
 
     created_at?: string;
     updated_at?: string;
+
+    //Formresponse optional fields
+    response_id?: string;
+    response_type?: ResponseType;
+    mongo_object?: string;
+    discussion_id?: string;
 };
 
 export type Payout = {
@@ -158,6 +166,7 @@ export type ProjectResponse = {
     department?: string;
     columns?: ProjectColumn[];
     total_col?: number;
+    pinned: boolean;
 
     github_repos?: string[];
     poc_member_id?: string;
@@ -212,7 +221,7 @@ export type TaskResponse = {
     updated_at?: string;
 };
 
-export type FormResponseTask = {
+export type TaskFormResponse = {
     response_id: string;
     project_id: string;
     response_type: ResponseType;
@@ -249,4 +258,11 @@ export type UpdateResponsePosition = {
     position: number;
     updated_by: string;
     project_id: string;
+};
+
+export type UpdateProjectPinned = {
+    project_id: string;
+    pinned: boolean;
+    updated_by: string;
+    link_id: string;
 };

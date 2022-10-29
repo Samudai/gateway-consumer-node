@@ -3,7 +3,7 @@ import { Request, Response } from 'express';
 import { DiscussionCategory } from '../discussionController/utils/enums';
 import { Discussion } from '../discussionController/utils/types';
 import { ResponseType } from '../projectController/utils/enums';
-import { FormResponseTask } from '../projectController/utils/types';
+import { TaskFormResponse } from '../projectController/utils/types';
 import { FormResponse } from './utils/types';
 
 export class FormResponseController {
@@ -22,7 +22,7 @@ export class FormResponseController {
             const getresponses = await axios.get(`${process.env.SERVICE_PROJECT}/response/allresponse/${projectId}`);
             const count: number = getresponses.data.total;
 
-            const formResponseTask: FormResponseTask = {
+            const taskFormResponse: TaskFormResponse = {
                 response_id: '',
                 project_id: projectId,
                 response_type: ResponseType.DEAL,
@@ -33,14 +33,14 @@ export class FormResponseController {
             };
 
             const createResponse = await axios.post(`${process.env.SERVICE_PROJECT}/response/create`, {
-                response: formResponseTask,
+                response: taskFormResponse,
             });
 
             const discussion: Discussion = {
                 //discussion_id: '',
                 dao_id: daoId,
                 topic: `Response ${count + 1}`,
-                category: DiscussionCategory.FORMRESPONSE,
+                category: DiscussionCategory.INVESTMENT,
                 category_id: createResponse.data.response_id,
                 closed: false,
             };
@@ -75,8 +75,7 @@ export class FormResponseController {
 
     getFormResponse = async (req: Request, res: Response) => {
         try {
-            const form_id = req.params.formId;
-            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/${req.params.responseId}`);
             return res.status(200).send({
                 message: 'Response fetched successfully',
                 data: response.data,
@@ -100,6 +99,34 @@ export class FormResponseController {
         try {
             const form_id = req.params.formId;
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
+            return res.status(200).send({
+                message: 'Response fetched successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Response fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from form',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    getResponseByDAOId = async (req: Request, res: Response) => {
+        try {
+            const daoId = req.params.daoId;
+
+            const formResult = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/bydao/${daoId}`);
+            const form_id = formResult.data.form.form_id;
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
+
+            //console.log(response.data);
             return res.status(200).send({
                 message: 'Response fetched successfully',
                 data: response.data,

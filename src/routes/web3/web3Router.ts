@@ -1,15 +1,17 @@
 import express, { Express, Router } from 'express';
-import { verifyAuth } from '../../middlewares/verifyAuth';
-import { requireAuth } from '../../middlewares/requireAuth';
 import { TokenGatingController } from '../../controllers/web3Controller/tokenGatingController';
 import { VerifiableCredController } from '../../controllers/web3Controller/verifiableCredController';
+import { Web3Controller } from '../../controllers/web3Controller/web3Controller';
 import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class Web3Router {
     app: Express;
     private router: Router;
     private tokenGatingController: TokenGatingController;
     private verifiableCredController: VerifiableCredController;
+    private web3Controller: Web3Controller;
 
     constructor(app: Express) {
         this.app = app;
@@ -17,6 +19,7 @@ export class Web3Router {
         this.router = express.Router();
         this.tokenGatingController = new TokenGatingController();
         this.verifiableCredController = new VerifiableCredController();
+        this.web3Controller = new Web3Controller();
     }
 
     web3Router = () => {
@@ -55,6 +58,13 @@ export class Web3Router {
             requireAuth,
             verifyAuth,
             this.verifiableCredController.getVerifiableCred
+        );
+
+        this.router.get(
+            '/api/web3/token/get/:address',
+            requireAuth,
+            verifyAuth,
+            this.web3Controller.getTokenFromContract
         );
 
         this.app.use(this.router);

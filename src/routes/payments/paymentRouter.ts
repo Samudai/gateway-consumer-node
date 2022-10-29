@@ -39,7 +39,7 @@ export class PaymentRouter {
         this.router.post('/payment/update/status', requireAuth, verifyAuth, this.paymentController.updateStatus);
 
         //Provider
-        this.router.post('/provider/create', manageDaoAccess, requireAuth, verifyAuth, this.providerController.create);
+        this.router.post('/provider/create', this.providerController.create);
         this.router.get('/provider/get/dao/:daoId', requireAuth, verifyAuth, this.providerController.getProviderForDao);
         this.router.post(
             '/provider/update',

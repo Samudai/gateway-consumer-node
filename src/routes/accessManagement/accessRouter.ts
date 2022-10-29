@@ -26,9 +26,9 @@ export class AccessRouter {
         this.accessRouter.post('/create', manageDaoAccess, requireAuth, verifyAuth, this.accessController.createAccess);
         this.accessRouter.get(
             '/get/:daoId',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
+            // viewAccess,
+            // requireAuth,
+            // verifyAuth,
             this.accessController.getAccessForDAO
         );
         this.accessRouter.post(
@@ -57,16 +57,16 @@ export class AccessRouter {
         );
         this.projectAccessRoleRouter.get(
             '/get/:projectId',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
-            this.projectAccessController.getProjectAccessForId
+            // viewAccess,
+            // requireAuth,
+            // verifyAuth,
+            this.projectAccessController.getProjectAccessForProjectId
         );
         this.projectAccessRoleRouter.post(
             '/update',
-            manageProjectAccess,
-            requireAuth,
-            verifyAuth,
+            // manageProjectAccess,
+            // requireAuth,
+            // verifyAuth,
             this.projectAccessController.updateProjectAccess
         );
         this.projectAccessRoleRouter.delete(

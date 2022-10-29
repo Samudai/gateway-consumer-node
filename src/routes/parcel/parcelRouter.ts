@@ -1,8 +1,5 @@
 import express, { Express, Router } from 'express';
 import { ParcelController } from '../../controllers/parcelController/parcel';
-import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
-import { requireAuth } from '../../middlewares/requireAuth';
-import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class ParcelRouter {
     app: Express;

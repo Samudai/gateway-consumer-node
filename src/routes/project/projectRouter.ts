@@ -1,15 +1,14 @@
 import express, { Express, Router } from 'express';
 import { CommentsController } from '../../controllers/projectController/comments';
-import { FileController } from '../../controllers/projectController/fileUpload';
 import { ProjectController } from '../../controllers/projectController/project';
 import { SubTaskController } from '../../controllers/projectController/subtask';
 import { TaskController } from '../../controllers/projectController/task';
 import { TaskFormResponseController } from '../../controllers/projectController/taskFormResponse';
-import { requireAuth } from '../../middlewares/requireAuth';
-import { createTaskAccess, manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
-import { taskReviewAuth } from '../../middlewares/taskAuth';
-import { verifyAuth } from '../../middlewares/verifyAuth';
+import { manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { projectManageAccess, projectViewAccess, taskCreateAccess } from '../../middlewares/ProjectRoleAuth';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { taskAccessAuth } from '../../middlewares/taskAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class ProjectManagementRouter {
     app: Express;
@@ -48,9 +47,9 @@ export class ProjectManagementRouter {
         //Project
         this.projectRouter.post(
             '/create',
-            // manageProjectAccess,
-            // requireAuth,
-            // verifyAuth,
+            manageProjectAccess,
+            requireAuth,
+            verifyAuth,
             this.projectController.createProject
         );
         this.projectRouter.post(
@@ -100,7 +99,7 @@ export class ProjectManagementRouter {
         );
         this.projectRouter.get(
             '/contributor/:projectId',
-            projectViewAccess,
+            // projectViewAccess,
             requireAuth,
             verifyAuth,
             this.projectController.getContributorByProjectId
@@ -117,7 +116,7 @@ export class ProjectManagementRouter {
             projectManageAccess,
             requireAuth,
             verifyAuth,
-            this.projectController.updateProjectStatus
+            this.projectController.updateProjectCompleted
         );
         this.projectRouter.post(
             '/update/visibility',
@@ -126,6 +125,11 @@ export class ProjectManagementRouter {
             verifyAuth,
             this.projectController.updateProjectVisibility
         );
+        this.projectRouter.get('/get/workprogress/:daoId', this.projectController.getWorkprogressForDAO);
+        this.projectRouter.get('/invite/access/:inviteCode/:memberId', this.projectController.addInviteForProject);
+        this.projectRouter.post('/get/investment/:daoId', this.projectController.addInviteForProject);
+        this.projectRouter.post('/update/pinned', this.projectController.updatePinnedProject);
+
         //Tags
         this.projectRouter.get('/list/tags', requireAuth, verifyAuth, this.projectController.listTags);
 
@@ -149,9 +153,15 @@ export class ProjectManagementRouter {
             this.taskController.deleteTask
         );
         this.taskRouter.post('/assign', projectManageAccess, requireAuth, verifyAuth, this.taskController.assignTask);
-        this.taskRouter.post('/update/column', requireAuth, verifyAuth, this.taskController.updateTaskColumn);
+        this.taskRouter.post(
+            '/update/column',
+            taskAccessAuth,
+            requireAuth,
+            verifyAuth,
+            this.taskController.updateTaskColumn
+        );
         this.taskRouter.post('/update/column/bulk', requireAuth, verifyAuth, this.taskController.updateColumnBulk);
-        this.taskRouter.post('/review', taskReviewAuth, requireAuth, verifyAuth, this.taskController.reviewTask);
+        // this.taskRouter.post('/review', taskReviewAuth, requireAuth, verifyAuth, this.taskController.reviewTask);
         this.taskRouter.post('/update/position', requireAuth, verifyAuth, this.taskController.updateTaskPosition);
         this.taskRouter.get(
             '/get/personaltask/:memberId',
@@ -193,12 +203,7 @@ export class ProjectManagementRouter {
             verifyAuth,
             this.taskFormResponseController.getAllResponseForProject
         );
-        this.taskFormResponseRouter.get(
-            '/get/:responseId',
-            requireAuth,
-            verifyAuth,
-            this.taskFormResponseController.getTaskFormResponse
-        );
+        this.taskFormResponseRouter.get('/get/:responseId', this.taskFormResponseController.getTaskFormResponse);
         this.taskFormResponseRouter.post(
             '/update/column',
             requireAuth,
@@ -263,5 +268,6 @@ export class ProjectManagementRouter {
         this.app.use('/api/task', this.taskRouter);
         this.app.use('/api/subtask', this.subTaskRouter);
         this.app.use('/api/comment', this.commentRouter);
+        this.app.use('/api/taskformresponse', this.taskFormResponseRouter);
     };
 }

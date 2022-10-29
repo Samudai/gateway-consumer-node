@@ -5,6 +5,9 @@ export type Form = {
     dao_id: string;
     type: FormType;
     questions: Question[];
+
+    created_at?: string;
+    updated_at?: string;
 };
 
 export type Question = {
@@ -17,13 +20,15 @@ export type FormResponse = {
     response_id: string;
     form_id: string;
     wallet: string;
-    responses: Answer[];
+    responses: Response[];
+
+    created_at?: string;
 };
 
-export type Answer = {
+export type Response = {
     question: string;
     type: QuestionType;
     select: string[];
-    answer: string;
+    answer: string[];
     attachment: string;
 };

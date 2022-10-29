@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Blog } from './utils/types';
 import ogs from 'open-graph-scraper';
+import { Blog } from './utils/types';
 
 export class DAOBlogController {
     createBlog = async (req: Request, res: Response) => {
@@ -11,7 +11,7 @@ export class DAOBlogController {
             const options = { url: blog.link };
             const scrapperInfo = await ogs(options);
 
-            //console.log(scrapperInfo.result);
+            // console.log(scrapperInfo.result);
 
             blog.metadata = scrapperInfo.result;
 

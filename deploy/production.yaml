@@ -4,6 +4,9 @@ metadata:
   name: gateway-consumer-node
   labels:
     app: gateway-consumer-node
+  annotations:
+    externalTrafficPolicy: Local
+    nginx.ingress.kubernetes.io/enable-cors: "true"
 spec:
   type: LoadBalancer
   ports:
@@ -90,6 +93,13 @@ spec:
             value: http://service-activity
           - name: SERVICE_WEB3
             value: http://service-web3
+          - name: SERVICE_DISCOVERY
+            value: http://service-discovery
+          - name: REDIS_URL 
+            valueFrom:
+              configMapKeyRef:
+                name: gateway-consumer
+                key: redis-database-url
           - name: AWS_ACCESS_KEY_ID
             valueFrom:
               configMapKeyRef:

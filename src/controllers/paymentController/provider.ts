@@ -1,12 +1,12 @@
-import { Response, Request } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
 import { Provider } from './utils/types';
 
 export class ProviderController {
     create = async (req: Request, res: Response) => {
         try {
             const provider: Provider = req.body.provider;
-            const response = await axios.post(`${process.env.SERVICE_PAYMENT}/provider/add`, {
+            const response = await axios.post(`${process.env.SERVICE_DAO}/provider/create`, {
                 provider,
             });
             res.status(200).send({
@@ -31,11 +31,18 @@ export class ProviderController {
     getProviderForDao = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
-            const response = await axios.get(`${process.env.SERVICE_PAYMENT}/provider/get/dao/${daoId}`);
-            res.status(200).send({
-                message: 'Providers retrieved successfully',
-                data: response.data,
-            });
+            const response = await axios.get(`${process.env.SERVICE_DAO}/provider/list/${daoId}`);
+            if (response.data.provider_list !== null) {
+                return res.status(200).send({
+                    message: 'Providers retrieved successfully',
+                    data: { data: response.data.provider_list },
+                });
+            } else {
+                return res.status(200).send({
+                    message: 'No Providers found',
+                    data: { data: [] },
+                });
+            }
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({
@@ -54,7 +61,7 @@ export class ProviderController {
     updateProvider = async (req: Request, res: Response) => {
         try {
             const provider: Provider = req.body.provider;
-            const response = await axios.post(`${process.env.SERVICE_PAYMENT}/provider/update`, {
+            const response = await axios.post(`${process.env.SERVICE_DAO}/provider/update`, {
                 provider,
             });
             res.status(200).send({
@@ -79,7 +86,7 @@ export class ProviderController {
     deleteProvider = async (req: Request, res: Response) => {
         try {
             const providerId = req.params.providerId;
-            const response = await axios.delete(`${process.env.SERVICE_PAYMENT}/provider/delete/${providerId}`);
+            const response = await axios.delete(`${process.env.SERVICE_DAO}/provider/delete/${providerId}`);
             res.status(200).send({
                 message: 'Provider deleted successfully',
                 data: response.data,
@@ -124,10 +131,10 @@ export class ProviderController {
     getDAODefaultProvider = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
-            const response = await axios.get(`${process.env.SERVICE_PAYMENT}/provider/get/default/${daoId}`);
+            const response = await axios.get(`${process.env.SERVICE_DAO}/provider/default/${daoId}`);
             res.status(200).send({
                 message: 'Default provider retrieved successfully',
-                data: response.data.data[0],
+                data: response.data.provider,
             });
         } catch (err: any) {
             if (err.response) {
@@ -146,11 +153,13 @@ export class ProviderController {
 
     updateDefaultProvider = async (req: Request, res: Response) => {
         try {
-            const daoId = req.body.daoId;
-            const providerId = req.body.providerId;
-            const response = await axios.post(`${process.env.SERVICE_PAYMENT}/provider/update/default`, {
-                daoId,
-                providerId,
+            const dao_id = req.body.daoId;
+            const provider_id = req.body.providerId;
+            const is_default = true;
+            const response = await axios.post(`${process.env.SERVICE_DAO}/provider/update/default`, {
+                dao_id,
+                provider_id: provider_id.toString(),
+                is_default,
             });
             res.status(200).send({
                 message: 'Default provider updated successfully',

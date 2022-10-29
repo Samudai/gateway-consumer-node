@@ -1,8 +1,9 @@
 import axios from 'axios';
 import { CreateNotionTaskParam } from '../controllers/pluginController/utils/types';
 import { LinkType, ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
-import { Project, Task } from '../controllers/projectController/utils/types';
+import { IMember, Project, Task, TaskFormResponse, TaskResponse } from '../controllers/projectController/utils/types';
 import { NotionTaskResponse } from '../utils/types';
+import { bulkMemberMap } from './memberUtils';
 import { getMemberIDs } from './notion';
 
 const projectService = process.env.SERVICE_PROJECT;
@@ -31,6 +32,7 @@ export const createProjectFromNotion = async (
             created_by: member_id,
             department: department,
             completed: false,
+            pinned: false,
         };
         const result = await axios.post(`${projectService}/project/create`, {
             project,
@@ -62,7 +64,7 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
                 position: 1.0,
                 notion_page: page.id,
                 assignee_member: [],
-                payout: []
+                payout: [],
             };
 
             for (const [property, value] of Object.entries(page.properties)) {
@@ -73,7 +75,6 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
                     }
                 } else if (data.type == 'select' && property == params.notion_property) {
                     params.property.forEach((notionProperty) => {
-                        console.log(notionProperty);
                         if (data.select?.name == notionProperty.value) {
                             if (notionProperty.field == TaskStatus.BACKLOG) {
                                 task.col = 1;
@@ -137,6 +138,64 @@ export const assignMemberToNotionTask = async (task_id: string, member_id: strin
             updated_by: member_id,
         });
         return result.data;
+    } catch (err: any) {
+        throw err;
+    }
+};
+
+export const mapTaskFormResponseToTask = (formTaskResponse: TaskFormResponse): Task => {
+    const taskResponse: Task = {
+        task_id: '',
+        project_id: formTaskResponse.project_id,
+        title: formTaskResponse.title,
+        description: '',
+        col: formTaskResponse.col,
+        created_by: '',
+        updated_by: formTaskResponse.updated_by,
+
+        assignee_member: formTaskResponse.assignee_member,
+        assignee_clan: formTaskResponse.assignee_clan,
+        position: formTaskResponse.position,
+        payout: [],
+
+        //assignees?: IMember[];
+
+        created_at: formTaskResponse.created_at,
+        updated_at: formTaskResponse.updated_at,
+
+        //Formresponse optional fields
+        response_id: formTaskResponse.response_id,
+        response_type: formTaskResponse.response_type,
+        mongo_object: formTaskResponse.mongo_object,
+        discussion_id: formTaskResponse.discussion_id,
+    };
+
+    return taskResponse;
+};
+
+export const getTaskContributors = async (project_id: string): Promise<IMember[]> => {
+    try {
+        interface IContributor {
+            [key: string]: number;
+        }
+        const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/contributor/${project_id}`);
+
+        const taskCount: IContributor = result.data;
+        const memberIds = Object.keys(result.data);
+        // todo - optimise with member cache
+        const memberList = await bulkMemberMap(memberIds);
+
+        const contributors: IMember[] = memberList.map((m: any) => {
+            // todo: fix datatype here
+            return {
+                member_id: m.member_id,
+                name: m.name,
+                username: m.username,
+                profile_picture: m.profile_picture,
+            };
+        });
+
+        return contributors;
     } catch (err: any) {
         throw err;
     }

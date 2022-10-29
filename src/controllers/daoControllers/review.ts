@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Review } from './utils/types';
+import { mapMemberToUsername } from '../../lib/memberUtils';
+import { Review, ReviewResponse } from './utils/types';
 
 export class DAOReviewController {
     createReview = async (req: Request, res: Response) => {
@@ -28,12 +29,41 @@ export class DAOReviewController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/reviews/list/${daoId}`);
+
+            let reviewResponse: ReviewResponse[] = [];
+
+            const reviews = result.data.reviews;
+
+            for (let review of reviews) {
+                const member = await mapMemberToUsername(review.member_id);
+                const reviewData: ReviewResponse = {
+                    ...review,
+                };
+                if (member) {
+                    reviewData.member = {
+                        member_id: member.member_id,
+                        username: member.username,
+                        profile_picture: member.profile_picture,
+                        name: member.name,
+                    };
+                } else {
+                    reviewData.member = {
+                        member_id: review.member_id,
+                        username: 'Unknown',
+                        profile_picture: '',
+                        name: 'Unknown',
+                    };
+                }
+                reviewResponse.push({
+                    ...reviewData,
+                });
+            }
+
             return res.status(200).send({
                 message: 'review fetched successfully',
-                data: result.data,
+                data: reviewResponse,
             });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

@@ -1,5 +1,5 @@
-import { Response, Request } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
 import { Networks } from './utils/networks';
 import { Auth, TxData } from './utils/types';
 
@@ -100,7 +100,6 @@ export class ParcelController {
             );
             res.status(200).json({ message: 'Transaction created successfully', data: response.data });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

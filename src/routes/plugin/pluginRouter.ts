@@ -2,10 +2,10 @@ import express, { Express, Router } from 'express';
 import { GcalController } from '../../controllers/pluginController/gcal';
 import { GithubController } from '../../controllers/pluginController/github';
 import { NotionController } from '../../controllers/pluginController/notion';
-import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { PluginController } from '../../controllers/pluginController/plugincontroller';
+import { viewAccess } from '../../middlewares/DAORoleAuth';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
-import { PluginController } from '../../controllers/pluginController/plugincontroller';
 export class PluginRouter {
     app: Express;
     private router: Router;
@@ -68,7 +68,19 @@ export class PluginRouter {
             this.gcalController.deleteGcalAccessForMember
         );
 
-        this.router.get('/list/:linkId', viewAccess, requireAuth, verifyAuth, this.pluginController.getPluginList);
+        this.router.get(
+            '/list/dao/:linkId',
+            viewAccess,
+            requireAuth,
+            verifyAuth,
+            this.pluginController.getPluginListForDAO
+        );
+        this.router.get(
+            '/list/member/:memberId',
+            requireAuth,
+            verifyAuth,
+            this.pluginController.getPluginListForMember
+        );
 
         this.app.use('/api/plugin', this.router);
     };

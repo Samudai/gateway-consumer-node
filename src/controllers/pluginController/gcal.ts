@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { OnboardingFlowStep } from '../../utils/enums';
+import { MemberOnboardingFlowStep } from '../../utils/enums';
 
 export class GcalController {
     serviceGcal = `${process.env.SERVICE_PLUGIN}/plugins/gcal`;
@@ -10,22 +10,12 @@ export class GcalController {
             const link_id = req.body.linkId;
             const code = req.body.code;
             const redirect_uri = req.body.redirectUri;
+
             const response = await axios.post(`${this.serviceGcal}/auth`, {
                 link_id,
                 code,
                 redirect_uri,
             });
-
-            // const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-            //     member_id: link_id,
-            //     step_id: OnboardingFlowStep.INTEGRATIONS,
-            //     value: {
-            //         gcal: {
-            //             code: code,
-            //             redirect_uri: redirect_uri,
-            //         },
-            //     },
-            // });
 
             return res.status(200).send({
                 message: 'Gcal Auth successful',

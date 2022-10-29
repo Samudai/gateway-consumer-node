@@ -8,7 +8,7 @@ export enum ProfilePicture {
     'NFT',
 }
 
-export enum OnboardingFlowStep {
+export enum MemberOnboardingFlowStep {
     'LOGIN' = 'LOGIN',
     'TYPE_OF_MEMBER' = 'TYPE_OF_MEMBER',
     'INTEGRATIONS' = 'INTEGRATIONS',
@@ -17,7 +17,15 @@ export enum OnboardingFlowStep {
     'ONBOARDING_COMPLETE' = 'ONBOARDING_COMPLETE',
 }
 
-export const OnboardingFlow = [
+export enum AdminOnboardingFlowStep {
+    'LOGIN' = 'LOGIN',
+    'TYPE_OF_MEMBER' = 'TYPE_OF_MEMBER',
+    'INTEGRATIONS' = 'INTEGRATIONS',
+    'DEPARTMENTS' = 'DEPARTMENTS',
+    'ONBOARDING_COMPLETE' = 'ONBOARDING_COMPLETE',
+}
+
+export const MemberOnboardingFlow = [
     {
         step: 1,
         name: 'login',
@@ -43,3 +51,30 @@ export const OnboardingFlow = [
         name: 'onboarding_complete',
     },
 ];
+
+export const AdminOnboardingFlow = [
+    {
+        step: 1,
+        name: 'login',
+    },
+    {
+        step: 2,
+        name: 'type_of_member',
+    },
+    {
+        step: 3,
+        name: 'integrations',
+    },
+    {
+        step: 4,
+        name: 'departments',
+    },
+    {
+        step: 5,
+        name: 'onboarding_complete',
+    },
+];
+
+export const MemberIntegrations = ['discord', 'gcal', 'github', 'notion'];
+
+export const AdminIntegrations = ['discord', 'gcal', 'github', 'notion', 'discordbot'];

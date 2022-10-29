@@ -1,11 +1,10 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { getDaoForMember } from '../../lib/dao';
-import { AccessType, DAOAccess } from '../amsController/utils/types';
 import { Dashboard } from '../dashboardController/utils/types';
-import { LinkType, Visibility, ProjectType } from '../projectController/utils/enums';
+import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
-import { DAO, DAORole, MemberDAOView } from './utils/types';
+import { DAO, MemberDAOView } from './utils/types';
 
 export class DAOProfileController {
     createDaoProfile = async (req: Request, res: Response) => {
@@ -175,7 +174,8 @@ export class DAOProfileController {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/bymemberid/${memberId}`);
             const daos: MemberDAOView[] = result.data.dao;
-            console.log(daos);
+
+            // console.log(result.data.dao);
 
             if (daos && daos.length > 0) {
                 const dao_id = daos.find((dao) => dao.onboarding === false)?.dao_id;
@@ -211,8 +211,6 @@ export class DAOProfileController {
                 onboarding,
             });
 
-            console.log(result);
-
             if (onboarding === true && result.status === 200) {
                 const project: Project = {
                     link_id: dao_id,
@@ -223,6 +221,7 @@ export class DAOProfileController {
                     visibility: Visibility.PRIVATE,
                     created_by: member_id,
                     completed: false,
+                    pinned: true,
                 };
 
                 const projectResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
@@ -283,7 +282,6 @@ export class DAOProfileController {
                 });
             }
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

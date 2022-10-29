@@ -1,7 +1,7 @@
 import express, { Express, Router } from 'express';
-import { verifyAuth } from '../../middlewares/verifyAuth';
-import { requireAuth } from '../../middlewares/requireAuth';
 import { ClansController } from '../../controllers/memberController/clans';
+import { requireAuth } from '../../middlewares/requireAuth';
+import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class ClanRouter {
     app: Express;

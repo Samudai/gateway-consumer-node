@@ -1,5 +1,5 @@
-import { Request, Response } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
 import { SubTask } from './utils/types';
 
 export class SubTaskController {
@@ -93,7 +93,6 @@ export class SubTaskController {
 
     updateSubtaskStatus = async (req: Request, res: Response) => {
         try {
-            console.log(req.body);
             const subtask_id: string = req.body.subtaskId;
             const completed: boolean = req.body.completed;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/status`, {

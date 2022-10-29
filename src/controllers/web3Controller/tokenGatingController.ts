@@ -33,7 +33,6 @@ export class TokenGatingController {
             }
             res.status(201).json({ message: 'Token Gating creating Successfully', data: result.data.data });
         } catch (err: any) {
-            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

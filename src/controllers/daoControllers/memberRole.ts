@@ -1,5 +1,5 @@
-import { Response, Request } from 'express';
 import axios from 'axios';
+import { Request, Response } from 'express';
 import { DAOMemberRole } from './utils/types';
 
 export class MemberRoleController {

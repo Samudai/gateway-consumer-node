@@ -238,50 +238,50 @@ export class TaskController {
         }
     };
 
-    reviewTask = async (req: Request, res: Response) => {
-        try {
-            const taskId = req.body.taskId;
-            const feedback = req.body.feedback;
-            const updated_by = req.body.updated_by;
+    // reviewTask = async (req: Request, res: Response) => {
+    //     try {
+    //         const task_id = req.body.task_id;
+    //         const feedback = req.body.feedback;
+    //         const updated_by = req.body.updated_by;
 
-            //Step 1: add feedback to task
-            const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/addfeedback`, {
-                task_id: taskId,
-                feedback: feedback,
-                updated_by: updated_by,
-            });
+    //         //Step 1: add feedback to task
+    //         const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/feedback`, {
+    //             task_id: task_id,
+    //             feedback: feedback,
+    //             updated_by: updated_by,
+    //         });
 
-            if (result.status === 201) {
-                //Step 2: update task status to completed
-                const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/updatestatus`, {
-                    task_id: taskId,
-                    status: 'done',
-                });
+    //         if (result.status === 201) {
+    //             //Step 2: update task status to completed
+    //             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/updatestatus`, {
+    //                 task_id: task_id,
+    //                 status: 'done',
+    //             });
 
-                if (result.status === 200) {
-                    const memberEvent: MemberEvent = {
-                        member_id: updated_by,
-                        event_type: MemberEventType.TASK_COMPLETED,
-                        event_context: MemberEventContext.TASK,
-                    };
-                    await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
-                        event: memberEvent,
-                    });
-                }
+    //             if (result.status === 200) {
+    //                 const memberEvent: MemberEvent = {
+    //                     member_id: updated_by,
+    //                     event_type: MemberEventType.TASK_COMPLETED,
+    //                     event_context: MemberEventContext.TASK,
+    //                 };
+    //                 await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
+    //                     event: memberEvent,
+    //                 });
+    //             }
 
-                //based on completion we can dispurse the reward later based on payment mode selection
-                return res.status(201).send({ message: 'Task Reviewed Successfully', data: result.data });
-            }
-        } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while reviewing task', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
-        }
-    };
+    //             //based on completion we can dispurse the reward later based on payment mode selection
+    //             return res.status(201).send({ message: 'Task Reviewed Successfully', data: result.data });
+    //         }
+    //     } catch (err: any) {
+    //         if (err.response) {
+    //             return res
+    //                 .status(err.response.status)
+    //                 .send({ message: 'Something went wrong while reviewing task', error: err.response.data });
+    //         } else {
+    //             return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+    //         }
+    //     }
+    // };
 
     updateTaskPosition = async (req: Request, res: Response) => {
         try {

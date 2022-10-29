@@ -7,7 +7,7 @@ import { TaskFormResponseController } from '../../controllers/projectController/
 import { manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { projectManageAccess, projectViewAccess, taskCreateAccess } from '../../middlewares/ProjectRoleAuth';
 import { requireAuth } from '../../middlewares/requireAuth';
-import { taskReviewAuth } from '../../middlewares/taskAuth';
+import { taskAccessAuth } from '../../middlewares/taskAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class ProjectManagementRouter {
@@ -153,9 +153,15 @@ export class ProjectManagementRouter {
             this.taskController.deleteTask
         );
         this.taskRouter.post('/assign', projectManageAccess, requireAuth, verifyAuth, this.taskController.assignTask);
-        this.taskRouter.post('/update/column', requireAuth, verifyAuth, this.taskController.updateTaskColumn);
+        this.taskRouter.post(
+            '/update/column',
+            taskAccessAuth,
+            requireAuth,
+            verifyAuth,
+            this.taskController.updateTaskColumn
+        );
         this.taskRouter.post('/update/column/bulk', requireAuth, verifyAuth, this.taskController.updateColumnBulk);
-        this.taskRouter.post('/review', taskReviewAuth, requireAuth, verifyAuth, this.taskController.reviewTask);
+        // this.taskRouter.post('/review', taskReviewAuth, requireAuth, verifyAuth, this.taskController.reviewTask);
         this.taskRouter.post('/update/position', requireAuth, verifyAuth, this.taskController.updateTaskPosition);
         this.taskRouter.get(
             '/get/personaltask/:memberId',

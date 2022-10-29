@@ -144,6 +144,12 @@ export class LoginController {
                     memberGuildsResponse,
                 } = await getNextStepForMember(existingMember.data.member.member_id);
 
+                console.log('nextStep', nextStep);
+                console.log('onboardingData', onboardingData);
+                console.log('member_type', member_type);
+                console.log('onboardingIntegration', onboardingIntegration);
+                console.log('discord_bot', discord_bot);
+
                 res.status(200).send({
                     message: 'Member not onboarded',
                     data: {

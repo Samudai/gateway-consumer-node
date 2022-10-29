@@ -43,9 +43,9 @@ export const taskAccessAuth = async (req: Request, res: Response, next: NextFunc
         const roleAccess = await getProjectAccess(member_id, result.data.project_id, dao_id);
         if (
             assignee_member.includes(member_id) ||
-            roleAccess.create_task ||
-            roleAccess.manage_dao ||
-            roleAccess.manage_project
+            roleAccess.access.create_task ||
+            roleAccess.access.manage_dao ||
+            roleAccess.access.manage_project
         ) {
             console.log(true);
             next();

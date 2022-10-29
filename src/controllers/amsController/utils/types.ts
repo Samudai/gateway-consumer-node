@@ -53,8 +53,11 @@ export type DAOAccessResponse = {
 };
 
 export type AccessResponse = {
-    manage_dao: boolean;
-    view: boolean;
-    create_task: boolean;
-    manage_project: boolean;
+    access: {
+        manage_dao: boolean;
+        view: boolean;
+        create_task: boolean;
+        manage_project: boolean;
+    };
+    accessLevel: string;
 };

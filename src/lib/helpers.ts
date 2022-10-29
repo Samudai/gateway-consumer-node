@@ -53,49 +53,66 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
             member_id: memberId,
             dao_id: daoId,
         });
+
+        let data: AccessResponse = {
+            access: {
+                manage_dao: false,
+                view: false,
+                create_task: false,
+                manage_project: false,
+            },
+            accessLevel: 'view',
+        };
         if (accessForMember.data === AccessType.MANAGE_DAO) {
-            return {
+            data.access = {
                 manage_dao: true,
                 view: true,
                 create_task: true,
                 manage_project: true,
             };
+            data.accessLevel = 'manage_dao';
+            return data;
         } else if (accessForMember.data === AccessType.MANAGE_PROJECT) {
-            return {
+            data.access = {
                 manage_dao: false,
                 view: true,
                 create_task: true,
                 manage_project: true,
             };
+            data.accessLevel = 'manage_project';
+            return data;
         } else if (accessForMember.data === AccessType.VIEW) {
-            return {
+            data.access = {
                 manage_dao: false,
                 view: true,
                 create_task: false,
                 manage_project: false,
             };
+            data.accessLevel = 'view';
+            return data;
         } else if (accessForMember.data === AccessType.CREATE_TASK) {
-            return {
+            data.access = {
                 manage_dao: false,
                 view: true,
                 create_task: true,
                 manage_project: false,
             };
+            data.accessLevel = 'create_task';
+            return data;
         } else {
-            return {
+            return data;
+        }
+    } catch (err: any) {
+        const data: AccessResponse = {
+            access: {
                 manage_dao: false,
                 view: false,
                 create_task: false,
                 manage_project: false,
-            };
-        }
-    } catch (err: any) {
-        return {
-            manage_dao: false,
-            view: false,
-            create_task: false,
-            manage_project: false,
+            },
+            accessLevel: 'view',
         };
+        return data;
     }
 };
 
@@ -127,42 +144,57 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
             memberAccessLevel = highestAccessLevel;
         }
 
-        if (memberAccessLevel === AccessType.MANAGE_PROJECT || memberAccessLevel === AccessType.MANAGE_DAO) {
-            return {
+        let data: AccessResponse = {
+            access: {
                 manage_dao: false,
-                manage_project: true,
-                view: true,
-                create_task: true,
-            };
-        } else if (memberAccessLevel === AccessType.CREATE_TASK) {
-            return {
-                manage_dao: false,
-                manage_project: false,
-                view: true,
-                create_task: true,
-            };
-        } else if (memberAccessLevel === AccessType.VIEW) {
-            return {
-                manage_dao: false,
-                manage_project: false,
-                view: true,
-                create_task: false,
-            };
-        } else {
-            return {
-                manage_dao: false,
-                manage_project: false,
                 view: false,
                 create_task: false,
+                manage_project: false,
+            },
+            accessLevel: 'view',
+        };
+
+        if (memberAccessLevel === AccessType.MANAGE_PROJECT || memberAccessLevel === AccessType.MANAGE_DAO) {
+            data.access = {
+                manage_dao: true,
+                view: true,
+                create_task: true,
+                manage_project: true,
             };
+            data.accessLevel = 'manage_project';
+            return data;
+        } else if (memberAccessLevel === AccessType.CREATE_TASK) {
+            data.access = {
+                manage_dao: false,
+                view: true,
+                create_task: true,
+                manage_project: false,
+            };
+            data.accessLevel = 'create_task';
+            return data;
+        } else if (memberAccessLevel === AccessType.VIEW) {
+            data.access = {
+                manage_dao: false,
+                view: true,
+                create_task: false,
+                manage_project: false,
+            };
+            data.accessLevel = 'view';
+            return data;
+        } else {
+            return data;
         }
     } catch (err: any) {
-        return {
-            manage_dao: false,
-            view: false,
-            create_task: false,
-            manage_project: false,
+        const data: AccessResponse = {
+            access: {
+                manage_dao: false,
+                view: false,
+                create_task: false,
+                manage_project: false,
+            },
+            accessLevel: 'view',
         };
+        return data;
     }
 };
 
@@ -184,7 +216,10 @@ export const getRolesForMember = async (memberId: string, daoId: string) => {
     }
 };
 
-const getAccessLevel = (daoAccessLevel: keyof typeof AccessLevels, projectAccessLevel: keyof typeof AccessLevels) => {
+export const getAccessLevel = (
+    daoAccessLevel: keyof typeof AccessLevels,
+    projectAccessLevel: keyof typeof AccessLevels
+) => {
     if (AccessLevels[daoAccessLevel] > AccessLevels[projectAccessLevel]) {
         return daoAccessLevel;
     } else {

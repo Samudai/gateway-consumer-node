@@ -5,7 +5,7 @@ import {
     AdminOnboardingFlowStep,
     MemberIntegrations,
     MemberOnboardingFlow,
-    MemberOnboardingFlowStep
+    MemberOnboardingFlowStep,
 } from '../utils/enums';
 import { getKeysFromArrayofObjects } from './utils';
 
@@ -20,11 +20,12 @@ export const getNextStep = async (member_id: string) => {
         let onboardingStepValue = onboardingStep.data.data.steps.length;
 
         const member_type = onboardingStep.data.data.steps[1] ? onboardingStep.data.data.steps[1].value[0].user : null;
-
+        console.log('Member Type', member_type);
         if (member_type && member_type === 'contributor') {
+            console;
             if (
                 onboardingStep.data.data.steps[onboardingStepValue - 1].step_id ===
-                MemberOnboardingFlowStep.INTEGRATIONS &&
+                    MemberOnboardingFlowStep.INTEGRATIONS &&
                 onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== MemberIntegrations.length
             ) {
                 onboardingStepValue = onboardingStepValue - 1;
@@ -45,7 +46,7 @@ export const getNextStep = async (member_id: string) => {
         } else if (member_type && member_type === 'admin') {
             if (
                 onboardingStep.data.data.steps[onboardingStepValue - 1].step_id ===
-                AdminOnboardingFlowStep.INTEGRATIONS &&
+                    AdminOnboardingFlowStep.INTEGRATIONS &&
                 onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== AdminIntegrations.length
             ) {
                 onboardingStepValue = onboardingStepValue - 1;

@@ -33,7 +33,7 @@ export const projectManageAccess = async (req: Request, res: Response, next: Nex
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
 
         const result: AccessResponse = await getProjectAccess(payload.member_id, projectId, daoId);
-        if (!result.manage_project) {
+        if (!result.access.manage_project) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
             next();
@@ -59,7 +59,7 @@ export const taskCreateAccess = async (req: Request, res: Response, next: NextFu
 
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
         const result = await getProjectAccess(payload.member_id, projectId, daoId);
-        if (!result.create_task) {
+        if (!result.access.create_task) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
             next();
@@ -85,7 +85,7 @@ export const projectViewAccess = async (req: Request, res: Response, next: NextF
 
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
         const result = await getProjectAccess(payload.member_id, projectid, daoid);
-        if (!result.view) {
+        if (!result.access.view) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
             next();

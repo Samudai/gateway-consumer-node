@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
+import { getAccessLevel } from '../../lib/helpers';
 import { bulkMemberMap } from '../../lib/memberUtils';
 import { DAOEventContext, DAOEventType } from '../discoveryController/utils/enums';
 import { DAOEvent } from '../discoveryController/utils/types';
@@ -154,17 +155,24 @@ export class ProjectController {
         try {
             const member_id: string = req.body.member_id;
             const daos: DAODetail[] = req.body.daos;
+            let daoAccess = res.locals.access;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymember`, {
                 member_id: member_id,
                 daos: daos,
             });
 
-            const projects: Project[] = result.data.projects;
+            const projects = result.data.projects;
 
             let projectResponses: ProjectResponse[] = [];
 
-            projects.map((project) => {
-                projectResponses.push({ ...project, tasks: [] });
+            projects.map((project: any) => {
+                let highestAccess = getAccessLevel(daoAccess, project.access);
+                highestAccess =
+                    highestAccess === 'manage_dao' || highestAccess === 'manage_project'
+                        ? 'manage_project'
+                        : highestAccess;
+
+                projectResponses.push({ ...project, access: highestAccess, tasks: [] });
             });
 
             res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });
@@ -284,9 +292,7 @@ export class ProjectController {
             const memberIds = Object.keys(result.data);
             // todo - optimise with member cache
             const memberList = await bulkMemberMap(memberIds);
-            console.log(memberList);
             const contributors = memberList.map((m: any) => {
-                console.log(m);
                 // todo: fix datatype here
                 return {
                     member_id: m.member_id,
@@ -469,8 +475,6 @@ export class ProjectController {
             } else {
                 return res.status(400).send({ message: 'Cannot unpin project', data: result.data });
             }
-
-            console.log(result.data);
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({

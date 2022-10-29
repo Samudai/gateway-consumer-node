@@ -64,7 +64,7 @@ export const manageDaoAccess = async (req: Request, res: Response, next: NextFun
 
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
         const result: AccessResponse = await getDAOAccessForRole(payload.member_id, daoId);
-        if (!result.manage_dao) {
+        if (!result.access.manage_dao) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
             next();
@@ -89,7 +89,7 @@ export const manageProjectAccess = async (req: Request, res: Response, next: Nex
 
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
         const result = await getDAOAccessForRole(payload.member_id, daoId);
-        if (!result.manage_project) {
+        if (!result.access.manage_project) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
             next();
@@ -114,7 +114,7 @@ export const createTaskAccess = async (req: Request, res: Response, next: NextFu
 
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
         const result = await getDAOAccessForRole(payload.member_id, daoId);
-        if (!result.create_task) {
+        if (!result.access.create_task) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
             next();
@@ -139,9 +139,10 @@ export const viewAccess = async (req: Request, res: Response, next: NextFunction
 
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
         const result = await getDAOAccessForRole(payload.member_id, daoId);
-        if (!result.view) {
+        if (!result.access.view) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
+            res.locals.access = result.accessLevel;
             next();
         }
     } catch (err) {
@@ -213,7 +214,7 @@ export const dashbhoardViewAccess = async (req: Request, res: Response, next: Ne
 
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
         const result = await getDAOAccessForRole(payload.member_id, daoId);
-        if (!result.view) {
+        if (!result.access.view) {
             //throw new NotAuthorisedError('Member does not have access for this action');
             res.locals.default = false;
             next();

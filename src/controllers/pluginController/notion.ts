@@ -85,18 +85,18 @@ export class NotionController {
                 });
             }
             return res.status(200).send({
-                message: 'Github Auth successful',
+                message: 'Notion Auth successful',
                 data: result,
             });
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({
-                    message: 'Github Auth failed!',
+                    message: 'Notion Auth failed!',
                     error: err.response.data,
                 });
             } else if (err.request) {
                 return res.status(500).send({
-                    message: 'Error while requesting data from github',
+                    message: 'Error while requesting data from notion',
                     error: JSON.stringify(err),
                 });
             }

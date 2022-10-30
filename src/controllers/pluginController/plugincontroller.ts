@@ -66,9 +66,9 @@ export class PluginController {
                       connected: false,
                   });
 
-            const daoProviders = await axios.get(`${process.env.SERVICE_PAYMENT}/provider/get/dao/${link_id}`);
-            if (daoProviders.data.data.length > 0) {
-                const gnosisProvider = daoProviders.data.data.find(
+            const daoProviders = await axios.get(`${process.env.SERVICE_DAO}/provider/list/${link_id}`);
+            if (daoProviders.data.provider_list) {
+                const gnosisProvider = daoProviders.data.provider_list.find(
                     (provider: any) => provider.provider_type === 'gnosis'
                 );
                 if (gnosisProvider) {

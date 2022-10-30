@@ -190,13 +190,17 @@ export class DAOProfileController {
                 data: null,
             });
         } catch (err: any) {
-            console.log(err);
+            //console.log(err);
             if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a dao', error: err.response.data });
+                return res.status(200).send({
+                    message: 'DAO not fetched successfully',
+                    data: null,
+                });
             } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+                return res.status(200).send({
+                    message: 'DAO not fetched successfully',
+                    data: null,
+                });
             }
         }
     };

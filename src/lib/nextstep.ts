@@ -61,10 +61,17 @@ export const getNextStep = async (member_id: string) => {
                 });
 
                 discord_bot = onboardingStep.data.data.steps[onboardingStepValue].value[1];
+                discord_bot = discord_bot ? discord_bot['discord bot'] : null;
 
                 //setting value of discord bot to dao_id for admin
             } else {
                 onboardingStepValue = onboardingStep.data.data.steps.length;
+                if (onboardingStepValue > 2) {
+                    discord_bot = onboardingStep.data.data.steps[2].value[1];
+                    discord_bot = discord_bot ? discord_bot['discord bot'] : null;
+                } else {
+                    discord_bot = null;
+                }
             }
             nextStep = AdminOnboardingFlow[onboardingStepValue];
         } else {

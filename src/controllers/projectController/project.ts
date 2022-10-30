@@ -111,28 +111,48 @@ export class ProjectController {
             const project: Project = result.data;
 
             if (project.poc_member_id) {
-                const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                    type: FetchMemberType.MEMBER_ID,
-                    member_id: project.poc_member_id,
-                });
-                const poc_member: IMember = {
-                    member_id: result.data.member.member_id,
-                    username: result.data.member.username,
-                    profile_picture: result.data.member.profile_picture,
-                };
-                projectResponse.poc_member = poc_member;
+                try {
+                    const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                        type: FetchMemberType.MEMBER_ID,
+                        member_id: project.poc_member_id,
+                    });
+                    const poc_member: IMember = {
+                        member_id: result.data.member.member_id,
+                        username: result.data.member.username,
+                        profile_picture: result.data.member.profile_picture,
+                        name: result.data.member.name,
+                    };
+                    projectResponse.poc_member = poc_member;
+                } catch (err) {
+                    const poc_member: IMember = {
+                        member_id: '',
+                        username: '',
+                        profile_picture: '',
+                        name: '',
+                    };
+                    projectResponse.poc_member = poc_member;
+                }
             }
             if (project.captain) {
-                const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                    type: FetchMemberType.MEMBER_ID,
-                    member_id: project.captain,
-                });
-                const captain: IMember = {
-                    member_id: result.data.member.member_id,
-                    username: result.data.member.username,
-                    profile_picture: result.data.member.profile_picture,
-                };
-                projectResponse.captain_member = captain;
+                try {
+                    const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                        type: FetchMemberType.MEMBER_ID,
+                        member_id: project.captain,
+                    });
+                    const captain: IMember = {
+                        member_id: result.data.member.member_id,
+                        username: result.data.member.username,
+                        profile_picture: result.data.member.profile_picture,
+                    };
+                    projectResponse.captain_member = captain;
+                } catch (err) {
+                    const captain: IMember = {
+                        member_id: '',
+                        username: '',
+                        profile_picture: '',
+                    };
+                    projectResponse.captain_member = captain;
+                }
             }
 
             const data = {

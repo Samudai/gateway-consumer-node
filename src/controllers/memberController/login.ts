@@ -132,9 +132,14 @@ export class LoginController {
             } else if (existingMember && !onboardingStatus) {
                 const memberJWT = generateJWT(existingMember!.data.member.member_id);
 
-                const { nextStep, onboardingData, member_type, onboardingIntegration } = await getNextStepForMember(
-                    existingMember.data.member.member_id
-                );
+                const {
+                    nextStep,
+                    onboardingData,
+                    member_type,
+                    onboardingIntegration,
+                    guildInfoResponse,
+                    memberGuildsResponse,
+                } = await getNextStepForMember(existingMember.data.member.member_id);
 
                 res.status(200).send({
                     message: 'Member not onboarded',
@@ -145,6 +150,8 @@ export class LoginController {
                         onboardingIntegration: onboardingIntegration,
                         member: existingMember.data.member,
                         onboardingData: onboardingData,
+                        guildInfo: guildInfoResponse,
+                        memberGuilds: memberGuildsResponse,
                         jwt: memberJWT,
                     },
                 });

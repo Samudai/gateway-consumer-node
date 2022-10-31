@@ -10,6 +10,8 @@ import {
     MemberOnboardingFlow,
     MemberOnboardingFlowStep,
 } from '../utils/enums';
+import { GuildInfo, MemberGuilds } from '../utils/types';
+import { getGuildsWithSteps } from './guilds';
 import { getKeysFromArrayofObjects } from './utils';
 
 export const getNextStepForMember = async (member_id: string) => {
@@ -18,6 +20,9 @@ export const getNextStepForMember = async (member_id: string) => {
         let nextStep;
         let onboardingIntegration: { [key: string]: boolean }[] = [];
         let discord_bot = null;
+        let guildInfoResponse: GuildInfo[] = [];
+        let memberGuildsResponse: MemberGuilds = {};
+
         const onboardingStep = await axios.get(`${process.env.SERVICE_ACTIVITY}/onboarding/get/${member_id}`);
 
         let onboardingStepValue = onboardingStep.data.data.steps.length;
@@ -61,6 +66,10 @@ export const getNextStepForMember = async (member_id: string) => {
                         [integration]: true,
                     });
                 });
+
+                const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
+                guildInfoResponse = guildsInfo;
+                memberGuildsResponse = memberGuilds;
             } else {
                 onboardingStepValue = onboardingStep.data.data.steps.length;
             }
@@ -74,6 +83,8 @@ export const getNextStepForMember = async (member_id: string) => {
             onboardingData: onboardingStep.data.data,
             onboardingIntegration: onboardingIntegration,
             member_type: member_type,
+            guildInfoResponse: guildInfoResponse,
+            memberGuildsResponse: memberGuildsResponse,
         };
     } catch (err: any) {
         return err;

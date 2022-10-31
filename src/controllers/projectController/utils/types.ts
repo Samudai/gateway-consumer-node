@@ -1,3 +1,4 @@
+import { Provider } from '../../paymentController/utils/types';
 import { ApplicantType, CommentType, LinkType, ProjectType, ResponseType, Visibility } from './enums';
 
 interface Metadata {
@@ -86,6 +87,8 @@ export type Task = {
 };
 
 export type Payout = {
+    provider: Provider;
+    receiver_address: string;
     payout_amount: number;
     payout_currency: string;
     safe_address: string;

@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { getDaoForMember } from '../../lib/dao';
+import { getDaoForMember } from '../../lib/daoHelpers';
 import { Dashboard } from '../dashboardController/utils/types';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';

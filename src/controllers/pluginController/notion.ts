@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { getDaoForMember } from '../../lib/dao';
+import { getDaoForMember } from '../../lib/daoHelpers';
 import { auth, getAllDatabase, getDatabase, getDatabaseProperties, getPages } from '../../lib/notion';
 import { createProjectFromNotion, createTaskFromNotion } from '../../lib/project';
 import { MemberOnboardingFlowStep } from '../../utils/enums';

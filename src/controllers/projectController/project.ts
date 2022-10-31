@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { getAccessLevel } from '../../lib/helpers';
+import { getAccessLevel } from '../../lib/accessHelpers';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { DAOEventContext, DAOEventType } from '../discoveryController/utils/enums';
 import { DAOEvent } from '../discoveryController/utils/types';

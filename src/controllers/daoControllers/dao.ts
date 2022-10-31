@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { getDaoForMember } from '../../lib/daoHelpers';
+import { DAOOnboardingFlow } from '../../utils/enums';
 import { Dashboard } from '../dashboardController/utils/types';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
@@ -274,6 +275,10 @@ export class DAOProfileController {
                 const dashboardResult = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboard/create`, {
                     dashboard: daoDashboard,
                 });
+
+                const deleteOnboarding = await axios.delete(
+                    `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${dao_id}`
+                );
 
                 return res.status(201).send({
                     message: 'Onboarding updated successfully',

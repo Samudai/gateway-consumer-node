@@ -68,11 +68,7 @@ export class DiscordController {
 
     getMemberGuildsForOnboarding = async (req: Request, res: Response) => {
         try {
-            const member_id = req.params.memberId;
-
-            // const memberGuildsResult = await axios.get(`${process.env.SERVICE_DISCORD}/guilds/${member_id}`);
-
-            
+            const member_id = req.params.memberId;            
 
             const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
 

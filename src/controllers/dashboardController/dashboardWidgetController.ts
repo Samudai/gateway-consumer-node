@@ -40,8 +40,10 @@ export class DashBoardWidgetController {
 
     updateWidgets = async (req: Request, res: Response) => {
         try {
+            const dashboardId: string = req.body.dashboardId;
             const widgets: DashboardWidget[] = req.body.widgets;
             const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboardwidget/update`, {
+                dashboard_id: dashboardId,
                 dashboard_widgets: widgets,
             });
             res.status(200).send({ message: 'Widgets updated successfully', data: result.data });

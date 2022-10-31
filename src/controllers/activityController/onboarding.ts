@@ -4,12 +4,12 @@ import { Request, Response } from 'express';
 export class OnboardingController {
     addStep = async (req: Request, res: Response) => {
         try {
-            const member_id: string = req.body.memberId;
+            const link_id: string = req.body.linkId;
             const step_id: string = req.body.stepId;
             const value: any = req.body.value;
 
-            const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-                member_id,
+            const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
+                link_id,
                 step_id,
                 value,
             });

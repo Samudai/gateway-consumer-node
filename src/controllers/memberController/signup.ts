@@ -73,8 +73,8 @@ export class SignupController {
                     }
                 }
 
-                const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-                    member_id: memberId,
+                const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
+                    link_id: memberId,
                     step_id: MemberOnboardingFlowStep.INTEGRATIONS,
                     value: {
                         discord: discord,
@@ -90,6 +90,7 @@ export class SignupController {
                 });
             }
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res.status(400).send({ message: 'Failed to link discord', error: err.response.data });
             } else {
@@ -145,7 +146,7 @@ export class SignupController {
                 }
 
                 const deleteOnboarding = await axios.delete(
-                    `${process.env.SERVICE_ACTIVITY}/onboarding/member/delete/${member.member_id}`
+                    `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${member.member_id}`
                 );
             }
 

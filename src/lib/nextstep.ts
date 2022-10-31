@@ -18,7 +18,7 @@ export const getNextStepForMember = async (member_id: string) => {
     try {
         //Get onboarding step
         let nextStep;
-        let onboardingIntegration: { [key: string]: boolean }[] = [];
+        let memberOnboardingIntegration: { [key: string]: boolean }[] = [];
         let discord_bot = null;
         let guildInfoResponse: GuildInfo[] = [];
         let memberGuildsResponse: MemberGuilds = {};
@@ -42,7 +42,7 @@ export const getNextStepForMember = async (member_id: string) => {
                 );
 
                 integrations.map((integration) => {
-                    onboardingIntegration.push({
+                    memberOnboardingIntegration.push({
                         [integration]: true,
                     });
                 });
@@ -62,7 +62,7 @@ export const getNextStepForMember = async (member_id: string) => {
                     onboardingStep.data.data.steps[onboardingStepValue].value
                 );
                 integrations.map((integration) => {
-                    onboardingIntegration.push({
+                    memberOnboardingIntegration.push({
                         [integration]: true,
                     });
                 });
@@ -70,6 +70,14 @@ export const getNextStepForMember = async (member_id: string) => {
                 const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
                 guildInfoResponse = guildsInfo;
                 memberGuildsResponse = memberGuilds;
+
+                Object.keys(memberGuildsResponse).map((guild) => {
+                    if (memberGuildsResponse[guild].onboardingIntegration) {
+                        memberGuildsResponse[guild].onboardingIntegration.push(...memberOnboardingIntegration);
+                    } else {
+                        memberGuildsResponse[guild].onboardingIntegration = memberOnboardingIntegration;
+                    }
+                });
             } else {
                 onboardingStepValue = onboardingStep.data.data.steps.length;
             }
@@ -81,7 +89,7 @@ export const getNextStepForMember = async (member_id: string) => {
         return {
             nextStep: nextStep,
             onboardingData: onboardingStep.data.data,
-            onboardingIntegration: onboardingIntegration,
+            onboardingIntegration: memberOnboardingIntegration,
             member_type: member_type,
             guildInfoResponse: guildInfoResponse,
             memberGuildsResponse: memberGuildsResponse,
@@ -110,9 +118,6 @@ export const getNextStepForDAO = async (dao_id: string) => {
                 onboardingIntegration.push({
                     [integration]: true,
                 });
-            });
-            onboardingIntegration.push({
-                ['discord']: true,
             });
         } else {
             onboardingStepValue = onboardingStep.data.data.steps.length;

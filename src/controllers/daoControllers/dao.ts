@@ -53,10 +53,17 @@ export class DAOProfileController {
         try {
             const guildId = req.params.guildId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/byguildid/${guildId}`);
-            return res.status(200).send({
-                message: 'DAO fetched successfully',
-                data: result.data,
-            });
+            if (result.data.dao) {
+                return res.status(200).send({
+                    message: 'DAO fetched successfully',
+                    data: result.data,
+                });
+            } else {
+                return res.status(200).send({
+                    message: 'DAO fetched successfully',
+                    data: null,
+                });
+            }
         } catch (err: any) {
             if (err.response) {
                 return res

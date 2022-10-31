@@ -188,6 +188,8 @@ export type ProjectResponse = {
     extras?: IExtras;
     tasks?: Task[];
 
+    contributors?: IMember[];
+
     created_at?: string;
     updated_at?: string;
 };

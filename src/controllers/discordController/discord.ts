@@ -31,7 +31,7 @@ export class DiscordController {
             const memberId = req.params.memberId;
             const memberResponse = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                 type: FetchMemberType.MEMBER_ID,
-                member_id: memberId
+                member_id: memberId,
             });
 
             // todo: check the logic of validating discord response

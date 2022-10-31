@@ -39,8 +39,8 @@ export class GithubController {
             }
 
             if (!onboardingStatus) {
-                const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-                    member_id: member_id,
+                const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
+                    link_id: member_id,
                     step_id: MemberOnboardingFlowStep.INTEGRATIONS,
                     value: {
                         github: {

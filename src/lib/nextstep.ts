@@ -3,19 +3,22 @@ import {
     AdminIntegrations,
     AdminOnboardingFlow,
     AdminOnboardingFlowStep,
+    DAOIntegrations,
+    DAOOnboardingFlow,
+    DAOOnboardingFlowStep,
     MemberIntegrations,
     MemberOnboardingFlow,
     MemberOnboardingFlowStep,
 } from '../utils/enums';
 import { getKeysFromArrayofObjects } from './utils';
 
-export const getNextStep = async (member_id: string) => {
+export const getNextStepForMember = async (member_id: string) => {
     try {
         //Get onboarding step
         let nextStep;
         let onboardingIntegration: { [key: string]: boolean }[] = [];
         let discord_bot = null;
-        const onboardingStep = await axios.get(`${process.env.SERVICE_ACTIVITY}/onboarding/member/get/${member_id}`);
+        const onboardingStep = await axios.get(`${process.env.SERVICE_ACTIVITY}/onboarding/get/${member_id}`);
 
         let onboardingStepValue = onboardingStep.data.data.steps.length;
 
@@ -58,19 +61,8 @@ export const getNextStep = async (member_id: string) => {
                         [integration]: true,
                     });
                 });
-
-                discord_bot = onboardingStep.data.data.steps[onboardingStepValue].value[1];
-                discord_bot = discord_bot ? discord_bot['discord bot'] : null;
-
-                //setting value of discord bot to dao_id for admin
             } else {
                 onboardingStepValue = onboardingStep.data.data.steps.length;
-                if (onboardingStepValue > 2) {
-                    discord_bot = onboardingStep.data.data.steps[2].value[1];
-                    discord_bot = discord_bot ? discord_bot['discord bot'] : null;
-                } else {
-                    discord_bot = null;
-                }
             }
             nextStep = AdminOnboardingFlow[onboardingStepValue];
         } else {
@@ -82,7 +74,41 @@ export const getNextStep = async (member_id: string) => {
             onboardingData: onboardingStep.data.data,
             onboardingIntegration: onboardingIntegration,
             member_type: member_type,
-            discord_bot: discord_bot,
+        };
+    } catch (err: any) {
+        return err;
+    }
+};
+
+export const getNextStepForDAO = async (dao_id: string) => {
+    try {
+        let nextStep;
+        let onboardingIntegration: { [key: string]: boolean }[] = [];
+        const onboardingStep = await axios.get(`${process.env.SERVICE_ACTIVITY}/onboarding/get/${dao_id}`);
+
+        let onboardingStepValue = onboardingStep.data.data.steps.length;
+
+        if (
+            onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === DAOOnboardingFlowStep.INTEGRATIONS &&
+            onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== DAOIntegrations.length
+        ) {
+            onboardingStepValue = onboardingStepValue - 1;
+
+            const integrations = getKeysFromArrayofObjects(onboardingStep.data.data.steps[onboardingStepValue].value);
+            integrations.map((integration) => {
+                onboardingIntegration.push({
+                    [integration]: true,
+                });
+            });
+        } else {
+            onboardingStepValue = onboardingStep.data.data.steps.length;
+        }
+        nextStep = DAOOnboardingFlow[onboardingStepValue];
+
+        return {
+            nextStep: nextStep,
+            onboardingData: onboardingStep.data.data,
+            onboardingIntegration: onboardingIntegration,
         };
     } catch (err: any) {
         return err;

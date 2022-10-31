@@ -10,6 +10,15 @@ export class DiscussionController {
             const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/create`, {
                 discussion,
             });
+            const participant: Participant = {
+                id: 0,
+                discussion_id: response.data.discussion_id,
+                member_id: discussion.created_by!,
+            }
+
+            const participantResp = await axios.post(`${process.env.SERVICE_DISCUSSION}/participant/add`, {
+                participant,
+            });
             return res.status(200).send({
                 message: 'Discussion created successfully',
                 data: response.data,

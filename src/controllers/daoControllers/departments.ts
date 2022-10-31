@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
+import { DAOOnboardingFlow, DAOOnboardingFlowStep } from '../../utils/enums';
 
 export class DAODepartmentController {
     createDepartmentOnboarding = async (req: Request, res: Response) => {
@@ -9,6 +10,14 @@ export class DAODepartmentController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/department/create`, {
                 dao_id,
                 departments,
+            });
+
+            const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
+                link_id: dao_id,
+                step_id: DAOOnboardingFlowStep.DEPARTMENTS,
+                value: {
+                    departments,
+                },
             });
 
             return res.status(200).send({

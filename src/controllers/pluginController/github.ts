@@ -10,11 +10,11 @@ export class GithubController {
         try {
             const member_id = req.body.member_id;
             const code = req.body.code;
-            const redirect_uri = req.body.redirectUri;
+            const redirectUri = req.body.redirectUri;
             const response = await axios.post(`${this.serviceGithub}/auth`, {
                 member_id,
                 code,
-                redirect_uri,
+                redirect_uri: redirectUri,
             });
             let onboardingStatus = false;
 
@@ -45,7 +45,7 @@ export class GithubController {
                     value: {
                         github: {
                             code: code,
-                            redirect_uri: redirect_uri,
+                            redirect_uri: redirectUri,
                         },
                     },
                 });

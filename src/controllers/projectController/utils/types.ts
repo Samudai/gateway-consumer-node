@@ -88,7 +88,7 @@ export type Task = {
 
 export type Payout = {
     provider: Provider;
-    receiver_address: string;
+    receiver_address?: string[];
     payout_amount: number;
     payout_currency: string;
     safe_address: string;
@@ -187,6 +187,8 @@ export type ProjectResponse = {
     captain_member?: IMember;
     extras?: IExtras;
     tasks?: Task[];
+
+    contributors?: IMember[];
 
     created_at?: string;
     updated_at?: string;

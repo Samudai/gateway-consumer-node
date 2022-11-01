@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { bulkMemberMap } from '../../lib/memberUtils';
+import { bulkMemberMap, getMembersDefaultAddress } from '../../lib/memberUtils';
 import { getTaskContributors } from '../../lib/project';
 import { MemberEventContext, MemberEventType } from '../discoveryController/utils/enums';
 import { MemberEvent } from '../discoveryController/utils/types';
@@ -141,10 +141,12 @@ export class TaskController {
             let taskResponse: TaskResponse = { ...task };
             let assigned_members: IMember[] = [];
             let poc_member: IMember;
+            let member_wallets: string[] = [];
 
             if (task.assignee_member || task.assignee_clan) {
                 if (task.assignee_member && task.assignee_member.length > 0) {
                     const members = await bulkMemberMap(task.assignee_member);
+                    member_wallets = await getMembersDefaultAddress(task.assignee_member);
                     assigned_members = members;
                 } else if (task.assignee_clan && task.assignee_clan.length > 0) {
                     let clans: ClanView[] = [];
@@ -163,6 +165,7 @@ export class TaskController {
                     }
                 }
                 taskResponse = { ...task, assignees: assigned_members };
+                taskResponse.payout[0].receiver_address = member_wallets;
             }
             if (task.poc_member_id) {
                 const memberResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {

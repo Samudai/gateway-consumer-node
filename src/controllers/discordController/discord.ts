@@ -1,5 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
+import { getGuildsWithSteps } from '../../lib/guilds';
+import { Guilds } from '../../utils/types';
 import { FetchMemberType } from '../memberController/utils/enums';
 
 export class DiscordController {
@@ -31,7 +33,7 @@ export class DiscordController {
             const memberId = req.params.memberId;
             const memberResponse = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                 type: FetchMemberType.MEMBER_ID,
-                member_id: memberId
+                member_id: memberId,
             });
 
             // todo: check the logic of validating discord response
@@ -48,6 +50,34 @@ export class DiscordController {
             return res.status(200).send({
                 message: 'Events fetched successfully',
                 data: [],
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Something went wrong while fetching events',
+                    error: err.response.data,
+                });
+            } else if (err) {
+                return res.status(500).send({
+                    message: 'Internal server error',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    getMemberGuildsForOnboarding = async (req: Request, res: Response) => {
+        try {
+            const member_id = req.params.memberId;            
+
+            const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
+
+            return res.status(200).send({
+                message: 'Guilds fetched successfully',
+                data: {
+                    guildsInfo,
+                    memberGuilds,
+                },
             });
         } catch (err: any) {
             if (err.response) {

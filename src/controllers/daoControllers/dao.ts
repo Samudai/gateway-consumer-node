@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { getDaoForMember } from '../../lib/dao';
+import { getDaoForMember } from '../../lib/daoHelpers';
+import { DAOOnboardingFlow } from '../../utils/enums';
 import { Dashboard } from '../dashboardController/utils/types';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
@@ -52,10 +53,17 @@ export class DAOProfileController {
         try {
             const guildId = req.params.guildId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/byguildid/${guildId}`);
-            return res.status(200).send({
-                message: 'DAO fetched successfully',
-                data: result.data,
-            });
+            if (result.data.dao) {
+                return res.status(200).send({
+                    message: 'DAO fetched successfully',
+                    data: result.data,
+                });
+            } else {
+                return res.status(200).send({
+                    message: 'DAO fetched successfully',
+                    data: null,
+                });
+            }
         } catch (err: any) {
             if (err.response) {
                 return res
@@ -274,6 +282,10 @@ export class DAOProfileController {
                 const dashboardResult = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboard/create`, {
                     dashboard: daoDashboard,
                 });
+
+                const deleteOnboarding = await axios.delete(
+                    `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${dao_id}`
+                );
 
                 return res.status(201).send({
                     message: 'Onboarding updated successfully',

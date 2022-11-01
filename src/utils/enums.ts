@@ -21,6 +21,12 @@ export enum AdminOnboardingFlowStep {
     'LOGIN' = 'LOGIN',
     'TYPE_OF_MEMBER' = 'TYPE_OF_MEMBER',
     'INTEGRATIONS' = 'INTEGRATIONS',
+    'ONBOARDING_COMPLETE' = 'ONBOARDING_COMPLETE',
+}
+
+export enum DAOOnboardingFlowStep {
+    'BOT_ADDED' = 'BOT_ADDED',
+    'INTEGRATIONS' = 'INTEGRATIONS',
     'DEPARTMENTS' = 'DEPARTMENTS',
     'ONBOARDING_COMPLETE' = 'ONBOARDING_COMPLETE',
 }
@@ -67,14 +73,31 @@ export const AdminOnboardingFlow = [
     },
     {
         step: 4,
+        name: 'onboarding_complete',
+    },
+];
+
+export const DAOOnboardingFlow = [
+    {
+        step: 1,
+        name: 'discord_bot_added',
+    },
+    {
+        step: 2,
+        name: 'integrations',
+    },
+    {
+        step: 3,
         name: 'departments',
     },
     {
-        step: 5,
+        step: 4,
         name: 'onboarding_complete',
     },
 ];
 
 export const MemberIntegrations = ['discord', 'gcal', 'github', 'notion'];
 
-export const AdminIntegrations = ['discord', 'gcal', 'github', 'notion', 'discordbot'];
+export const AdminIntegrations = ['discord', 'github', 'notion'];
+
+export const DAOIntegrations = ['gcal', 'gnosis', 'snapshot'];

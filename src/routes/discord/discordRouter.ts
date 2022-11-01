@@ -15,6 +15,7 @@ export class DiscordRouter {
     discordRouter = () => {
         this.router.get('/get/events/byguild/:guildId', this.discordController.getEventsByGuildId);
         this.router.get('/get/events/bymember/:memberId', this.discordController.getEventsByMemberId);
+        this.router.get('/get/guilds/:memberId', this.discordController.getMemberGuildsForOnboarding);
 
         this.app.use('/api/discord', this.router);
     };

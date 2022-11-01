@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { getDaoForMember } from '../../lib/dao';
+import { getDaoForMember } from '../../lib/daoHelpers';
 import { auth, getAllDatabase, getDatabase, getDatabaseProperties, getPages } from '../../lib/notion';
 import { createProjectFromNotion, createTaskFromNotion } from '../../lib/project';
 import { MemberOnboardingFlowStep } from '../../utils/enums';
@@ -73,8 +73,8 @@ export class NotionController {
             }
 
             if (!onboardingStatus) {
-                const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-                    member_id: member_id,
+                const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
+                    link_id: member_id,
                     step_id: MemberOnboardingFlowStep.INTEGRATIONS,
                     value: {
                         notion: {

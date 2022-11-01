@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { generateJWT } from '../../lib/jwt';
-import { getNextStep } from '../../lib/nextstep';
+import { getNextStepForMember } from '../../lib/nextstep';
 import { MemberOnboardingFlow, MemberOnboardingFlowStep } from '../../utils/enums';
 import { FetchMemberType } from './utils/enums';
 import { Member } from './utils/types';
@@ -82,8 +82,8 @@ export class LoginController {
                     });
 
                     if (newMember.status === 200) {
-                        const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-                            member_id: newMember.data.member_id,
+                        const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
+                            link_id: newMember.data.member_id,
                             step_id: MemberOnboardingFlowStep.LOGIN,
                             value: {
                                 wallet_address,
@@ -132,9 +132,14 @@ export class LoginController {
             } else if (existingMember && !onboardingStatus) {
                 const memberJWT = generateJWT(existingMember!.data.member.member_id);
 
-                const { nextStep, onboardingData, member_type, onboardingIntegration, discord_bot } = await getNextStep(
-                    existingMember.data.member.member_id
-                );
+                const {
+                    nextStep,
+                    onboardingData,
+                    member_type,
+                    onboardingIntegration,
+                    guildInfoResponse,
+                    memberGuildsResponse,
+                } = await getNextStepForMember(existingMember.data.member.member_id);
 
                 console.log('nextStep', nextStep);
                 console.log('onboardingData', onboardingData);
@@ -151,7 +156,8 @@ export class LoginController {
                         onboardingIntegration: onboardingIntegration,
                         member: existingMember.data.member,
                         onboardingData: onboardingData,
-                        discord_bot: discord_bot,
+                        guildInfo: guildInfoResponse,
+                        memberGuilds: memberGuildsResponse,
                         jwt: memberJWT,
                     },
                 });

@@ -45,6 +45,7 @@ export class MemberRouter {
 
         //Signup - 1
         this.router.post('/linkdiscord', this.signupController.linkDiscord);
+        this.router.get('/listadminguilds/:memberId', this.signupController.listAdminGuilds);
 
         //Onboarding - 1
         this.router.post('/completeOnboarding', this.signupController.completeMemberOnboarding);

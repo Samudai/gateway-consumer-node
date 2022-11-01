@@ -33,7 +33,7 @@ export class ActivityRouter {
         this.router.get('/activity/get/member/:memberId', this.ActivityController.getActivityForMember);
 
         //Onboarding
-        this.router.post('/onboarding/member/add', this.onboardingController.addStep);
+        this.router.post('/onboarding/add', this.onboardingController.addStep);
 
         this.app.use('/api', this.router);
     };

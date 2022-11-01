@@ -14,12 +14,13 @@ export class VerifiableCredController {
                 stream_id: stream_id,
                 verifiableCredential: verifiableCredential,
             });
-            res.status(201).json({ message: 'Verifiable Credential creating Successfully', data: result });
+            res.status(201).json({ message: 'Verifiable Credential creating Successfully', data: result.data });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Could not create verifiable credential', error: err.response.data.err });
+                    .send({ message: 'Could not create verifiable credential', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error creating verifiable credential', error: err });
             }
@@ -35,7 +36,7 @@ export class VerifiableCredController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Could not fetch verifiable credential', error: err.response.data.err });
+                    .send({ message: 'Could not fetch verifiable credential', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error fetching verifiable credential', error: err });
             }

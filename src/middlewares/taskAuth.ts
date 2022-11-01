@@ -2,7 +2,7 @@ import { Response, Request, NextFunction } from 'express';
 import axios from 'axios';
 import { TaskStatus } from '../controllers/projectController/utils/enums';
 import jwt from 'jsonwebtoken';
-import { getDAOAccessForRole, getProjectAccess } from '../lib/helpers';
+import { getDAOAccessForRole, getProjectAccess } from '../lib/accessHelpers';
 import { AccessType } from '../controllers/amsController/utils/types';
 import { NotAuthorisedError } from '../errors/authError';
 // import { getAccessRoles } from '../lib/helpers';

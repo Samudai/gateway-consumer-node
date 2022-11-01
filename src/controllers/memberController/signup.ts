@@ -3,15 +3,24 @@ import { Request, Response } from 'express';
 import { MemberOnboardingFlowStep } from '../../utils/enums';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
-import { Discord, GuildForMember, GuildInfo, MapDiscordParams, Member, Onboarding, Social } from './utils/types';
+import { GuildForMember, GuildInfo, MapDiscordParams, Member, MemberDiscord, Onboarding, Social } from './utils/types';
 
 export class SignupController {
     linkDiscord = async (req: Request, res: Response) => {
         try {
-            const discord: Discord = req.body.discord;
             const memberId = req.body.memberId;
+            const code = req.body.code;
+            const redirectUri = req.body.redirectUri;
+
+            const discordResult = await axios.post(`${process.env.SERVICE_DISCORD}/discord/authuser`, {
+                member_id: memberId,
+                auth_code: code,
+                redirect_uri: redirectUri,
+            });
+
             let discord_data;
             let dao_data;
+            const discord: MemberDiscord = discordResult.data.user_data;
 
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/creatediscord`, {
                 member_id: memberId,
@@ -73,8 +82,8 @@ export class SignupController {
                     }
                 }
 
-                const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-                    member_id: memberId,
+                const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
+                    link_id: memberId,
                     step_id: MemberOnboardingFlowStep.INTEGRATIONS,
                     value: {
                         discord: discord,
@@ -90,8 +99,23 @@ export class SignupController {
                 });
             }
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res.status(400).send({ message: 'Failed to link discord', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    listAdminGuilds = async (req: Request, res: Response) => {
+        try {
+            const memberId = req.params.memberId;
+            const result = await axios.get(`${process.env.SERVICE_DISCORD}/discord/guildadmin/${memberId}`);
+            return res.status(200).send({ message: 'Admin guilds fetched successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({ message: 'Failed to fetch admin guilds', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });
             }
@@ -145,7 +169,7 @@ export class SignupController {
                 }
 
                 const deleteOnboarding = await axios.delete(
-                    `${process.env.SERVICE_ACTIVITY}/onboarding/member/delete/${member.member_id}`
+                    `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${member.member_id}`
                 );
             }
 

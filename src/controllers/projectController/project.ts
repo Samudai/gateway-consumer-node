@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { getAccessLevel } from '../../lib/helpers';
-import { bulkMemberMap } from '../../lib/memberUtils';
+import { getAccessLevel } from '../../lib/accessHelpers';
+import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { DAOEventContext, DAOEventType } from '../discoveryController/utils/enums';
 import { DAOEvent } from '../discoveryController/utils/types';
 import { FetchMemberType } from '../memberController/utils/enums';
@@ -22,25 +22,42 @@ export class ProjectController {
                 projectResponse = { ...project };
                 projectResponse.tasks = [];
                 if (project.poc_member_id) {
-                    const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                        type: FetchMemberType.MEMBER_ID,
-                        member_id: project.poc_member_id,
-                    });
-                    const poc_member: IMember = {
-                        member_id: result.data.member.member_id,
-                        username: result.data.member.username,
-                    };
-                    projectResponse.poc_member = poc_member;
+                    const result = await mapMemberToUsername(project.poc_member_id);
+                    if (result) {
+                        const poc_member: IMember = {
+                            member_id: result.member_id,
+                            username: result.username,
+                            profile_picture: result.profile_picture,
+                            name: result.name,
+                        };
+                        projectResponse.poc_member = poc_member;
+                    } else {
+                        const poc_member: IMember = {
+                            member_id: project.poc_member_id,
+                            username: 'Unknown',
+                            profile_picture: '',
+                            name: 'Unknown',
+                        };
+                        projectResponse.poc_member = poc_member;
+                    }
                 } else if (project.captain) {
-                    const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                        type: FetchMemberType.MEMBER_ID,
-                        member_id: project.captain,
-                    });
-                    const captain: IMember = {
-                        member_id: result.data.member.member_id,
-                        username: result.data.member.username,
-                    };
-                    projectResponse.captain_member = captain;
+                    const result = await mapMemberToUsername(project.captain);
+                    if (result) {
+                        const captain: IMember = {
+                            member_id: result.member_id,
+                            username: result.username,
+                            profile_picture: result.profile_picture,
+                        };
+                        projectResponse.captain_member = captain;
+                    } else {
+                        const captain: IMember = {
+                            member_id: project.captain,
+                            username: 'Unknown',
+                            profile_picture: '',
+                            name: 'Unknown',
+                        };
+                        projectResponse.captain_member = captain;
+                    }
                 }
 
                 const daoEvent: DAOEvent = {
@@ -111,45 +128,40 @@ export class ProjectController {
             const project: Project = result.data;
 
             if (project.poc_member_id) {
-                try {
-                    const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                        type: FetchMemberType.MEMBER_ID,
-                        member_id: project.poc_member_id,
-                    });
+                const result = await mapMemberToUsername(project.poc_member_id);
+                if (result) {
                     const poc_member: IMember = {
-                        member_id: result.data.member.member_id,
-                        username: result.data.member.username,
-                        profile_picture: result.data.member.profile_picture,
-                        name: result.data.member.name,
+                        member_id: result.member_id,
+                        username: result.username,
+                        profile_picture: result.profile_picture,
+                        name: result.name,
                     };
                     projectResponse.poc_member = poc_member;
-                } catch (err) {
+                } else {
                     const poc_member: IMember = {
-                        member_id: '',
-                        username: '',
+                        member_id: project.poc_member_id,
+                        username: 'Unknown',
                         profile_picture: '',
-                        name: '',
+                        name: 'Unknown',
                     };
                     projectResponse.poc_member = poc_member;
                 }
             }
             if (project.captain) {
-                try {
-                    const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                        type: FetchMemberType.MEMBER_ID,
-                        member_id: project.captain,
-                    });
+                const result = await mapMemberToUsername(project.captain);
+                if (result) {
                     const captain: IMember = {
-                        member_id: result.data.member.member_id,
-                        username: result.data.member.username,
-                        profile_picture: result.data.member.profile_picture,
+                        member_id: result.member_id,
+                        username: result.username,
+                        profile_picture: result.profile_picture,
                     };
                     projectResponse.captain_member = captain;
-                } catch (err) {
+                } else {
                     const captain: IMember = {
-                        member_id: '',
-                        username: '',
+                        member_id: project.captain,
+                        username: 'Unknown',
                         profile_picture: '',
+                        name: 'Unknown',
                     };
                     projectResponse.captain_member = captain;
                 }
@@ -182,21 +194,24 @@ export class ProjectController {
             });
 
             const projects = result.data.projects;
-
             let projectResponses: ProjectResponse[] = [];
+            if (projects) {
+                projects.map((project: any) => {
+                    let highestAccess = getAccessLevel(daoAccess, project.access);
+                    highestAccess =
+                        highestAccess === 'manage_dao' || highestAccess === 'manage_project'
+                            ? 'manage_project'
+                            : highestAccess;
 
-            projects.map((project: any) => {
-                let highestAccess = getAccessLevel(daoAccess, project.access);
-                highestAccess =
-                    highestAccess === 'manage_dao' || highestAccess === 'manage_project'
-                        ? 'manage_project'
-                        : highestAccess;
+                    projectResponses.push({ ...project, access: highestAccess, tasks: [] });
+                });
 
-                projectResponses.push({ ...project, access: highestAccess, tasks: [] });
-            });
-
-            res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });
+                return res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });
+            } else {
+                return res.status(200).send({ message: 'Projects fetched successfully', data: [] });
+            }
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

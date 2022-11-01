@@ -17,7 +17,39 @@ export type AuthResponse = {
 };
 
 export type NotionTaskResponse = {
-  task_id: string;
-  notion_page: string;
-  notion_property: string;
+    task_id: string;
+    notion_page: string;
+    notion_property: string;
+};
+
+export type Guilds = {
+    id: string;
+    name: string;
+    icon: string | null;
+    owner: boolean;
+    permissions: number;
+    features: string[];
+    permissions_new: string;
+};
+
+export type GuildStatus = {
+    id: string;
+    name: string;
+    dao_id?: string;
+    isOnboarded: boolean;
+    onboardingIntegration?: any;
+    onboardingData?: any;
+    goTo?: {
+        step: number;
+        name: string;
+    };
+};
+
+export type MemberGuilds = {
+    [key: string]: GuildStatus;
+};
+
+export type GuildInfo = {
+    label: string;
+    value: string;
 };

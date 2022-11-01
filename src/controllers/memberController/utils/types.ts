@@ -40,15 +40,15 @@ export type MemberResponse = {
     socials?: MemberSocial[];
     ceramic_stream?: string;
 
-    discord: Discord;
+    discord: MemberDiscord;
     wallets: WalletView[];
-
+    default_wallet_address: string;
     created_at?: string;
     updated_at?: string;
 };
 
-//Discord
-export type Discord = {
+// MemberDiscord
+export type MemberDiscord = {
     discord_user_id: string;
     username: string;
     avatar: string;
@@ -129,6 +129,9 @@ export type ConnectionRequest = {
 
 export type Connection = {
     member: Member;
+    id: string;
+    sender_id?: string;
+    receiver_id?: string;
     status: InviteStatus;
 };
 

@@ -7,9 +7,28 @@ export class DiscussionController {
     create = async (req: Request, res: Response) => {
         try {
             const discussion: Discussion = req.body.discussion;
+            const participants: string[] = req.body.participants;
             const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/create`, {
                 discussion,
             });
+            const discussionId: string = response.data.discussion_id;
+
+            const participantList: Participant[] = participants.map((participant: string) => {
+                return {
+                    id: 0,
+                    discussion_id: discussionId,
+                    member_id: participant,
+                };
+            });
+            participantList.push({
+                id: 0,
+                discussion_id: discussionId,
+                member_id: discussion.created_by!,
+            });
+            const participantResp = await axios.post(`${process.env.SERVICE_DISCUSSION}/participant/addbulk`, {
+                participants: participantList,
+            });
+
             return res.status(200).send({
                 message: 'Discussion created successfully',
                 data: response.data,

@@ -10,11 +10,11 @@ export class GithubController {
         try {
             const member_id = req.body.member_id;
             const code = req.body.code;
-            const redirect_uri = req.body.redirectUri;
+            const redirectUri = req.body.redirectUri;
             const response = await axios.post(`${this.serviceGithub}/auth`, {
                 member_id,
                 code,
-                redirect_uri,
+                redirect_uri: redirectUri,
             });
             let onboardingStatus = false;
 
@@ -39,13 +39,13 @@ export class GithubController {
             }
 
             if (!onboardingStatus) {
-                const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/member/add`, {
-                    member_id: member_id,
+                const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
+                    link_id: member_id,
                     step_id: MemberOnboardingFlowStep.INTEGRATIONS,
                     value: {
                         github: {
                             code: code,
-                            redirect_uri: redirect_uri,
+                            redirect_uri: redirectUri,
                         },
                     },
                 });

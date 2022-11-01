@@ -3,19 +3,27 @@ import {
     AdminIntegrations,
     AdminOnboardingFlow,
     AdminOnboardingFlowStep,
+    DAOIntegrations,
+    DAOOnboardingFlow,
+    DAOOnboardingFlowStep,
     MemberIntegrations,
     MemberOnboardingFlow,
     MemberOnboardingFlowStep,
 } from '../utils/enums';
+import { GuildInfo, MemberGuilds } from '../utils/types';
+import { getGuildsWithSteps } from './guilds';
 import { getKeysFromArrayofObjects } from './utils';
 
-export const getNextStep = async (member_id: string) => {
+export const getNextStepForMember = async (member_id: string) => {
     try {
         //Get onboarding step
         let nextStep;
-        let onboardingIntegration: { [key: string]: boolean }[] = [];
+        let memberOnboardingIntegration: { [key: string]: boolean }[] = [];
         let discord_bot = null;
-        const onboardingStep = await axios.get(`${process.env.SERVICE_ACTIVITY}/onboarding/member/get/${member_id}`);
+        let guildInfoResponse: GuildInfo[] = [];
+        let memberGuildsResponse: MemberGuilds = {};
+
+        const onboardingStep = await axios.get(`${process.env.SERVICE_ACTIVITY}/onboarding/get/${member_id}`);
 
         let onboardingStepValue = onboardingStep.data.data.steps.length;
 
@@ -35,7 +43,7 @@ export const getNextStep = async (member_id: string) => {
                 );
 
                 integrations.map((integration) => {
-                    onboardingIntegration.push({
+                    memberOnboardingIntegration.push({
                         [integration]: true,
                     });
                 });
@@ -45,9 +53,7 @@ export const getNextStep = async (member_id: string) => {
             nextStep = MemberOnboardingFlow[onboardingStepValue];
         } else if (member_type && member_type === 'admin') {
             if (
-                onboardingStep.data.data.steps[onboardingStepValue - 1].step_id ===
-                    AdminOnboardingFlowStep.INTEGRATIONS &&
-                onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== AdminIntegrations.length
+                onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === AdminOnboardingFlowStep.INTEGRATIONS
             ) {
                 onboardingStepValue = onboardingStepValue - 1;
 
@@ -55,23 +61,24 @@ export const getNextStep = async (member_id: string) => {
                     onboardingStep.data.data.steps[onboardingStepValue].value
                 );
                 integrations.map((integration) => {
-                    onboardingIntegration.push({
+                    memberOnboardingIntegration.push({
                         [integration]: true,
                     });
                 });
 
-                discord_bot = onboardingStep.data.data.steps[onboardingStepValue].value[1];
-                discord_bot = discord_bot ? discord_bot['discord bot'] : null;
+                const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
+                guildInfoResponse = guildsInfo;
+                memberGuildsResponse = memberGuilds;
 
-                //setting value of discord bot to dao_id for admin
+                Object.keys(memberGuildsResponse).map((guild) => {
+                    if (memberGuildsResponse[guild].onboardingIntegration) {
+                        memberGuildsResponse[guild].onboardingIntegration.push(...memberOnboardingIntegration);
+                    } else {
+                        memberGuildsResponse[guild].onboardingIntegration = memberOnboardingIntegration;
+                    }
+                });
             } else {
                 onboardingStepValue = onboardingStep.data.data.steps.length;
-                if (onboardingStepValue > 2) {
-                    discord_bot = onboardingStep.data.data.steps[2].value[1];
-                    discord_bot = discord_bot ? discord_bot['discord bot'] : null;
-                } else {
-                    discord_bot = null;
-                }
             }
             nextStep = AdminOnboardingFlow[onboardingStepValue];
         } else {
@@ -81,9 +88,45 @@ export const getNextStep = async (member_id: string) => {
         return {
             nextStep: nextStep,
             onboardingData: onboardingStep.data.data,
-            onboardingIntegration: onboardingIntegration,
+            onboardingIntegration: memberOnboardingIntegration,
             member_type: member_type,
-            discord_bot: discord_bot,
+            guildInfoResponse: guildInfoResponse,
+            memberGuildsResponse: memberGuildsResponse,
+        };
+    } catch (err: any) {
+        return err;
+    }
+};
+
+export const getNextStepForDAO = async (dao_id: string) => {
+    try {
+        let nextStep;
+        let onboardingIntegration: { [key: string]: boolean }[] = [];
+        const onboardingStep = await axios.get(`${process.env.SERVICE_ACTIVITY}/onboarding/get/${dao_id}`);
+
+        let onboardingStepValue = onboardingStep.data.data.steps.length;
+
+        if (
+            onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === DAOOnboardingFlowStep.INTEGRATIONS &&
+            onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== DAOIntegrations.length
+        ) {
+            onboardingStepValue = onboardingStepValue - 1;
+
+            const integrations = getKeysFromArrayofObjects(onboardingStep.data.data.steps[onboardingStepValue].value);
+            integrations.map((integration) => {
+                onboardingIntegration.push({
+                    [integration]: true,
+                });
+            });
+        } else {
+            onboardingStepValue = onboardingStep.data.data.steps.length;
+        }
+        nextStep = DAOOnboardingFlow[onboardingStepValue];
+
+        return {
+            nextStep: nextStep,
+            onboardingData: onboardingStep.data.data,
+            onboardingIntegration: onboardingIntegration,
         };
     } catch (err: any) {
         return err;

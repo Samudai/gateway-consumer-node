@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import { getDAOAccessForRole } from '../lib/helpers';
+import { getDAOAccessForRole } from '../lib/accessHelpers';
 import { AccessResponse, AccessType } from '../controllers/amsController/utils/types';
 import { NotAuthorisedError } from '../errors/authError';
 import { generateJWT } from '../lib/jwt';

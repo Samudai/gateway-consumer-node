@@ -129,6 +129,9 @@ export type ConnectionRequest = {
 
 export type Connection = {
     member: Member;
+    id: string;
+    sender_id?: string;
+    receiver_id?: string;
     status: InviteStatus;
 };
 

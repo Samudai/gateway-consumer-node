@@ -42,7 +42,7 @@ export type MemberResponse = {
 
     discord: MemberDiscord;
     wallets: WalletView[];
-
+    default_wallet_address: string;
     created_at?: string;
     updated_at?: string;
 };

@@ -1,19 +1,19 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { DAOOnboardingFlow, DAOOnboardingFlowStep } from '../../utils/enums';
+import { DAOOnboardingFlowStep } from '../../utils/enums';
 
 export class DAODepartmentController {
     createDepartmentOnboarding = async (req: Request, res: Response) => {
         try {
-            const dao_id = req.body.daoId;
+            const daoId = req.body.daoId;
             const departments: string[] = req.body.departments;
-            const result = await axios.post(`${process.env.SERVICE_DAO}/department/create`, {
-                dao_id,
+            const result = await axios.post(`${process.env.SERVICE_DAO}/department/createbulk`, {
+                dao_id: daoId,
                 departments,
             });
 
             const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
-                link_id: dao_id,
+                link_id: daoId,
                 step_id: DAOOnboardingFlowStep.DEPARTMENTS,
                 value: {
                     departments,
@@ -37,11 +37,11 @@ export class DAODepartmentController {
 
     createDepartment = async (req: Request, res: Response) => {
         try {
-            const dao_id = req.body.daoId;
-            const departments: string[] = req.body.departments;
+            const daoId = req.body.daoId;
+            const department: string = req.body.department;
             const result = await axios.post(`${process.env.SERVICE_DAO}/department/create`, {
-                dao_id,
-                departments,
+                dao_id: daoId,
+                department: department,
             });
             return res.status(200).send({
                 message: 'Department created successfully',

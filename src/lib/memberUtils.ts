@@ -8,7 +8,7 @@ export const mapMemberToUsername = async (memberId: string): Promise<MemberRespo
     try {
         //Check if in members cache
 
-        const memberData = await redis.get(`member:${memberId}`);
+        const memberData = await redis.get(`member${memberId}`);
         //await redis.del(`member:${memberId}`);
         if (memberData) {
             const memberObj = JSON.parse(memberData);
@@ -20,7 +20,7 @@ export const mapMemberToUsername = async (memberId: string): Promise<MemberRespo
         });
 
         //with expiry of 15mins
-        await redis.setex(`member:${memberId}`, 900, JSON.stringify(memberResponse.data.member));
+        await redis.setex(`member${memberId}`, 900, JSON.stringify(memberResponse.data.member));
         return memberResponse.data.member;
 
         //If not in cache, fetch from db and add to cache

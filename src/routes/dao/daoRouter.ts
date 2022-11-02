@@ -176,9 +176,9 @@ export class DAORouter {
         this.router.get('/social/get/:daoId', verifyAuth, requireAuth, this.daoSocialController.getSocial);
         this.router.post(
             '/social/update',
-            // manageDaoAccess,
-            // requireAuth,
-            // verifyAuth,
+            manageDaoAccess,
+            requireAuth,
+            verifyAuth,
             this.daoSocialController.updateSocial
         );
         this.router.delete(

@@ -75,9 +75,9 @@ export class DashboardRouter {
         );
         this.dashboardRouter.get(
             '/widget/list/:dashboardId',
-            // viewAccess,
-            // requireAuth,
-            // verifyAuth,
+            viewAccess,
+            requireAuth,
+            verifyAuth,
             this.dashboardWidgetController.listWidgetsForDashboard
         );
         this.dashboardRouter.delete(

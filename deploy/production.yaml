@@ -25,11 +25,11 @@ spec:
   selector:
     matchLabels:
       app: gateway-consumer-node
-  revisionHistoryLimit: 3
-  replicas: 4
+  revisionHistoryLimit: 2
+  replicas: 7
   strategy:
     rollingUpdate:
-      maxSurge: 1
+      maxSurge: 8
       maxUnavailable: 1
   minReadySeconds: 5
   template:

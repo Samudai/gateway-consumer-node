@@ -146,7 +146,6 @@ export class TaskController {
             if (task.assignee_member || task.assignee_clan) {
                 if (task.assignee_member && task.assignee_member.length > 0) {
                     const members = await bulkMemberMap(task.assignee_member);
-                    member_wallets = await getMembersDefaultAddress(task.assignee_member);
                     assigned_members = members;
                 } else if (task.assignee_clan && task.assignee_clan.length > 0) {
                     let clans: ClanView[] = [];
@@ -165,7 +164,6 @@ export class TaskController {
                     }
                 }
                 taskResponse = { ...task, assignees: assigned_members };
-                taskResponse.payout[0].receiver_address = member_wallets;
             }
             if (task.poc_member_id) {
                 const memberResult = await mapMemberToUsername(task.poc_member_id);
@@ -383,12 +381,10 @@ export class TaskController {
             res.status(201).send({ message: 'Task VC Claim Status Updated Successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({
-                        message: 'Something went wrong while updating task vc claim status',
-                        error: err.response.data,
-                    });
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while updating task vc claim status',
+                    error: err.response.data,
+                });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -410,12 +406,10 @@ export class TaskController {
             res.status(201).send({ message: 'Task Payment Status Updated Successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({
-                        message: 'Something went wrong while updating task payment status',
-                        error: err.response.data,
-                    });
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while updating task payment status',
+                    error: err.response.data,
+                });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

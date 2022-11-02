@@ -161,6 +161,7 @@ export class ProjectManagementRouter {
             this.taskController.updateTaskColumn
         );
         this.taskRouter.post('/update/column/bulk', requireAuth, verifyAuth, this.taskController.updateColumnBulk);
+
         // this.taskRouter.post('/review', taskReviewAuth, requireAuth, verifyAuth, this.taskController.reviewTask);
         this.taskRouter.post('/update/position', requireAuth, verifyAuth, this.taskController.updateTaskPosition);
         this.taskRouter.get(
@@ -174,6 +175,14 @@ export class ProjectManagementRouter {
             requireAuth,
             verifyAuth,
             this.taskController.getMemberAssignedTask
+        );
+        this.taskRouter.post('/update/vcstatus', requireAuth, verifyAuth, this.taskController.updateVCClaimStatus);
+        this.taskRouter.post(
+            '/update/payment',
+            manageProjectAccess,
+            requireAuth,
+            verifyAuth,
+            this.taskController.updateTaskPaymentStatus
         );
 
         //Subtask

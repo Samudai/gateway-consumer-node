@@ -47,7 +47,7 @@ export class GcalController {
                         link_id: link_id,
                         step_id: MemberOnboardingFlowStep.INTEGRATIONS,
                         value: {
-                            gcal: {
+                            'google calendar': {
                                 code: code,
                                 redirect_uri: redirect_uri,
                             },
@@ -63,7 +63,7 @@ export class GcalController {
                         link_id: link_id,
                         step_id: DAOOnboardingFlowStep.INTEGRATIONS,
                         value: {
-                            gcal: {
+                            'google calendar': {
                                 code: code,
                                 redirect_uri: redirect_uri,
                             },

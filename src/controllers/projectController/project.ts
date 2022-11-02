@@ -197,6 +197,7 @@ export class ProjectController {
             let projectResponses: ProjectResponse[] = [];
             if (projects) {
                 projects.map((project: any) => {
+                    
                     let highestAccess = getAccessLevel(daoAccess, project.access);
                     highestAccess =
                         highestAccess === 'manage_dao' || highestAccess === 'manage_project'

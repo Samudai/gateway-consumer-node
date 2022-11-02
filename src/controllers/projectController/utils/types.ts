@@ -75,7 +75,8 @@ export type Task = {
     feedback?: string;
     position: number;
     payout: Payout[];
-
+    vc_claim?: boolean;
+    payment_created?: boolean;
     created_at?: string;
     updated_at?: string;
 
@@ -213,6 +214,9 @@ export type TaskResponse = {
     feedback?: string;
     position: number;
     payout: Payout[];
+
+    vc_claim?: boolean;
+    payment_created?: boolean;
 
     poc_member?: IMember;
 

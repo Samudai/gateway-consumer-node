@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { bulkMemberMap, getMembersDefaultAddress } from '../../lib/memberUtils';
+import { bulkMemberMap, getMembersDefaultAddress, mapMemberToUsername } from '../../lib/memberUtils';
 import { getTaskContributors } from '../../lib/project';
 import { MemberEventContext, MemberEventType } from '../discoveryController/utils/enums';
 import { MemberEvent } from '../discoveryController/utils/types';
@@ -168,16 +168,16 @@ export class TaskController {
                 taskResponse.payout[0].receiver_address = member_wallets;
             }
             if (task.poc_member_id) {
-                const memberResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                    type: 'member_id',
-                    member_id: task.poc_member_id,
-                });
-                poc_member = {
-                    member_id: memberResult.data.member.member_id,
-                    username: memberResult.data.member.username,
-                    profile_picture: memberResult.data.member.profile_picture,
-                };
-                taskResponse = { ...taskResponse, poc_member: poc_member };
+                const memberResult = await mapMemberToUsername(task.poc_member_id);
+                if (memberResult) {
+                    poc_member = {
+                        member_id: memberResult.member_id,
+                        username: memberResult.username,
+                        profile_picture: memberResult.profile_picture,
+                        name: memberResult.name,
+                    };
+                    taskResponse = { ...taskResponse, poc_member: poc_member };
+                }
             }
             res.status(200).send({ message: 'Task Fetched Successfully', data: taskResponse });
         } catch (err: any) {
@@ -362,6 +362,60 @@ export class TaskController {
                 return res
                     .status(err.response.status)
                     .send({ message: 'Something went wrong while updating task status', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updateVCClaimStatus = async (req: Request, res: Response) => {
+        try {
+            const task_id = req.body.task_id;
+            const vc_claim = req.body.vc_claim;
+            const updated_by = req.body.updated_by;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/vcclaim`, {
+                task_id: task_id,
+                vc_claim: vc_claim,
+                updated_by: updated_by,
+            });
+
+            res.status(201).send({ message: 'Task VC Claim Status Updated Successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({
+                        message: 'Something went wrong while updating task vc claim status',
+                        error: err.response.data,
+                    });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updateTaskPaymentStatus = async (req: Request, res: Response) => {
+        try {
+            const task_id = req.body.task_id;
+            const payment_created = req.body.payment_created;
+            const updated_by = req.body.updated_by;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/paymentcreated`, {
+                task_id: task_id,
+                payment_created: payment_created,
+                updated_by: updated_by,
+            });
+
+            res.status(201).send({ message: 'Task Payment Status Updated Successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({
+                        message: 'Something went wrong while updating task payment status',
+                        error: err.response.data,
+                    });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

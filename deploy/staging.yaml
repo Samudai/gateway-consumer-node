@@ -25,7 +25,7 @@ spec:
   selector:
     matchLabels:
       app: gateway-consumer-node
-  revisionHistoryLimit: 2
+  revisionHistoryLimit: 1
   replicas: 2
   strategy:
     rollingUpdate:

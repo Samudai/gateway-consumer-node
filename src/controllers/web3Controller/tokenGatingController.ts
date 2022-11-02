@@ -14,21 +14,9 @@ export class TokenGatingController {
                 resourceId,
             });
             if (result.status === 201) {
-                const result = await axios.post(`${process.env.SERVICE_DAO}/tokengating/create`, {
-                    token_gating: {
-                        dao_id: dao_id,
-                        type:
-                            accessControlConditions.standardContractType === ''
-                                ? 'ETH'
-                                : accessControlConditions.standardContractType,
-                        contract_address:
-                            accessControlConditions.contractAddress === ''
-                                ? '0x0000000000000000000000000000000000000000'
-                                : accessControlConditions.contractAddress,
-                        minimum_value: accessControlConditions.returnValueTest.value,
-                        chain_id: 10,
-                        jwt: 'jwt',
-                    },
+                const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/tokengating`, {
+                    dao_id: dao_id,
+                    token_gating: true,
                 });
             }
             res.status(201).json({ message: 'Token Gating creating Successfully', data: result.data.data });

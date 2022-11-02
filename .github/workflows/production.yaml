@@ -34,7 +34,7 @@ jobs:
       run: TAG=$(echo $GITHUB_SHA | head -c7) && sed -i 's|<IMAGE>|registry.digitalocean.com/samudai-container/gateway-consumer-node:'${TAG}'|' $GITHUB_WORKSPACE/deploy/production.yaml
 
     - name: Save DigitalOcean kubeconfig with short-lived credentials
-      run: doctl kubernetes cluster kubeconfig save --expiry-seconds 600 k8s-prod
+      run: doctl kubernetes cluster kubeconfig save --expiry-seconds 600 k8s-production
 
     - name: Deploy to DigitalOcean Kubernetes
       run: kubectl apply -f $GITHUB_WORKSPACE/deploy/production.yaml

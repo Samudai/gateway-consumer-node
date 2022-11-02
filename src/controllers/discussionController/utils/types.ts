@@ -65,7 +65,7 @@ export type DiscussionResponse = {
     proposal_id?: string;
 
     category: DiscussionCategory;
-    category_id: string;
+    category_id?: string;
     closed_on: string;
 
     updated_by: string;

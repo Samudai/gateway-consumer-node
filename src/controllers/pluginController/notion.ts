@@ -19,39 +19,39 @@ export class NotionController {
             // fetch Daos of member
             const daos = await getDaoForMember(member_id);
 
-            if (!!daos) {
-                const memberDao: DaoDetailParam[] = [];
-                daos.forEach((value: MemberDAOView) => {
-                    const rolesArr: string[] = value.roles?.map((value: DAORole) => value.role_id);
-                    memberDao.push({
-                        dao_id: value.dao_id,
-                        roles: rolesArr,
-                    });
-                });
-                // Get all possible tasks imported from notion
-                const tasks = await getNotionTasks(member_id, memberDao);
-                if (!!tasks) {
-                    for (const task of tasks) {
-                        const page = await getPageByID(task.notion_page);
-                        console.log('page', page);
-                        const property = page.properties[task.notion_property];
-                        console.log(property);
-                        // check if user is assigned to any
-                        let assigned: boolean = false;
-                        if (property.type == 'people' && property.people?.length > 0) {
-                            property.people.forEach((value) => {
-                                if (value.id == result.owner.id) {
-                                    assigned = true;
-                                }
-                            });
-                        }
-                        // Assign member to task on samudai
-                        if (assigned) {
-                            await assignMemberToNotionTask(task.task_id, member_id);
-                        }
-                    }
-                }
-            }
+            // if (!!daos) {
+            //     const memberDao: DaoDetailParam[] = [];
+            //     daos.forEach((value: MemberDAOView) => {
+            //         const rolesArr: string[] = value.roles?.map((value: DAORole) => value.role_id);
+            //         memberDao.push({
+            //             dao_id: value.dao_id,
+            //             roles: rolesArr,
+            //         });
+            //     });
+            //     // Get all possible tasks imported from notion
+            //     const tasks = await getNotionTasks(member_id, memberDao);
+            //     if (!!tasks) {
+            //         for (const task of tasks) {
+            //             const page = await getPageByID(task.notion_page);
+            //             console.log('page', page);
+            //             const property = page.properties[task.notion_property];
+            //             console.log(property);
+            //             // check if user is assigned to any
+            //             let assigned: boolean = false;
+            //             if (property.type == 'people' && property.people?.length > 0) {
+            //                 property.people.forEach((value) => {
+            //                     if (value.id == result.owner.id) {
+            //                         assigned = true;
+            //                     }
+            //                 });
+            //             }
+            //             // Assign member to task on samudai
+            //             if (assigned) {
+            //                 await assignMemberToNotionTask(task.task_id, member_id);
+            //             }
+            //         }
+            //     }
+            // }
 
             let onboardingStatus = false;
 

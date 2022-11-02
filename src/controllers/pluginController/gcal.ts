@@ -59,7 +59,7 @@ export class GcalController {
                 const dao = daoResult.data.dao;
 
                 if (!dao.onboarding) {
-                    const onboardingResult = await axios.post(`${process.env.SERVICE_DAO}/onboarding/add`, {
+                    const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
                         link_id: link_id,
                         step_id: DAOOnboardingFlowStep.INTEGRATIONS,
                         value: {
@@ -76,6 +76,7 @@ export class GcalController {
                 data: response.data,
             });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res.status(400).send({
                     message: 'Gcal Auth failed!',

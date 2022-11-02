@@ -1,16 +1,37 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
+import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
+import { Project } from '../projectController/utils/types';
 import { Form } from './utils/types';
 
 export class FormController {
     createForm = async (req: Request, res: Response) => {
         try {
             const form: Form = req.body.form;
+            const created_by: string = req.body.created_by;
             const response = await axios.post(`${process.env.SERVICE_FORMS}/deal/questions/create`, {
                 form,
             });
 
             const form_id = response.data.data.form_id;
+
+            if (response.status === 200) {
+                const project: Project = {
+                    link_id: form.dao_id,
+                    type: LinkType.DAO,
+                    project_type: ProjectType.INVESTMENT,
+                    title: 'Investment Board',
+                    description: 'Investment Board',
+                    visibility: Visibility.PRIVATE,
+                    created_by: created_by,
+                    completed: false,
+                    pinned: true,
+                };
+
+                const projectResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
+                    project,
+                });
+            }
 
             form.form_id = form_id;
 

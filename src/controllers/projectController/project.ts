@@ -197,20 +197,24 @@ export class ProjectController {
 
             const projects = result.data.projects;
             let projectResponses: ProjectResponse[] = [];
+            let memberList: IMember[] = [];
             if (projects) {
-                projects.map(async (project: any) => {
-                    let projectResponse: ProjectResponse = { ...project };
-                    projectResponse.tasks = [];
-                    const memberList = await bulkMemberMap(project.contributors!);
-                    projectResponse.contributor_list = memberList;
+                for (const project of projects) {
                     let highestAccess = getAccessLevel(daoAccess, project.access);
                     highestAccess =
                         highestAccess === 'manage_dao' || highestAccess === 'manage_project'
                             ? 'manage_project'
                             : highestAccess;
-
-                    projectResponses.push({ ...project, access: highestAccess, tasks: [] });
-                });
+                    if (project.contributors.length > 0) {
+                        memberList = await bulkMemberMap(project.contributors!);
+                    }
+                    projectResponses.push({
+                        ...project,
+                        access: highestAccess,
+                        tasks: [],
+                        contributor_list: memberList,
+                    });
+                }
 
                 return res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });
             } else {
@@ -242,13 +246,13 @@ export class ProjectController {
 
             let projectResponses: ProjectResponse[] = [];
 
-            projects.map(async (project) => {
+            for(const project of projects) { 
                 let projectResponse: ProjectResponse = { ...project };
                 const memberList = await bulkMemberMap(project.contributors!);
                 projectResponse.contributor_list = memberList;
                 projectResponse.tasks = [];
                 projectResponses.push(projectResponse);
-            });
+            }
 
             res.status(200).send({ message: 'Projects fetched successfully', data: { projects: projectResponses } });
         } catch (err: any) {

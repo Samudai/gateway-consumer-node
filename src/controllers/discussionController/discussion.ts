@@ -126,7 +126,7 @@ export class DiscussionController {
         }
     };
 
-    getDiscussionbyDAO = async (req: Request, res: Response) => {
+    getDiscussionByDAO = async (req: Request, res: Response) => {
         try {
             const daoId: string = req.params.daoId;
             const empty: boolean = req.query.empty?.toString() === 'true';
@@ -204,6 +204,31 @@ export class DiscussionController {
             }
         }
     };
+
+    getDiscussionByProposal = async (req: Request, res: Response) => {
+        try {
+            const proposalId: string = req.params.proposalId;
+            const discussionResult = await axios.get(`${process.env.SERVICE_DISCUSSION}/discussion/byproposal/${proposalId}`);
+
+            return res.status(200).send({
+                message: 'Discussion fetched successfully',
+                data: discussionResult.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
 
     getDiscussionForMember = async (req: Request, res: Response) => {
         try {

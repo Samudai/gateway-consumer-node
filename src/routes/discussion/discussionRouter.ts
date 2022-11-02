@@ -19,7 +19,8 @@ export class DiscussionRouter {
         this.router.post('/update', requireAuth, verifyAuth, this.discussionController.update);
         this.router.post('/close', requireAuth, verifyAuth, this.discussionController.close);
         this.router.get('/get/:discussionId', requireAuth, verifyAuth, this.discussionController.getDiscussionById);
-        this.router.get('/getall/:daoId', requireAuth, verifyAuth, this.discussionController.getDiscussionbyDAO);
+        this.router.get('/getall/:daoId', requireAuth, verifyAuth, this.discussionController.getDiscussionByDAO);
+        this.router.get('/byproposal/:proposalId', requireAuth, verifyAuth, this.discussionController.getDiscussionByProposal);
         this.router.get('/getfor/:memberId', requireAuth, verifyAuth, this.discussionController.getDiscussionForMember);
 
         this.router.post('/message/create', requireAuth, verifyAuth, this.discussionController.createMessage);

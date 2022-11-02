@@ -13,6 +13,8 @@ export type Discussion = {
     created_by?: string;
     updated_by?: string;
 
+    proposal_id?: string;
+
     created_at?: string;
     updated_at?: string;
 };
@@ -59,10 +61,11 @@ export type DiscussionResponse = {
     dao_id: string;
     topic: string;
     closed: boolean;
-    description: string;
+    description?: string;
+    proposal_id?: string;
 
     category: DiscussionCategory;
-    category_id: string;
+    category_id?: string;
     closed_on: string;
 
     updated_by: string;

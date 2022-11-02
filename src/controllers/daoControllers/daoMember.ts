@@ -50,7 +50,7 @@ export class DAOMemberController {
             const team: TeamMember[] = memberList.data.members.map((member: Member) => {
                 const daoStats = result.data.members.find((m: MemberDAOView) => m.member_id === member.member_id);
                 if (daoStats) {
-                    const taskCount = teamTaskCount.data.find((t: any) => t.member_id === member.member_id);
+                    const taskCount = teamTaskCount.data?.find((t: any) => t.member_id === member.member_id);
                     return {
                         member_id: member.member_id,
                         dao_id: daoStats.dao_id,

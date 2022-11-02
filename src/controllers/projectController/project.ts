@@ -4,7 +4,6 @@ import { getAccessLevel } from '../../lib/accessHelpers';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { DAOEventContext, DAOEventType } from '../discoveryController/utils/enums';
 import { DAOEvent } from '../discoveryController/utils/types';
-import { FetchMemberType } from '../memberController/utils/enums';
 import { DAODetail, IMember, Project, ProjectColumn, ProjectResponse } from './utils/types';
 
 export class ProjectController {
@@ -127,6 +126,9 @@ export class ProjectController {
 
             const project: Project = result.data;
 
+            const memberList = await bulkMemberMap(project.contributors!);
+            projectResponse.contributor_list = memberList;
+
             if (project.poc_member_id) {
                 const result = await mapMemberToUsername(project.poc_member_id);
                 if (result) {
@@ -196,7 +198,11 @@ export class ProjectController {
             const projects = result.data.projects;
             let projectResponses: ProjectResponse[] = [];
             if (projects) {
-                projects.map((project: any) => {
+                projects.map(async (project: any) => {
+                    let projectResponse: ProjectResponse = { ...project };
+                    projectResponse.tasks = [];
+                    const memberList = await bulkMemberMap(project.contributors!);
+                    projectResponse.contributor_list = memberList;
                     let highestAccess = getAccessLevel(daoAccess, project.access);
                     highestAccess =
                         highestAccess === 'manage_dao' || highestAccess === 'manage_project'
@@ -236,8 +242,12 @@ export class ProjectController {
 
             let projectResponses: ProjectResponse[] = [];
 
-            projects.map((project) => {
-                projectResponses.push({ ...project, tasks: [] });
+            projects.map(async (project) => {
+                let projectResponse: ProjectResponse = { ...project };
+                const memberList = await bulkMemberMap(project.contributors!);
+                projectResponse.contributor_list = memberList;
+                projectResponse.tasks = [];
+                projectResponses.push(projectResponse);
             });
 
             res.status(200).send({ message: 'Projects fetched successfully', data: { projects: projectResponses } });
@@ -325,7 +335,6 @@ export class ProjectController {
 
             const taskCount: IContributor = result.data;
             const memberIds = Object.keys(result.data);
-            // todo - optimise with member cache
             const memberList = await bulkMemberMap(memberIds);
             const contributors = memberList.map((m: any) => {
                 // todo: fix datatype here

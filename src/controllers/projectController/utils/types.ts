@@ -41,6 +41,9 @@ export type Project = {
     budget_currency?: string;
     completed: boolean;
 
+    contributors?: string[];
+    contributor_list?: IMember[];
+
     created_at?: string;
     updated_at?: string;
 };
@@ -189,7 +192,8 @@ export type ProjectResponse = {
     extras?: IExtras;
     tasks?: Task[];
 
-    contributors?: IMember[];
+    contributors?: string[];
+    contributor_list?: IMember[];
 
     created_at?: string;
     updated_at?: string;

@@ -99,7 +99,7 @@ export class ProjectManagementRouter {
         );
         this.projectRouter.get(
             '/contributor/:projectId',
-            // projectViewAccess,
+            projectViewAccess,
             requireAuth,
             verifyAuth,
             this.projectController.getContributorByProjectId
@@ -140,8 +140,8 @@ export class ProjectManagementRouter {
         this.taskRouter.get(
             '/alltask/:projectId',
             // projectViewAccess,
-            // requireAuth,
-            // verifyAuth,
+            requireAuth,
+            verifyAuth,
             this.taskController.getTaskForProject
         );
         this.taskRouter.get('/:taskId', projectViewAccess, requireAuth, verifyAuth, this.taskController.getTaskById);

@@ -203,6 +203,7 @@ export class TaskController {
 
             res.status(201).send({ message: 'Task Status Updated Successfully', data: result.data });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

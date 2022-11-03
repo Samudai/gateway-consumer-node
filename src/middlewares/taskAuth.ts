@@ -42,12 +42,11 @@ export const taskAccessAuth = async (req: Request, res: Response, next: NextFunc
         const { member_id } = payload;
         const roleAccess = await getProjectAccess(member_id, result.data.project_id, dao_id);
         if (
-            assignee_member.includes(member_id) ||
+            assignee_member?.includes(member_id) ||
             roleAccess.access.create_task ||
             roleAccess.access.manage_dao ||
             roleAccess.access.manage_project
         ) {
-            console.log(true);
             next();
         } else {
             res.status(401).send({ message: 'Unauthorized', error: 'Member does not have access for this action' });

@@ -53,6 +53,7 @@ export const taskAccessAuth = async (req: Request, res: Response, next: NextFunc
             res.status(401).send({ message: 'Unauthorized', error: 'Member does not have access for this action' });
         }
     } catch (err: any) {
+        console.log(err);
         if (err.response) {
             return res
                 .status(err.response.status)

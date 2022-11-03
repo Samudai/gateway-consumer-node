@@ -122,7 +122,7 @@ export class ProjectManagementRouter {
         );
         this.taskRouter.get('/:taskId', projectViewAccess,  this.taskController.getTaskById);
         this.taskRouter.delete(
-            '/:taskId',
+            '/delete/:taskId',
             projectManageAccess,
             this.taskController.deleteTask
         );

@@ -246,7 +246,7 @@ export class ProjectController {
 
             let projectResponses: ProjectResponse[] = [];
 
-            for(const project of projects) { 
+            for (const project of projects) {
                 let projectResponse: ProjectResponse = { ...project };
                 const memberList = await bulkMemberMap(project.contributors!);
                 projectResponse.contributor_list = memberList;
@@ -269,13 +269,13 @@ export class ProjectController {
     deleteProject = async (req: Request, res: Response) => {
         try {
             const projectId: string = req.params.projectId;
-            const daoId: string = req.query.daoId ? req.query.daoId.toString() : '';
-            const result = await axios.delete(`${process.env.SERVICE_PROJECT}/project/${daoId}`);
+            const daoId: string = req.headers.daoid as string;
+            const result = await axios.delete(`${process.env.SERVICE_PROJECT}/project/${projectId}`);
 
             if (result.status === 200) {
                 const daoEvent: DAOEvent = {
-                    dao_id: projectId,
-                    event_type: DAOEventType.PROJECT_CREATED,
+                    dao_id: daoId,
+                    event_type: DAOEventType.PROJECT_DELETED,
                     event_context: DAOEventContext.PROJECT,
                 };
                 await axios.post(`${process.env.SERVICE_DISCOVERY}/events/dao/create`, {

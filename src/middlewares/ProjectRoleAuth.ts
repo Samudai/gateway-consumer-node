@@ -36,6 +36,7 @@ export const projectManageAccess = async (req: Request, res: Response, next: Nex
         if (!result.access.manage_project) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
+            res.locals.member_id = payload.member_id;
             next();
         }
     } catch (err) {

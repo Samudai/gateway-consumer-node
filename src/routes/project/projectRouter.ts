@@ -146,7 +146,7 @@ export class ProjectManagementRouter {
         );
         this.taskRouter.get('/:taskId', projectViewAccess, requireAuth, verifyAuth, this.taskController.getTaskById);
         this.taskRouter.delete(
-            '/:taskId',
+            '/delete/:taskId',
             projectManageAccess,
             requireAuth,
             verifyAuth,

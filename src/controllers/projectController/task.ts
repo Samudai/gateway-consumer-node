@@ -141,12 +141,10 @@ export class TaskController {
             let taskResponse: TaskResponse = { ...task };
             let assigned_members: IMember[] = [];
             let poc_member: IMember;
-            let member_wallets: string[] = [];
 
             if (task.assignee_member || task.assignee_clan) {
                 if (task.assignee_member && task.assignee_member.length > 0) {
                     const members = await bulkMemberMap(task.assignee_member);
-                    member_wallets = await getMembersDefaultAddress(task.assignee_member);
                     assigned_members = members;
                 } else if (task.assignee_clan && task.assignee_clan.length > 0) {
                     let clans: ClanView[] = [];
@@ -165,7 +163,6 @@ export class TaskController {
                     }
                 }
                 taskResponse = { ...task, assignees: assigned_members };
-                taskResponse.payout[0].receiver_address = member_wallets[0];
             }
             if (task.poc_member_id) {
                 const memberResult = await mapMemberToUsername(task.poc_member_id);
@@ -181,6 +178,7 @@ export class TaskController {
             }
             res.status(200).send({ message: 'Task Fetched Successfully', data: taskResponse });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

@@ -81,7 +81,7 @@ export class ProjectManagementRouter {
             viewAccess,
             requireAuth,
             verifyAuth,
-            this.projectController.getProjectByMember
+            this.projectController.getProjectByMemberDAO
         );
         this.projectRouter.delete(
             '/delete/:projectId',

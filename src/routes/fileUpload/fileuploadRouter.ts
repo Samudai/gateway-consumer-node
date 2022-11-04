@@ -15,10 +15,33 @@ export class UploadRouter {
     }
 
     uploadRouter = () => {
-        this.router.post('/upload/project', requireAuth, verifyAuth, this.uploadController.uploadProjectFile);
-        this.router.post('/upload/task', requireAuth, verifyAuth, this.uploadController.uploadTaskFile);
-        this.router.get('/get/project/:projectId', requireAuth, verifyAuth, this.uploadController.getProjectFile);
-        this.router.get('/get/task/:taskId', requireAuth, verifyAuth, this.uploadController.getTaskFile);
-        this.app.use('/api/file', this.router);
+        //Folder structure
+        this.router.post('/folder/create', requireAuth, verifyAuth, this.uploadController.createProjectFolders);
+        this.router.get('/folder/:folderId', requireAuth, verifyAuth, this.uploadController.getProjectFolderById);
+        this.router.get(
+            '/folder/byproject/:projectId',
+            requireAuth,
+            verifyAuth,
+            this.uploadController.getProjectFileFolders
+        );
+        this.router.put('/folder/update', requireAuth, verifyAuth, this.uploadController.updateProjectFolder);
+        this.router.delete(
+            '/folder/delete/:folderId',
+            requireAuth,
+            verifyAuth,
+            this.uploadController.deleteProjectFolder
+        );
+
+        //File uploads
+        this.router.post('/file/upload/project', requireAuth, verifyAuth, this.uploadController.uploadProjectFile);
+        this.router.post('/file/upload/task', requireAuth, verifyAuth, this.uploadController.uploadTaskFile);
+        this.router.get(
+            '/file/get/project/:folderId',
+            requireAuth,
+            verifyAuth,
+            this.uploadController.getProjectFileFolders
+        );
+        this.router.get('/file/get/task/:taskId', requireAuth, verifyAuth, this.uploadController.getTaskFile);
+        this.app.use('/api', this.router);
     };
 }

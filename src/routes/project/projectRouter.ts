@@ -104,6 +104,7 @@ export class ProjectManagementRouter {
         );
         this.taskRouter.post('/update/vcstatus', requireVerifyAuth, this.taskController.updateVCClaimStatus);
         this.taskRouter.post('/update/payment', manageProjectAccess, this.taskController.updateTaskPaymentStatus);
+        this.taskRouter.post('/update/payout', requireVerifyAuth, this.taskController.updatePayout);
 
         //Subtask
         this.subTaskRouter.post('/create', requireVerifyAuth, this.subtaskController.createSubtask);

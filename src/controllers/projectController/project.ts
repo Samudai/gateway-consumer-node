@@ -185,12 +185,12 @@ export class ProjectController {
         }
     };
 
-    getProjectByMember = async (req: Request, res: Response) => {
+    getProjectByMemberDAO = async (req: Request, res: Response) => {
         try {
             const member_id: string = req.body.member_id;
             const daos: DAODetail[] = req.body.daos;
             let daoAccess = res.locals.access;
-            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymember`, {
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymemberdao`, {
                 member_id: member_id,
                 daos: daos,
             });

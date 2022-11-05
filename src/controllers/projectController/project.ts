@@ -187,11 +187,11 @@ export class ProjectController {
 
     getProjectByMemberDAO = async (req: Request, res: Response) => {
         try {
-            const member_id: string = req.body.member_id;
+            const memberId: string = req.body.member_id;
             const daos: DAODetail[] = req.body.daos;
             let daoAccess = res.locals.access;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymemberdao`, {
-                member_id: member_id,
+                member_id: memberId,
                 daos: daos,
             });
 
@@ -236,12 +236,15 @@ export class ProjectController {
 
     getProjectByMember = async (req: Request, res: Response) => {
         try {
-            const member_id: string = req.body.member_id;
+            const memberId: string = req.body.member_id;
             const daos: DAODetail[] = req.body.daos;
+
+            const roles: string[] = []
+            daos.map((dao) => roles.push(...dao.roles));
             let daoAccess = res.locals.access;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymember`, {
-                member_id: member_id,
-                daos: daos,
+                member_id: memberId,
+                roles: roles,
             });
 
             const projects = result.data.projects;

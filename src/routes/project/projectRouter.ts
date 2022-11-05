@@ -191,6 +191,13 @@ export class ProjectManagementRouter {
             verifyAuth,
             this.taskController.updateTaskPaymentStatus
         );
+        this.taskRouter.post(
+            '/update/payout',
+            manageProjectAccess,
+            requireAuth,
+            verifyAuth,
+            this.taskController.updatePayout
+        );
 
         //Subtask
         this.subTaskRouter.post('/create', requireAuth, verifyAuth, this.subtaskController.createSubtask);

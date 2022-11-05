@@ -51,8 +51,8 @@ export class ProjectManagementRouter {
 
         this.projectRouter.get('/getall/:linkId', viewAccess, this.projectController.getByLinkId);
 
-        this.projectRouter.post('/get/bymember', viewAccess, this.projectController.getProjectByMemberDAO);
-        this.projectRouter.post('/getall/bymember', viewAccess, this.projectController.getProjectByMember);
+        this.projectRouter.post('/get/bymemberdao', viewAccess, this.projectController.getProjectByMemberDAO);
+        this.projectRouter.post('/get/bymember', viewAccess, this.projectController.getProjectByMember);
         this.projectRouter.delete('/delete/:projectId', projectManageAccess, this.projectController.deleteProject);
         this.projectRouter.delete('/link/github', projectManageAccess, this.projectController.deleteProject);
         this.projectRouter.get(

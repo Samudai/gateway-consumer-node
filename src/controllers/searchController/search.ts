@@ -81,4 +81,43 @@ export class SearchController {
             next(new ErrorException(err, 'Something went wrong while searching'));
         }
     };
+
+    universalSearch = async (req: Request, res: Response) => {
+        try {
+            const query = decodeURIComponent(req.params.query);
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 10;
+            const offset = (parseInt(page) - 1) * limit;
+            const memberSearchResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/search`, {
+                query,
+                skills: [],
+                team: [],
+                limit,
+                offset,
+            });
+
+            const daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
+                query: query,
+                limit: limit,
+                offset: offset,
+            });
+
+            res.status(200).send({
+                message: 'Universal search successful',
+                data: {
+                    members: memberSearchResult.data,
+                    daos: daoSearchResult.data.daos,
+                },
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while searching',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

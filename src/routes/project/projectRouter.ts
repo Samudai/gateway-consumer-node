@@ -52,6 +52,7 @@ export class ProjectManagementRouter {
         this.projectRouter.get('/getall/:linkId', viewAccess, this.projectController.getByLinkId);
 
         this.projectRouter.post('/get/bymember', viewAccess, this.projectController.getProjectByMemberDAO);
+        this.projectRouter.post('/getall/bymember', viewAccess, this.projectController.getProjectByMember);
         this.projectRouter.delete('/delete/:projectId', projectManageAccess, this.projectController.deleteProject);
         this.projectRouter.delete('/link/github', projectManageAccess, this.projectController.deleteProject);
         this.projectRouter.get(
@@ -152,40 +153,6 @@ export class ProjectManagementRouter {
             requireVerifyAuth,
             this.taskFormResponseController.updateTaskFormResponseDiscussion
         );
-
-        // //projectfile
-        // this.fileRouter.post(
-        //     '/project/upload',
-
-        //     this.fileController.uploadProjectFile
-        // );
-        // this.fileRouter.get(
-        //     '/project/list/:projectId',
-
-        //     this.fileController.getProjectFile
-        // );
-        // this.fileRouter.delete(
-        //     '/project/delete/:fileId',
-
-        //     this.fileController.deleteProjectFile
-        // );
-
-        // //taskfile
-        // this.fileRouter.post(
-        //     '/task/upload',
-
-        //     this.fileController.uploadTaskFile
-        // );
-        // this.fileRouter.get(
-        //     '/task/list/:taskId',
-
-        //     this.fileController.getTaskFile
-        // );
-        // this.fileRouter.delete(
-        //     '/task/delete/:fileId',
-
-        //     this.fileController.deleteTaskFile
-        // );
 
         //Adding the router to the app
         this.app.use('/api/project', this.projectRouter);

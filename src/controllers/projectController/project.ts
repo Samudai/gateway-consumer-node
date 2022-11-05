@@ -208,12 +208,63 @@ export class ProjectController {
                     if (project.contributors.length > 0) {
                         memberList = await bulkMemberMap(project.contributors!);
                     }
-                    projectResponses.push({
-                        ...project,
-                        access: highestAccess,
-                        tasks: [],
-                        contributor_list: memberList,
-                    });
+                    if (highestAccess !== 'hidden') {
+                        projectResponses.push({
+                            ...project,
+                            access: highestAccess,
+                            tasks: [],
+                            contributor_list: memberList,
+                        });
+                    }
+                }
+
+                return res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });
+            } else {
+                return res.status(200).send({ message: 'Projects fetched successfully', data: [] });
+            }
+        } catch (err: any) {
+            console.log(err);
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching projects', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    getProjectByMember = async (req: Request, res: Response) => {
+        try {
+            const member_id: string = req.body.member_id;
+            const daos: DAODetail[] = req.body.daos;
+            let daoAccess = res.locals.access;
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymember`, {
+                member_id: member_id,
+                daos: daos,
+            });
+
+            const projects = result.data.projects;
+            let projectResponses: ProjectResponse[] = [];
+            let memberList: IMember[] = [];
+            if (projects) {
+                for (const project of projects) {
+                    let highestAccess = getAccessLevel(daoAccess, project.access);
+                    highestAccess =
+                        highestAccess === 'manage_dao' || highestAccess === 'manage_project'
+                            ? 'manage_project'
+                            : highestAccess;
+                    if (project.contributors.length > 0) {
+                        memberList = await bulkMemberMap(project.contributors!);
+                    }
+                    if (highestAccess !== 'hidden') {
+                        projectResponses.push({
+                            ...project,
+                            access: highestAccess,
+                            tasks: [],
+                            contributor_list: memberList,
+                        });
+                    }
                 }
 
                 return res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });

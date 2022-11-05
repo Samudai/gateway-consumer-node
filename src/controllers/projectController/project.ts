@@ -366,16 +366,16 @@ export class ProjectController {
 
     createGithubLink = async (req: Request, res: Response) => {
         try {
-            const project_id: string = req.body.project_id;
-            const github_repos: string[] = req.body.github_repos;
-            const updated_by: string = req.body.updated_by;
+            const projectId: string = req.body.project_id;
+            const githubRepos: string[] = req.body.github_repos;
+            const updatedBy: string = req.body.updated_by;
             const dao_id: string = req.body.dao_id;
-            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/link/github`, {
-                project_id,
-                github_repos,
-                updated_by,
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/linkgithub`, {
+                project_id: projectId,
+                github_repos: githubRepos,
+                updated_by: updatedBy,
             });
-            const issues = await fetchIssues(dao_id, github_repos);
+            const issues = await fetchIssues(dao_id, githubRepos);
 
             for (const issue of issues) {
                 let assignees: string[] = [];
@@ -389,7 +389,7 @@ export class ProjectController {
                     }
                 }
 
-                for (const repo of github_repos) {
+                for (const repo of githubRepos) {
                     const response = await axios.post(`${process.env.SERVICE_PROJECT}/github/createtask`, {
                         repo,
                         issue,

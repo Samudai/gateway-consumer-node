@@ -56,6 +56,7 @@ export class MemberRouter {
         this.router.get('/checkusername/:username', this.memberController.checkUserName);
         this.router.post('/update/ceramic', requireVerifyAuth, this.memberController.updateCeramicStream);
         this.router.post('/update/subdomain', requireVerifyAuth, this.memberController.updateSubdomainForMember);
+        this.router.get('/get/invitecount/:memberId', requireVerifyAuth, this.memberController.getInviteCountForMember);
 
         //Discovery
         this.router.post('/discovercaptain', requireVerifyAuth, this.memberDiscoveryController.discoverCaptain);

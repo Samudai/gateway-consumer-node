@@ -19,6 +19,9 @@ export type Member = {
     skills: string[];
     profile_picture?: string;
     ceramic_stream?: string;
+    subdomain?: string;
+
+    invite_code?: string;
 
     created_at?: string;
     updated_at?: string;
@@ -39,10 +42,15 @@ export type MemberResponse = {
     profile_picture?: string;
     socials?: MemberSocial[];
     ceramic_stream?: string;
+    subdomain?: string;
 
     discord: MemberDiscord;
     wallets: WalletView[];
     default_wallet_address: string;
+
+    invite_code?: string;
+    invite_count: number;
+
     created_at?: string;
     updated_at?: string;
 };
@@ -109,7 +117,7 @@ export type Onboarding = {
     member_id: string;
     admin: boolean;
     contributor: boolean;
-    type_of_work: string[];
+    invite_code: string;
 };
 
 export type MemberFilter = {

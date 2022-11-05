@@ -77,14 +77,14 @@ export class ProjectManagementRouter {
         );
 
         this.projectRouter.post(
-            '/get/bymember',
+            '/get/bymemberdao',
             viewAccess,
             requireAuth,
             verifyAuth,
             this.projectController.getProjectByMemberDAO
         );
         this.projectRouter.post(
-            '/getall/bymember',
+            '/get/bymember',
             viewAccess,
             requireAuth,
             verifyAuth,

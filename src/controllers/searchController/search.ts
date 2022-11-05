@@ -2,6 +2,9 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../helper/exceptionHandlerHelper';
 import { FetchSuccess } from '../../helper/SuccessHandler';
+import { DAO } from '../daoControllers/utils/types';
+import { MemberResponse } from '../memberController/utils/types';
+import { UniversalSearchResponse } from './utils/types';
 
 export class SearchController {
     memberSearch = async (req: Request, res: Response, next: NextFunction) => {
@@ -86,8 +89,10 @@ export class SearchController {
         try {
             const query = decodeURIComponent(req.params.query);
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 10;
+            const limit = 5;
             const offset = (parseInt(page) - 1) * limit;
+            let universalSearchResponse: UniversalSearchResponse[] = [];
+
             const memberSearchResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/search`, {
                 query,
                 skills: [],
@@ -96,18 +101,38 @@ export class SearchController {
                 offset,
             });
 
+            if (memberSearchResult.data) {
+                memberSearchResult.data.map((member: MemberResponse) => {
+                    universalSearchResponse.push({
+                        type: 'member',
+                        name: member.name ? member.name : 'Unknown',
+                        id: member.member_id,
+                        profile_picture: member.profile_picture ? member.profile_picture : '',
+                        username: member.username,
+                    });
+                });
+            }
+
             const daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
                 query: query,
                 limit: limit,
                 offset: offset,
             });
 
+            if (daoSearchResult.data.daos) {
+                daoSearchResult.data.daos.map((dao: DAO) => {
+                    universalSearchResponse.push({
+                        type: 'dao',
+                        name: dao.name,
+                        id: dao.dao_id,
+                        profile_picture: dao.profile_picture ? dao.profile_picture : '',
+                    });
+                });
+            }
+
             res.status(200).send({
                 message: 'Universal search successful',
-                data: {
-                    members: memberSearchResult.data,
-                    daos: daoSearchResult.data.daos,
-                },
+                data: universalSearchResponse,
             });
         } catch (err: any) {
             if (err.response) {

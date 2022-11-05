@@ -42,6 +42,19 @@ export class UploadRouter {
             this.uploadController.getProjectFileFolders
         );
         this.router.get('/file/get/task/:taskId', requireAuth, verifyAuth, this.uploadController.getTaskFile);
+        this.router.delete(
+            '/file/delete/project/:projectFileId',
+            requireAuth,
+            verifyAuth,
+            this.uploadController.deleteProjectFile
+        );
+        this.router.delete(
+            '/file/delete/task/:taskFileId',
+            requireAuth,
+            verifyAuth,
+            this.uploadController.deleteTaskFile
+        );
+
         this.app.use('/api', this.router);
     };
 }

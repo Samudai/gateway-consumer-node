@@ -1,86 +1,168 @@
 import express, { Express, Router } from 'express';
+import { MemberConnectionController } from '../../controllers/memberController/connections';
+import { MemberDiscoveryController } from '../../controllers/memberController/discovery';
 import { LoginController } from '../../controllers/memberController/login';
 import { MemberController } from '../../controllers/memberController/member';
+import { MemberReviewController } from '../../controllers/memberController/reviews';
 import { SignupController } from '../../controllers/memberController/signup';
+import { MemberSocialsController } from '../../controllers/memberController/socials';
+import { MemberWalletController } from '../../controllers/memberController/wallet';
+
 import { requireAuth } from '../../middlewares/requireAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
+// import { requireAuth } from '../../middlewares/requireA } from '../../middlewares/verifyAuth';
 
 export class MemberRouter {
-  app: Express;
-  private router: Router;
-  private loginController: LoginController;
-  private signupController: SignupController;
-  private memberController: MemberController;
+    app: Express;
+    private router: Router;
+    private loginController: LoginController;
+    private signupController: SignupController;
+    private memberController: MemberController;
+    private memberWalletController: MemberWalletController;
+    private memberDiscoveryController: MemberDiscoveryController;
+    private memberConnectionController: MemberConnectionController;
+    private memberSocialsController: MemberSocialsController;
+    private memberReviewController: MemberReviewController;
 
-  constructor(app: Express) {
-    this.app = app;
-    this.router = express.Router();
-    this.loginController = new LoginController();
-    this.signupController = new SignupController();
-    this.memberController = new MemberController();
-  }
+    constructor(app: Express) {
+        this.app = app;
+        this.router = express.Router();
 
-  memberRouter = () => {
-    //Login - 1
-    this.router.post('/login', this.loginController.login);
-    //this.router.get('/login/nonce', this.loginController.getNonce);
+        this.loginController = new LoginController();
+        this.signupController = new SignupController();
+        this.memberController = new MemberController();
+        this.memberWalletController = new MemberWalletController();
+        this.memberDiscoveryController = new MemberDiscoveryController();
+        this.memberConnectionController = new MemberConnectionController();
+        this.memberSocialsController = new MemberSocialsController();
+        this.memberReviewController = new MemberReviewController();
+    }
 
-    //Signup - 1
-    this.router.post('/linkdiscord', this.signupController.linkDiscord);
+    memberRouter = () => {
+        //Login - 1
+        this.router.post('/login', this.loginController.login);
+        //this.router.get('/login/nonce', this.loginController.getNonce);
 
-    //Onboarding - 1
-    this.router.post('/completeOnboarding', this.signupController.completeMemberOnboarding);
+        //Signup - 1
+        this.router.post('/linkdiscord', this.signupController.linkDiscord);
+        this.router.get('/listadminguilds/:memberId', this.signupController.listAdminGuilds);
 
-    //Member -
-    this.router.get('/:memberId', requireAuth, verifyAuth, this.memberController.getMemberById);
-    this.router.post('/getmembers', requireAuth, verifyAuth, this.memberController.getMembersBulk);
-    this.router.get(
-      '/searchbywallet/:wallet_address',
-      requireAuth,
-      verifyAuth,
-      this.memberController.getMemberByWalletAddress
-    );
-    this.router.get('/discord/:discordId', requireAuth, verifyAuth, this.memberController.getMemberbyDiscordId);
-    this.router.post('/update', requireAuth, verifyAuth, this.memberController.updateMember);
-    this.router.delete('/delete/:memberId', requireAuth, verifyAuth, this.memberController.deleteMember);
-    this.router.get('/checkusername/:username', this.memberController.checkUserName);
-    this.router.post('/discovercaptain', requireAuth, verifyAuth, this.memberController.discoverCaptain);
-    this.router.post('/discovermember', requireAuth, verifyAuth, this.memberController.discoverMember);
+        //Onboarding - 1
+        this.router.post('/completeOnboarding', this.signupController.completeMemberOnboarding);
 
-    //skill
-    //this.router.post('/skill/create', this.memberController.createMemberSkill);
-    this.router.get('/skill/getall', this.memberController.listSkills);
-    //this.router.delete('/skill/delete/:skillId', this.memberController.deleteSkill);
+        //Member -
+        this.router.post('/fetch', requireAuth, verifyAuth, this.memberController.fetchMember);
+        this.router.post('/getmembers', requireAuth, verifyAuth, this.memberController.getMembersBulk);
+        this.router.post('/update', requireAuth, verifyAuth, this.memberController.updateMember);
+        this.router.delete('/delete/:memberId', requireAuth, verifyAuth, this.memberController.deleteMember);
+        this.router.get('/checkusername/:username', this.memberController.checkUserName);
+        this.router.post('/update/ceramic', requireAuth, verifyAuth, this.memberController.updateCeramicStream);
+        this.router.post('/update/subdomain', requireAuth, verifyAuth, this.memberController.updateSubdomainForMember);
+        this.router.get('/get/invitecount/:memberId', requireAuth, verifyAuth, this.memberController.getInviteCountForMember);
 
-    //Profile photo
-    this.router.post('/uploadProfilePicture', this.memberController.createProfilePicture);
+        //Discovery
+        this.router.post('/discovercaptain', requireAuth, verifyAuth, this.memberDiscoveryController.discoverCaptain);
+        this.router.post('/discovermember', requireAuth, verifyAuth, this.memberDiscoveryController.discoverMember);
 
-    this.router.post('/onboarding', this.memberController.updateOnBoarding);
-    //Adding the router to the app
+        //skill
+        //this.router.post('/skill/create', this.memberController.createMemberSkill);
+        this.router.get('/skill/getall', requireAuth, verifyAuth, this.memberController.listSkills);
+        this.router.post('/update/skills', requireAuth, verifyAuth, this.memberController.updateSkillsForMember);
 
-    //socials
-    this.router.post('/social/create', this.memberController.createMemberSocial);
-    this.router.get('/social/get/:memberId', requireAuth, verifyAuth, this.memberController.getMemberSocial);
-    this.router.post('/social/update', requireAuth, verifyAuth, this.memberController.updateMemberSocial);
-    this.router.delete('/social/delete/:socialId', requireAuth, verifyAuth, this.memberController.deleteMemberSocial);
+        //Profile photo
+        this.router.post('/uploadProfilePicture', this.memberController.createProfilePicture);
+        this.router.post('/update/pfp', requireAuth, verifyAuth, this.memberController.updateProfilePicture);
 
-    //wallet
-    this.router.post('/wallet/create', requireAuth, verifyAuth, this.memberController.createWallet);
-    this.router.get('/wallet/default/:memberId', requireAuth, verifyAuth, this.memberController.getDefaultWallet);
-    this.router.post('/wallet/update', requireAuth, verifyAuth, this.memberController.updateWallet);
-    this.router.delete(
-      '/wallet/delete/:memberId/:walletAddress',
-      requireAuth,
-      verifyAuth,
-      this.memberController.deleteWalletForMember
-    );
+        this.router.post('/onboarding', this.memberController.updateOnBoarding);
+        //Adding the router to the app
 
-    //connection
-    this.router.post('/connection/create', requireAuth, verifyAuth, this.memberController.createConnection);
-    this.router.get('/connection/receiver/:memberId', requireAuth, verifyAuth, this.memberController.listbyReceiver);
-    this.router.get('/connection/sender/:memberId', requireAuth, verifyAuth, this.memberController.listbySender);
-    this.router.post('/connection/update', requireAuth, verifyAuth, this.memberController.updateConnection);
+        //socials
+        this.router.post('/social/create', this.memberSocialsController.createMemberSocial);
+        this.router.get('/social/get/:memberId', requireAuth, verifyAuth, this.memberSocialsController.getMemberSocial);
+        this.router.post('/social/update', requireAuth, verifyAuth, this.memberSocialsController.updateMemberSocial);
+        this.router.delete(
+            '/social/delete/:socialId',
+            requireAuth,
+            verifyAuth,
+            this.memberSocialsController.deleteMemberSocial
+        );
 
-    this.app.use('/api/member', this.router);
-  };
+        //wallet
+        this.router.post('/wallet/create', requireAuth, verifyAuth, this.memberWalletController.createWallet);
+        this.router.get(
+            '/wallet/default/:memberId',
+            requireAuth,
+            verifyAuth,
+            this.memberWalletController.getDefaultWallet
+        );
+        this.router.post('/wallet/update', requireAuth, verifyAuth, this.memberWalletController.updateWallet);
+        this.router.delete(
+            '/wallet/delete/:memberId/:walletAddress',
+            requireAuth,
+            verifyAuth,
+            this.memberWalletController.deleteWalletForMember
+        );
+
+        //connection
+        this.router.post(
+            '/connection/create',
+            requireAuth,
+            verifyAuth,
+            this.memberConnectionController.createConnection
+        );
+        this.router.get(
+            '/connection/receiver/:memberId',
+            requireAuth,
+            verifyAuth,
+            this.memberConnectionController.listbyReceiver
+        );
+        this.router.get(
+            '/connection/sender/:memberId',
+            requireAuth,
+            verifyAuth,
+            this.memberConnectionController.listbySender
+        );
+        this.router.get(
+            '/connection/list/:memberId',
+            requireAuth,
+            verifyAuth,
+            this.memberConnectionController.getConnectionsByMemberId
+        );
+        this.router.post(
+            '/connection/update',
+            requireAuth,
+            verifyAuth,
+            this.memberConnectionController.updateConnection
+        );
+        this.router.delete(
+            '/connection/delete/:senderId/:receiverId',
+            requireAuth,
+            verifyAuth,
+            this.memberConnectionController.deleteConnection
+        );
+        this.router.get(
+            '/connection/status/:viewerId/:memberId',
+            requireAuth,
+            verifyAuth,
+            this.memberConnectionController.getConnectionStatus
+        );
+
+        //Review
+        this.router.post('/review/create', requireAuth, verifyAuth, this.memberReviewController.createReview);
+        this.router.get('/review/get/:memberId', requireAuth, verifyAuth, this.memberReviewController.listReview);
+        this.router.get(
+            '/review/get/byreviewer/:reviewerId',
+            requireAuth,
+            verifyAuth,
+            this.memberReviewController.listByReviewerId
+        );
+        this.router.delete(
+            '/review/delete/:reviewId',
+            requireAuth,
+            verifyAuth,
+            this.memberReviewController.deleteReview
+        );
+
+        this.app.use('/api/member', this.router);
+    };
 }

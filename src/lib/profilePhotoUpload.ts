@@ -13,7 +13,6 @@ const init = async (): Promise<any> => {
         });
         return s3Client;
     } catch (err: any) {
-        console.log(err);
         return err;
     }
 };

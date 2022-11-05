@@ -1,0 +1,228 @@
+import axios from 'axios';
+import { AccessResponse, AccessType } from '../controllers/amsController/utils/types';
+
+// export const mapRolesToUsers = async (discordGuilds: any) => {
+//   //const roles: Roles[]
+
+//   for (let i = 0; i < discordGuilds.length; i++) {
+//     const result = await axios.post(`${process.env.SERVICE_ACCESS}/access/getaccess/members`, {
+//       roleIds: discordGuilds[i].roles,
+//     });
+//     discordGuilds[i].roles = result.data.data;
+//   }
+
+//   return discordGuilds;
+// };
+
+// export const getAccessRoles = async (memberId: string, daoId: any) => {
+//   try {
+//     //1st fetch all roles for the user from service_discord
+//     const rolesForMember = await axios.get(`${process.env.SERVICE_DAO}/role/list/${daoId}/${memberId}`);
+
+//     if (rolesForMember.data) {
+//       const adminAccessRole = rolesForMember.data.roles.find((role: any) => role.admin === true);
+//       if (adminAccessRole) {
+//         return {
+//           admin: true,
+//           view_access: true,
+//         };
+//       } else {
+//         return { view_access: true };
+//       }
+//     } else {
+//       return { admin: false, view_access: false };
+//     }
+//   } catch (err: any) {
+//     console.log('error getting access roles', err);
+//     return { admin: false, view_access: false };
+//   }
+
+// };
+
+enum AccessLevels {
+    hidden = 0,
+    view = 1,
+    create_task = 2,
+    manage_project = 3,
+    manage_dao = 4,
+}
+
+export const getDAOAccessForRole = async (memberId: string, daoId: string): Promise<AccessResponse> => {
+    try {
+        const accessForMember = await axios.post(`${process.env.SERVICE_DAO}/access/formember`, {
+            member_id: memberId,
+            dao_id: daoId,
+        });
+
+        let data: AccessResponse = {
+            access: {
+                manage_dao: false,
+                view: false,
+                create_task: false,
+                manage_project: false,
+            },
+            accessLevel: 'view',
+        };
+        if (accessForMember.data === AccessType.MANAGE_DAO) {
+            data.access = {
+                manage_dao: true,
+                view: true,
+                create_task: true,
+                manage_project: true,
+            };
+            data.accessLevel = 'manage_dao';
+            return data;
+        } else if (accessForMember.data === AccessType.MANAGE_PROJECT) {
+            data.access = {
+                manage_dao: false,
+                view: true,
+                create_task: true,
+                manage_project: true,
+            };
+            data.accessLevel = 'manage_project';
+            return data;
+        } else if (accessForMember.data === AccessType.VIEW) {
+            data.access = {
+                manage_dao: false,
+                view: true,
+                create_task: false,
+                manage_project: false,
+            };
+            data.accessLevel = 'view';
+            return data;
+        } else if (accessForMember.data === AccessType.CREATE_TASK) {
+            data.access = {
+                manage_dao: false,
+                view: true,
+                create_task: true,
+                manage_project: false,
+            };
+            data.accessLevel = 'create_task';
+            return data;
+        } else {
+            return data;
+        }
+    } catch (err: any) {
+        const data: AccessResponse = {
+            access: {
+                manage_dao: false,
+                view: false,
+                create_task: false,
+                manage_project: false,
+            },
+            accessLevel: 'view',
+        };
+        return data;
+    }
+};
+
+export const getProjectAccess = async (memberId: string, projectId: string, daoId: string): Promise<AccessResponse> => {
+    try {
+        const roles = await getRolesForMember(memberId, daoId);
+        let memberAccessLevel = '';
+
+        const projectAccessForMember = await axios.post(`${process.env.SERVICE_PROJECT}/access/bymemberid`, {
+            project_id: projectId,
+            member_id: memberId,
+            roles: roles,
+        });
+
+        const memberAccessForMember = await axios.post(`${process.env.SERVICE_DAO}/access/formember`, {
+            member_id: memberId,
+            dao_id: daoId,
+        });
+
+        let projectAccessLevel = '';
+
+        if (projectAccessForMember.data === '') {
+            projectAccessLevel = AccessType.VIEW;
+            const highestAccessLevel = getAccessLevel(memberAccessForMember.data, 'view');
+            memberAccessLevel = highestAccessLevel;
+        } else {
+            projectAccessLevel = projectAccessForMember.data;
+            const highestAccessLevel = getAccessLevel(memberAccessForMember.data, projectAccessForMember.data);
+            memberAccessLevel = highestAccessLevel;
+        }
+
+        let data: AccessResponse = {
+            access: {
+                manage_dao: false,
+                view: false,
+                create_task: false,
+                manage_project: false,
+            },
+            accessLevel: 'view',
+        };
+
+        if (memberAccessLevel === AccessType.MANAGE_PROJECT || memberAccessLevel === AccessType.MANAGE_DAO) {
+            data.access = {
+                manage_dao: true,
+                view: true,
+                create_task: true,
+                manage_project: true,
+            };
+            data.accessLevel = 'manage_project';
+            return data;
+        } else if (memberAccessLevel === AccessType.CREATE_TASK) {
+            data.access = {
+                manage_dao: false,
+                view: true,
+                create_task: true,
+                manage_project: false,
+            };
+            data.accessLevel = 'create_task';
+            return data;
+        } else if (memberAccessLevel === AccessType.VIEW) {
+            data.access = {
+                manage_dao: false,
+                view: true,
+                create_task: false,
+                manage_project: false,
+            };
+            data.accessLevel = 'view';
+            return data;
+        } else {
+            return data;
+        }
+    } catch (err: any) {
+        const data: AccessResponse = {
+            access: {
+                manage_dao: false,
+                view: false,
+                create_task: false,
+                manage_project: false,
+            },
+            accessLevel: 'view',
+        };
+        return data;
+    }
+};
+
+export const getRolesForMember = async (memberId: string, daoId: string) => {
+    try {
+        const roleData = await axios.get(`${process.env.SERVICE_DAO}/role/listbymemberid/${daoId}/${memberId}`);
+
+        let roles: string[] = [];
+
+        if (roleData.data) {
+            roles = roleData.data.roles.map((role: any) => role.role_id);
+        } else {
+            roles = [];
+        }
+
+        return roles;
+    } catch (err) {
+        return [];
+    }
+};
+
+export const getAccessLevel = (
+    daoAccessLevel: keyof typeof AccessLevels,
+    projectAccessLevel: keyof typeof AccessLevels
+) => {
+    if (AccessLevels[daoAccessLevel] > AccessLevels[projectAccessLevel]) {
+        return daoAccessLevel;
+    } else {
+        return projectAccessLevel;
+    }
+};

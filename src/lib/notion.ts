@@ -5,11 +5,12 @@ import { AuthResponse } from '../utils/types';
 
 const serviceNotion = `${process.env.SERVICE_PLUGIN}/plugins/notion`;
 
-export const auth = async (member_id: string, code: string): Promise<AuthResponse> => {
+export const auth = async (member_id: string, code: string, redirect_uri: string): Promise<AuthResponse> => {
     try {
         const response = await axios.post(`${serviceNotion}/auth`, {
             member_id,
             code,
+            redirect_uri,
         });
         return response.data;
     } catch (err: any) {

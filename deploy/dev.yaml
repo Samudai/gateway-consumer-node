@@ -5,6 +5,7 @@ metadata:
   labels:
     app: gateway-consumer-node
   annotations:
+    externalTrafficPolicy: Local
     nginx.ingress.kubernetes.io/enable-cors: "true"
 spec:
   type: LoadBalancer
@@ -24,7 +25,7 @@ spec:
   selector:
     matchLabels:
       app: gateway-consumer-node
-  revisionHistoryLimit: 2
+  revisionHistoryLimit: 1
   replicas: 2
   strategy:
     rollingUpdate:
@@ -66,18 +67,39 @@ spec:
               configMapKeyRef:
                 name: gateway-consumer
                 key: jwt-key
-          - name: SERVICE_PROJECT
-            value: http://service-project
-          - name: SERVICE_DISCORD
-            value: http://service-discord
           - name: SERVICE_MEMBER
             value: http://service-member
-          - name: FRONTEND_URL
-            value: https://dev.samudai.xyz
-          - name: SERVICE_DAO
-            value: http://service-dao
+          - name: SERVICE_DISCORD
+            value: http://service-discord
+          - name: SERVICE_PROJECT
+            value: http://service-project
+          - name: SERVICE_PLUGIN
+            value: http://service-plugin
           - name: SERVICE_JOB
             value: http://service-job
+          - name: SERVICE_DAO
+            value: http://service-dao
+          - name: SERVICE_DASHBOARD
+            value: http://service-dashboard
+          - name: SERVICE_DISCUSSION
+            value: http://service-discussion
+          - name: SERVICE_FORMS
+            value: http://service-forms
+          - name: SERVICE_PAYMENT
+            value: http://service-payment
+          - name: SERVICE_TWITTER
+            value: http://service-twitter
+          - name: SERVICE_ACTIVITY
+            value: http://service-activity
+          - name: SERVICE_WEB3
+            value: http://service-web3
+          - name: SERVICE_DISCOVERY
+            value: http://service-discovery
+          - name: REDIS_URL 
+            valueFrom:
+              configMapKeyRef:
+                name: gateway-consumer
+                key: redis-database-url
           - name: AWS_ACCESS_KEY_ID
             valueFrom:
               configMapKeyRef:
@@ -98,10 +120,11 @@ spec:
               configMapKeyRef:
                 name: gateway-consumer
                 key: spaces-region
-          - name: SERVICE_TWITTER
-            value: http://service-twitter
-          - name: SERVICE_PAYMENT
-            value: http://service-payment
+          - name: PARCEL_APP_TOKEN
+            valueFrom:
+              configMapKeyRef:
+                name: gateway-consumer
+                key: parcel-app-token
           - name: ELASTIC_APM_SERVICE_NAME
             value: gateway-consumer
           - name: ELASTIC_APM_SERVER_URL

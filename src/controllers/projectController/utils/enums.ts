@@ -1,28 +1,38 @@
+export enum LinkType {
+    MEMBER = 'member',
+    CLAN = 'clan',
+    DAO = 'dao',
+}
+
 export enum ProjectType {
-  MEMBER = 'member',
-  CLAN = 'clan',
-  DAO = 'dao',
+    DEFAULT = 'default',
+    INTERNAL = 'internal',
+    INVESTMENT = 'investment',
 }
 
 export enum Visibility {
-  PUBLIC = 'public',
-  PRIVATE = 'private',
+    PUBLIC = 'public',
+    PRIVATE = 'private',
 }
 
 export enum TaskStatus {
-  TODO = 'todo',
-  IN_PROGRESS = 'in_progress',
-  DONE = 'done',
-  IN_REVIEW = 'in_review',
-  BACKLOG = 'backlog',
+    TODO = 'to-do',
+    IN_PROGRESS = 'in-progress',
+    DONE = 'done',
+    IN_REVIEW = 'in-review',
+    BACKLOG = 'backlog',
 }
 
 export enum CommentType {
-  TASK = 'task',
-  PROJECT = 'project',
+    TASK = 'task',
+    PROJECT = 'project',
 }
 
 export enum ApplicantType {
-  MEMBER = 'member',
-  CALN = 'clan',
+    MEMBER = 'member',
+    CALN = 'clan',
+}
+
+export enum ResponseType {
+    DEAL = 'deal',
 }

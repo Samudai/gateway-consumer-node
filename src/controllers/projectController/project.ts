@@ -239,12 +239,10 @@ export class ProjectController {
             const memberId: string = req.body.member_id;
             const daos: DAODetail[] = req.body.daos;
 
-            const roles: string[] = []
-            daos.map((dao) => roles.push(...dao.roles));
             let daoAccess = res.locals.access;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymember`, {
                 member_id: memberId,
-                roles: roles,
+                daos: daos,
             });
 
             const projects = result.data.projects;

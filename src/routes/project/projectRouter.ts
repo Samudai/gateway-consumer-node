@@ -97,13 +97,6 @@ export class ProjectManagementRouter {
             verifyAuth,
             this.projectController.deleteProject
         );
-        this.projectRouter.delete(
-            '/link/github',
-            projectManageAccess,
-            requireAuth,
-            verifyAuth,
-            this.projectController.deleteProject
-        );
         this.projectRouter.get(
             '/contributor/:projectId',
             projectViewAccess,

@@ -31,8 +31,12 @@ export class VerifiableCredController {
         try {
             const member_id: string = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_WEB3}/web3/verifiablecred/get/${member_id}`);
-            res.status(200).json({ message: 'Verifiable Credential fetched Successfully', data: result });
+            res.status(200).json({
+                message: 'Verifiable Credential fetched Successfully',
+                data: result.data.data.verifiableCredential,
+            });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)

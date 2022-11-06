@@ -5,12 +5,8 @@ import { ConnectionRequest } from './utils/types';
 export class MemberConnectionController {
     createConnection = async (req: Request, res: Response) => {
         try {
-            const { sender_id, receiver_id, status } = req.body;
-            const connection = {
-                sender_id: sender_id,
-                receiver_id: receiver_id,
-                status: status,
-            };
+            const connection = req.body.connection;
+
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/connection/create`, {
                 connection: connection,
             });
@@ -141,12 +137,10 @@ export class MemberConnectionController {
             });
         } catch (err: any) {
             if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({
-                        message: 'Something went wrong while fetching a connection status',
-                        error: err.response.data,
-                    });
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching a connection status',
+                    error: err.response.data,
+                });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

@@ -118,6 +118,9 @@ export const getNextStepForDAO = async (dao_id: string) => {
                     [integration]: true,
                 });
             });
+            onboardingIntegration.push({
+                'discord bot': true,
+            });
         } else {
             onboardingStepValue = onboardingStep.data.data.steps.length;
         }

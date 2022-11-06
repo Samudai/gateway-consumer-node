@@ -118,7 +118,7 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
 
 export const getProjectAccess = async (memberId: string, projectId: string, daoId: string): Promise<AccessResponse> => {
     try {
-        const roles = await getRolesForMember(memberId, daoId);
+        let roles = await getRolesForMember(memberId, daoId);
         let memberAccessLevel = '';
 
         const projectAccessForMember = await axios.post(`${process.env.SERVICE_PROJECT}/access/bymemberid`, {
@@ -127,21 +127,28 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
             roles: roles,
         });
 
-        const memberAccessForMember = await axios.post(`${process.env.SERVICE_DAO}/access/formember`, {
+        const daoAccessForMember = await axios.post(`${process.env.SERVICE_DAO}/access/formember`, {
             member_id: memberId,
             dao_id: daoId,
         });
 
         let projectAccessLevel = '';
 
-        if (projectAccessForMember.data === '') {
+        if (!daoAccessForMember.data && projectAccessForMember.data === '') {
+            memberAccessLevel = AccessType.HIDDEN;
+        } else if (projectAccessForMember.data === '' && daoAccessForMember.data) {
             projectAccessLevel = AccessType.VIEW;
-            const highestAccessLevel = getAccessLevel(memberAccessForMember.data, 'view');
+            const highestAccessLevel = getAccessLevel(daoAccessForMember.data, 'view');
             memberAccessLevel = highestAccessLevel;
-        } else {
+        } else if (projectAccessForMember.data !== '' && daoAccessForMember.data) {
             projectAccessLevel = projectAccessForMember.data;
-            const highestAccessLevel = getAccessLevel(memberAccessForMember.data, projectAccessForMember.data);
+            const highestAccessLevel = getAccessLevel(daoAccessForMember.data, projectAccessForMember.data);
             memberAccessLevel = highestAccessLevel;
+        } else if (projectAccessForMember.data !== '' && !daoAccessForMember.data) {
+            projectAccessLevel = projectAccessForMember.data;
+            memberAccessLevel = projectAccessForMember.data;
+        } else {
+            memberAccessLevel = AccessType.HIDDEN;
         }
 
         let data: AccessResponse = {
@@ -151,7 +158,7 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
                 create_task: false,
                 manage_project: false,
             },
-            accessLevel: 'view',
+            accessLevel: 'hidden',
         };
 
         if (memberAccessLevel === AccessType.MANAGE_PROJECT || memberAccessLevel === AccessType.MANAGE_DAO) {
@@ -192,7 +199,7 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
                 create_task: false,
                 manage_project: false,
             },
-            accessLevel: 'view',
+            accessLevel: 'hidden',
         };
         return data;
     }

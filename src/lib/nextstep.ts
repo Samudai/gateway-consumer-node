@@ -104,14 +104,17 @@ export const getNextStepForDAO = async (dao_id: string) => {
         const onboardingStep = await axios.get(`${process.env.SERVICE_ACTIVITY}/onboarding/get/${dao_id}`);
 
         let onboardingStepValue = onboardingStep.data.data.steps.length;
+        console.log(onboardingStepValue);
+        console.log(onboardingStep.data.data.steps[onboardingStepValue - 1].step_id);
 
         if (
-            onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === DAOOnboardingFlowStep.INTEGRATIONS &&
+            onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === DAOOnboardingFlowStep.INTEGRATIONS ||
             onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== DAOIntegrations.length
         ) {
             onboardingStepValue = onboardingStepValue - 1;
 
             const integrations = getKeysFromArrayofObjects(onboardingStep.data.data.steps[onboardingStepValue].value);
+            console.log(integrations);
             integrations.map((integration) => {
                 onboardingIntegration.push({
                     [integration]: true,

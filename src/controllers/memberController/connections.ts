@@ -7,12 +7,8 @@ import { ConnectionRequest } from './utils/types';
 export class MemberConnectionController {
     createConnection = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const { sender_id, receiver_id, status } = req.body;
-            const connection = {
-                sender_id: sender_id,
-                receiver_id: receiver_id,
-                status: status,
-            };
+            const connection = req.body.connection;
+
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/connection/create`, {
                 connection: connection,
             });

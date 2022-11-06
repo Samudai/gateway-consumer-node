@@ -94,11 +94,7 @@ export type WalletView = {
     wallet_id: string;
     wallet_address: string;
     chain_id: string;
-    chain: string;
     default: boolean;
-    network: string;
-    currency: string;
-    type: string;
 };
 
 //Socials

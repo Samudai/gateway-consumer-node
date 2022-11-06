@@ -8,6 +8,7 @@ import { SignupController } from '../../controllers/memberController/signup';
 import { MemberSocialsController } from '../../controllers/memberController/socials';
 import { MemberWalletController } from '../../controllers/memberController/wallet';
 import { requireVerifyAuth } from '../../helper/verifyHelper';
+import { MemberRewardController } from '../../controllers/memberController/rewards';
 // import { requireAuth } from '../../middlewares/requireA } from '../../middlewares/verifyAuth';
 
 export class MemberRouter {
@@ -21,6 +22,7 @@ export class MemberRouter {
     private memberConnectionController: MemberConnectionController;
     private memberSocialsController: MemberSocialsController;
     private memberReviewController: MemberReviewController;
+    private memberRewardController: MemberRewardController;
 
     constructor(app: Express) {
         this.app = app;
@@ -34,6 +36,7 @@ export class MemberRouter {
         this.memberConnectionController = new MemberConnectionController();
         this.memberSocialsController = new MemberSocialsController();
         this.memberReviewController = new MemberReviewController();
+        this.memberRewardController = new MemberRewardController();
     }
 
     memberRouter = () => {
@@ -160,6 +163,10 @@ export class MemberRouter {
             requireVerifyAuth,
             this.memberReviewController.deleteReview
         );
+
+        //Reward
+        this.router.post('/reward/create', requireVerifyAuth, this.memberRewardController.createReward);
+        this.router.get('/reward/get/:memberId', requireVerifyAuth, this.memberRewardController.getRewardsForMember);
 
         this.app.use('/api/member', this.router);
     };

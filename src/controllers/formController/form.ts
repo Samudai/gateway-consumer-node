@@ -13,7 +13,9 @@ export class FormController {
                 form,
             });
 
-            const form_id = response.data.data.form_id;
+            console.log(response.data);
+
+            const form_id = response.data.form_id;
 
             if (response.status === 200) {
                 const project: Project = {
@@ -40,6 +42,7 @@ export class FormController {
                 data: form,
             });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res.status(400).send({
                     message: 'Form creation failed!',

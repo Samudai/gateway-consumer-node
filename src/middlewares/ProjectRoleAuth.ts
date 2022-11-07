@@ -59,7 +59,7 @@ export const taskCreateAccess = async (req: Request, res: Response, next: NextFu
         let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
 
         const projectId = req.headers.projectid as string;
-        
+
         if (jwtToken.startsWith('Bearer ')) {
             jwtToken = jwtToken.slice(7, jwtToken.length);
         }
@@ -70,7 +70,7 @@ export const taskCreateAccess = async (req: Request, res: Response, next: NextFu
 
         const projectData = await getProject(projectId);
 
-        if (!projectData) { 
+        if (!projectData) {
             throw new NotAuthorisedError('Project not found');
         }
 
@@ -104,7 +104,7 @@ export const projectViewAccess = async (req: Request, res: Response, next: NextF
 
         const projectData = await getProject(projectid);
 
-        if (!projectData) { 
+        if (!projectData) {
             throw new NotAuthorisedError('Project not found');
         }
 
@@ -112,7 +112,6 @@ export const projectViewAccess = async (req: Request, res: Response, next: NextF
 
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
         const result = await getProjectAccess(payload.member_id, projectid, daoId);
-
         if (!result.access.view) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {

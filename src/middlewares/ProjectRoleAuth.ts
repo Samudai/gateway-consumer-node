@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import { getProjectAccess } from '../lib/accessHelpers';
 import { AccessResponse, AccessType } from '../controllers/amsController/utils/types';
 import { NotAuthorisedError } from '../errors/authError';
+import { getProject } from '../lib/project';
 
 interface MemberPayload {
     member_id: string;
@@ -21,14 +22,22 @@ export const projectManageAccess = async (req: Request, res: Response, next: Nex
         let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
 
         const projectId = req.headers.projectid as string;
-        const daoId = req.headers.daoid as string;
+
         if (jwtToken.startsWith('Bearer ')) {
             jwtToken = jwtToken.slice(7, jwtToken.length);
         }
 
-        if (!jwtToken || !projectId || !daoId) {
-            throw new NotAuthorisedError('Token/DAO/ProjectId not provided');
+        if (!jwtToken || !projectId) {
+            throw new NotAuthorisedError('Token/ProjectId not provided');
         }
+
+        const projectData = await getProject(projectId);
+
+        if (!projectData) {
+            throw new NotAuthorisedError('Project not found');
+        }
+
+        const daoId = projectData.type === 'dao' ? projectData.link_id : '';
 
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
 
@@ -37,6 +46,7 @@ export const projectManageAccess = async (req: Request, res: Response, next: Nex
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
             res.locals.member_id = payload.member_id;
+            res.locals.projectAccess = result.accessLevel;
             next();
         }
     } catch (err) {
@@ -49,20 +59,29 @@ export const taskCreateAccess = async (req: Request, res: Response, next: NextFu
         let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
 
         const projectId = req.headers.projectid as string;
-        const daoId = req.headers.daoid as string;
+        
         if (jwtToken.startsWith('Bearer ')) {
             jwtToken = jwtToken.slice(7, jwtToken.length);
         }
 
-        if (!jwtToken || !projectId || !daoId) {
+        if (!jwtToken || !projectId) {
             throw new NotAuthorisedError('Token/DAO/ProjectId not provided');
         }
+
+        const projectData = await getProject(projectId);
+
+        if (!projectData) { 
+            throw new NotAuthorisedError('Project not found');
+        }
+
+        const daoId = projectData.type === 'dao' ? projectData.link_id : '';
 
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
         const result = await getProjectAccess(payload.member_id, projectId, daoId);
         if (!result.access.create_task) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
+            res.locals.projectAccess = result.accessLevel;
             next();
         }
     } catch (err) {
@@ -75,20 +94,29 @@ export const projectViewAccess = async (req: Request, res: Response, next: NextF
         let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
 
         const projectid = req.headers.projectid as string;
-        const daoid = req.headers.daoid as string;
         if (jwtToken.startsWith('Bearer ')) {
             jwtToken = jwtToken.slice(7, jwtToken.length);
         }
 
-        if (!jwtToken || !projectid || !daoid) {
+        if (!jwtToken || !projectid) {
             throw new NotAuthorisedError('Token/DAO not provided');
         }
 
+        const projectData = await getProject(projectid);
+
+        if (!projectData) { 
+            throw new NotAuthorisedError('Project not found');
+        }
+
+        const daoId = projectData.type === 'dao' ? projectData.link_id : '';
+
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-        const result = await getProjectAccess(payload.member_id, projectid, daoid);
+        const result = await getProjectAccess(payload.member_id, projectid, daoId);
+
         if (!result.access.view) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
+            res.locals.projectAccess = result.accessLevel;
             next();
         }
     } catch (err) {

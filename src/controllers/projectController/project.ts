@@ -120,6 +120,7 @@ export class ProjectController {
             const projectAccess = await axios.get(
                 `${process.env.SERVICE_PROJECT}/access/listbyprojectid/${req.params.projectId}`
             );
+            const memberAccess = res.locals.projectAccess;
 
             let projectResponse: ProjectResponse = { ...result.data };
             projectResponse.tasks = [];
@@ -171,7 +172,8 @@ export class ProjectController {
 
             const data = {
                 project: projectResponse,
-                projectAccess: projectAccess.data,
+                project_access: projectAccess.data,
+                member_access: memberAccess,
             };
             res.status(200).send({ message: 'Project fetched successfully', data: data });
         } catch (err: any) {

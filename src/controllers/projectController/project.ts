@@ -121,7 +121,6 @@ export class ProjectController {
                 `${process.env.SERVICE_PROJECT}/access/listbyprojectid/${req.params.projectId}`
             );
             const memberAccess = res.locals.projectAccess;
-
             let projectResponse: ProjectResponse = { ...result.data };
             projectResponse.tasks = [];
 
@@ -129,6 +128,7 @@ export class ProjectController {
 
             const memberList = await bulkMemberMap(project.contributors!);
             projectResponse.contributor_list = memberList;
+            projectResponse.access = memberAccess;
 
             if (project.poc_member_id) {
                 const result = await mapMemberToUsername(project.poc_member_id);
@@ -173,7 +173,6 @@ export class ProjectController {
             const data = {
                 project: projectResponse,
                 project_access: projectAccess.data,
-                member_access: memberAccess,
             };
             res.status(200).send({ message: 'Project fetched successfully', data: data });
         } catch (err: any) {

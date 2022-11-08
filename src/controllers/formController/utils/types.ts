@@ -5,7 +5,9 @@ export type Form = {
     dao_id: string;
     type: FormType;
     questions: Question[];
-    
+    created_by: string;
+    updated_by?: string;
+
     created_at?: string;
     updated_at?: string;
 };

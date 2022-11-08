@@ -107,7 +107,7 @@ export const getNextStepForDAO = async (dao_id: string) => {
         let onboardingStepValue = onboardingStep.data.data.steps.length;
 
         if (
-            onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === DAOOnboardingFlowStep.INTEGRATIONS &&
+            onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === DAOOnboardingFlowStep.INTEGRATIONS ||
             onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== DAOIntegrations.length
         ) {
             onboardingStepValue = onboardingStepValue - 1;
@@ -117,6 +117,9 @@ export const getNextStepForDAO = async (dao_id: string) => {
                 onboardingIntegration.push({
                     [integration]: true,
                 });
+            });
+            onboardingIntegration.push({
+                'discord bot': true,
             });
         } else {
             onboardingStepValue = onboardingStep.data.data.steps.length;

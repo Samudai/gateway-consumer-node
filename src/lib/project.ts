@@ -200,3 +200,12 @@ export const getTaskContributors = async (project_id: string): Promise<IMember[]
         throw err;
     }
 };
+
+export const getProject = async (project_id: string): Promise<Project | null> => {
+    try {
+        const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/${project_id}`);
+        return result.data;
+    } catch (err) {
+        return null;
+    }
+};

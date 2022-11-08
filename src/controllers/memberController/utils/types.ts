@@ -1,4 +1,4 @@
-import { ClanRole, FetchMemberType, InviteStatus } from './enums';
+import { ClanRole, FetchMemberType, InviteStatus, RewardType } from './enums';
 
 export interface MemberSocial {
     [key: string]: string;
@@ -19,6 +19,9 @@ export type Member = {
     skills: string[];
     profile_picture?: string;
     ceramic_stream?: string;
+    subdomain?: string;
+
+    invite_code?: string;
 
     created_at?: string;
     updated_at?: string;
@@ -39,10 +42,15 @@ export type MemberResponse = {
     profile_picture?: string;
     socials?: MemberSocial[];
     ceramic_stream?: string;
+    subdomain?: string;
 
     discord: MemberDiscord;
     wallets: WalletView[];
     default_wallet_address: string;
+
+    invite_code?: string;
+    invite_count: number;
+
     created_at?: string;
     updated_at?: string;
 };
@@ -86,11 +94,7 @@ export type WalletView = {
     wallet_id: string;
     wallet_address: string;
     chain_id: string;
-    chain: string;
     default: boolean;
-    network: string;
-    currency: string;
-    type: string;
 };
 
 //Socials
@@ -109,7 +113,7 @@ export type Onboarding = {
     member_id: string;
     admin: boolean;
     contributor: boolean;
-    type_of_work: string[];
+    invite_code: string;
 };
 
 export type MemberFilter = {
@@ -291,4 +295,15 @@ export type MemberReviewResponse = {
     name: string;
     username: string;
     profile_picture: string;
+};
+
+export type MemberReward = {
+    member_id: string;
+    dao_id: string;
+    link_id: string;
+    type: RewardType;
+    amount: number;
+    currency: string;
+
+    created_at?: string;
 };

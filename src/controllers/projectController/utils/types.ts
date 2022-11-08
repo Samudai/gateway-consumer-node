@@ -50,7 +50,7 @@ export type Project = {
 
 export type ProjectFile = {
     project_file_id: string;
-    project_id: string;
+    folder_id: string;
     name: string;
     url: string;
     metadata?: Metadata;
@@ -91,12 +91,15 @@ export type Task = {
 };
 
 export type Payout = {
+    id: string;
+    name: string;
     provider: Provider;
     receiver_address?: string;
     payout_amount: number;
     payout_currency: string;
     safe_address: string;
     token_address?: string;
+    completed: boolean;
 };
 
 export type TaskFile = {
@@ -278,4 +281,17 @@ export type UpdateProjectPinned = {
     pinned: boolean;
     updated_by: string;
     link_id: string;
+};
+
+export type FileFolder = {
+    folder_id: string;
+    project_id: string;
+    name: string;
+
+    description?: string;
+    created_by?: string;
+    updated_by?: string;
+
+    created_at?: string;
+    updated_at?: string;
 };

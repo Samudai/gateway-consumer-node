@@ -298,6 +298,25 @@ export class MemberController {
         }
     };
 
+    getInviteCountForMember = async (req: Request, res: Response) => {
+        try {
+            const memberId = req.params.memberId;
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/invitecount/${memberId}`);
+            return res.status(200).send({
+                message: 'Member invite count fetched successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching a member', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
     updateSkillsForMember = async (req: Request, res: Response) => {
         try {
             const memberId: string = req.body.memberId;

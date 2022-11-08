@@ -245,7 +245,7 @@ export class ProjectManagementRouter {
             this.taskFormResponseController.updateTaskFormResponseDiscussion
         );
         this.taskFormResponseRouter.get(
-            '/byformresponse/formResponseId',
+            '/byformresponse/:formResponseId',
             requireAuth,
             verifyAuth,
             this.taskFormResponseController.getTaskFormResponsebyFormResponseId

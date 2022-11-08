@@ -153,6 +153,12 @@ export class ProjectManagementRouter {
             requireVerifyAuth,
             this.taskFormResponseController.updateTaskFormResponseDiscussion
         );
+        this.taskFormResponseRouter.get(
+            '/byformresponse/formResponseId',
+            requireAuth,
+            verifyAuth,
+            this.taskFormResponseController.getTaskFormResponsebyFormResponseId
+        );
 
         //Adding the router to the app
         this.app.use('/api/project', this.projectRouter);

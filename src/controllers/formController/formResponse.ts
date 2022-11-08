@@ -55,7 +55,16 @@ export class FormResponseController {
                 response_id: createResponse.data.response_id,
                 discussion_id: createDiscussion.data.discussion_id,
             });
-            next(new CreateSuccess(response, 'RESPONSE'));
+            next(
+                new CreateSuccess(
+                    {
+                        response_id: response.data,
+                        project_id: projectId,
+                        discussion_id: createDiscussion.data,
+                    },
+                    'RESPONSE'
+                )
+            );
         } catch (err: any) {
             next(new ErrorException(err, 'Response creation failed'));
         }

@@ -1,16 +1,19 @@
 import express, { Express, Router } from 'express';
 import { FileController } from '../../controllers/projectController/fileUpload';
 import { requireVerifyAuth } from '../../helper/verifyHelper';
+import { SpacesFileUploadController } from '../../controllers/fileuploadController/spacesFileUpload';
 
 export class UploadRouter {
     app: Express;
     private router: Router;
     private uploadController: FileController;
+    private spacesFileUploadController: SpacesFileUploadController;
 
     constructor(app: Express) {
         this.app = app;
         this.router = express.Router();
         this.uploadController = new FileController();
+        this.spacesFileUploadController = new SpacesFileUploadController();
     }
 
     uploadRouter = () => {
@@ -32,6 +35,9 @@ export class UploadRouter {
             this.uploadController.deleteProjectFile
         );
         this.router.delete('/file/delete/task/:taskFileId', requireVerifyAuth, this.uploadController.deleteTaskFile);
+
+        //spaces file upload
+        this.router.post('/upload/spaces', requireVerifyAuth, this.spacesFileUploadController.uploadFile);
 
         this.app.use('/api', this.router);
     };

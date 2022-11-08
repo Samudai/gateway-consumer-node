@@ -145,6 +145,21 @@ export class TaskController {
                     taskResponse = { ...taskResponse, poc_member: poc_member };
                 }
             }
+
+            if (taskResponse.comments && taskResponse.comments.length > 0) {
+                for (const comment of taskResponse.comments) {
+                    const memberResult = await mapMemberToUsername(comment.author);
+                    if (memberResult) {
+                        comment.author_member = {
+                            member_id: memberResult.member_id,
+                            username: memberResult.username,
+                            profile_picture: memberResult.profile_picture,
+                            name: memberResult.name,
+                        };
+                    }
+                }
+            }
+
             next(new FetchSuccess(taskResponse, 'TASK'));
         } catch (err: any) {
             next(new ErrorException(err, 'Something went wrong while fetching task'));
@@ -326,8 +341,7 @@ export class TaskController {
         }
     };
 
-
-    updatePayout = async (req: Request, res: Response) => { 
+    updatePayout = async (req: Request, res: Response) => {
         try {
             const task_id = req.body.task_id;
             const payout = req.body.payout;
@@ -350,5 +364,5 @@ export class TaskController {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
+    };
 }

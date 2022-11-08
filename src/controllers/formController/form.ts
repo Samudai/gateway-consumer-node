@@ -10,7 +10,6 @@ export class FormController {
     createForm = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const form: Form = req.body.form;
-            const created_by: string = req.body.created_by;
             const response = await axios.post(`${process.env.SERVICE_FORMS}/deal/questions/create`, {
                 form,
             });
@@ -27,7 +26,7 @@ export class FormController {
                     title: 'Investment Board',
                     description: 'Investment Board',
                     visibility: Visibility.PRIVATE,
-                    created_by: created_by,
+                    created_by: form.created_by,
                     completed: false,
                     pinned: true,
                 };

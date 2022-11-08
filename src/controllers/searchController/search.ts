@@ -98,9 +98,14 @@ export class SearchController {
 
     projectSearch = async (req: Request, res: Response) => {
         try {
-            const query = req.params.query;
-
-            const projectSearchResult = await axios.get(`${process.env.SERVICE_PROJECT}/project/search/${query}`);
+            const query = decodeURIComponent(req.params.query);
+            console.log(query);
+            const dao_id = (req.query.daoId as string) ? (req.query.daoId as string) : '';
+            console.log(dao_id);
+            const projectSearchResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/search`, {
+                query: query,
+                dao_id: dao_id,
+            });
 
             res.status(200).send({ message: 'Project search successful', data: projectSearchResult.data.projects });
         } catch (err: any) {

@@ -56,7 +56,11 @@ export class FormResponseController {
 
             return res.status(200).send({
                 message: 'Response created successfully',
-                data: response.data,
+                data: {
+                    response_id: response.data,
+                    project_id: projectId,
+                    discussion_id: createDiscussion.data,
+                },
             });
         } catch (err: any) {
             if (err.response) {

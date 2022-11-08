@@ -7,7 +7,7 @@ import { MemberReviewController } from '../../controllers/memberController/revie
 import { SignupController } from '../../controllers/memberController/signup';
 import { MemberSocialsController } from '../../controllers/memberController/socials';
 import { MemberWalletController } from '../../controllers/memberController/wallet';
-import {MemberRewardController} from "../../controllers/memberController/rewards"
+import { MemberRewardController } from '../../controllers/memberController/rewards';
 
 import { requireAuth } from '../../middlewares/requireAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
@@ -44,6 +44,7 @@ export class MemberRouter {
     memberRouter = () => {
         //Login - 1
         this.router.post('/login', this.loginController.login);
+        this.router.post('/demo/login', this.loginController.demoLogin);
         //this.router.get('/login/nonce', this.loginController.getNonce);
 
         //Signup - 1
@@ -61,7 +62,12 @@ export class MemberRouter {
         this.router.get('/checkusername/:username', this.memberController.checkUserName);
         this.router.post('/update/ceramic', requireAuth, verifyAuth, this.memberController.updateCeramicStream);
         this.router.post('/update/subdomain', requireAuth, verifyAuth, this.memberController.updateSubdomainForMember);
-        this.router.get('/get/invitecount/:memberId', requireAuth, verifyAuth, this.memberController.getInviteCountForMember);
+        this.router.get(
+            '/get/invitecount/:memberId',
+            requireAuth,
+            verifyAuth,
+            this.memberController.getInviteCountForMember
+        );
 
         //Discovery
         this.router.post('/discovercaptain', requireAuth, verifyAuth, this.memberDiscoveryController.discoverCaptain);
@@ -166,10 +172,14 @@ export class MemberRouter {
             this.memberReviewController.deleteReview
         );
 
-
         //Reward
         this.router.post('/reward/create', requireAuth, verifyAuth, this.memberRewardController.createReward);
-        this.router.get('/reward/get/:memberId', requireAuth, verifyAuth, this.memberRewardController.getRewardsForMember);
+        this.router.get(
+            '/reward/get/:memberId',
+            requireAuth,
+            verifyAuth,
+            this.memberRewardController.getRewardsForMember
+        );
 
         this.app.use('/api/member', this.router);
     };

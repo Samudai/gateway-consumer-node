@@ -42,6 +42,7 @@ export class MemberRouter {
     memberRouter = () => {
         //Login - 1
         this.router.post('/login', this.loginController.login);
+        this.router.post('/demo/login', this.loginController.demoLogin);
         //this.router.get('/login/nonce', this.loginController.getNonce);
 
         //Signup - 1

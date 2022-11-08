@@ -183,4 +183,62 @@ export class LoginController {
             next(new ErrorException(err, 'Something went wrong while logging in a member'));
         }
     };
+
+    demoLogin = async (req: Request, res: Response) => {
+        const walletAddress: string = req.body.walletAddress;
+        const chainId: number = req.body.chainId;
+        const member: Member = req.body.member;
+
+        let existingMember: any;
+        let newMember: any;
+
+        try {
+            try {
+                existingMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                    type: FetchMemberType.WALLET_ADDRESS,
+                    wallet_address: walletAddress,
+                });
+            } catch (err: any) {
+                if (err.response) {
+                    newMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
+                        member: member,
+                        chain_id: chainId,
+                        wallet_address: walletAddress,
+                    });
+                } else if (err.request) {
+                    return res.status(500).send({
+                        message: 'Error while requesting data from member',
+                        error: JSON.stringify(err),
+                    });
+                }
+            }
+
+            if (existingMember) {
+                res.status(200).send({
+                    message: 'Successfully fetched member',
+                    data: {
+                        member: existingMember.data.member,
+                    },
+                });
+            } else {
+                res.status(200).send({
+                    message: 'Successfully created member',
+                    data: {
+                        member: newMember.data,
+                    },
+                });
+            }
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while login a member', error: err.response.data });
+            } else {
+                res.status(500).send({
+                    message: 'Error while requesting data',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
 }

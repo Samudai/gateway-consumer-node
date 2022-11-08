@@ -2,7 +2,7 @@ import express, { Express, Router } from 'express';
 
 import { FormController } from '../../controllers/formController/form';
 import { FormResponseController } from '../../controllers/formController/formResponse';
-import {requireVerifyAuth} from '../../helper/verifyHelper'
+import { requireVerifyAuth } from '../../helper/verifyHelper';
 
 export class FormRouter {
     app: Express;
@@ -26,31 +26,28 @@ export class FormRouter {
         this.router.get('/deal/get/:formId', requireVerifyAuth, this.formController.getFormById);
         this.router.post('/deal/update', requireVerifyAuth, this.formController.updateForm);
         this.router.delete('/deal/delete/:formId', requireVerifyAuth, this.formController.deleteForm);
+        this.router.get('/deal/support', requireVerifyAuth, this.formController.getSupportQuestions);
 
         // Form Response Routes
-        this.router.post('/deal/response/create', requireAuth, verifyAuth, this.formResponseController.createResponse);
+        this.router.post('/deal/response/create', requireVerifyAuth, this.formResponseController.createResponse);
         this.router.get(
             '/deal/response/get/:responseId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.formResponseController.getFormResponse
         );
         this.router.get(
             '/deal/response/getbyform/:formId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.formResponseController.getFormResponseForForm
         );
         this.router.get(
             '/deal/response/getbydao/:daoId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.formResponseController.getResponseByDAOId
         );
         this.router.delete(
             '/deal/response/delete/:responseId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.formResponseController.deleteResponse
         );
 

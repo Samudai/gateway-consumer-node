@@ -144,7 +144,7 @@ export class ProjectManagementRouter {
             verifyAuth,
             this.taskController.getTaskForProject
         );
-        this.taskRouter.get('/:taskId', this.taskController.getTaskById);
+        this.taskRouter.get('/:taskId', projectViewAccess, requireAuth, verifyAuth, this.taskController.getTaskById);
         this.taskRouter.delete(
             '/delete/:taskId',
             projectManageAccess,
@@ -243,6 +243,12 @@ export class ProjectManagementRouter {
             requireAuth,
             verifyAuth,
             this.taskFormResponseController.updateTaskFormResponseDiscussion
+        );
+        this.taskFormResponseRouter.get(
+            '/byformresponse/:formResponseId',
+            requireAuth,
+            verifyAuth,
+            this.taskFormResponseController.getTaskFormResponsebyFormResponseId
         );
 
         //Adding the router to the app

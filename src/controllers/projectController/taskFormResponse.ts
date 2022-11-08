@@ -192,4 +192,23 @@ export class TaskFormResponseController {
             }
         }
     };
+
+    getTaskFormResponsebyFormResponseId = async (req: Request, res: Response) => {
+        try {
+            const form_response_id = req.params.formResponseId;
+            const result = await axios.get(
+                `${process.env.SERVICE_PROJECT}/response/byformresponse/${form_response_id}`
+            );
+            res.status(200).send({ message: 'Task Form Response', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while getting task form response',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

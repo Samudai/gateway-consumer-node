@@ -110,6 +110,8 @@ spec:
               configMapKeyRef:
                 name: gateway-consumer
                 key: aws-secret-access-key
+          - name: SPACES_BUCKET
+            value: samudaicdn
           - name: SPACES_ENDPOINT
             valueFrom:
               configMapKeyRef:

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { CreateNotionTaskParam } from '../controllers/pluginController/utils/types';
 import { LinkType, ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
-import { IMember, Project, Task, TaskFormResponse, TaskResponse } from '../controllers/projectController/utils/types';
+import { IMember, Project, Task, TaskFormResponse } from '../controllers/projectController/utils/types';
 import { NotionTaskResponse } from '../utils/types';
 import { bulkMemberMap } from './memberUtils';
 import { getMemberIDs } from './notion';

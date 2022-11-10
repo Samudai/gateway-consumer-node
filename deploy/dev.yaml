@@ -8,15 +8,11 @@ metadata:
     externalTrafficPolicy: Local
     nginx.ingress.kubernetes.io/enable-cors: "true"
 spec:
-  type: ClusterIP
+  type: LoadBalancer
   ports:
   - name: http
     protocol: TCP
     port: 80
-    targetPort: 8080
-  - name: https
-    protocol: TCP
-    port: 443
     targetPort: 8080
   selector:
     app: gateway-consumer-node

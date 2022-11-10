@@ -78,14 +78,20 @@ export class SearchController {
         try {
             const query = decodeURIComponent(req.params.query);
             //console.log(query);
-            const dao_id = (req.query.daoId as string) ? (req.query.daoId as string) : '';
-            //console.log(dao_id);
-            const projectSearchResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/search`, {
-                query: query,
-                dao_id: dao_id,
-            });
+            const dao_id = (req.query.daoId as string) ? (req.query.daoId as string) : null;
 
-            next(new FetchSuccess(projectSearchResult.data.projects, 'PROJECT Searched /'));
+            if (dao_id) {
+                const projectSearchResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/search`, {
+                    query: query,
+                    dao_id: dao_id,
+                });
+                next(new FetchSuccess(projectSearchResult.data.projects, 'PROJECT Searched /'));
+            } else {
+                const projectSearchResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/search`, {
+                    query: query,
+                });
+                next(new FetchSuccess(projectSearchResult.data.projects, 'PROJECT Searched /'));
+            }
         } catch (err: any) {
             next(new ErrorException(err, 'Something went wrong while searching'));
         }

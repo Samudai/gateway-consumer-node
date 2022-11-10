@@ -100,14 +100,25 @@ export class SearchController {
         try {
             const query = decodeURIComponent(req.params.query);
             console.log(query);
-            const dao_id = (req.query.daoId as string) ? (req.query.daoId as string) : '';
-            console.log(dao_id);
-            const projectSearchResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/search`, {
-                query: query,
-                dao_id: dao_id,
-            });
+            const dao_id = (req.query.daoId as string) ? (req.query.daoId as string) : null;
+        
 
-            res.status(200).send({ message: 'Project search successful', data: projectSearchResult.data.projects });
+            if (dao_id) {
+                const projectSearchResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/search`, {
+                    query: query,
+                    dao_id: dao_id,
+                });
+                return res
+                    .status(200)
+                    .send({ message: 'Project search successful', data: projectSearchResult.data.projects });
+            } else {
+                const projectSearchResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/search`, {
+                    query: query,
+                });
+                return res
+                    .status(200)
+                    .send({ message: 'Project search successful', data: projectSearchResult.data.projects });
+            }
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({

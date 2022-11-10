@@ -384,13 +384,11 @@ export class TaskController {
     updateVCClaimStatus = async (req: Request, res: Response) => {
         try {
             const task_id = req.body.task_id;
-            const vc_claim = req.body.vc_claim;
-            const updated_by = req.body.updated_by;
+            const member_id = req.body.member_id;
 
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/vcclaim`, {
                 task_id: task_id,
-                vc_claim: vc_claim,
-                updated_by: updated_by,
+                member_id: member_id,
             });
 
             res.status(201).send({ message: 'Task VC Claim Status Updated Successfully', data: result.data });

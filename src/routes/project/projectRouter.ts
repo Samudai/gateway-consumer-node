@@ -49,12 +49,11 @@ export class ProjectManagementRouter {
         this.projectRouter.get('/getall', viewAccess, this.projectController.getAllProjects);
         this.projectRouter.get('/:projectId', projectViewAccess, this.projectController.getProjectById);
 
-        this.projectRouter.get('/getall/:linkId', viewAccess, this.projectController.getByLinkId);
+        this.projectRouter.get('/getall/:linkId', requireVerifyAuth, this.projectController.getByLinkId);
 
         this.projectRouter.post('/get/bymemberdao', viewAccess, this.projectController.getProjectByMemberDAO);
-        this.projectRouter.post('/get/bymember', viewAccess, this.projectController.getProjectByMember);
+        this.projectRouter.post('/get/bymember', requireVerifyAuth, this.projectController.getProjectByMember);
         this.projectRouter.delete('/delete/:projectId', projectManageAccess, this.projectController.deleteProject);
-
         this.projectRouter.get(
             '/contributor/:projectId',
             projectViewAccess,
@@ -70,17 +69,15 @@ export class ProjectManagementRouter {
         this.projectRouter.get('/get/workprogress/:daoId', this.projectController.getWorkprogressForDAO);
         this.projectRouter.get(
             '/invite/access/:inviteCode/:memberId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.projectController.addInviteForProject
         );
         this.projectRouter.get(
             '/get/investment/:daoId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.projectController.getInvestmentProjectForDAO
         );
-        this.projectRouter.post('/update/pinned', requireAuth, verifyAuth, this.projectController.updatePinnedProject);
+        this.projectRouter.post('/update/pinned', requireVerifyAuth, this.projectController.updatePinnedProject);
 
         //Tags
         this.projectRouter.get('/list/tags', requireVerifyAuth, this.projectController.listTags);

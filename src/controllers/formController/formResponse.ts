@@ -54,6 +54,7 @@ export class FormResponseController {
             const updateResponse = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/discussion`, {
                 response_id: createResponse.data.response_id,
                 discussion_id: createDiscussion.data.discussion_id,
+                title: 'Response ' + (count + 1),
             });
             next(
                 new CreateSuccess(
@@ -97,8 +98,6 @@ export class FormResponseController {
             const formResult = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/bydao/${daoId}`);
             const form_id = formResult.data.form.form_id;
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
-             
-
 
             //console.log(response.data);
             next(new FetchSuccess(response, 'RESPONSE'));

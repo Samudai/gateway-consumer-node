@@ -56,7 +56,11 @@ export class FormResponseController {
 
             return res.status(200).send({
                 message: 'Response created successfully',
-                data: response.data,
+                data: {
+                    response_id: response.data,
+                    project_id: projectId,
+                    discussion_id: createDiscussion.data,
+                },
             });
         } catch (err: any) {
             if (err.response) {
@@ -125,6 +129,8 @@ export class FormResponseController {
             const formResult = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/bydao/${daoId}`);
             const form_id = formResult.data.form.form_id;
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
+             
+
 
             //console.log(response.data);
             return res.status(200).send({

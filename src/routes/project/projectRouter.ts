@@ -77,6 +77,13 @@ export class ProjectManagementRouter {
         );
 
         this.projectRouter.post(
+            '/get/bymemberdao',
+            viewAccess,
+            requireAuth,
+            verifyAuth,
+            this.projectController.getProjectByMemberDAO
+        );
+        this.projectRouter.post(
             '/get/bymember',
             viewAccess,
             requireAuth,
@@ -85,13 +92,6 @@ export class ProjectManagementRouter {
         );
         this.projectRouter.delete(
             '/delete/:projectId',
-            projectManageAccess,
-            requireAuth,
-            verifyAuth,
-            this.projectController.deleteProject
-        );
-        this.projectRouter.delete(
-            '/link/github',
             projectManageAccess,
             requireAuth,
             verifyAuth,
@@ -146,7 +146,7 @@ export class ProjectManagementRouter {
         );
         this.taskRouter.get('/:taskId', projectViewAccess, requireAuth, verifyAuth, this.taskController.getTaskById);
         this.taskRouter.delete(
-            '/:taskId',
+            '/delete/:taskId',
             projectManageAccess,
             requireAuth,
             verifyAuth,
@@ -183,6 +183,13 @@ export class ProjectManagementRouter {
             requireAuth,
             verifyAuth,
             this.taskController.updateTaskPaymentStatus
+        );
+        this.taskRouter.post(
+            '/update/payout',
+            manageProjectAccess,
+            requireAuth,
+            verifyAuth,
+            this.taskController.updatePayout
         );
 
         //Subtask
@@ -237,40 +244,12 @@ export class ProjectManagementRouter {
             verifyAuth,
             this.taskFormResponseController.updateTaskFormResponseDiscussion
         );
-
-        // //projectfile
-        // this.fileRouter.post(
-        //     '/project/upload',
-
-        //     this.fileController.uploadProjectFile
-        // );
-        // this.fileRouter.get(
-        //     '/project/list/:projectId',
-
-        //     this.fileController.getProjectFile
-        // );
-        // this.fileRouter.delete(
-        //     '/project/delete/:fileId',
-
-        //     this.fileController.deleteProjectFile
-        // );
-
-        // //taskfile
-        // this.fileRouter.post(
-        //     '/task/upload',
-
-        //     this.fileController.uploadTaskFile
-        // );
-        // this.fileRouter.get(
-        //     '/task/list/:taskId',
-
-        //     this.fileController.getTaskFile
-        // );
-        // this.fileRouter.delete(
-        //     '/task/delete/:fileId',
-
-        //     this.fileController.deleteTaskFile
-        // );
+        this.taskFormResponseRouter.get(
+            '/byformresponse/:formResponseId',
+            requireAuth,
+            verifyAuth,
+            this.taskFormResponseController.getTaskFormResponsebyFormResponseId
+        );
 
         //Adding the router to the app
         this.app.use('/api/project', this.projectRouter);

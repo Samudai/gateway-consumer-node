@@ -50,7 +50,7 @@ export type Project = {
 
 export type ProjectFile = {
     project_file_id: string;
-    project_id: string;
+    folder_id: string;
     name: string;
     url: string;
     metadata?: Metadata;
@@ -67,21 +67,22 @@ export type Task = {
     col: number;
     created_by: string;
     updated_by?: string;
+    position: number;
 
     poc_member_id?: string;
-    github_issue?: string;
+    github_issue?: number;
     notion_page?: string;
     tags?: string[];
     deadline?: string;
     assignee_member?: string[];
     assignee_clan?: string[];
     feedback?: string;
-    position: number;
     payout: Payout[];
-    vc_claim?: boolean;
+    vc_claim?: string[];
     payment_created?: boolean;
     created_at?: string;
     updated_at?: string;
+    github_pr?: GithubPR;
 
     //Formresponse optional fields
     response_id?: string;
@@ -90,13 +91,23 @@ export type Task = {
     discussion_id?: string;
 };
 
+export type GithubPR = {
+    id: string;
+    title: string;
+    html_url: string;
+    state: string;
+}
+
 export type Payout = {
+    id: string;
+    name: string;
     provider: Provider;
     receiver_address?: string;
     payout_amount: number;
     payout_currency: string;
     safe_address: string;
     token_address?: string;
+    completed: boolean;
 };
 
 export type TaskFile = {
@@ -126,6 +137,8 @@ export type Comment = {
     body: string;
     author: string;
     type: CommentType;
+
+    author_member?: IMember;
 
     tagged_members?: string[];
 
@@ -207,23 +220,22 @@ export type TaskResponse = {
     col: number;
     created_by: string;
     updated_by?: string;
+    position: number;
 
     poc_member_id?: string;
-    github_issue?: string;
+    github_issue?: number;
     notion_page?: string;
     tags?: string[];
     deadline?: string;
     assignee_member?: string[];
     assignee_clan?: string[];
     feedback?: string;
-    position: number;
     payout: Payout[];
+    github_pr?: GithubPR;
 
-    vc_claim?: boolean;
+    vc_claim?: string[];
     payment_created?: boolean;
-
     poc_member?: IMember;
-
     assignees?: IMember[];
 
     files?: TaskFile[];
@@ -278,4 +290,25 @@ export type UpdateProjectPinned = {
     pinned: boolean;
     updated_by: string;
     link_id: string;
+};
+
+export type FileFolder = {
+    folder_id: string;
+    project_id: string;
+    name: string;
+
+    description?: string;
+    created_by?: string;
+    updated_by?: string;
+
+    created_at?: string;
+    updated_at?: string;
+};
+
+export type TaskCredentials = {
+    task_id: string;
+    member_id: string;
+    claim: boolean;
+
+    created_at?: string;
 };

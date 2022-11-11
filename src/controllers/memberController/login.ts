@@ -20,9 +20,10 @@ export class LoginController {
     // };
 
     login = async (req: Request, res: Response) => {
-        const wallet_address: string = req.body.walletAddress;
-        const chain_id: number = req.body.chainId;
+        const walletAddress: string = req.body.walletAddress;
+        const chainId: number = req.body.chainId;
         const member: Member = req.body.member;
+        const inviteCode: string = req.body.inviteCode;
 
         let existingMember: any;
         let newMember: any;
@@ -49,7 +50,7 @@ export class LoginController {
             try {
                 existingMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                     type: FetchMemberType.WALLET_ADDRESS,
-                    wallet_address,
+                    wallet_address: walletAddress,
                 });
 
                 const onboardingResult = await axios.get(
@@ -76,9 +77,10 @@ export class LoginController {
             } catch (err: any) {
                 if (err.response) {
                     newMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
-                        member,
-                        chain_id,
-                        wallet_address,
+                        member: member,
+                        chain_id: chainId,
+                        wallet_address: walletAddress,
+                        invite_code: inviteCode,
                     });
 
                     if (newMember.status === 200) {
@@ -86,9 +88,9 @@ export class LoginController {
                             link_id: newMember.data.member_id,
                             step_id: MemberOnboardingFlowStep.LOGIN,
                             value: {
-                                wallet_address,
-                                chain_id,
-                                member,
+                                wallet_address: walletAddress,
+                                chain_id: chainId,
+                                member: member,
                             },
                         });
                     }
@@ -176,6 +178,64 @@ export class LoginController {
             //     message: 'Successfully created member',
             //     data: { member: newMember.data, jwt: 'jwt' },
             // });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while login a member', error: err.response.data });
+            } else {
+                res.status(500).send({
+                    message: 'Error while requesting data',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    demoLogin = async (req: Request, res: Response) => {
+        const walletAddress: string = req.body.walletAddress;
+        const chainId: number = req.body.chainId;
+        const member: Member = req.body.member;
+
+        let existingMember: any;
+        let newMember: any;
+
+        try {
+            try {
+                existingMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                    type: FetchMemberType.WALLET_ADDRESS,
+                    wallet_address: walletAddress,
+                });
+            } catch (err: any) {
+                if (err.response) {
+                    newMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
+                        member: member,
+                        chain_id: chainId,
+                        wallet_address: walletAddress,
+                    });
+                } else if (err.request) {
+                    return res.status(500).send({
+                        message: 'Error while requesting data from member',
+                        error: JSON.stringify(err),
+                    });
+                }
+            }
+
+            if (existingMember) {
+                res.status(200).send({
+                    message: 'Successfully fetched member',
+                    data: {
+                        member: existingMember.data.member,
+                    },
+                });
+            } else {
+                res.status(200).send({
+                    message: 'Successfully created member',
+                    data: {
+                        member: newMember.data,
+                    },
+                });
+            }
         } catch (err: any) {
             if (err.response) {
                 return res

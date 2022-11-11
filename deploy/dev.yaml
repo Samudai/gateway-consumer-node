@@ -26,7 +26,7 @@ spec:
     matchLabels:
       app: gateway-consumer-node
   revisionHistoryLimit: 1
-  replicas: 2
+  replicas: 3
   strategy:
     rollingUpdate:
       maxSurge: 1
@@ -110,6 +110,8 @@ spec:
               configMapKeyRef:
                 name: gateway-consumer
                 key: aws-secret-access-key
+          - name: SPACES_BUCKET
+            value: samudaicdn
           - name: SPACES_ENDPOINT
             valueFrom:
               configMapKeyRef:

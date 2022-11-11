@@ -27,13 +27,34 @@ export class FormRouter {
         this.router.get('/deal/get/:formId', requireAuth, verifyAuth, this.formController.getFormById);
         this.router.post('/deal/update', requireAuth, verifyAuth, this.formController.updateForm);
         this.router.delete('/deal/delete/:formId', requireAuth, verifyAuth, this.formController.deleteForm);
+        this.router.get('/deal/support', requireAuth, verifyAuth, this.formController.getSupportQuestions);
 
         // Form Response Routes
-        this.router.post('/deal/response/create', this.formResponseController.createResponse);
-        this.router.get('/deal/response/get/:responseId', this.formResponseController.getFormResponse);
-        this.router.get('/deal/response/getbyform/:formId', this.formResponseController.getFormResponseForForm);
-        this.router.get('/deal/response/getbydao/:daoId', this.formResponseController.getResponseByDAOId);
-        this.router.delete('/deal/response/delete/:responseId', this.formResponseController.deleteResponse);
+        this.router.post('/deal/response/create', requireAuth, verifyAuth, this.formResponseController.createResponse);
+        this.router.get(
+            '/deal/response/get/:responseId',
+            requireAuth,
+            verifyAuth,
+            this.formResponseController.getFormResponse
+        );
+        this.router.get(
+            '/deal/response/getbyform/:formId',
+            requireAuth,
+            verifyAuth,
+            this.formResponseController.getFormResponseForForm
+        );
+        this.router.get(
+            '/deal/response/getbydao/:daoId',
+            requireAuth,
+            verifyAuth,
+            this.formResponseController.getResponseByDAOId
+        );
+        this.router.delete(
+            '/deal/response/delete/:responseId',
+            requireAuth,
+            verifyAuth,
+            this.formResponseController.deleteResponse
+        );
 
         this.app.use('/api/form', this.router);
     };

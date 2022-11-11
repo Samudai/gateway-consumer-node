@@ -1,12 +1,16 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
+import { getMemberByWallet } from '../../lib/memberUtils';
 import { FetchMemberType } from '../memberController/utils/enums';
+import { MemberReward } from '../memberController/utils/types';
 import { IMember, Payment } from './utils/types';
 
 export class PaymentController {
     addPayment = async (req: Request, res: Response) => {
         try {
             const payment: Payment = req.body.payment;
+            let reward: MemberReward = req.body.reward ? req.body.reward : null;
+
             const response = await axios.post(`${process.env.SERVICE_WEB3}/web3/payment/add`, {
                 payment,
             });
@@ -21,6 +25,16 @@ export class PaymentController {
                     username: result.data.member.username,
                 };
                 payment.approver = approver;
+
+                if (reward) {
+                    const memberResult = await getMemberByWallet(reward.member_id);
+                    if (memberResult) {
+                        reward.member_id = memberResult.member_id;
+                        const rewardResponse = await axios.post(`${process.env.SERVICE_MEMBER}/reward/create`, {
+                            reward_earned: reward,
+                        });
+                    }
+                }
             }
             res.status(200).send({
                 message: 'Payment added successfully',

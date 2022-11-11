@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { CreateNotionTaskParam } from '../controllers/pluginController/utils/types';
 import { LinkType, ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
-import { IMember, Project, Task, TaskFormResponse, TaskResponse } from '../controllers/projectController/utils/types';
+import { IMember, Project, Task, TaskFormResponse } from '../controllers/projectController/utils/types';
 import { NotionTaskResponse } from '../utils/types';
 import { bulkMemberMap } from './memberUtils';
 import { getMemberIDs } from './notion';
@@ -198,5 +198,14 @@ export const getTaskContributors = async (project_id: string): Promise<IMember[]
         return contributors;
     } catch (err: any) {
         throw err;
+    }
+};
+
+export const getProject = async (project_id: string): Promise<Project | null> => {
+    try {
+        const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/${project_id}`);
+        return result.data;
+    } catch (err) {
+        return null;
     }
 };

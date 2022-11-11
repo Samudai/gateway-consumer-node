@@ -8,12 +8,13 @@ export class FormController {
     createForm = async (req: Request, res: Response) => {
         try {
             const form: Form = req.body.form;
-            const created_by: string = req.body.created_by;
             const response = await axios.post(`${process.env.SERVICE_FORMS}/deal/questions/create`, {
                 form,
             });
 
-            const form_id = response.data.data.form_id;
+            console.log(response.data);
+
+            const form_id = response.data.form_id;
 
             if (response.status === 200) {
                 const project: Project = {
@@ -23,7 +24,7 @@ export class FormController {
                     title: 'Investment Board',
                     description: 'Investment Board',
                     visibility: Visibility.PRIVATE,
-                    created_by: created_by,
+                    created_by: form.created_by,
                     completed: false,
                     pinned: true,
                 };
@@ -40,6 +41,7 @@ export class FormController {
                 data: form,
             });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res.status(400).send({
                     message: 'Form creation failed!',
@@ -137,6 +139,28 @@ export class FormController {
             if (err.response) {
                 return res.status(400).send({
                     message: 'Form fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from form',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    getSupportQuestions = async (req: Request, res: Response) => {
+        try {
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/support`);
+            return res.status(200).send({
+                message: 'Support questions fetched successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Support questions fetch failed!',
                     error: err.response.data,
                 });
             } else if (err.request) {

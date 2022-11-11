@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { bulkMemberMap, getMembersDefaultAddress, mapMemberToUsername } from '../../lib/memberUtils';
+import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { getTaskContributors } from '../../lib/project';
 import { MemberEventContext, MemberEventType } from '../discoveryController/utils/enums';
 import { MemberEvent } from '../discoveryController/utils/types';
@@ -141,12 +141,10 @@ export class TaskController {
             let taskResponse: TaskResponse = { ...task };
             let assigned_members: IMember[] = [];
             let poc_member: IMember;
-            let member_wallets: string[] = [];
 
             if (task.assignee_member || task.assignee_clan) {
                 if (task.assignee_member && task.assignee_member.length > 0) {
                     const members = await bulkMemberMap(task.assignee_member);
-                    member_wallets = await getMembersDefaultAddress(task.assignee_member);
                     assigned_members = members;
                 } else if (task.assignee_clan && task.assignee_clan.length > 0) {
                     let clans: ClanView[] = [];
@@ -165,7 +163,6 @@ export class TaskController {
                     }
                 }
                 taskResponse = { ...task, assignees: assigned_members };
-                taskResponse.payout[0].receiver_address = member_wallets[0];
             }
             if (task.poc_member_id) {
                 const memberResult = await mapMemberToUsername(task.poc_member_id);
@@ -179,8 +176,24 @@ export class TaskController {
                     taskResponse = { ...taskResponse, poc_member: poc_member };
                 }
             }
+
+            if (taskResponse.comments && taskResponse.comments.length > 0) {
+                for (const comment of taskResponse.comments) {
+                    const memberResult = await mapMemberToUsername(comment.author);
+                    if (memberResult) {
+                        comment.author_member = {
+                            member_id: memberResult.member_id,
+                            username: memberResult.username,
+                            profile_picture: memberResult.profile_picture,
+                            name: memberResult.name,
+                        };
+                    }
+                }
+            }
+
             res.status(200).send({ message: 'Task Fetched Successfully', data: taskResponse });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -203,6 +216,7 @@ export class TaskController {
 
             res.status(201).send({ message: 'Task Status Updated Successfully', data: result.data });
         } catch (err: any) {
+            console.log(err);
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -216,12 +230,12 @@ export class TaskController {
     deleteTask = async (req: Request, res: Response) => {
         try {
             const taskId: string = req.params.taskId;
-            const createdBy: string = req.query.createdBy ? req.query.createdBy.toString() : '';
+            const member_id = res.locals.member_id;
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/task/${taskId}`);
 
             if (result.status === 200) {
                 const memberEvent: MemberEvent = {
-                    member_id: createdBy,
+                    member_id: member_id,
                     event_type: MemberEventType.TASK_DELETED,
                     event_context: MemberEventContext.TASK,
                 };
@@ -371,13 +385,11 @@ export class TaskController {
     updateVCClaimStatus = async (req: Request, res: Response) => {
         try {
             const task_id = req.body.task_id;
-            const vc_claim = req.body.vc_claim;
-            const updated_by = req.body.updated_by;
+            const member_id = req.body.member_id;
 
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/vcclaim`, {
                 task_id: task_id,
-                vc_claim: vc_claim,
-                updated_by: updated_by,
+                member_id: member_id,
             });
 
             res.status(201).send({ message: 'Task VC Claim Status Updated Successfully', data: result.data });
@@ -410,6 +422,31 @@ export class TaskController {
             if (err.response) {
                 return res.status(err.response.status).send({
                     message: 'Something went wrong while updating task payment status',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updatePayout = async (req: Request, res: Response) => {
+        try {
+            const task_id = req.body.task_id;
+            const payout = req.body.payout;
+            const updated_by = req.body.updated_by;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/payout`, {
+                task_id: task_id,
+                payout: payout,
+                updated_by: updated_by,
+            });
+
+            res.status(201).send({ message: 'Task Payout Updated Successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while updating task payout',
                     error: err.response.data,
                 });
             } else {

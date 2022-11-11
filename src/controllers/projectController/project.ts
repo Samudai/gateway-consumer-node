@@ -120,7 +120,7 @@ export class ProjectController {
             const projectAccess = await axios.get(
                 `${process.env.SERVICE_PROJECT}/access/listbyprojectid/${req.params.projectId}`
             );
-
+            const memberAccess = res.locals.projectAccess;
             let projectResponse: ProjectResponse = { ...result.data };
             projectResponse.tasks = [];
 
@@ -128,6 +128,7 @@ export class ProjectController {
 
             const memberList = await bulkMemberMap(project.contributors!);
             projectResponse.contributor_list = memberList;
+            projectResponse.access = memberAccess;
 
             if (project.poc_member_id) {
                 const result = await mapMemberToUsername(project.poc_member_id);
@@ -171,7 +172,7 @@ export class ProjectController {
 
             const data = {
                 project: projectResponse,
-                projectAccess: projectAccess.data,
+                project_access: projectAccess.data,
             };
             res.status(200).send({ message: 'Project fetched successfully', data: data });
         } catch (err: any) {
@@ -185,13 +186,13 @@ export class ProjectController {
         }
     };
 
-    getProjectByMember = async (req: Request, res: Response) => {
+    getProjectByMemberDAO = async (req: Request, res: Response) => {
         try {
-            const member_id: string = req.body.member_id;
+            const memberId: string = req.body.member_id;
             const daos: DAODetail[] = req.body.daos;
             let daoAccess = res.locals.access;
-            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymember`, {
-                member_id: member_id,
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymemberdao`, {
+                member_id: memberId,
                 daos: daos,
             });
 
@@ -208,12 +209,64 @@ export class ProjectController {
                     if (project.contributors.length > 0) {
                         memberList = await bulkMemberMap(project.contributors!);
                     }
-                    projectResponses.push({
-                        ...project,
-                        access: highestAccess,
-                        tasks: [],
-                        contributor_list: memberList,
-                    });
+                    if (highestAccess !== 'hidden') {
+                        projectResponses.push({
+                            ...project,
+                            access: highestAccess,
+                            tasks: [],
+                            contributor_list: memberList,
+                        });
+                    }
+                }
+
+                return res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });
+            } else {
+                return res.status(200).send({ message: 'Projects fetched successfully', data: [] });
+            }
+        } catch (err: any) {
+            console.log(err);
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching projects', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    getProjectByMember = async (req: Request, res: Response) => {
+        try {
+            const memberId: string = req.body.member_id;
+            const daos: DAODetail[] = req.body.daos;
+
+            let daoAccess = res.locals.access;
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymember`, {
+                member_id: memberId,
+                daos: daos,
+            });
+
+            const projects = result.data.projects;
+            let projectResponses: ProjectResponse[] = [];
+            let memberList: IMember[] = [];
+            if (projects) {
+                for (const project of projects) {
+                    let highestAccess = getAccessLevel(daoAccess, project.access);
+                    highestAccess =
+                        highestAccess === 'manage_dao' || highestAccess === 'manage_project'
+                            ? 'manage_project'
+                            : highestAccess;
+                    if (project.contributors.length > 0) {
+                        memberList = await bulkMemberMap(project.contributors!);
+                    }
+                    if (highestAccess !== 'hidden') {
+                        projectResponses.push({
+                            ...project,
+                            access: highestAccess,
+                            tasks: [],
+                            contributor_list: memberList,
+                        });
+                    }
                 }
 
                 return res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });
@@ -246,7 +299,7 @@ export class ProjectController {
 
             let projectResponses: ProjectResponse[] = [];
 
-            for(const project of projects) { 
+            for (const project of projects) {
                 let projectResponse: ProjectResponse = { ...project };
                 const memberList = await bulkMemberMap(project.contributors!);
                 projectResponse.contributor_list = memberList;
@@ -269,13 +322,13 @@ export class ProjectController {
     deleteProject = async (req: Request, res: Response) => {
         try {
             const projectId: string = req.params.projectId;
-            const daoId: string = req.query.daoId ? req.query.daoId.toString() : '';
-            const result = await axios.delete(`${process.env.SERVICE_PROJECT}/project/${daoId}`);
+            const daoId: string = req.headers.daoid as string;
+            const result = await axios.delete(`${process.env.SERVICE_PROJECT}/project/${projectId}`);
 
             if (result.status === 200) {
                 const daoEvent: DAOEvent = {
-                    dao_id: projectId,
-                    event_type: DAOEventType.PROJECT_CREATED,
+                    dao_id: daoId,
+                    event_type: DAOEventType.PROJECT_DELETED,
                     event_context: DAOEventContext.PROJECT,
                 };
                 await axios.post(`${process.env.SERVICE_DISCOVERY}/events/dao/create`, {

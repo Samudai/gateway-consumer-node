@@ -127,20 +127,20 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
             roles: roles,
         });
 
-        const memberAccessForMember = await axios.post(`${process.env.SERVICE_DAO}/access/formember`, {
+        const daoAccessForMember = await axios.post(`${process.env.SERVICE_DAO}/access/formember`, {
             member_id: memberId,
             dao_id: daoId,
         });
 
-        let projectAccessLevel = '';
+        let projectAccessLevel: AccessType = AccessType.HIDDEN;
 
         if (projectAccessForMember.data === '') {
-            projectAccessLevel = AccessType.VIEW;
-            const highestAccessLevel = getAccessLevel(memberAccessForMember.data, 'view');
+            projectAccessLevel = daoAccessForMember.data ? AccessType.VIEW : AccessType.HIDDEN;
+            const highestAccessLevel = getAccessLevel(daoAccessForMember.data, projectAccessLevel);
             memberAccessLevel = highestAccessLevel;
         } else {
             projectAccessLevel = projectAccessForMember.data;
-            const highestAccessLevel = getAccessLevel(memberAccessForMember.data, projectAccessForMember.data);
+            const highestAccessLevel = getAccessLevel(daoAccessForMember.data, projectAccessForMember.data);
             memberAccessLevel = highestAccessLevel;
         }
 
@@ -151,7 +151,7 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
                 create_task: false,
                 manage_project: false,
             },
-            accessLevel: 'view',
+            accessLevel: 'hidden',
         };
 
         if (memberAccessLevel === AccessType.MANAGE_PROJECT || memberAccessLevel === AccessType.MANAGE_DAO) {
@@ -192,7 +192,7 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
                 create_task: false,
                 manage_project: false,
             },
-            accessLevel: 'view',
+            accessLevel: 'hidden',
         };
         return data;
     }

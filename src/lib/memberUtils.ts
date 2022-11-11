@@ -66,3 +66,18 @@ export const getMembersDefaultAddress = async (memberIds: string[]): Promise<str
         return [];
     }
 };
+
+export const getMemberByWallet = async (walletAddress: string): Promise<MemberResponse | undefined> => {
+    try {
+        const memberResponse = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+            type: FetchMemberType.WALLET_ADDRESS,
+            wallet_address: walletAddress,
+        });
+
+        return memberResponse.data.member;
+
+        //If not in cache, fetch from db and add to cache
+    } catch (err) {
+        return undefined;
+    }
+};

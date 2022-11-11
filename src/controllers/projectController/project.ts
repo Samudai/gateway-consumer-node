@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { getAccessLevel } from '../../lib/accessHelpers';
+import { getAccessLevel, getMemberAccessForDAO } from '../../lib/accessHelpers';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { DAOEventContext, DAOEventType } from '../discoveryController/utils/enums';
 import { DAOEvent } from '../discoveryController/utils/types';
@@ -190,7 +190,7 @@ export class ProjectController {
         try {
             const memberId: string = req.body.member_id;
             const daos: DAODetail[] = req.body.daos;
-            let daoAccess = res.locals.access;
+            //let daoAccess = res.locals.access;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymemberdao`, {
                 member_id: memberId,
                 daos: daos,
@@ -201,6 +201,7 @@ export class ProjectController {
             let memberList: IMember[] = [];
             if (projects) {
                 for (const project of projects) {
+                    const daoAccess = await getMemberAccessForDAO(memberId, project.link_id);
                     let highestAccess = getAccessLevel(daoAccess, project.access);
                     highestAccess =
                         highestAccess === 'manage_dao' || highestAccess === 'manage_project'
@@ -237,12 +238,12 @@ export class ProjectController {
 
     getProjectByMember = async (req: Request, res: Response) => {
         try {
-            const memberId: string = req.body.member_id;
+            const member_id: string = req.body.member_id;
             const daos: DAODetail[] = req.body.daos;
 
-            let daoAccess = res.locals.access;
+            //let daoAccess = res.locals.access;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymember`, {
-                member_id: memberId,
+                member_id: member_id,
                 daos: daos,
             });
 
@@ -251,6 +252,8 @@ export class ProjectController {
             let memberList: IMember[] = [];
             if (projects) {
                 for (const project of projects) {
+                    const daoAccess = await getMemberAccessForDAO(member_id, project.link_id);
+                    console.log(daoAccess);
                     let highestAccess = getAccessLevel(daoAccess, project.access);
                     highestAccess =
                         highestAccess === 'manage_dao' || highestAccess === 'manage_project'

@@ -216,6 +216,19 @@ export const getRolesForMember = async (memberId: string, daoId: string) => {
     }
 };
 
+export const getMemberAccessForDAO = async (memberId: string, daoId: string) => {
+    try {
+        const accessForMember = await axios.post(`${process.env.SERVICE_DAO}/access/formember`, {
+            member_id: memberId,
+            dao_id: daoId,
+        });
+
+        return accessForMember.data;
+    } catch (err) {
+        return null;
+    }
+};
+
 export const getAccessLevel = (
     daoAccessLevel: keyof typeof AccessLevels,
     projectAccessLevel: keyof typeof AccessLevels

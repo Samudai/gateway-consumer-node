@@ -105,17 +105,16 @@ export const projectViewAccess = async (req: Request, res: Response, next: NextF
     try {
         let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
 
-        const projectId = req.headers.projectid as string;
-
+        const projectid = req.headers.projectid as string;
         if (jwtToken.startsWith('Bearer ')) {
             jwtToken = jwtToken.slice(7, jwtToken.length);
         }
 
-        if (!jwtToken || !projectId) {
+        if (!jwtToken || !projectid) {
             throw new NotAuthorisedError('Token/DAO not provided');
         }
 
-        const projectData = await getProject(projectId);
+        const projectData = await getProject(projectid);
 
         if (!projectData) {
             throw new NotAuthorisedError('Project not found');
@@ -124,7 +123,7 @@ export const projectViewAccess = async (req: Request, res: Response, next: NextF
         const daoId = projectData.type === 'dao' ? projectData.link_id : '';
 
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-        const result = await getProjectAccess(payload.member_id, projectId, daoId);
+        const result = await getProjectAccess(payload.member_id, projectid, daoId);
         if (!result.access.view) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {

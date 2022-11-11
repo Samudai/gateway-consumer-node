@@ -19,26 +19,10 @@ export class DashboardRouter {
 
     dashboardrouter = () => {
         //dashboard
-        this.dashboardRouter.post(
-            '/create',
-            manageDaoAccess,
-            this.dashboardController.createDashboard
-        );
-        this.dashboardRouter.post(
-            '/update',
-            manageDaoAccess,
-            this.dashboardController.updateDashboard
-        );
-        this.dashboardRouter.get(
-            '/list/:daoId',
-            dashbhoardViewAccess,
-            this.dashboardController.listDashboardForDAO
-        );
-        this.dashboardRouter.delete(
-            '/delete/:dashboardId',
-            manageDaoAccess,
-            this.dashboardController.deleteDashboard
-        );
+        this.dashboardRouter.post('/create', manageDaoAccess, this.dashboardController.createDashboard);
+        this.dashboardRouter.post('/update', manageDaoAccess, this.dashboardController.updateDashboard);
+        this.dashboardRouter.get('/list/:daoId', dashbhoardViewAccess, this.dashboardController.listDashboardForDAO);
+        this.dashboardRouter.delete('/delete/:dashboardId', manageDaoAccess, this.dashboardController.deleteDashboard);
         this.dashboardRouter.post(
             '/update/visibility',
             manageDaoAccess,
@@ -47,16 +31,8 @@ export class DashboardRouter {
 
         //Widgets
 
-        this.dashboardRouter.post(
-            '/widget/create',
-            manageDaoAccess,
-            this.dashboardWidgetController.createWidgets
-        );
-        this.dashboardRouter.post(
-            '/widget/update',
-            manageDaoAccess,
-            this.dashboardWidgetController.updateWidgets
-        );
+        this.dashboardRouter.post('/widget/create', manageDaoAccess, this.dashboardWidgetController.createWidgets);
+        this.dashboardRouter.post('/widget/update', manageDaoAccess, this.dashboardWidgetController.updateWidgets);
         this.dashboardRouter.get(
             '/widget/list/:dashboardId',
             viewAccess,

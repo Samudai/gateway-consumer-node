@@ -20,11 +20,7 @@ export class PaymentRouter {
     paymentRouter = () => {
         //Payment
         this.router.post('/payment/add', this.paymentController.addPayment);
-        this.router.get(
-            '/payment/get/dao/:daoId',
-            viewAccess,
-            this.paymentController.getPlatformPaymentsForDAO
-        );
+        this.router.get('/payment/get/dao/:daoId', viewAccess, this.paymentController.getPlatformPaymentsForDAO);
         this.router.get(
             '/payment/get/member/:memberId',
             requireVerifyAuth,
@@ -37,26 +33,14 @@ export class PaymentRouter {
         //Provider
         this.router.post('/provider/create', this.providerController.create);
         this.router.get('/provider/get/dao/:daoId', requireVerifyAuth, this.providerController.getProviderForDao);
-        this.router.post(
-            '/provider/update',
-            manageDaoAccess,
-            this.providerController.updateProvider
-        );
-        this.router.delete(
-            '/provider/delete/:providerId',
-            manageDaoAccess,
-            this.providerController.deleteProvider
-        );
+        this.router.post('/provider/update', manageDaoAccess, this.providerController.updateProvider);
+        this.router.delete('/provider/delete/:providerId', manageDaoAccess, this.providerController.deleteProvider);
         this.router.get(
             '/provider/get/default/:daoId',
             requireVerifyAuth,
             this.providerController.getDAODefaultProvider
         );
-        this.router.post(
-            '/provider/update/default',
-            manageDaoAccess,
-            this.providerController.updateDefaultProvider
-        );
+        this.router.post('/provider/update/default', manageDaoAccess, this.providerController.updateDefaultProvider);
 
         this.router.get('/chain/list', requireVerifyAuth, this.providerController.getChainList);
 

@@ -1,6 +1,6 @@
 import express, { Express, Router } from 'express';
 import { DiscussionController } from '../../controllers/discussionController/discussion';
-import {requireVerifyAuth} from '../../helper/verifyHelper'
+import { requireVerifyAuth } from '../../helper/verifyHelper';
 
 export class DiscussionRouter {
     app: Express;
@@ -19,7 +19,11 @@ export class DiscussionRouter {
         this.router.post('/close', requireVerifyAuth, this.discussionController.close);
         this.router.get('/get/:discussionId', requireVerifyAuth, this.discussionController.getDiscussionById);
         this.router.get('/getall/:daoId', requireVerifyAuth, this.discussionController.getDiscussionByDAO);
-        this.router.get('/byproposal/:proposalId', requireVerifyAuth, this.discussionController.getDiscussionByProposal);
+        this.router.get(
+            '/byproposal/:proposalId',
+            requireVerifyAuth,
+            this.discussionController.getDiscussionByProposal
+        );
         this.router.get('/getfor/:memberId', requireVerifyAuth, this.discussionController.getDiscussionForMember);
 
         this.router.post('/message/create', requireVerifyAuth, this.discussionController.createMessage);
@@ -32,11 +36,7 @@ export class DiscussionRouter {
             requireVerifyAuth,
             this.discussionController.isParticipant
         );
-        this.router.get(
-            '/participant/:discussionId',
-            requireVerifyAuth,
-            this.discussionController.getParticipants
-        );
+        this.router.get('/participant/:discussionId', requireVerifyAuth, this.discussionController.getParticipants);
 
         this.app.use('/api/discussion', this.router);
     };

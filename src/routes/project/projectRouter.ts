@@ -6,8 +6,8 @@ import { TaskController } from '../../controllers/projectController/task';
 import { TaskFormResponseController } from '../../controllers/projectController/taskFormResponse';
 import { manageProjectAccess, memberProjectViewAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { projectManageAccess, projectViewAccess, taskCreateAccess } from '../../middlewares/ProjectRoleAuth';
-import { taskAccessAuth } from '../../middlewares/taskAuth';
 import { requireVerifyAuth } from '../../helper/verifyHelper';
+import { taskAccessAuth } from '../../middlewares/taskAuth';
 
 export class ProjectManagementRouter {
     app: Express;
@@ -92,13 +92,13 @@ export class ProjectManagementRouter {
             requireVerifyAuth,
             this.taskController.getTaskForProject
         );
-        this.taskRouter.get('/:taskId', this.taskController.getTaskById);
+        this.taskRouter.get('/:taskId', projectViewAccess, this.taskController.getTaskById);
         this.taskRouter.delete('/delete/:taskId', projectManageAccess, this.taskController.deleteTask);
         this.taskRouter.post('/assign', projectManageAccess, this.taskController.assignTask);
         this.taskRouter.post('/update/column', taskAccessAuth, this.taskController.updateTaskColumn);
         this.taskRouter.post('/update/column/bulk', requireVerifyAuth, this.taskController.updateColumnBulk);
 
-        // this.taskRouter.post('/review', taskReviewAuth, requireAuth, verifyAuth, this.taskController.reviewTask);
+        // this.taskRouter.post('/review', taskReviewAuth, requireVerifyAuth, this.taskController.reviewTask);
         this.taskRouter.post('/update/position', requireVerifyAuth, this.taskController.updateTaskPosition);
         this.taskRouter.get(
             '/get/personaltask/:memberId',
@@ -112,7 +112,7 @@ export class ProjectManagementRouter {
         );
         this.taskRouter.post('/update/vcstatus', requireVerifyAuth, this.taskController.updateVCClaimStatus);
         this.taskRouter.post('/update/payment', manageProjectAccess, this.taskController.updateTaskPaymentStatus);
-        this.taskRouter.post('/update/payout', requireVerifyAuth, this.taskController.updatePayout);
+        this.taskRouter.post('/update/payout', manageProjectAccess, this.taskController.updatePayout);
 
         //Subtask
         this.subTaskRouter.post('/create', requireVerifyAuth, this.subtaskController.createSubtask);

@@ -6,7 +6,6 @@ import { PluginController } from '../../controllers/pluginController/plugincontr
 import { viewAccess } from '../../middlewares/DAORoleAuth';
 import { requireVerifyAuth } from '../../helper/verifyHelper';
 
-
 export class PluginRouter {
     app: Express;
     private router: Router;
@@ -39,42 +38,22 @@ export class PluginRouter {
 
         this.router.post('/github/auth', this.githubController.auth);
         this.router.get('/github/exists/:memberId', requireVerifyAuth, this.githubController.memberExists);
-        this.router.delete(
-            '/github/delete/:memberId',
-            requireVerifyAuth,
-            this.githubController.deleteGithubForMember
-        );
+        this.router.delete('/github/delete/:memberId', requireVerifyAuth, this.githubController.deleteGithubForMember);
 
         this.router.post('/githubapp/auth', this.githubController.appauth);
         this.router.get('/githubapp/exists/:daoId', requireVerifyAuth, this.githubController.daoExists);
         this.router.get('/githubapp/getrepos/:daoId', requireVerifyAuth, this.githubController.getRepos);
         this.router.post('/githubapp/fetchissues', requireVerifyAuth, this.githubController.fetchIssues);
-        this.router.post(
-            '/githubapp/fetchpullrequests',
-            requireVerifyAuth,
-            this.githubController.fetchPullRequests
-        );
+        this.router.post('/githubapp/fetchpullrequests', requireVerifyAuth, this.githubController.fetchPullRequests);
         this.router.delete('/githubapp/delete/:daoId', requireVerifyAuth, this.githubController.deleteGithubApp);
 
         //Gcal
         this.router.post('/gcal/auth', this.gcalController.auth);
         this.router.get('/gcal/get/access/:linkId', this.gcalController.getCalAccessForMember);
-        this.router.delete(
-            '/gcal/delete/:linkId',
-            requireVerifyAuth,
-            this.gcalController.deleteGcalAccessForMember
-        );
+        this.router.delete('/gcal/delete/:linkId', requireVerifyAuth, this.gcalController.deleteGcalAccessForMember);
 
-        this.router.get(
-            '/list/dao/:linkId',
-            viewAccess,
-            this.pluginController.getPluginListForDAO
-        );
-        this.router.get(
-            '/list/member/:memberId',
-            requireVerifyAuth,
-            this.pluginController.getPluginListForMember
-        );
+        this.router.get('/list/dao/:linkId', viewAccess, this.pluginController.getPluginListForDAO);
+        this.router.get('/list/member/:memberId', requireVerifyAuth, this.pluginController.getPluginListForMember);
 
         this.app.use('/api/plugin', this.router);
     };

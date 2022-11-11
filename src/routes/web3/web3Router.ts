@@ -23,16 +23,8 @@ export class Web3Router {
 
     web3Router = () => {
         //Project
-        this.router.post(
-            '/api/web3/tokengating/add',
-            manageDaoAccess,
-            this.tokenGatingController.addTokenGating
-        );
-        this.router.get(
-            '/api/web3/tokengating/get/:daoId',
-            viewAccess,
-            this.tokenGatingController.getTokenGating
-        );
+        this.router.post('/api/web3/tokengating/add', manageDaoAccess, this.tokenGatingController.addTokenGating);
+        this.router.get('/api/web3/tokengating/get/:daoId', viewAccess, this.tokenGatingController.getTokenGating);
         this.router.delete(
             '/api/web3/tokengating/delete/:daoId',
             manageDaoAccess,
@@ -51,11 +43,7 @@ export class Web3Router {
             this.verifiableCredController.getVerifiableCred
         );
 
-        this.router.get(
-            '/api/web3/token/get/:address',
-            requireVerifyAuth,
-            this.web3Controller.getTokenFromContract
-        );
+        this.router.get('/api/web3/token/get/:address', requireVerifyAuth, this.web3Controller.getTokenFromContract);
 
         this.app.use(this.router);
     };

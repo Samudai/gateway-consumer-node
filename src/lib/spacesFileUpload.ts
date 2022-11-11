@@ -44,7 +44,7 @@ export const uploadFileToSpaces = async (file: any) => {
     if (fileCheck) {
         const s3Client: aws.S3 = await init();
         const result = await s3Client.send(new PutObjectCommand(bucketParams));
-        const url = `https://${process.env.SPACES_ENDPOINT}/${bucketParams.Key}`;
+        const url = `https://${process.env.SPACES_CDN}/${bucketParams.Key}`;
         return url;
     }
 };

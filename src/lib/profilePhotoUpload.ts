@@ -33,7 +33,7 @@ const checkFileType = (file: any) => {
 export const upload = async (file: any) => {
     const fileId = uuidv4();
     const bucketParams = {
-        Bucket: 'samudaicdn',
+        Bucket: process.env.SPACES_BUCKET,
         Key: fileId + '.' + file.name.split('.')[1],
         Body: file.data,
         ACL: 'public-read',
@@ -44,7 +44,7 @@ export const upload = async (file: any) => {
     if (fileCheck) {
         const s3Client: aws.S3 = await init();
         const result = await s3Client.send(new PutObjectCommand(bucketParams));
-        const url = `https://${bucketParams.Bucket}.${process.env.SPACES_ENDPOINT}/${bucketParams.Key}`;
+        const url = `https://${process.env.SPACES_ENDPOINT}/${bucketParams.Key}`;
         return url;
     }
 };

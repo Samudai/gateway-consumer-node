@@ -4,8 +4,11 @@ import { GithubController } from '../../controllers/pluginController/github';
 import { NotionController } from '../../controllers/pluginController/notion';
 import { PluginController } from '../../controllers/pluginController/plugincontroller';
 import { viewAccess } from '../../middlewares/DAORoleAuth';
-import { requireAuth } from '../../middlewares/requireAuth';
-import { verifyAuth } from '../../middlewares/verifyAuth';
+// import { requireAuth } from '../../middlewares/requireAuth';
+// import { verifyAuth } from '../../middlewares/verifyAuth';
+import { requireVerifyAuth } from '../../helper/injectionHelper';
+
+
 export class PluginRouter {
     app: Express;
     private router: Router;
@@ -26,59 +29,53 @@ export class PluginRouter {
     pluginRouter = () => {
         // Plugin
         this.router.post('/notion/auth', this.notionController.auth);
-        this.router.post('/notion/getalldatabase', requireAuth, verifyAuth, this.notionController.getAllDatabase);
+        this.router.post('/notion/getalldatabase', requireVerifyAuth, this.notionController.getAllDatabase);
         this.router.post(
             '/notion/getdatabaseproperties',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.notionController.getDatabaseProperties
         );
-        this.router.post('/notion/importdatabase', requireAuth, verifyAuth, this.notionController.importDatabase);
-        this.router.get('/notion/exists/:memberId', requireAuth, verifyAuth, this.notionController.isExists);
-        this.router.delete('/notion/delete/:memberId', requireAuth, verifyAuth, this.notionController.deleteNotion);
+        this.router.post('/notion/importdatabase', requireVerifyAuth, this.notionController.importDatabase);
+        this.router.get('/notion/exists/:memberId', requireVerifyAuth, this.notionController.isExists);
+        this.router.delete('/notion/delete/:memberId', requireVerifyAuth, this.notionController.deleteNotion);
 
         this.router.post('/github/auth', this.githubController.auth);
-        this.router.get('/github/exists/:memberId', requireAuth, verifyAuth, this.githubController.memberExists);
+        this.router.get('/github/exists/:memberId', requireVerifyAuth, this.githubController.memberExists);
         this.router.delete(
             '/github/delete/:memberId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.githubController.deleteGithubForMember
         );
 
         this.router.post('/githubapp/auth', this.githubController.appauth);
-        this.router.get('/githubapp/exists/:daoId', requireAuth, verifyAuth, this.githubController.daoExists);
-        this.router.get('/githubapp/getrepos/:daoId', requireAuth, verifyAuth, this.githubController.getRepos);
-        this.router.post('/githubapp/fetchissues', requireAuth, verifyAuth, this.githubController.fetchIssues);
+        this.router.get('/githubapp/exists/:daoId', requireVerifyAuth, this.githubController.daoExists);
+        this.router.get('/githubapp/getrepos/:daoId', requireVerifyAuth, this.githubController.getRepos);
+        this.router.post('/githubapp/fetchissues', requireVerifyAuth, this.githubController.fetchIssues);
         this.router.post(
             '/githubapp/fetchpullrequests',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.githubController.fetchPullRequests
         );
-        this.router.delete('/githubapp/delete/:daoId', requireAuth, verifyAuth, this.githubController.deleteGithubApp);
+        this.router.delete('/githubapp/delete/:daoId', requireVerifyAuth, this.githubController.deleteGithubApp);
 
         //Gcal
         this.router.post('/gcal/auth', this.gcalController.auth);
         this.router.get('/gcal/get/access/:linkId', this.gcalController.getCalAccessForMember);
         this.router.delete(
             '/gcal/delete/:linkId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.gcalController.deleteGcalAccessForMember
         );
 
         this.router.get(
             '/list/dao/:linkId',
             viewAccess,
-            requireAuth,
-            verifyAuth,
+            
             this.pluginController.getPluginListForDAO
         );
         this.router.get(
             '/list/member/:memberId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.pluginController.getPluginListForMember
         );
 

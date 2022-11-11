@@ -1,7 +1,8 @@
 import express, { Express, Router } from 'express';
 import { FileController } from '../../controllers/projectController/fileUpload';
-import { requireAuth } from '../../middlewares/requireAuth';
-import { verifyAuth } from '../../middlewares/verifyAuth';
+// import { requireAuth } from '../../middlewares/requireAuth';
+// import { verifyAuth } from '../../middlewares/verifyAuth';
+import {requireVerifyAuth} from '../../helper/injectionHelper'
 
 export class UploadRouter {
     app: Express;
@@ -15,10 +16,10 @@ export class UploadRouter {
     }
 
     uploadRouter = () => {
-        this.router.post('/upload/project', requireAuth, verifyAuth, this.uploadController.uploadProjectFile);
-        this.router.post('/upload/task', requireAuth, verifyAuth, this.uploadController.uploadTaskFile);
-        this.router.get('/get/project/:projectId', requireAuth, verifyAuth, this.uploadController.getProjectFile);
-        this.router.get('/get/task/:taskId', requireAuth, verifyAuth, this.uploadController.getTaskFile);
+        this.router.post('/upload/project', requireVerifyAuth, this.uploadController.uploadProjectFile);
+        this.router.post('/upload/task', requireVerifyAuth, this.uploadController.uploadTaskFile);
+        this.router.get('/get/project/:projectId', requireVerifyAuth, this.uploadController.getProjectFile);
+        this.router.get('/get/task/:taskId', requireVerifyAuth, this.uploadController.getTaskFile);
         this.app.use('/api/file', this.router);
     };
 }

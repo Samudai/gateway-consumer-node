@@ -1,7 +1,8 @@
 import express, { Express, Router } from 'express';
 import { ClansController } from '../../controllers/memberController/clans';
-import { requireAuth } from '../../middlewares/requireAuth';
-import { verifyAuth } from '../../middlewares/verifyAuth';
+// import { requireAuth } from '../../middlewares/requireAuth';
+// import { verifyAuth } from '../../middlewares/verifyAuth';
+import {requireVerifyAuth} from '../../helper/injectionHelper'
 
 export class ClanRouter {
     app: Express;
@@ -15,28 +16,26 @@ export class ClanRouter {
     }
 
     clanRouter = () => {
-        this.router.post('/create', requireAuth, verifyAuth, this.clanController.createClan);
-        this.router.post('/addmember', requireAuth, verifyAuth, this.clanController.addClanMember);
-        this.router.get('/get/:clanId', requireAuth, verifyAuth, this.clanController.getClan);
-        this.router.post('/update', requireAuth, verifyAuth, this.clanController.updateClan);
-        this.router.delete('/delete/:clanId', requireAuth, verifyAuth, this.clanController.deleteClan);
+        this.router.post('/create',  requireVerifyAuth, this.clanController.createClan);
+        this.router.post('/addmember',  requireVerifyAuth, this.clanController.addClanMember);
+        this.router.get('/get/:clanId',  requireVerifyAuth, this.clanController.getClan);
+        this.router.post('/update',  requireVerifyAuth, this.clanController.updateClan);
+        this.router.delete('/delete/:clanId',  requireVerifyAuth, this.clanController.deleteClan);
         this.router.delete(
             '/removemember/:clanId/:memberId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.clanController.removeClanMember
         );
         this.router.get('/get/bymember/:memberId', this.clanController.getClansByMember);
 
         //Clan invites
-        this.router.post('/invite/create', requireAuth, verifyAuth, this.clanController.createClanInvite);
-        this.router.get('/invite/get/:clanId', requireAuth, verifyAuth, this.clanController.getClanInvite);
-        this.router.post('/invite/update', requireAuth, verifyAuth, this.clanController.updateClanInvite);
-        this.router.delete('/invite/delete/:inviteId', requireAuth, verifyAuth, this.clanController.deleteClanInvite);
+        this.router.post('/invite/create',  requireVerifyAuth, this.clanController.createClanInvite);
+        this.router.get('/invite/get/:clanId',  requireVerifyAuth, this.clanController.getClanInvite);
+        this.router.post('/invite/update',  requireVerifyAuth, this.clanController.updateClanInvite);
+        this.router.delete('/invite/delete/:inviteId',  requireVerifyAuth, this.clanController.deleteClanInvite);
         this.router.get(
             '/invite/receiver/:receiverId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.clanController.getClanInviteForReceiver
         );
 

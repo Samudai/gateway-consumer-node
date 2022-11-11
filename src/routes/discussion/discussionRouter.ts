@@ -1,7 +1,8 @@
 import express, { Express, Router } from 'express';
 import { DiscussionController } from '../../controllers/discussionController/discussion';
-import { requireAuth } from '../../middlewares/requireAuth';
-import { verifyAuth } from '../../middlewares/verifyAuth';
+// import { requireAuth } from '../../middlewares/requireAuth';
+// import { verifyAuth } from '../../middlewares/verifyAuth';
+import {requireVerifyAuth} from '../../helper/injectionHelper'
 
 export class DiscussionRouter {
     app: Express;
@@ -15,29 +16,27 @@ export class DiscussionRouter {
     }
 
     discussionRouter = () => {
-        this.router.post('/create', requireAuth, verifyAuth, this.discussionController.create);
-        this.router.post('/update', requireAuth, verifyAuth, this.discussionController.update);
-        this.router.post('/close', requireAuth, verifyAuth, this.discussionController.close);
-        this.router.get('/get/:discussionId', requireAuth, verifyAuth, this.discussionController.getDiscussionById);
-        this.router.get('/getall/:daoId', requireAuth, verifyAuth, this.discussionController.getDiscussionByDAO);
-        this.router.get('/byproposal/:proposalId', requireAuth, verifyAuth, this.discussionController.getDiscussionByProposal);
-        this.router.get('/getfor/:memberId', requireAuth, verifyAuth, this.discussionController.getDiscussionForMember);
+        this.router.post('/create', requireVerifyAuth, this.discussionController.create);
+        this.router.post('/update', requireVerifyAuth, this.discussionController.update);
+        this.router.post('/close', requireVerifyAuth, this.discussionController.close);
+        this.router.get('/get/:discussionId', requireVerifyAuth, this.discussionController.getDiscussionById);
+        this.router.get('/getall/:daoId', requireVerifyAuth, this.discussionController.getDiscussionByDAO);
+        this.router.get('/byproposal/:proposalId', requireVerifyAuth, this.discussionController.getDiscussionByProposal);
+        this.router.get('/getfor/:memberId', requireVerifyAuth, this.discussionController.getDiscussionForMember);
 
-        this.router.post('/message/create', requireAuth, verifyAuth, this.discussionController.createMessage);
-        this.router.get('/message/:discussionId', requireAuth, verifyAuth, this.discussionController.getMessages);
+        this.router.post('/message/create', requireVerifyAuth, this.discussionController.createMessage);
+        this.router.get('/message/:discussionId', requireVerifyAuth, this.discussionController.getMessages);
 
-        this.router.post('/participant/add', requireAuth, verifyAuth, this.discussionController.addParticipant);
-        this.router.post('/participant/remove', requireAuth, verifyAuth, this.discussionController.removeParticipant);
+        this.router.post('/participant/add', requireVerifyAuth, this.discussionController.addParticipant);
+        this.router.post('/participant/remove', requireVerifyAuth, this.discussionController.removeParticipant);
         this.router.get(
             '/isparticipant/:discussionId/:memberId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.discussionController.isParticipant
         );
         this.router.get(
             '/participant/:discussionId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.discussionController.getParticipants
         );
 

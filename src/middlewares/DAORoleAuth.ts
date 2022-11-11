@@ -4,6 +4,7 @@ import { getDAOAccessForRole } from '../lib/accessHelpers';
 import { AccessResponse, AccessType } from '../controllers/amsController/utils/types';
 import { NotAuthorisedError } from '../errors/authError';
 import { generateJWT } from '../lib/jwt';
+import { nextTick } from 'process';
 
 interface MemberPayload {
     member_id: string;
@@ -49,21 +50,27 @@ declare global {
 
 //Should have access to certain roles only
 
+async function managerDaoWorker (req: Request, res: Response) {
+    let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
+
+    const daoId = req.headers.daoid as string;
+    if (jwtToken.startsWith('Bearer ')) {
+        jwtToken = jwtToken.slice(7, jwtToken.length);
+    }
+
+    if (!jwtToken || jwtToken === '' || !daoId) {
+        throw new NotAuthorisedError('Token/DAO not provided');
+    }
+
+    const payload: MemberPayload  = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
+    const result: AccessResponse = await getDAOAccessForRole(payload.member_id, daoId);
+
+    return result
+}
+
 export const manageDaoAccess = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
-
-        const daoId = req.headers.daoid as string;
-        if (jwtToken.startsWith('Bearer ')) {
-            jwtToken = jwtToken.slice(7, jwtToken.length);
-        }
-
-        if (!jwtToken || !daoId) {
-            throw new NotAuthorisedError('Token/DAO not provided');
-        }
-
-        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-        const result: AccessResponse = await getDAOAccessForRole(payload.member_id, daoId);
+        var result: AccessResponse = await managerDaoWorker(req,res)
         if (!result.access.manage_dao) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
@@ -76,19 +83,7 @@ export const manageDaoAccess = async (req: Request, res: Response, next: NextFun
 
 export const manageProjectAccess = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
-
-        const daoId = req.headers.daoid as string;
-        if (jwtToken.startsWith('Bearer ')) {
-            jwtToken = jwtToken.slice(7, jwtToken.length);
-        }
-
-        if (!jwtToken || !daoId) {
-            throw new NotAuthorisedError('Token/DAO not provided');
-        }
-
-        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-        const result = await getDAOAccessForRole(payload.member_id, daoId);
+        var result: AccessResponse = await managerDaoWorker(req,res)
         if (!result.access.manage_project) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
@@ -101,19 +96,7 @@ export const manageProjectAccess = async (req: Request, res: Response, next: Nex
 
 export const createTaskAccess = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
-
-        const daoId = req.headers.daoid as string;
-        if (jwtToken.startsWith('Bearer ')) {
-            jwtToken = jwtToken.slice(7, jwtToken.length);
-        }
-
-        if (!jwtToken || !daoId) {
-            throw new NotAuthorisedError('Token/DAO not provided');
-        }
-
-        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-        const result = await getDAOAccessForRole(payload.member_id, daoId);
+        var result: AccessResponse = await managerDaoWorker(req,res)
         if (!result.access.create_task) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
@@ -126,19 +109,7 @@ export const createTaskAccess = async (req: Request, res: Response, next: NextFu
 
 export const viewAccess = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
-
-        const daoId = req.headers.daoid as string;
-        if (jwtToken.startsWith('Bearer ')) {
-            jwtToken = jwtToken.slice(7, jwtToken.length);
-        }
-
-        if (!jwtToken || !daoId) {
-            throw new NotAuthorisedError('Token/DAO not provided');
-        }
-
-        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-        const result = await getDAOAccessForRole(payload.member_id, daoId);
+        var result: AccessResponse = await managerDaoWorker(req,res)
         if (!result.access.view) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
@@ -152,18 +123,7 @@ export const viewAccess = async (req: Request, res: Response, next: NextFunction
 
 export const hiddenAccess = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
-
-        const daoId = req.headers.daoid as string;
-        if (jwtToken.startsWith('Bearer ')) {
-            jwtToken = jwtToken.slice(7, jwtToken.length);
-        }
-
-        if (!jwtToken || !daoId) {
-            throw new NotAuthorisedError('Token/DAO not provided');
-        }
-        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-        const result = await getDAOAccessForRole(payload.member_id, daoId);
+        var result: AccessResponse = await managerDaoWorker(req,res)
         if (!result) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
@@ -176,18 +136,7 @@ export const hiddenAccess = async (req: Request, res: Response, next: NextFuncti
 
 export const accessForMember = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
-
-        const daoId = req.headers.daoid as string;
-        if (jwtToken.startsWith('Bearer ')) {
-            jwtToken = jwtToken.slice(7, jwtToken.length);
-        }
-
-        if (!jwtToken || !daoId) {
-            throw new NotAuthorisedError('Token/DAO not provided');
-        }
-        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-        const result = await getDAOAccessForRole(payload.member_id, daoId);
+        var result: AccessResponse = await managerDaoWorker(req,res)
         if (!result) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
@@ -201,19 +150,7 @@ export const accessForMember = async (req: Request, res: Response, next: NextFun
 
 export const dashbhoardViewAccess = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
-
-        const daoId = req.headers.daoid as string;
-        if (jwtToken.startsWith('Bearer ')) {
-            jwtToken = jwtToken.slice(7, jwtToken.length);
-        }
-
-        if (!jwtToken || !daoId) {
-            throw new NotAuthorisedError('Token/DAO not provided');
-        }
-
-        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-        const result = await getDAOAccessForRole(payload.member_id, daoId);
+        var result: AccessResponse = await managerDaoWorker(req,res)
         if (!result.access.view) {
             //throw new NotAuthorisedError('Member does not have access for this action');
             res.locals.default = false;

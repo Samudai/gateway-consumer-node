@@ -3,8 +3,9 @@ import { TokenGatingController } from '../../controllers/web3Controller/tokenGat
 import { VerifiableCredController } from '../../controllers/web3Controller/verifiableCredController';
 import { Web3Controller } from '../../controllers/web3Controller/web3Controller';
 import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
-import { requireAuth } from '../../middlewares/requireAuth';
-import { verifyAuth } from '../../middlewares/verifyAuth';
+// import { requireAuth } from '../../middlewares/requireAuth';
+// import { verifyAuth } from '../../middlewares/verifyAuth';
+import { requireVerifyAuth } from '../../helper/injectionHelper';
 
 export class Web3Router {
     app: Express;
@@ -27,43 +28,34 @@ export class Web3Router {
         this.router.post(
             '/api/web3/tokengating/add',
             manageDaoAccess,
-            requireAuth,
-            verifyAuth,
             this.tokenGatingController.addTokenGating
         );
         this.router.get(
             '/api/web3/tokengating/get/:daoId',
             viewAccess,
-            requireAuth,
-            verifyAuth,
             this.tokenGatingController.getTokenGating
         );
         this.router.delete(
             '/api/web3/tokengating/delete/:daoId',
             manageDaoAccess,
-            requireAuth,
-            verifyAuth,
             this.tokenGatingController.deleteTokenGating
         );
 
         //VerifiableCred
         this.router.post(
             '/api/web3/verifiablecred/add',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.verifiableCredController.addVerifiableCred
         );
         this.router.get(
             '/api/web3/verifiablecred/get/:memberId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.verifiableCredController.getVerifiableCred
         );
 
         this.router.get(
             '/api/web3/token/get/:address',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.web3Controller.getTokenFromContract
         );
 

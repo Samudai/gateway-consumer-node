@@ -4,7 +4,7 @@ import { ProjectController } from '../../controllers/projectController/project';
 import { SubTaskController } from '../../controllers/projectController/subtask';
 import { TaskController } from '../../controllers/projectController/task';
 import { TaskFormResponseController } from '../../controllers/projectController/taskFormResponse';
-import { manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { manageProjectAccess, memberProjectViewAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { projectManageAccess, projectViewAccess, taskCreateAccess } from '../../middlewares/ProjectRoleAuth';
 import { taskAccessAuth } from '../../middlewares/taskAuth';
 import { requireVerifyAuth } from '../../helper/verifyHelper';
@@ -52,7 +52,7 @@ export class ProjectManagementRouter {
         this.projectRouter.get('/getall/:linkId', requireVerifyAuth, this.projectController.getByLinkId);
 
         this.projectRouter.post('/get/bymemberdao', viewAccess, this.projectController.getProjectByMemberDAO);
-        this.projectRouter.post('/get/bymember', requireVerifyAuth, this.projectController.getProjectByMember);
+        this.projectRouter.post('/get/bymember', memberProjectViewAccess, this.projectController.getProjectByMember);
         this.projectRouter.delete('/delete/:projectId', projectManageAccess, this.projectController.deleteProject);
         this.projectRouter.get(
             '/contributor/:projectId',

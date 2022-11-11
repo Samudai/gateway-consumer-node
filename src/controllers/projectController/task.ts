@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { bulkMemberMap, getMembersDefaultAddress, mapMemberToUsername } from '../../lib/memberUtils';
+import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { getTaskContributors } from '../../lib/project';
 import { MemberEventContext, MemberEventType } from '../discoveryController/utils/enums';
 import { MemberEvent } from '../discoveryController/utils/types';

@@ -77,7 +77,13 @@ export class ProjectManagementRouter {
             verifyAuth,
             this.projectController.getProjectByMemberDAO
         );
-        this.projectRouter.post('/get/bymember', memberProjectViewAccess, requireAuth, verifyAuth, this.projectController.getProjectByMember);
+        this.projectRouter.post(
+            '/get/bymember',
+            memberProjectViewAccess,
+            requireAuth,
+            verifyAuth,
+            this.projectController.getProjectByMember
+        );
         this.projectRouter.delete(
             '/delete/:projectId',
             projectManageAccess,
@@ -220,6 +226,7 @@ export class ProjectManagementRouter {
         this.taskFormResponseRouter.get('/get/:responseId', this.taskFormResponseController.getTaskFormResponse);
         this.taskFormResponseRouter.post(
             '/update/column',
+            taskAccessAuth,
             requireAuth,
             verifyAuth,
             this.taskFormResponseController.updateTaskFormResponseColumn

@@ -136,9 +136,6 @@ export const projectViewAccess = async (req: Request, res: Response, next: NextF
     }
 };
 
-
-
-
 // export const hiddenAccess = async (req: Request, res: Response, next: NextFunction) => {
 //     try {
 //         let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;

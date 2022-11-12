@@ -15,7 +15,7 @@ export const getDaoForMember = async (memberId: string): Promise<MemberDAOView[]
 export const getDAOInfo = async (daoId: string): Promise<DAO> => {
     try {
         const response = await axios.get(`${daoService}/dao/${daoId}`);
-        return response.data;
+        return response.data.dao;
     } catch (err: any) {
         throw err;
     }

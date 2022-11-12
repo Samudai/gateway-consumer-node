@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { getDaoForMember } from '../../lib/daoHelpers';
+import { getDaoForMember, getDAOInfo } from '../../lib/daoHelpers';
 import { DAOOnboardingFlow } from '../../utils/enums';
 import { Dashboard } from '../dashboardController/utils/types';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
@@ -218,17 +218,20 @@ export class DAOProfileController {
             const dao_id = req.body.daoId;
             const onboarding = req.body.onboarding;
             const member_id = req.body.member_id;
+
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/onboarding`, {
                 dao_id,
                 onboarding,
             });
+
+            const dao = await getDAOInfo(dao_id);
 
             if (onboarding === true && result.status === 200) {
                 const project: Project = {
                     link_id: dao_id,
                     type: LinkType.DAO,
                     project_type: ProjectType.INTERNAL,
-                    title: 'DAO Internal Project Board',
+                    title: `${dao.name} Task Board`,
                     description: 'DAO Internal project Board',
                     visibility: Visibility.PRIVATE,
                     created_by: member_id,

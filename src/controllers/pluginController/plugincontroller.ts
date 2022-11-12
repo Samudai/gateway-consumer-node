@@ -24,11 +24,12 @@ export class PluginController {
                 value: gcalResult.data.email,
             });
 
-            // const githubResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/github/exists/${link_id}`);
-            // pluginList.push({
-            //     pluginType: PluginType.GITHUB,
-            //     connected: githubResult.data,
-            // });
+            const githubResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/githubapp/exists/${link_id}`);
+            pluginList.push({
+                pluginType: PluginType.GITHUBAPP,
+                connected: githubResult.data.exists,
+                value: githubResult.data.username,
+            });
 
             const twitterResult = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/verified/${link_id}`);
             if (twitterResult.data.data) {

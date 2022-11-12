@@ -234,18 +234,14 @@ export class DiscussionController {
         try {
             const memberId: string = req.params.memberId;
             const daoId: string = req.query.daoId ? req.query.daoId.toString() : '';
-            const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 10;
-            const offset = (parseInt(page) - 1) * limit;
-            console.log('daoId', daoId);
-            console.log('memberId', memberId);
+            // const page: string = req.query.page ? (req.query.page as string) : '1';
+            // const limit = 10;
+            // const offset = (parseInt(page) - 1) * limit;
 
             let discussionResponse: DiscussionResponse[] = [];
             const discussionResult = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/formember`, {
                 dao_id: daoId,
                 member_id: memberId,
-                offset: offset,
-                limit: limit,
             });
 
             if (discussionResult.data && discussionResult.data.length > 0) {

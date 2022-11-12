@@ -226,3 +226,31 @@ export const dashbhoardViewAccess = async (req: Request, res: Response, next: Ne
         return res.status(401).send({ message: 'Member does not have access for this action' });
     }
 };
+
+export const memberProjectViewAccess = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
+
+        const daoId = req.headers.daoid as string;
+        if (jwtToken.startsWith('Bearer ')) {
+            jwtToken = jwtToken.slice(7, jwtToken.length);
+        }
+
+        if (!jwtToken) {
+            throw new NotAuthorisedError('Token/DAO not provided');
+        }
+
+        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
+        const result = await getDAOAccessForRole(payload.member_id, daoId);
+        if (!result.access.view) {
+            res.locals.access = '';
+            next();
+        } else {
+            res.locals.access = result.accessLevel;
+            next();
+        }
+    } catch (err) {
+        console.log(err);
+        return res.status(401).send({ message: 'Member does not have access for this action' });
+    }
+};

@@ -76,13 +76,19 @@ export const taskCreateAccess = async (req: Request, res: Response, next: NextFu
 
         const daoId = projectData.type === 'dao' ? projectData.link_id : '';
 
+        const memberId = projectData.type === 'member' ? projectData.link_id : null;
+
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-        const result = await getProjectAccess(payload.member_id, projectId, daoId);
-        if (!result.access.create_task) {
-            throw new NotAuthorisedError('Member does not have access for this action');
-        } else {
-            res.locals.projectAccess = result.accessLevel;
+        if (memberId && memberId === payload.member_id) {
             next();
+        } else {
+            const result = await getProjectAccess(payload.member_id, projectId, daoId);
+            if (!result.access.create_task) {
+                throw new NotAuthorisedError('Member does not have access for this action');
+            } else {
+                res.locals.projectAccess = result.accessLevel;
+                next();
+            }
         }
     } catch (err) {
         return res.status(401).send({ message: 'Member does not have access for this action' });
@@ -122,9 +128,6 @@ export const projectViewAccess = async (req: Request, res: Response, next: NextF
         return res.status(401).send({ message: 'Member does not have access for this action' });
     }
 };
-
-
-
 
 // export const hiddenAccess = async (req: Request, res: Response, next: NextFunction) => {
 //     try {

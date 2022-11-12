@@ -142,7 +142,7 @@ export class ProjectManagementRouter {
         this.taskFormResponseRouter.get('/get/:responseId', this.taskFormResponseController.getTaskFormResponse);
         this.taskFormResponseRouter.post(
             '/update/column',
-            requireVerifyAuth,
+            taskAccessAuth,
             this.taskFormResponseController.updateTaskFormResponseColumn
         );
         this.taskFormResponseRouter.post(

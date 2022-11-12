@@ -4,7 +4,7 @@ import { ProjectController } from '../../controllers/projectController/project';
 import { SubTaskController } from '../../controllers/projectController/subtask';
 import { TaskController } from '../../controllers/projectController/task';
 import { TaskFormResponseController } from '../../controllers/projectController/taskFormResponse';
-import { manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { manageProjectAccess, memberProjectViewAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { projectManageAccess, projectViewAccess, taskCreateAccess } from '../../middlewares/ProjectRoleAuth';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { taskAccessAuth } from '../../middlewares/taskAuth';
@@ -68,13 +68,7 @@ export class ProjectManagementRouter {
             this.projectController.getProjectById
         );
 
-        this.projectRouter.get(
-            '/getall/:linkId',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
-            this.projectController.getByLinkId
-        );
+        this.projectRouter.get('/getall/:linkId', requireAuth, verifyAuth, this.projectController.getByLinkId);
 
         this.projectRouter.post(
             '/get/bymemberdao',
@@ -83,13 +77,7 @@ export class ProjectManagementRouter {
             verifyAuth,
             this.projectController.getProjectByMemberDAO
         );
-        this.projectRouter.post(
-            '/get/bymember',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
-            this.projectController.getProjectByMember
-        );
+        this.projectRouter.post('/get/bymember', memberProjectViewAccess, requireAuth, verifyAuth, this.projectController.getProjectByMember);
         this.projectRouter.delete(
             '/delete/:projectId',
             projectManageAccess,

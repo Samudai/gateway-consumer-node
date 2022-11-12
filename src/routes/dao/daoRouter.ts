@@ -222,17 +222,8 @@ export class DAORouter {
 
         //DAO Invite
         this.router.post('/invite/create', requireAuth, verifyAuth, this.daoInviteController.create);
-        this.router.get('/invite/get/:daoId', requireAuth, verifyAuth, this.daoInviteController.getInviteForDAO);
-        this.router.post('/invite/update', requireAuth, verifyAuth, this.daoInviteController.update);
+        this.router.post('/invite/add/member', requireAuth, verifyAuth, this.daoInviteController.addMemberByInvite);
         this.router.delete('/invite/delete/:inviteId', requireAuth, verifyAuth, this.daoInviteController.deleteInvite);
-        this.router.get(
-            '/invite/byreceiver/:receiverId',
-            requireAuth,
-            verifyAuth,
-            this.daoInviteController.getByReceiverId
-        );
-
-        this.router.get('/sharelink/:twitter', this.daoInviteController.getDashboardByShareLink);
 
         //DAO Collaboration
         this.router.post(

@@ -239,3 +239,24 @@ export const getAccessLevel = (
         return projectAccessLevel;
     }
 };
+
+export const getVisibilityAccessLevel = (
+    daoAccessLevel: keyof typeof AccessLevels,
+    projectAccessLevel: keyof typeof AccessLevels,
+    projectVisibility: string,
+    projectType: string
+) => {
+    if (projectVisibility === 'public' || projectType === 'internal') {
+        if (AccessLevels[daoAccessLevel] > AccessLevels[projectAccessLevel]) {
+            return daoAccessLevel;
+        } else {
+            return projectAccessLevel;
+        }
+    } else {
+        if (daoAccessLevel === 'manage_dao' || daoAccessLevel === 'manage_project') {
+            return daoAccessLevel;
+        } else {
+            return projectAccessLevel;
+        }
+    }
+};

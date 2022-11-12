@@ -1,7 +1,8 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { getAccessLevel, getMemberAccessForDAO } from '../../lib/accessHelpers';
+import { getAccessLevel, getMemberAccessForDAO, getVisibilityAccessLevel } from '../../lib/accessHelpers';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
+import { AccessType } from '../amsController/utils/types';
 import { DAOEventContext, DAOEventType } from '../discoveryController/utils/enums';
 import { DAOEvent } from '../discoveryController/utils/types';
 import { DAODetail, IMember, Project, ProjectColumn, ProjectResponse } from './utils/types';
@@ -202,11 +203,17 @@ export class ProjectController {
             if (projects) {
                 for (const project of projects) {
                     const daoAccess = await getMemberAccessForDAO(memberId, project.link_id);
-                    let highestAccess = getAccessLevel(daoAccess, project.access);
+                    let highestAccess = getVisibilityAccessLevel(
+                        daoAccess,
+                        project.access,
+                        project.visibility,
+                        project.project_type
+                    );
                     highestAccess =
                         highestAccess === 'manage_dao' || highestAccess === 'manage_project'
                             ? 'manage_project'
                             : highestAccess;
+
                     if (project.contributors.length > 0) {
                         memberList = await bulkMemberMap(project.contributors!);
                     }
@@ -254,7 +261,12 @@ export class ProjectController {
                 for (const project of projects) {
                     const daoAccess = await getMemberAccessForDAO(member_id, project.link_id);
                     console.log(daoAccess);
-                    let highestAccess = getAccessLevel(daoAccess, project.access);
+                    let highestAccess = getVisibilityAccessLevel(
+                        daoAccess,
+                        project.access,
+                        project.visibility,
+                        project.project_type
+                    );
                     highestAccess =
                         highestAccess === 'manage_dao' || highestAccess === 'manage_project'
                             ? 'manage_project'

@@ -3,8 +3,6 @@ import jwt from 'jsonwebtoken';
 import { getDAOAccessForRole } from '../lib/accessHelpers';
 import { AccessResponse, AccessType } from '../controllers/amsController/utils/types';
 import { NotAuthorisedError } from '../errors/authError';
-import { generateJWT } from '../lib/jwt';
-import { nextTick } from 'process';
 
 interface MemberPayload {
     member_id: string;

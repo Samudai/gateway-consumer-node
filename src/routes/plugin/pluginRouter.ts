@@ -68,7 +68,6 @@ export class PluginRouter {
         this.router.get(
             '/list/dao/:linkId',
             viewAccess,
-            
             this.pluginController.getPluginListForDAO
         );
         this.router.get(

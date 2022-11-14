@@ -23,7 +23,6 @@ export class PaymentRouter {
         this.router.get(
             '/payment/get/dao/:daoId',
             viewAccess,
-            requireVerifyAuth,
             this.paymentController.getPlatformPaymentsForDAO
         );
         this.router.get(
@@ -41,13 +40,11 @@ export class PaymentRouter {
         this.router.post(
             '/provider/update',
             manageDaoAccess,
-            requireVerifyAuth,
             this.providerController.updateProvider
         );
         this.router.delete(
             '/provider/delete/:providerId',
             manageDaoAccess,
-            requireVerifyAuth,
             this.providerController.deleteProvider
         );
         this.router.get(
@@ -58,7 +55,6 @@ export class PaymentRouter {
         this.router.post(
             '/provider/update/default',
             manageDaoAccess,
-            requireVerifyAuth,
             this.providerController.updateDefaultProvider
         );
 

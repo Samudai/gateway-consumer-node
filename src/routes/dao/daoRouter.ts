@@ -13,12 +13,10 @@ import { DAOFavouriteController } from '../../controllers/daoControllers/favouri
 import { MemberRoleController } from '../../controllers/daoControllers/memberRole';
 import { DAOReviewController } from '../../controllers/daoControllers/review';
 import { DAOTokenController } from '../../controllers/daoControllers/token';
-// import { requireAuth } from '../../middlewares/requireAuth';
 //import { adminRoleAuth } from '../../middlewares/DAORoleAuth';
 import { DAOAnalyticsController } from '../../controllers/daoControllers/daoAnalytics';
 import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
-// import { verifyAuth } from '../../middlewares/verifyAuth';
-import {requireVerifyAuth} from '../../helper/injectionHelper'
+import {requireVerifyAuth} from '../../helper/verifyHelper'
 
 export class DAORouter {
     app: Express;

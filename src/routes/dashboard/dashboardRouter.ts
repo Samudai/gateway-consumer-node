@@ -2,9 +2,6 @@ import express, { Express, Router } from 'express';
 import { DashBoardController } from '../../controllers/dashboardController/dashboard';
 import { DashBoardWidgetController } from '../../controllers/dashboardController/dashboardWidgetController';
 import { dashbhoardViewAccess, manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
-// import { requireAuth } from '../../middlewares/requireAuth';
-// import { verifyAuth } from '../../middlewares/verifyAuth';
-// import {requireVerifyAuth} from '../../helper/injectionHelper'
 
 export class DashboardRouter {
     app: Express;

@@ -7,9 +7,7 @@ import { JobsController } from '../../controllers/jobsController/jobs';
 import { SkillConroller } from '../../controllers/jobsController/skill';
 import { SubmissionController } from '../../controllers/jobsController/submissions';
 import { TagController } from '../../controllers/jobsController/tag';
-// import { requireAuth } from '../../middlewares/requireAuth';
-// import { verifyAuth } from '../../middlewares/verifyAuth';
-import {requireVerifyAuth} from '../../helper/injectionHelper'
+import {requireVerifyAuth} from '../../helper/verifyHelper'
 
 export class JobsRouter {
     app: Express;

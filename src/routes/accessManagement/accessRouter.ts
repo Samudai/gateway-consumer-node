@@ -2,10 +2,7 @@ import express, { Express, Router } from 'express';
 import { AccessController } from '../../controllers/amsController/accessRole';
 import { ProjectAccessController } from '../../controllers/amsController/projectAccess';
 import { manageDaoAccess, manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
-// import { requireAuth } from '../../middlewares/requireAuth';
-//import {} from '../../middlewares/DAORoleAuth';
-// import { verifyAuth } from '../../middlewares/verifyAuth';
-import {requireVerifyAuth} from '../../helper/injectionHelper'
+import {requireVerifyAuth} from '../../helper/verifyHelper'
 
 export class AccessRouter {
     app: Express;

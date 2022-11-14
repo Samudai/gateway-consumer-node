@@ -4,9 +4,7 @@ import { GithubController } from '../../controllers/pluginController/github';
 import { NotionController } from '../../controllers/pluginController/notion';
 import { PluginController } from '../../controllers/pluginController/plugincontroller';
 import { viewAccess } from '../../middlewares/DAORoleAuth';
-// import { requireAuth } from '../../middlewares/requireAuth';
-// import { verifyAuth } from '../../middlewares/verifyAuth';
-import { requireVerifyAuth } from '../../helper/injectionHelper';
+import { requireVerifyAuth } from '../../helper/verifyHelper';
 
 
 export class PluginRouter {

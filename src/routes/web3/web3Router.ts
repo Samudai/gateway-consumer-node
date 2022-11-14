@@ -3,9 +3,7 @@ import { TokenGatingController } from '../../controllers/web3Controller/tokenGat
 import { VerifiableCredController } from '../../controllers/web3Controller/verifiableCredController';
 import { Web3Controller } from '../../controllers/web3Controller/web3Controller';
 import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
-// import { requireAuth } from '../../middlewares/requireAuth';
-// import { verifyAuth } from '../../middlewares/verifyAuth';
-import { requireVerifyAuth } from '../../helper/injectionHelper';
+import { requireVerifyAuth } from '../../helper/verifyHelper';
 
 export class Web3Router {
     app: Express;

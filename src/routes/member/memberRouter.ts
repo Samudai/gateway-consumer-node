@@ -7,10 +7,7 @@ import { MemberReviewController } from '../../controllers/memberController/revie
 import { SignupController } from '../../controllers/memberController/signup';
 import { MemberSocialsController } from '../../controllers/memberController/socials';
 import { MemberWalletController } from '../../controllers/memberController/wallet';
-
-// import { requireAuth } from '../../middlewares/requireAuth';
-// import { verifyAuth } from '../../middlewares/verifyAuth';
-import { requireVerifyAuth } from '../../helper/injectionHelper';
+import { requireVerifyAuth } from '../../helper/verifyHelper';
 // import { requireAuth } from '../../middlewares/requireA } from '../../middlewares/verifyAuth';
 
 export class MemberRouter {

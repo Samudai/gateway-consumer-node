@@ -2,9 +2,7 @@ import express, { Express, Router } from 'express';
 
 import { FormController } from '../../controllers/formController/form';
 import { FormResponseController } from '../../controllers/formController/formResponse';
-// import { requireAuth } from '../../middlewares/requireAuth';
-// import { verifyAuth } from '../../middlewares/verifyAuth';
-import {requireVerifyAuth} from '../../helper/injectionHelper'
+import {requireVerifyAuth} from '../../helper/verifyHelper'
 
 export class FormRouter {
     app: Express;

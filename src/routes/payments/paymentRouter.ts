@@ -2,9 +2,7 @@ import express, { Express, Router } from 'express';
 import { PaymentController } from '../../controllers/paymentController/payment';
 import { ProviderController } from '../../controllers/paymentController/provider';
 import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
-// import { requireAuth } from '../../middlewares/requireAuth';
-// import { verifyAuth } from '../../middlewares/verifyAuth';
-import { requireVerifyAuth } from '../../helper/injectionHelper';
+import { requireVerifyAuth } from '../../helper/verifyHelper';
 
 export class PaymentRouter {
     app: Express;

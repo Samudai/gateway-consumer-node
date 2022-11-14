@@ -1,9 +1,6 @@
 import express, { Express, Router } from 'express';
 import { TwitterController } from '../../controllers/twitterController/twitter';
-
-// import { requireAuth } from '../../middlewares/requireAuth';
-// import { verifyAuth } from '../../middlewares/verifyAuth';
-import { requireVerifyAuth } from '../../helper/injectionHelper';
+import { requireVerifyAuth } from '../../helper/verifyHelper';
 
 export class TwitterRouter {
     app: Express;

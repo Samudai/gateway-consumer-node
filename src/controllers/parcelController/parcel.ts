@@ -32,7 +32,7 @@ export class ParcelController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Could not fetch safes', error: err.response.data.err });
+                    .send({ message: 'Could not fetch safes', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error getting safes', error: err });
             }
@@ -68,7 +68,7 @@ export class ParcelController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Could not fetch safe balance', error: err.response.data.err });
+                    .send({ message: 'Could not fetch safe balance', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error getting safe balance', error: err });
             }
@@ -107,7 +107,7 @@ export class ParcelController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Could not create transaction', error: err.response.data.err });
+                    .send({ message: 'Could not create transaction', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error creating transaction', error: err });
             }
@@ -144,7 +144,7 @@ export class ParcelController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Could not fetch safe info', error: err.response.data.err });
+                    .send({ message: 'Could not fetch safe info', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error getting safe info', error: err });
             }
@@ -170,7 +170,7 @@ export class ParcelController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Could not fetch proposal status', error: err.response.data.err });
+                    .send({ message: 'Could not fetch proposal status', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error getting proposal status', error: err });
             }

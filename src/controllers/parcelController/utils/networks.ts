@@ -2,7 +2,7 @@ export const Networks = [
     {
         name: 'Ethereum Mainnet',
         chainId: 1,
-        url: 'https://integrations-api.parcel.money',
+        url: 'https://integrations-api.parcel.money/api/v1',
         API_KEY: 'Samudai.Production.5ca71d47-8344-4764-aa2f-2ffe6bcc9828',
     },
     {
@@ -20,7 +20,7 @@ export const Networks = [
     {
         name: 'Polygon',
         chainId: 137,
-        url: 'https://integrations-api.parcel.money',
+        url: 'https://integrations-api.parcel.money/api/v1',
         API_KEY: 'Samudai.Production.5ca71d47-8344-4764-aa2f-2ffe6bcc9828',
     },
 ];

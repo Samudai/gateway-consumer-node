@@ -2,6 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../helper/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
+import { deleteMemberFromRedis } from '../../lib/memberUtils';
 import { upload } from '../../lib/profilePhotoUpload';
 import { MemberOnboardingFlowStep, ProfilePicture } from '../../utils/enums';
 import { FetchMemberType } from './utils/enums';
@@ -68,7 +69,14 @@ export class MemberController {
             const socialUpdateResult = await axios.post(`${process.env.SERVICE_MEMBER}/social/update`, {
                 socials,
             });
-            next(new UpdateSuccess({ member: member, socials: socials }, 'MEMBER'));
+
+            const clearRedis = await deleteMemberFromRedis(member.member_id);
+
+            if (clearRedis) {
+                next(new UpdateSuccess({ member: member, socials: socials }, 'MEMBER'));
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: 'Redis error' });
+            }
         } catch (err: any) {
             next(new ErrorException(err, 'Something went wrong while updating a member'));
         }
@@ -210,22 +218,13 @@ export class MemberController {
         }
     };
 
-    getInviteCountForMember = async (req: Request, res: Response) => {
+    getInviteCountForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/invitecount/${memberId}`);
-            return res.status(200).send({
-                message: 'Member invite count fetched successfully',
-                data: result.data,
-            });
+            next(new FetchSuccess(result, 'MEMBER INVITE COUNT'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a member', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while fetching a member'));
         }
     };
 

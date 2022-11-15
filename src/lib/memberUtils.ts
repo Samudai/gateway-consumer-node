@@ -81,3 +81,12 @@ export const getMemberByWallet = async (walletAddress: string): Promise<MemberRe
         return undefined;
     }
 };
+
+export const deleteMemberFromRedis = async (memberId: string) => {
+    try {
+        await redis.del(`member${memberId}`);
+        return true;
+    } catch (err) {
+        return null;
+    }
+};

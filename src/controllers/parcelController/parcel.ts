@@ -10,6 +10,7 @@ export class ParcelController {
             const chainId: number = req.body.chainId;
             const network = Networks.find((network) => network.chainId === chainId);
             const url = network?.url;
+            const apiKey = network?.API_KEY;
             const response = await axios.post(
                 `${url}/safes`,
                 {
@@ -21,7 +22,7 @@ export class ParcelController {
                 },
                 {
                     headers: {
-                        'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                        'x-parcel-app-token': apiKey!,
                         'x-parcel-network': chainId,
                     },
                 }
@@ -45,6 +46,7 @@ export class ParcelController {
             const safeAddress: string = req.body.safeAddress;
             const network = Networks.find((network) => network.chainId === chainId);
             const url = network?.url;
+            const apiKey = network?.API_KEY;
             const response = await axios.post(
                 `${url}/safes/balances/${safeAddress}`,
                 {
@@ -56,7 +58,7 @@ export class ParcelController {
                 },
                 {
                     headers: {
-                        'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                        'x-parcel-app-token': apiKey!,
                         'x-parcel-network': chainId,
                     },
                 }
@@ -81,6 +83,8 @@ export class ParcelController {
             const safeAddress: string = req.body.safeAddress;
             const network = Networks.find((network) => network.chainId === chainId);
             const url = network?.url;
+            const apiKey = network?.API_KEY;
+
             const response = await axios.post(
                 `${url}/safes/transaction/${safeAddress}`,
                 {
@@ -93,7 +97,7 @@ export class ParcelController {
                 },
                 {
                     headers: {
-                        'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                        'x-parcel-app-token': apiKey!,
                         'x-parcel-network': chainId,
                     },
                 }
@@ -117,6 +121,8 @@ export class ParcelController {
             const safeAddress: string = req.body.safeAddress;
             const network = Networks.find((network) => network.chainId === chainId);
             const url = network?.url;
+            const apiKey = network?.API_KEY;
+
             const response = await axios.post(
                 `${url}/safes/${safeAddress}`,
                 {
@@ -128,7 +134,7 @@ export class ParcelController {
                 },
                 {
                     headers: {
-                        'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                        'x-parcel-app-token': apiKey!,
                         'x-parcel-network': chainId,
                     },
                 }
@@ -151,9 +157,11 @@ export class ParcelController {
             const proposalId: string = req.body.proposalId;
             const network = Networks.find((network) => network.chainId === chainId);
             const url = network?.url;
+            const apiKey = network?.API_KEY;
+
             const response = await axios.get(`${url}/transaction/${proposalId}`, {
                 headers: {
-                    'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                    'x-parcel-app-token': apiKey!,
                     'x-parcel-network': chainId,
                 },
             });

@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
+import { deleteMemberFromRedis } from '../../lib/memberUtils';
 import { upload } from '../../lib/profilePhotoUpload';
 import { MemberOnboardingFlowStep, ProfilePicture } from '../../utils/enums';
 import { FetchMemberType } from './utils/enums';
@@ -76,10 +77,16 @@ export class MemberController {
                 socials,
             });
 
-            return res.status(201).send({
-                message: 'Member updated successfully',
-                data: { member: member, socials: socials },
-            });
+            const clearRedis = await deleteMemberFromRedis(member.member_id);
+
+            if (clearRedis) {
+                return res.status(201).send({
+                    message: 'Member updated successfully',
+                    data: { member: member, socials: socials },
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: 'Redis error' });
+            }
         } catch (err: any) {
             if (err.response) {
                 return res

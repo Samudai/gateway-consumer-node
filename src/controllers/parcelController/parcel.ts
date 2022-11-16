@@ -10,6 +10,7 @@ export class ParcelController {
             const chainId: number = req.body.chainId;
             const network = Networks.find((network) => network.chainId === chainId);
             const url = network?.url;
+            const apiKey = network?.API_KEY;
             const response = await axios.post(
                 `${url}/safes`,
                 {
@@ -21,7 +22,7 @@ export class ParcelController {
                 },
                 {
                     headers: {
-                        'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                        'x-parcel-app-token': apiKey!,
                         'x-parcel-network': chainId,
                     },
                 }
@@ -31,7 +32,7 @@ export class ParcelController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Could not fetch safes', error: err.response.data.err });
+                    .send({ message: 'Could not fetch safes', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error getting safes', error: err });
             }
@@ -45,6 +46,7 @@ export class ParcelController {
             const safeAddress: string = req.body.safeAddress;
             const network = Networks.find((network) => network.chainId === chainId);
             const url = network?.url;
+            const apiKey = network?.API_KEY;
             const response = await axios.post(
                 `${url}/safes/balances/${safeAddress}`,
                 {
@@ -56,7 +58,7 @@ export class ParcelController {
                 },
                 {
                     headers: {
-                        'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                        'x-parcel-app-token': apiKey!,
                         'x-parcel-network': chainId,
                     },
                 }
@@ -66,7 +68,7 @@ export class ParcelController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Could not fetch safe balance', error: err.response.data.err });
+                    .send({ message: 'Could not fetch safe balance', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error getting safe balance', error: err });
             }
@@ -81,6 +83,8 @@ export class ParcelController {
             const safeAddress: string = req.body.safeAddress;
             const network = Networks.find((network) => network.chainId === chainId);
             const url = network?.url;
+            const apiKey = network?.API_KEY;
+
             const response = await axios.post(
                 `${url}/safes/transaction/${safeAddress}`,
                 {
@@ -93,7 +97,7 @@ export class ParcelController {
                 },
                 {
                     headers: {
-                        'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                        'x-parcel-app-token': apiKey!,
                         'x-parcel-network': chainId,
                     },
                 }
@@ -103,7 +107,7 @@ export class ParcelController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Could not create transaction', error: err.response.data.err });
+                    .send({ message: 'Could not create transaction', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error creating transaction', error: err });
             }
@@ -117,6 +121,8 @@ export class ParcelController {
             const safeAddress: string = req.body.safeAddress;
             const network = Networks.find((network) => network.chainId === chainId);
             const url = network?.url;
+            const apiKey = network?.API_KEY;
+
             const response = await axios.post(
                 `${url}/safes/${safeAddress}`,
                 {
@@ -128,7 +134,7 @@ export class ParcelController {
                 },
                 {
                     headers: {
-                        'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                        'x-parcel-app-token': apiKey!,
                         'x-parcel-network': chainId,
                     },
                 }
@@ -138,7 +144,7 @@ export class ParcelController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Could not fetch safe info', error: err.response.data.err });
+                    .send({ message: 'Could not fetch safe info', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error getting safe info', error: err });
             }
@@ -151,9 +157,11 @@ export class ParcelController {
             const proposalId: string = req.body.proposalId;
             const network = Networks.find((network) => network.chainId === chainId);
             const url = network?.url;
+            const apiKey = network?.API_KEY;
+
             const response = await axios.get(`${url}/transaction/${proposalId}`, {
                 headers: {
-                    'x-parcel-app-token': process.env.PARCEL_APP_TOKEN!,
+                    'x-parcel-app-token': apiKey!,
                     'x-parcel-network': chainId,
                 },
             });
@@ -162,7 +170,7 @@ export class ParcelController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Could not fetch proposal status', error: err.response.data.err });
+                    .send({ message: 'Could not fetch proposal status', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Error getting proposal status', error: err });
             }

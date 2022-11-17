@@ -1,5 +1,7 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../helper/exceptionHandlerHelper';
+import { AddSuccess, BadGateway, CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
 import { getDaoForMember } from '../../lib/daoHelpers';
 import { DAOOnboardingFlow } from '../../utils/enums';
 import { Dashboard } from '../dashboardController/utils/types';
@@ -8,153 +10,86 @@ import { Project } from '../projectController/utils/types';
 import { DAO, MemberDAOView } from './utils/types';
 
 export class DAOProfileController {
-    createDaoProfile = async (req: Request, res: Response) => {
+    createDaoProfile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoProfile: DAO = req.body.daoProfile;
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/create`, {
                 dao: daoProfile,
             });
-
-            return res.status(200).send({
-                message: 'DAO created successfully',
-                data: result.data,
-            });
+            next(new CreateSuccess(result, 'DAO'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating a dao', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while creating a dao'));
         }
     };
 
-    getDaoProfile = async (req: Request, res: Response) => {
+    getDaoProfile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/${daoId}`);
-            return res.status(200).send({
-                message: 'DAO fetched successfully',
-                data: result.data,
-            });
+            next(new FetchSuccess(result, 'DAO'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a dao', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while fetching a dao'));
         }
     };
 
-    getDaobyGuildId = async (req: Request, res: Response) => {
+    getDaobyGuildId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const guildId = req.params.guildId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/byguildid/${guildId}`);
             if (result.data.dao) {
-                return res.status(200).send({
-                    message: 'DAO fetched successfully',
-                    data: result.data,
-                });
+                next(new FetchSuccess(result, 'DAO'));
             } else {
-                return res.status(200).send({
-                    message: 'DAO fetched successfully',
-                    data: null,
-                });
+                next(new FetchSuccess(null, 'DAO'));
             }
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a dao', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while fetching a dao'));
         }
     };
 
-    getDaoForMember = async (req: Request, res: Response) => {
+    getDaoForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
             const result = await getDaoForMember(memberId);
-            return res.status(200).send({
-                message: 'DAO fetched successfully',
-                data: result,
-            });
+            next(new FetchSuccess(result, 'DAO'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a dao', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while fetching a dao'));
         }
     };
 
-    updateDaoProfile = async (req: Request, res: Response) => {
+    updateDaoProfile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoProfile: DAO = req.body.daoProfile;
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update`, {
                 dao: daoProfile,
             });
-            return res.status(201).send({
-                message: 'DAO updated successfully',
-                data: result.data,
-            });
+            next(new UpdateSuccess(result, 'DAO'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating a dao', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while updating a dao'));
         }
     };
 
-    deleteDao = async (req: Request, res: Response) => {
+    deleteDao = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/dao/delete/${daoId}`);
-            return res.status(200).send({
-                message: 'DAO deleted successfully',
-                data: result.data,
-            });
+            next(new DeleteSuccess(result, 'DAO'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting a dao', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while deleting a dao'));
         }
     };
 
-    getMembersByAccess = async (req: Request, res: Response) => {
+    getMembersByAccess = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const access = req.params.access;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/members/${daoId}/${access}`);
-            return res.status(200).send({
-                message: 'DAO admins fetched successfully',
-                data: result.data,
-            });
+            next(new FetchSuccess(result, 'DAO ADMINS'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching dao admins', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while fetching dao admins'));
         }
     };
 
-    addSnapshot = async (req: Request, res: Response) => {
+    addSnapshot = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.body.daoId;
             const snapshot = req.body.snapshot;
@@ -162,22 +97,13 @@ export class DAOProfileController {
                 dao_id,
                 snapshot: snapshot,
             });
-            return res.status(201).send({
-                message: 'Snapshot added successfully',
-                data: result.data,
-            });
+            next(new AddSuccess(result, 'SNAPSHOT'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while adding a snapshot', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while adding a snapshot'));
         }
     };
 
-    getLatestDAOForMember = async (req: Request, res: Response) => {
+    getLatestDAOForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/bymemberid/${memberId}`);
@@ -187,33 +113,19 @@ export class DAOProfileController {
 
             if (daos && daos.length > 0) {
                 const dao_id = daos.find((dao) => dao.onboarding === false)?.dao_id;
-
-                return res.status(200).send({
-                    message: 'DAO fetched successfully',
-                    data: dao_id,
-                });
+                next(new FetchSuccess(result, 'DAO'));
             }
-            return res.status(200).send({
-                message: 'DAO fetched successfully',
-                data: null,
-            });
+            next(new DeleteSuccess(null, 'DAO'));
         } catch (err: any) {
-            //console.log(err);
             if (err.response) {
-                return res.status(200).send({
-                    message: 'DAO not fetched successfully',
-                    data: null,
-                });
+                next(new FetchSuccess(null, 'DAO not'));
             } else {
-                return res.status(200).send({
-                    message: 'DAO not fetched successfully',
-                    data: null,
-                });
+                next(new FetchSuccess(null, 'DAO not'));
             }
         }
     };
 
-    updateOnBoardingForDAO = async (req: Request, res: Response) => {
+    updateOnBoardingForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.body.daoId;
             const onboarding = req.body.onboarding;
@@ -286,25 +198,12 @@ export class DAOProfileController {
                 const deleteOnboarding = await axios.delete(
                     `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${dao_id}`
                 );
-
-                return res.status(201).send({
-                    message: 'Onboarding updated successfully',
-                    data: result.data,
-                });
+                next(new UpdateSuccess(null, 'ONBOARDING'));
             } else {
-                return res.status(400).send({
-                    message: 'Onboarding Failed',
-                    data: null,
-                });
+                next(new BadGateway('ONBOARDING'));
             }
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating onboarding', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while updating onboarding'));
         }
     };
 }

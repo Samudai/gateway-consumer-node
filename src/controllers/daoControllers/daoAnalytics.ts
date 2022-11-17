@@ -1,9 +1,11 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../helper/exceptionHandlerHelper';
+import { AddSuccess, FetchSuccess } from '../../helper/SuccessHandler';
 import { Analytics } from './utils/types';
 
 export class DAOAnalyticsController {
-    addAnalytics = async (req: Request, res: Response) => {
+    addAnalytics = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const analytics: Analytics = req.body.analytics;
             analytics.visitor_ip = req.socket.remoteAddress as string;
@@ -15,38 +17,19 @@ export class DAOAnalyticsController {
                 visitor_ip: analytics.visitor_ip,
                 member_id: analytics.member_id,
             });
-
-            return res.status(200).send({
-                message: 'DAO analytics added successfully',
-                data: result.data,
-            });
+            next(new AddSuccess(result, 'DAO ANALYTICS'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while adding analytics', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err,'Something went wrong while adding analytics'))
         }
     };
 
-    getAnalyticsForDAO = async (req: Request, res: Response) => {
+    getAnalyticsForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/analytics/${daoId}`);
-            return res.status(200).send({
-                message: 'DAO analytics fetched successfully',
-                data: result.data,
-            });
+            next(new FetchSuccess(result, 'DAO ANALYTICS'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching analytics', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err,'Something went wrong while fetching analytics'))
         }
     };
 }

@@ -1,10 +1,10 @@
 import axios from 'axios';
-import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { FetchSuccess } from '../../helper/SuccessHandler';
 import { DAO } from '../daoControllers/utils/types';
 import { MemberResponse } from '../memberController/utils/types';
 import { UniversalSearchResponse } from './utils/types';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../helper/exceptionHandlerHelper';
+import { FetchSuccess } from '../../helper/SuccessHandler';
 
 export class SearchController {
     memberSearch = async (req: Request, res: Response, next: NextFunction) => {
@@ -97,7 +97,7 @@ export class SearchController {
         }
     };
 
-    universalSearch = async (req: Request, res: Response) => {
+    universalSearch = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const query = decodeURIComponent(req.params.query);
             const page: string = req.query.page ? (req.query.page as string) : '1';
@@ -141,20 +141,9 @@ export class SearchController {
                     });
                 });
             }
-
-            res.status(200).send({
-                message: 'Universal search successful',
-                data: universalSearchResponse,
-            });
+            next(new FetchSuccess(universalSearchResponse, 'Universal Search'));
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while searching',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while searching'));
         }
     };
 }

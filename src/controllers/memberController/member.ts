@@ -166,10 +166,6 @@ export class MemberController {
                 },
             });
             next(new CreateSuccess(profilePictureUrl, 'MEMBER PROFILE PICTURE'));
-            return res.status(201).send({
-                message: 'Member profile picture created successfully',
-                data: profilePictureUrl,
-            });
         } catch (err: any) {
             next(new ErrorException(err, 'Something went wrong while creating a member profile picture'));
         }

@@ -190,7 +190,7 @@ export class LoginController {
         }
     };
 
-    demoLogin = async (req: Request, res: Response) => {
+    demoLogin = async (req: Request, res: Response, next: NextFunction) => {
         const walletAddress: string = req.body.walletAddress;
         const chainId: number = req.body.chainId;
         const member: Member = req.body.member;
@@ -235,16 +235,7 @@ export class LoginController {
                 });
             }
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while login a member', error: err.response.data });
-            } else {
-                res.status(500).send({
-                    message: 'Error while requesting data',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Something went wrong while logging in a member'));
         }
     };
 }

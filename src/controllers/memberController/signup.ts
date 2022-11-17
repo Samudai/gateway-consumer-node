@@ -1,12 +1,14 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../helper/exceptionHandlerHelper';
+import { FetchSuccess } from '../../helper/SuccessHandler';
 import { MemberOnboardingFlowStep } from '../../utils/enums';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
 import { GuildForMember, GuildInfo, MapDiscordParams, Member, MemberDiscord, Onboarding, Social } from './utils/types';
 
 export class SignupController {
-    linkDiscord = async (req: Request, res: Response) => {
+    linkDiscord = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.body.memberId;
             const code = req.body.code;
@@ -99,30 +101,21 @@ export class SignupController {
                 });
             }
         } catch (err: any) {
-            console.log(err);
-            if (err.response) {
-                return res.status(400).send({ message: 'Failed to link discord', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Failed to link discord'));
         }
     };
 
-    listAdminGuilds = async (req: Request, res: Response) => {
+    listAdminGuilds = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_DISCORD}/discord/guildadmin/${memberId}`);
-            return res.status(200).send({ message: 'Admin guilds fetched successfully', data: result.data });
+            next(new FetchSuccess(result, 'ADMIN GUILDS'));
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({ message: 'Failed to fetch admin guilds', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Failed to fetch admin guilds'));
         }
     };
 
-    completeMemberOnboarding = async (req: Request, res: Response) => {
+    completeMemberOnboarding = async (req: Request, res: Response, next: NextFunction) => {
         //uodate member
         try {
             const member: Member = req.body.member;
@@ -183,13 +176,7 @@ export class SignupController {
                 },
             });
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(400)
-                    .send({ message: 'Failed to complete member onboarding', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Error while requesting data', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Failed to complete memeber onboarding'));
         }
     };
 }

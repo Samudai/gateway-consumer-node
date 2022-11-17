@@ -98,3 +98,9 @@ export class FoundSuccess extends Success {
         super(201, `${name} FOUND`, result);
     }
 }
+
+export class UniversalSuccess extends Success {
+    constructor(result: any, name: string) {
+        super(200, `${name} Successfully`, result);
+    }
+}

@@ -1,44 +1,34 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../helper/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
 import { DashboardWidget } from './utils/types';
 
 export class DashBoardWidgetController {
-    createWidgets = async (req: Request, res: Response) => {
+    createWidgets = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const widgets: DashboardWidget = req.body.widgets;
             const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboardwidget/create`, {
                 dashboard_widget: widgets,
             });
-            res.status(201).send({ message: 'Widgets created successfully', data: result.data });
+            next(new CreateSuccess(result, 'WIDGETS'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating widgets', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while creating widgets'));
         }
     };
 
-    listWidgetsForDashboard = async (req: Request, res: Response) => {
+    listWidgetsForDashboard = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(
                 `${process.env.SERVICE_DASHBOARD}/dashboardwidget/list/${req.params.dashboardId}`
             );
-            res.status(200).send({ message: 'Widgets list successfully', data: result.data });
+            next(new FetchSuccess(result, 'WIDGETS LIST'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while listing widgets', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while listing widgets'));
         }
     };
 
-    updateWidgets = async (req: Request, res: Response) => {
+    updateWidgets = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dashboardId: string = req.body.dashboardId;
             const widgets: DashboardWidget[] = req.body.widgets;
@@ -46,51 +36,32 @@ export class DashBoardWidgetController {
                 dashboard_id: dashboardId,
                 dashboard_widgets: widgets,
             });
-            res.status(200).send({ message: 'Widgets updated successfully', data: result.data });
+            next(new UpdateSuccess(result, 'WIDGETS'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating widgets', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while updating widgets'));
         }
     };
 
-    deleteWidgets = async (req: Request, res: Response) => {
+    deleteWidgets = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(
                 `${process.env.SERVICE_DASHBOARD}/dashboardwidget/delete/${req.params.widgetId}`
             );
-            res.status(200).send({ message: 'Widgets deleted successfully', data: result.data });
+            next(new DeleteSuccess(result, 'WIDGETS'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting widgets', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while deleting widgets'));
         }
     };
 
-    updateWidgetActive = async (req: Request, res: Response) => {
+    updateWidgetActive = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboardwidget/update/active`, {
                 dashboard_widget_id: req.body.dashboard_widget_id,
                 active: req.body.active,
             });
-            res.status(200).send({ message: 'Widget active status updated successfully', data: result.data });
+            next(new UpdateSuccess(result, 'WIDGET ACTIVE STATUS'));
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating widget active status',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while updating widget active status'));
         }
     };
 }

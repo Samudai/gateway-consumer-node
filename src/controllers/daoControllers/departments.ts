@@ -1,9 +1,11 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../helper/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../helper/SuccessHandler';
 import { DAOOnboardingFlowStep } from '../../utils/enums';
 
 export class DAODepartmentController {
-    createDepartmentOnboarding = async (req: Request, res: Response) => {
+    createDepartmentOnboarding = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.body.daoId;
             const departments: string[] = req.body.departments;
@@ -20,22 +22,13 @@ export class DAODepartmentController {
                 },
             });
 
-            return res.status(200).send({
-                message: 'Department created successfully',
-                data: result.data,
-            });
+            next(new CreateSuccess(result, 'DEPARTMENT ONBOARDING'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating a department', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while creating a department onboarding'));
         }
     };
 
-    createDepartment = async (req: Request, res: Response) => {
+    createDepartment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.body.daoId;
             const department: string = req.body.department;
@@ -43,56 +36,29 @@ export class DAODepartmentController {
                 dao_id: daoId,
                 department: department,
             });
-            return res.status(200).send({
-                message: 'Department created successfully',
-                data: result.data,
-            });
+            next(new CreateSuccess(result, 'DEPARTMENT'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating a department', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while creating a department'));
         }
     };
 
-    listDepartmentForDAO = async (req: Request, res: Response) => {
+    listDepartmentForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/department/list/${daoId}`);
-            return res.status(200).send({
-                message: 'Department fetched successfully',
-                data: result.data,
-            });
+            next(new FetchSuccess(result, 'DEPARTMENT'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a department', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while fetching a department'));
         }
     };
 
-    deleteDepartment = async (req: Request, res: Response) => {
+    deleteDepartment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const departmentId = req.params.departmentId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/department/delete/${departmentId}`);
-            return res.status(200).send({
-                message: 'Department deleted successfully',
-                data: result.data,
-            });
+            next(new DeleteSuccess(result, 'DEPARMENT'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting a department', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while deleting a department'));
         }
     };
 }

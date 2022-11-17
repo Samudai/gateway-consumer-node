@@ -1,9 +1,11 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../helper/exceptionHandlerHelper';
+import { CreateSuccess, FetchSuccess } from '../../helper/SuccessHandler';
 import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent } from './utils/types';
 
 export class DiscoveryController {
-    discoverDao = async (req: Request, res: Response) => {
+    discoverDao = async (req: Request, res: Response, next: NextFunction) => {
         try {
             // todo: optimize this
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
@@ -39,21 +41,13 @@ export class DiscoveryController {
                     });
                 });
             }
-
-            res.status(200).send({ message: 'Discovery fetched Successfully', data: discoveryList });
+            next(new FetchSuccess(discoveryList, 'DISCOVERY'));
         } catch (err: any) {
-            console.log(err);
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Could not fetch discovery', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Could not fetch discovery'));
         }
     };
 
-    discoverMember = async (req: Request, res: Response) => {
+    discoverMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             // todo: optimize this
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
@@ -87,51 +81,33 @@ export class DiscoveryController {
                 });
             });
 
-            res.status(200).send({ message: 'Discovery fetched Successfully', data: discoveryList });
+            next(new FetchSuccess(discoveryList, 'DISCOVERY'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Could not fetch discovery', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Could not fetch discovery'));
         }
     };
 
-    createDaoEvent = async (req: Request, res: Response) => {
+    createDaoEvent = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const event: DAOEvent = req.body.event;
             const result = await axios.post(`${process.env.SERVICE_DISCOVERY}/events/dao/create`, {
                 event: event,
             });
-            res.status(200).send({ message: 'Discovery event created Successfully', data: result.data });
+            next(new CreateSuccess(result, 'DISCOVERY EVENT'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Could not create discovery event', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Could not create discovery event'));
         }
     };
 
-    createMemberEvent = async (req: Request, res: Response) => {
+    createMemberEvent = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const event: MemberEvent = req.body.event;
             const result = await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
                 event: event,
             });
-            res.status(200).send({ message: 'Discovery event created Successfully', data: result.data });
+            next(new CreateSuccess(result, 'DISCOVERY'));
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Could not create discovery event', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Could not create discovery event'));
         }
     };
 }

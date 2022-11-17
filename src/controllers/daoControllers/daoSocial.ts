@@ -1,102 +1,52 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../helper/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
 import { DAOSocial } from './utils/types';
 
 export class DAOSocialController {
-    createSocial = async (req: Request, res: Response) => {
+    createSocial = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoSocial: DAOSocial[] = req.body.daoSocial;
             const result = await axios.post(`${process.env.SERVICE_DAO}/social/create`, {
                 social: daoSocial,
             });
-            return res.status(200).send({
-                message: 'DAO social created successfully',
-                data: result.data,
-            });
+            next(new CreateSuccess(result, 'DAO SOCIAL'));
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while creating DAO social',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({
-                    message: 'Internal server error',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Something went wrong while creating DAO social'));
         }
     };
 
-    getSocial = async (req: Request, res: Response) => {
+    getSocial = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/social/list/${daoId}`);
-            return res.status(200).send({
-                message: 'DAO social fetched successfully',
-                data: result.data,
-            });
+            next(new FetchSuccess(result, 'DAO SOCIAL'));
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while fetching DAO social',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({
-                    message: 'Internal server error',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Something went wrong while fetching DAO social'));
         }
     };
 
-    updateSocial = async (req: Request, res: Response) => {
+    updateSocial = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoSocial: DAOSocial[] = req.body.daoSocial;
             const result = await axios.post(`${process.env.SERVICE_DAO}/social/update`, {
                 social: daoSocial,
             });
-            return res.status(200).send({
-                message: 'DAO social updated successfully',
-                data: result.data,
-            });
+            next(new UpdateSuccess(result, 'DAO SOCIAL'));
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating DAO social',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({
-                    message: 'Internal server error',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Something went wrong while updating DAO social'));
         }
     };
 
-    deleteSocial = async (req: Request, res: Response) => {
+    deleteSocial = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const socialId = req.params.socialId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/social/delete/${daoId}/${socialId}`);
-            return res.status(200).send({
-                message: 'DAO social deleted successfully',
-                data: result.data,
-            });
+            next(new DeleteSuccess(result, 'DAO SOCIAL'));
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while deleting DAO social',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({
-                    message: 'Internal server error',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Something went wrong while deleting DAO social'));
         }
     };
 }

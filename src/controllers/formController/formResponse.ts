@@ -1,5 +1,7 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../helper/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../helper/SuccessHandler';
 import { DiscussionCategory } from '../discussionController/utils/enums';
 import { Discussion } from '../discussionController/utils/types';
 import { ResponseType } from '../projectController/utils/enums';
@@ -8,7 +10,7 @@ import { FormResponse } from './utils/types';
 
 export class FormResponseController {
     magicNumber: number = 65536;
-    createResponse = async (req: Request, res: Response) => {
+    createResponse = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const formResponse: FormResponse = req.body.response;
             const daoId: string = req.body.daoId;
@@ -53,72 +55,33 @@ export class FormResponseController {
                 response_id: createResponse.data.response_id,
                 discussion_id: createDiscussion.data.discussion_id,
             });
-
-            return res.status(200).send({
-                message: 'Response created successfully',
-                data: response.data,
-            });
+            next(new CreateSuccess(response, 'RESPONSE'));
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Response creation failed!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from form',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Response creation failed'));
         }
     };
 
-    getFormResponse = async (req: Request, res: Response) => {
+    getFormResponse = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/${req.params.responseId}`);
-            return res.status(200).send({
-                message: 'Response fetched successfully',
-                data: response.data,
-            });
+            next(new FetchSuccess(response, 'RESPONSE'));
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Response fetch failed!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from form',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Response fetch failed'));
         }
     };
 
-    getFormResponseForForm = async (req: Request, res: Response) => {
+    getFormResponseForForm = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const form_id = req.params.formId;
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
-            return res.status(200).send({
-                message: 'Response fetched successfully',
-                data: response.data,
-            });
+
+            next(new FetchSuccess(response, 'RESPONSE'));
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Response fetch failed!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from form',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Response fetch failed'));
         }
     };
 
-    getResponseByDAOId = async (req: Request, res: Response) => {
+    getResponseByDAOId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
 
@@ -127,45 +90,19 @@ export class FormResponseController {
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
 
             //console.log(response.data);
-            return res.status(200).send({
-                message: 'Response fetched successfully',
-                data: response.data,
-            });
+            next(new FetchSuccess(response, 'RESPONSE'));
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Response fetch failed!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from form',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Response fetch failed'));
         }
     };
 
-    deleteResponse = async (req: Request, res: Response) => {
+    deleteResponse = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const response_id = req.params.responseId;
             const response = await axios.delete(`${process.env.SERVICE_FORMS}/deal/response/${response_id}`);
-            return res.status(200).send({
-                message: 'Response deleted successfully',
-                data: response.data,
-            });
+            next(new DeleteSuccess(response, 'RESPONSE'));
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Response delete failed!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from form',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Response delete failed'));
         }
     };
 }

@@ -1,83 +1,49 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../helper/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
 import { Token } from './utils/types';
 
 export class DAOTokenController {
-  create = async (req: Request, res: Response) => {
-    try {
-      const token: Token = req.body.token;
-      const result = await axios.post(`${process.env.SERVICE_DAO}/token/create`, {
-        token: token,
-      });
-      return res.status(201).send({
-        message: 'Token created successfully',
-        data: result.data,
-      });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while creating a Token', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    create = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const token: Token = req.body.token;
+            const result = await axios.post(`${process.env.SERVICE_DAO}/token/create`, {
+                token: token,
+            });
+            next(new CreateSuccess(result, 'TOKEN'));
+        } catch (err: any) {
+            next(new ErrorException(err, 'Something went wrong while creating a Token'));
+        }
+    };
 
-  getToken = async (req: Request, res: Response) => {
-    try {
-      const result = await axios.get(`${process.env.SERVICE_DAO}/token/bydaoid/${req.params.daoId}`);
-      return res.status(200).send({
-        message: 'Token retrieved successfully',
-        data: result.data,
-      });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while retrieving token', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    getToken = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_DAO}/token/bydaoid/${req.params.daoId}`);
+            next(new FetchSuccess(result, 'TOKEN'));
+        } catch (err: any) {
+            next(new ErrorException(err, 'Something went wrong while retrieving a Token'));
+        }
+    };
 
-  update = async (req: Request, res: Response) => {
-    try {
-      const token: Token = req.body.token;
-      const result = await axios.put(`${process.env.SERVICE_DAO}/token/update`, {
-        token: token,
-      });
-      return res.status(200).send({
-        message: 'Token updated successfully',
-        data: result.data,
-      });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while updating token', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    update = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const token: Token = req.body.token;
+            const result = await axios.put(`${process.env.SERVICE_DAO}/token/update`, {
+                token: token,
+            });
+            next(new UpdateSuccess(result, 'TOKEN'));
+        } catch (err: any) {
+            next(new ErrorException(err, 'Something went wrong while updating token'));
+        }
+    };
 
-  delete = async (req: Request, res: Response) => {
-    try {
-      const result = await axios.delete(`${process.env.SERVICE_DAO}/token/delete/${req.params.tokenId}`);
-      return res.status(200).send({
-        message: 'Token deleted successfully',
-        data: result.data,
-      });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while deleting token', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    delete = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.delete(`${process.env.SERVICE_DAO}/token/delete/${req.params.tokenId}`);
+            next(new DeleteSuccess(result, 'TOKEN'));
+        } catch (err: any) {
+            next(new ErrorException(err, 'Something went wrong while deleting token'));
+        }
+    };
 }

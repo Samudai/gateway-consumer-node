@@ -127,7 +127,7 @@ export class MemberController {
         }
     };
 
-    createProfilePicture = async (req: Request, res: Response, next: NextFunction, next: NextFunction) => {
+    createProfilePicture = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.body.memberId;
             const nftProfileLink = req.body.nftProfileLink;

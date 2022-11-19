@@ -85,25 +85,16 @@ export class FormController {
         }
     };
 
-    getSupportQuestions = async (req: Request, res: Response) => {
+    getSupportQuestions = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/support`);
+            next(new FetchSuccess(response, 'SUPPORT QUESTIONS'));
             return res.status(200).send({
                 message: 'Support questions fetched successfully',
                 data: response.data,
             });
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Support questions fetch failed!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from form',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'SUPPORT QUESTIONS fetch failed!'));
         }
     };
 }

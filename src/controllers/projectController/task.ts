@@ -339,7 +339,7 @@ export class TaskController {
         }
     };
 
-    updatePayout = async (req: Request, res: Response) => {
+    updatePayout = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task_id = req.body.task_id;
             const payout = req.body.payout;
@@ -351,41 +351,9 @@ export class TaskController {
                 updated_by: updated_by,
             });
 
-            res.status(201).send({ message: 'Task Payout Updated Successfully', data: result.data });
+            next(new UpdateSuccess(result, 'TASK PAYOUT'));
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating task payout',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
-        }
-    };
-
-    updatePayout = async (req: Request, res: Response) => {
-        try {
-            const task_id = req.body.task_id;
-            const payout = req.body.payout;
-            const updated_by = req.body.updated_by;
-
-            const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/payout`, {
-                task_id: task_id,
-                payout: payout,
-                updated_by: updated_by,
-            });
-
-            res.status(201).send({ message: 'Task Payout Updated Successfully', data: result.data });
-        } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating task payout',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Something went wrong while updating task payout'));
         }
     };
 }

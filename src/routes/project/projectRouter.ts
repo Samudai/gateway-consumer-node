@@ -7,7 +7,7 @@ import { TaskFormResponseController } from '../../controllers/projectController/
 import { manageProjectAccess, memberProjectViewAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { projectManageAccess, projectViewAccess, taskCreateAccess } from '../../middlewares/ProjectRoleAuth';
 import { requireAuth } from '../../middlewares/requireAuth';
-import { taskAccessAuth } from '../../middlewares/taskAuth';
+import { taskAccessAuth, taskFormResponseAccessAuth } from '../../middlewares/taskAuth';
 import { verifyAuth } from '../../middlewares/verifyAuth';
 
 export class ProjectManagementRouter {
@@ -226,7 +226,7 @@ export class ProjectManagementRouter {
         this.taskFormResponseRouter.get('/get/:responseId', this.taskFormResponseController.getTaskFormResponse);
         this.taskFormResponseRouter.post(
             '/update/column',
-            taskAccessAuth,
+            taskFormResponseAccessAuth,
             requireAuth,
             verifyAuth,
             this.taskFormResponseController.updateTaskFormResponseColumn

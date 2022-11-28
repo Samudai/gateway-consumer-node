@@ -14,56 +14,53 @@ declare global {
     }
 }
 
-
 /**
  * VerifyAuth and RequireAuth Middleware -> Helper
- * @param req 
- * @param res 
- * @param next 
+ * @param req
+ * @param res
+ * @param next
  */
 export const requireVerifyAuth = (req: Request, res: Response, next: NextFunction) => {
+    // const jwt = req.cookies.jwt;
 
+    // if (!jwt) {
+    //   throw new NotAuthorisedError('Token not provided');
+    // }
 
-  // const jwt = req.cookies.jwt;
+    // next();
 
-  // if (!jwt) {
-  //   throw new NotAuthorisedError('Token not provided');
-  // }
+    // const jwt = req.session?.member?.jwt;
+    // console.log(jwt);
 
-  // next();
+    // if (!jwt || req.session?.isChanged) {
+    //   throw new NotAuthorisedError('Token not provided');
+    // }
 
-  // const jwt = req.session?.member?.jwt;
-  // console.log(jwt);
+    // next();
 
-  // if (!jwt || req.session?.isChanged) {
-  //   throw new NotAuthorisedError('Token not provided');
-  // }
+    let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
 
-  // next();
+    /* Require Auth Stage */
+    if (jwtToken.startsWith('Bearer ')) {
+        jwtToken = jwtToken.slice(7, jwtToken.length);
 
-  let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
+        if (!jwtToken || jwtToken === '') {
+            throw new NotAuthorisedError('Token not provided');
+        }
 
-  /* Require Auth Stage */
-  if (jwtToken.startsWith('Bearer ')) {
-    jwtToken = jwtToken.slice(7, jwtToken.length);
+        /* Verify Auth Stage */
+        try {
+            const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
 
-    if (!jwtToken || jwtToken === '') {
-      throw new NotAuthorisedError('Token not provided');
+            // if (payload.siwe.expirationTime && Date.parse(payload.siwe.expirationTime) >= Date.now()) {
+            //   throw new NotAuthorisedError('Invalid token, User is not Authorized');
+            // }
+
+            req.member = payload;
+        } catch (err) {
+            throw new NotAuthorisedError('Invalid token, User is not Authorized');
+        }
     }
 
-    /* Verify Auth Stage */
-    try {
-        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-
-        // if (payload.siwe.expirationTime && Date.parse(payload.siwe.expirationTime) >= Date.now()) {
-        //   throw new NotAuthorisedError('Invalid token, User is not Authorized');
-        // }
-
-        req.member = payload;
-    } catch (err) {
-        throw new NotAuthorisedError('Invalid token, User is not Authorized');
-    }
-  }
-
-  next();
+    next();
 };

@@ -80,9 +80,9 @@ export class AccessController {
     deleteAccess = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_DAO}/access/delete/${req.params.daoId}`);
-            next(new DeleteSuccess(result, 'ACCESS ROLE'))
+            next(new DeleteSuccess(result, 'ACCESS ROLE'));
         } catch (err: any) {
-            next(new ErrorException(err,'Something went wrong while deleting an access role' ))
+            next(new ErrorException(err, 'Something went wrong while deleting an access role'));
         }
     };
 
@@ -94,9 +94,9 @@ export class AccessController {
                 dao_id,
                 member_id,
             });
-            next(new FetchSuccess(result, 'ACCESS ROLE'))
+            next(new FetchSuccess(result, 'ACCESS ROLE'));
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching access roles'))
+            next(new ErrorException(err, 'Something went wrong while fetching access roles'));
         }
     };
 }

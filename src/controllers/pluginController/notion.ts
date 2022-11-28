@@ -2,7 +2,13 @@ import axios from 'axios';
 import { Request, Response } from 'express';
 import { getDaoForMember } from '../../lib/daoHelpers';
 import { auth, getAllDatabase, getDatabase, getDatabaseProperties, getPageByID, getPages } from '../../lib/notion';
-import { assignMemberToNotionTask, createProjectFromNotion, createTaskFromNotion, DaoDetailParam, getNotionTasks } from '../../lib/project';
+import {
+    assignMemberToNotionTask,
+    createProjectFromNotion,
+    createTaskFromNotion,
+    DaoDetailParam,
+    getNotionTasks,
+} from '../../lib/project';
 import { MemberOnboardingFlowStep } from '../../utils/enums';
 import { DAORole, MemberDAOView } from '../daoControllers/utils/types';
 import { CreateNotionTaskParam, PropertyValue } from './utils/types';

@@ -11,9 +11,9 @@ export class ActivityController {
             const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/activity/add`, {
                 activity: activity,
             });
-            next(new CreateSuccess(result,'ACTIVITY'));
+            next(new CreateSuccess(result, 'ACTIVITY'));
         } catch (err: any) {
-            next(new ErrorException(err,'Something went wrong while adding Activity'));
+            next(new ErrorException(err, 'Something went wrong while adding Activity'));
         }
     };
 
@@ -23,7 +23,7 @@ export class ActivityController {
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/dao/${daoId}`);
             next(new FetchSuccess(result, 'ACTIVITY'));
         } catch (err: any) {
-            next(new ErrorException(err,'Something went wrong while fetching DAO Activity'));
+            next(new ErrorException(err, 'Something went wrong while fetching DAO Activity'));
         }
     };
 
@@ -34,7 +34,7 @@ export class ActivityController {
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/action/${daoId}/${action}`);
             next(new FetchSuccess(result, 'ACTIVITY'));
         } catch (err: any) {
-            next(new ErrorException(err,'Something went wrong while fetching DAO Activity by Action'));
+            next(new ErrorException(err, 'Something went wrong while fetching DAO Activity by Action'));
         }
     };
 
@@ -45,7 +45,7 @@ export class ActivityController {
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/member/${daoId}/${memberId}`);
             next(new FetchSuccess(result, 'ACTIVITY'));
         } catch (err: any) {
-            next(new ErrorException(err,'Something went wrong while fetching DAO Activity'));
+            next(new ErrorException(err, 'Something went wrong while fetching DAO Activity'));
         }
     };
 
@@ -58,7 +58,7 @@ export class ActivityController {
             );
             next(new FetchSuccess(result, 'ACTIVITY'));
         } catch (err: any) {
-            next(new ErrorException(err,'Something went wrong while fetching Activity by Visibility'));
+            next(new ErrorException(err, 'Something went wrong while fetching Activity by Visibility'));
         }
     };
 
@@ -68,7 +68,7 @@ export class ActivityController {
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/project/${projectId}`);
             next(new FetchSuccess(result, 'ACTIVITY'));
         } catch (err: any) {
-            next(new ErrorException(err,'Something went wrong while fetching Project Activity'));
+            next(new ErrorException(err, 'Something went wrong while fetching Project Activity'));
         }
     };
 
@@ -78,7 +78,7 @@ export class ActivityController {
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/task/${taskId}`);
             next(new FetchSuccess(result, 'ACTIVITY'));
         } catch (err: any) {
-            next(new ErrorException(err,'Something went wrong while fetching Task Activity'));
+            next(new ErrorException(err, 'Something went wrong while fetching Task Activity'));
         }
     };
 
@@ -88,7 +88,7 @@ export class ActivityController {
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/discussion/${discussionId}`);
             next(new FetchSuccess(result, 'ACTIVITY'));
         } catch (err: any) {
-            next(new ErrorException(err,'Something went wrong while fetching Discussion Activity'));
+            next(new ErrorException(err, 'Something went wrong while fetching Discussion Activity'));
         }
     };
 
@@ -98,7 +98,7 @@ export class ActivityController {
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/get/member/${memberId}`);
             next(new FetchSuccess(result, 'ACTIVITY'));
         } catch (err: any) {
-            next(new ErrorException(err,'Something went wrong while fetching Member Activity'));
+            next(new ErrorException(err, 'Something went wrong while fetching Member Activity'));
         }
     };
 }

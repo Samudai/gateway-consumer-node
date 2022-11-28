@@ -6,7 +6,6 @@ export class DiscoveryRouter {
     public router: Router;
     public discoveryController: DiscoveryController;
 
-
     constructor(app: Express) {
         this.app = app;
         this.router = express.Router();
@@ -15,22 +14,10 @@ export class DiscoveryRouter {
 
     discoveryRouter = () => {
         //discovery
-        this.router.get(
-            '/dao',
-            this.discoveryController.discoverDao
-        );
-        this.router.get(
-            '/member',
-            this.discoveryController.discoverMember
-        );
-        this.router.post(
-            '/dao/event/create',
-            this.discoveryController.createDaoEvent
-        )
-        this.router.post(
-            '/member/event/create',
-            this.discoveryController.createMemberEvent
-        )
+        this.router.get('/dao', this.discoveryController.discoverDao);
+        this.router.get('/member', this.discoveryController.discoverMember);
+        this.router.post('/dao/event/create', this.discoveryController.createDaoEvent);
+        this.router.post('/member/event/create', this.discoveryController.createMemberEvent);
 
         this.app.use('/api/discovery', this.router);
     };

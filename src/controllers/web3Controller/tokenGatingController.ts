@@ -21,10 +21,9 @@ export class TokenGatingController {
                     token_gating: true,
                 });
             }
-            next(new CreateSuccess(result, 'TOKEN GATING'))
+            next(new CreateSuccess(result, 'TOKEN GATING'));
         } catch (err: any) {
             next(new ErrorException(err, 'Could not create token gating'));
-            
         }
     };
 
@@ -32,9 +31,9 @@ export class TokenGatingController {
         try {
             const dao_id: string = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_WEB3}/web3/tokengating/get/${dao_id}`);
-            next(new FetchSuccess(result, 'TOKEN GATING'))
+            next(new FetchSuccess(result, 'TOKEN GATING'));
         } catch (err: any) {
-            next(new ErrorException(err, 'Could not fetch token gating'))
+            next(new ErrorException(err, 'Could not fetch token gating'));
         }
     };
 
@@ -42,9 +41,9 @@ export class TokenGatingController {
         try {
             const dao_id: string = req.params.daoId;
             const result = await axios.delete(`${process.env.SERVICE_WEB3}/web3/tokengating/delete/${dao_id}`);
-            next(new DeleteSuccess(result, 'TOKEN GATING'))
+            next(new DeleteSuccess(result, 'TOKEN GATING'));
         } catch (err: any) {
-            next(new ErrorException(err, 'Could not delete token gating'))
+            next(new ErrorException(err, 'Could not delete token gating'));
         }
     };
 }

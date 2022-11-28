@@ -15,12 +15,10 @@ export class FileController {
             });
         } catch (err: any) {
             if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({
-                        message: 'Something went wrong while creating a Project folder',
-                        error: err.response.data,
-                    });
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while creating a Project folder',
+                    error: err.response.data,
+                });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -36,12 +34,10 @@ export class FileController {
             });
         } catch (err: any) {
             if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({
-                        message: 'Something went wrong while retrieving project folder',
-                        error: err.response.data,
-                    });
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while retrieving project folder',
+                    error: err.response.data,
+                });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -57,12 +53,10 @@ export class FileController {
             });
         } catch (err: any) {
             if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({
-                        message: 'Something went wrong while retrieving project folders',
-                        error: err.response.data,
-                    });
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while retrieving project folders',
+                    error: err.response.data,
+                });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

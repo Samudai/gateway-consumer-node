@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
+import ErrorException from '../../errors/exceptionHandlerHelper';
 import {
     AddSuccess,
     BadGateway,
@@ -8,8 +8,8 @@ import {
     DeleteSuccess,
     FetchSuccess,
     UniversalSuccess,
-    UpdateSuccess,
-} from '../../helper/SuccessHandler';
+    UpdateSuccess
+} from '../../lib/helper/Responsehandler';
 import { ClanRole, FetchMemberType } from './utils/enums';
 import { Clan, ClanInvite, ClanMember, ClanMemberInfo, ClanProjectInfo, ClanResponse, ClanView } from './utils/types';
 export class ClansController {

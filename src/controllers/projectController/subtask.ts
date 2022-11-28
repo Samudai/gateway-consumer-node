@@ -1,9 +1,9 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import { SubTask } from './utils/types';
 
 export class SubTaskController {
-    createSubtask = async (req: Request, res: Response) => {
+    createSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const subtask: SubTask = req.body.subtask;
 
@@ -23,7 +23,7 @@ export class SubTaskController {
         }
     };
 
-    updateSubtask = async (req: Request, res: Response) => {
+    updateSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const subtask: SubTask = req.body.subtask;
 
@@ -43,7 +43,7 @@ export class SubTaskController {
         }
     };
 
-    getAllSubtasks = async (req: Request, res: Response) => {
+    getAllSubtasks = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/allsubtask/${req.params.taskId}`);
 
@@ -59,7 +59,7 @@ export class SubTaskController {
         }
     };
 
-    getSubtask = async (req: Request, res: Response) => {
+    getSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/${req.params.subtaskId}`);
 
@@ -75,7 +75,7 @@ export class SubTaskController {
         }
     };
 
-    deleteSubtask = async (req: Request, res: Response) => {
+    deleteSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/subtask/${req.params.subtaskId}`);
 
@@ -91,7 +91,7 @@ export class SubTaskController {
         }
     };
 
-    updateSubtaskStatus = async (req: Request, res: Response) => {
+    updateSubtaskStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const subtask_id: string = req.body.subtaskId;
             const completed: boolean = req.body.completed;

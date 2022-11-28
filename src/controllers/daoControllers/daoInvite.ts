@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { AddSuccess, CreateSuccess, DeleteSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { AddSuccess, CreateSuccess, DeleteSuccess } from '../../lib/helper/Responsehandler';
 
 export class DAOInviteController {
     create = async (req: Request, res: Response, next: NextFunction) => {
@@ -12,7 +12,7 @@ export class DAOInviteController {
                 dao_id,
                 created_by,
             });
-            new CreateSuccess(res, 'Dao Invite', result);
+            new CreateSuccess(res, 'DAO Invite', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating a dao invite'));
         }
@@ -23,7 +23,7 @@ export class DAOInviteController {
             const inviteId = req.params.inviteId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/daoinvite/delete/${inviteId}`);
 
-            new DeleteSuccess(res, 'Dao Invite', result);
+            new DeleteSuccess(res, 'DAO Invite', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a dao invite'));
         }

@@ -1,8 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import { nextTick } from 'process';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { bulkMemberMap } from '../../lib/memberUtils';
 import { DAOAccess, DAOAccessResponse } from './utils/types';
 
@@ -40,13 +39,13 @@ export class AccessController {
                     });
                 }
             }
-            new FetchSuccess(res, 'Dao Access Role', daoAccessResponse);
+            new FetchSuccess(res, 'DAO Access Role', daoAccessResponse);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching access roles'));
         }
     };
 
-    // getAccessForMember = async (req: Request, res: Response) => {
+    // getAccessForMember = async (req: Request, res: Response, next:NextFunction) => {
     //   try {
     //     const accessRoleId = req.params.roleId;
     //     const result = await axios.get(`${process.env.SERVICE_ACCESS}/access/${accessRoleId}`);

@@ -1,7 +1,6 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { FetchSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
 import { generateJWT } from '../../lib/jwt';
 import { getNextStepForMember } from '../../lib/nextstep';
 import { MemberOnboardingFlow, MemberOnboardingFlowStep } from '../../utils/enums';

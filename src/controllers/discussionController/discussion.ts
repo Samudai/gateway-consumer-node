@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { AddSuccess, CreateSuccess, FetchSuccess, UniversalSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { AddSuccess, CreateSuccess, FetchSuccess, UniversalSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { Discussion, DiscussionResponse, Message, MessageResponse, Participant } from './utils/types';
 
@@ -30,7 +30,7 @@ export class DiscussionController {
             const participantResp = await axios.post(`${process.env.SERVICE_DISCUSSION}/participant/addbulk`, {
                 participants: participantList,
             });
-            new CreateSuccess(res, 'DISCUSSION', response);
+            new CreateSuccess(res, 'Discussion', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Discussion creation failed!'));
         }
@@ -42,7 +42,7 @@ export class DiscussionController {
             const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/update`, {
                 discussion,
             });
-            new UpdateSuccess(res, 'DISCUSSION', response);
+            new UpdateSuccess(res, 'Discussion', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Discussion update failed!'));
         }
@@ -58,7 +58,7 @@ export class DiscussionController {
                 closed,
                 updated_by,
             });
-            new UniversalSuccess(res, 'DISCUSSION CLOSED', response.data);
+            new UniversalSuccess(res, 'Discussion Closed', response.data);
         } catch (err: any) {
             next(new ErrorException(err, 'Discussion close failed!'));
         }
@@ -68,7 +68,7 @@ export class DiscussionController {
         try {
             const discussion_id: string = req.params.discussionId;
             const response = await axios.get(`${process.env.SERVICE_DISCUSSION}/discussion/${discussion_id}`);
-            new FetchSuccess(res, 'DISCUSSION', response);
+            new FetchSuccess(res, 'Discussion', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Discussion fetch failed!'));
         }
@@ -133,7 +133,7 @@ export class DiscussionController {
                     });
                 }
             }
-            new FetchSuccess(res, 'DISCUSSION', discussionResponse);
+            new FetchSuccess(res, 'Discussion', discussionResponse);
         } catch (err: any) {
             next(new ErrorException(err, 'Discussion fetch failed!'));
         }
@@ -145,7 +145,7 @@ export class DiscussionController {
             const discussionResult = await axios.get(
                 `${process.env.SERVICE_DISCUSSION}/discussion/byproposal/${proposalId}`
             );
-            new FetchSuccess(res, 'DISCUSSION', discussionResult);
+            new FetchSuccess(res, 'Discussion by Proposal', discussionResult);
         } catch (err: any) {
             next(new ErrorException(err, 'Discussion fetch failed!'));
         }
@@ -210,7 +210,7 @@ export class DiscussionController {
                     });
                 }
             }
-            new FetchSuccess(res, 'DISCUSSION', discussionResponse);
+            new FetchSuccess(res, 'Discussion', discussionResponse);
         } catch (err: any) {
             next(new ErrorException(err, 'Discussion fetch failed!'));
         }
@@ -222,7 +222,7 @@ export class DiscussionController {
             const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/message/create`, {
                 message,
             });
-            new CreateSuccess(res, 'MESSAGE', response);
+            new CreateSuccess(res, 'Message', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Message creationg failed!'));
         }
@@ -234,7 +234,7 @@ export class DiscussionController {
             const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/participant/add`, {
                 participant,
             });
-            new AddSuccess(res, 'PARTICIPANT', response);
+            new AddSuccess(res, 'Participant', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Participants addition failed!'));
         }
@@ -246,7 +246,7 @@ export class DiscussionController {
             const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/participant/remove`, {
                 participant,
             });
-            new UniversalSuccess(res, 'PARTICIPANT removed', response.data);
+            new UniversalSuccess(res, 'Participant removed', response.data);
         } catch (err: any) {
             next(new ErrorException(err, 'Participant removal failed!'));
         }
@@ -259,7 +259,7 @@ export class DiscussionController {
             const response = await axios.get(
                 `${process.env.SERVICE_DISCUSSION}/participant/isparticipant/${discussionId}/${memberId}`
             );
-            new UniversalSuccess(res, response.data, 'PARTICIPANT checked');
+            new UniversalSuccess(res, response.data, 'Participant checked');
         } catch (err: any) {
             next(new ErrorException(err, 'Participants check failed!'));
         }
@@ -303,7 +303,7 @@ export class DiscussionController {
                     messageResponse.push(messageData);
                 }
             }
-            new FetchSuccess(res, 'MESSAGES', messageResponse);
+            new FetchSuccess(res, 'Messages', messageResponse);
         } catch (err: any) {
             next(new ErrorException(err, 'Messages fetch failed!'));
         }
@@ -314,7 +314,7 @@ export class DiscussionController {
             const response = await axios.get(
                 `${process.env.SERVICE_DISCUSSION}/participant/${req.params.discussionId}`
             );
-            new FetchSuccess(res, 'PARTICIPANTS', response);
+            new FetchSuccess(res, 'Participants', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Participants fetch failed!'));
         }

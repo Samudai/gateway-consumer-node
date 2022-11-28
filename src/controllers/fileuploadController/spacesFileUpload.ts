@@ -1,8 +1,7 @@
-import { Response, Request, NextFunction } from 'express';
-import axios from 'axios';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { UploadSuccess } from '../../lib/helper/Responsehandler';
 import { uploadFileToSpaces } from '../../lib/spacesFileUpload';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { UploadSuccess } from '../../helper/SuccessHandler';
 
 export class SpacesFileUploadController {
     uploadFile = async (req: Request, res: Response, next: NextFunction) => {

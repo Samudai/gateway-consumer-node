@@ -6,8 +6,8 @@ import { TaskController } from '../../controllers/projectController/task';
 import { TaskFormResponseController } from '../../controllers/projectController/taskFormResponse';
 import { manageProjectAccess, memberProjectViewAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { projectManageAccess, projectViewAccess, taskCreateAccess } from '../../middlewares/ProjectRoleAuth';
-import { requireVerifyAuth } from '../../helper/verifyHelper';
 import { taskAccessAuth } from '../../middlewares/taskAuth';
+import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 
 export class ProjectManagementRouter {
     app: Express;

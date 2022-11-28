@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { JobFile } from './utils/types';
 
 export class JobFileController {
@@ -11,7 +11,7 @@ export class JobFileController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/jobfile/create`, {
                 job_file: job_file,
             });
-            new CreateSuccess(res, 'JOB FILE', result);
+            new CreateSuccess(res, 'Job File', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating a job file'));
         }
@@ -20,7 +20,7 @@ export class JobFileController {
     getJobFiles = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/jobfile/list/${req.params.jobId}`);
-            new FetchSuccess(res, 'JOB FILES', result);
+            new FetchSuccess(res, 'Job Files', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving job files'));
         }
@@ -29,7 +29,7 @@ export class JobFileController {
     deleteFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/jobfile/${req.params.fileId}`);
-            new DeleteSuccess(res, 'JOB FILE', result);
+            new DeleteSuccess(res, 'Job File', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a job file'));
         }

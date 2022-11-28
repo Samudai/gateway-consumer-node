@@ -4,11 +4,11 @@ import { MemberDiscoveryController } from '../../controllers/memberController/di
 import { LoginController } from '../../controllers/memberController/login';
 import { MemberController } from '../../controllers/memberController/member';
 import { MemberReviewController } from '../../controllers/memberController/reviews';
+import { MemberRewardController } from '../../controllers/memberController/rewards';
 import { SignupController } from '../../controllers/memberController/signup';
 import { MemberSocialsController } from '../../controllers/memberController/socials';
 import { MemberWalletController } from '../../controllers/memberController/wallet';
-import { requireVerifyAuth } from '../../helper/verifyHelper';
-import { MemberRewardController } from '../../controllers/memberController/rewards';
+import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 // import { requireAuth } from '../../middlewares/requireA } from '../../middlewares/verifyAuth';
 
 export class MemberRouter {
@@ -61,10 +61,6 @@ export class MemberRouter {
         this.router.post('/update/ceramic', requireVerifyAuth, this.memberController.updateCeramicStream);
         this.router.post('/update/subdomain', requireVerifyAuth, this.memberController.updateSubdomainForMember);
         this.router.get('/get/invitecount/:memberId', requireVerifyAuth, this.memberController.getInviteCountForMember);
-
-        //Discovery
-        this.router.post('/discovercaptain', requireVerifyAuth, this.memberDiscoveryController.discoverCaptain);
-        this.router.post('/discovermember', requireVerifyAuth, this.memberDiscoveryController.discoverMember);
 
         //skill
         //this.router.post('/skill/create', this.memberController.createMemberSkill);

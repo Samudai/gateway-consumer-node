@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { UniversalSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { UniversalSuccess } from '../../lib/helper/Responsehandler';
 import { MemberFilter } from './utils/types';
 
 export class MemberDiscoveryController {

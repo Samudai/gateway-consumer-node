@@ -1,12 +1,9 @@
-import { Response, Request, NextFunction } from 'express';
 import axios from 'axios';
-import { TaskStatus } from '../controllers/projectController/utils/enums';
+import { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import { getDAOAccessForRole, getProjectAccess } from '../lib/accessHelpers';
-import { AccessType } from '../controllers/amsController/utils/types';
 import { NotAuthorisedError } from '../errors/authError';
+import { getProjectAccess } from '../lib/accessHelpers';
 import { getProject } from '../lib/project';
-// import { getAccessRoles } from '../lib/helpers';
 
 interface MemberPayload {
     member_id: string;

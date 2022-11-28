@@ -1,7 +1,6 @@
-import { Response, Request, NextFunction } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import { CustomError } from '../errors/customError';
-import { Success } from '../helper/SuccessHandler';
-import { HttpException } from '../helper/exceptionHandlerHelper';
+import { HttpException } from '../errors/exceptionHandlerHelper';
 
 export const errorHandler = (error: Error, req: Request, res: Response, next: NextFunction) => {
     if (error instanceof CustomError) {

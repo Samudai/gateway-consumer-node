@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { FetchSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
 import { getGuildsWithSteps } from '../../lib/guilds';
+import { FetchSuccess } from '../../lib/helper/Responsehandler';
 import { FetchMemberType } from '../memberController/utils/enums';
 
 export class DiscordController {
@@ -10,7 +10,7 @@ export class DiscordController {
         try {
             const guildId: string = req.params.guildId;
             const response = await axios.get(`${process.env.SERVICE_DISCORD}/event/byguildid/${guildId}`);
-            new FetchSuccess(res, 'EVENTS', response);
+            new FetchSuccess(res, 'Events', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching events'));
         }
@@ -32,7 +32,7 @@ export class DiscordController {
                 const response = await axios.get(`${process.env.SERVICE_DISCORD}/event/byuserid/${userId}`);
                 new FetchSuccess(res, 'EVENTS', response);
             }
-            new FetchSuccess(res, 'EVENTS', []);
+            new FetchSuccess(res, 'Events', []);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching events'));
         }
@@ -44,7 +44,7 @@ export class DiscordController {
 
             const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
 
-            new FetchSuccess(res, 'GUILDS', { guildsInfo, memberGuilds });
+            new FetchSuccess(res, 'Guilds', { guildsInfo, memberGuilds });
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching events'));
         }

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { AddSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { AddSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { getMemberByWallet } from '../../lib/memberUtils';
 import { FetchMemberType } from '../memberController/utils/enums';
 import { MemberReward } from '../memberController/utils/types';
@@ -49,7 +49,7 @@ export class PaymentController {
             const daoId = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/${daoId}`);
 
-            new FetchSuccess(res, 'Payments for Dao', response);
+            new FetchSuccess(res, 'Payments for DAO', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Payment could not be retrieved!'));
         }

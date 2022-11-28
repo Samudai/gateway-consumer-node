@@ -1,222 +1,122 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { FileFolder, ProjectFile, TaskFile } from './utils/types';
 
 export class FileController {
-    createProjectFolders = async (req: Request, res: Response) => {
+    createProjectFolders = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const fileFolder: FileFolder = req.body.fileFolder;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/folder/create`, {
                 folder: fileFolder,
             });
-            return res.status(201).send({
-                message: 'Project folder created successfully',
-                data: result.data,
-            });
+            new CreateSuccess(res, 'Project Folder', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Error while creating a Project folder',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while creating project folder'));
         }
     };
 
-    getProjectFolderById = async (req: Request, res: Response) => {
+    getProjectFolderById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/folder/${req.params.folderId}`);
-            return res.status(200).send({
-                message: 'Project folder retrieved successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'Project Folder', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Error while retrieving project folder',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while retrieving project folder'));
         }
     };
 
-    getProjectFileFolders = async (req: Request, res: Response) => {
+    getProjectFileFolders = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/folder/byproject/${req.params.projectId}`);
-            return res.status(200).send({
-                message: 'Project folders retrieved successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'Project Folder', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Error while retrieving project folders',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while retrieving project folders'));
         }
     };
 
-    updateProjectFolder = async (req: Request, res: Response) => {
+    updateProjectFolder = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const fileFolder: FileFolder = req.body.fileFolder;
             const result = await axios.put(`${process.env.SERVICE_PROJECT}/folder/update`, {
                 folder: fileFolder,
             });
-            return res.status(200).send({
-                message: 'Project folder updated successfully',
-                data: result.data,
-            });
+            new UpdateSuccess(res, 'Project Folder', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Error while updating project folder', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating project folder'));
         }
     };
 
-    deleteProjectFolder = async (req: Request, res: Response) => {
+    deleteProjectFolder = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/folder/delete/${req.params.folderId}`);
-            return res.status(200).send({
-                message: 'Project folder deleted successfully',
-                data: result.data,
-            });
+            new DeleteSuccess(res, 'Project Folder', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Error while deleting project folder', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting project folder'));
         }
     };
 
-    uploadProjectFile = async (req: Request, res: Response) => {
+    uploadProjectFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project_file: ProjectFile = req.body.projectFile;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/projectfile/create`, {
                 project_file,
             });
-            res.status(200).send({
-                message: 'File uploaded successfully',
-                data: result.data,
-            });
+            new CreateSuccess(res, 'Project File', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Error while adding file ', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while uploading project file'));
         }
     };
 
-    getProjectFilesForFolder = async (req: Request, res: Response) => {
+    getProjectFilesForFolder = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const folder_id: string = req.params.projectId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/projectfile/list/${folder_id}`);
-            res.status(200).send({
-                message: 'File fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'Project Files', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Error while fetching file ', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching files'));
         }
     };
 
-    deleteProjectFile = async (req: Request, res: Response) => {
+    deleteProjectFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project_file_id: string = req.params.projectFileId;
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/projectfile/${project_file_id}`);
-            res.status(200).send({
-                message: 'File deleted successfully',
-                data: result.data,
-            });
+            new DeleteSuccess(res, 'Project File', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Error while deleting file ', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting file'));
         }
     };
 
-    uploadTaskFile = async (req: Request, res: Response) => {
+    uploadTaskFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task_file: TaskFile = req.body.taskFile;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/taskfile/create`, {
                 task_file,
             });
-            res.status(200).send({
-                message: 'File uploaded successfully',
-                data: result.data,
-            });
+            new CreateSuccess(res, 'Task File', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Error while adding file ', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while uploading file'));
         }
     };
 
-    getTaskFile = async (req: Request, res: Response) => {
+    getTaskFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task_id: string = req.params.taskId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/taskfile/${task_id}`);
-            res.status(200).send({
-                message: 'File fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'Task File', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Error while fetching file ', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching file'));
         }
     };
 
-    deleteTaskFile = async (req: Request, res: Response) => {
+    deleteTaskFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task_file_id: string = req.params.taskFileId;
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/taskfile/${task_file_id}`);
-            res.status(200).send({
-                message: 'File deleted successfully',
-                data: result.data,
-            });
+            new DeleteSuccess(res, 'Task File', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Error while deleting file ', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting file'));
         }
     };
 }

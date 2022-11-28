@@ -1,7 +1,7 @@
 import express, { Express, Router } from 'express';
 import { DashBoardController } from '../../controllers/dashboardController/dashboard';
 import { DashBoardWidgetController } from '../../controllers/dashboardController/dashboardWidgetController';
-import { dashbhoardViewAccess, manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { dashbhoardViewAccess, manageDAOAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 
 export class DashboardRouter {
     app: Express;
@@ -19,20 +19,20 @@ export class DashboardRouter {
 
     dashboardrouter = () => {
         //dashboard
-        this.dashboardRouter.post('/create', manageDaoAccess, this.dashboardController.createDashboard);
-        this.dashboardRouter.post('/update', manageDaoAccess, this.dashboardController.updateDashboard);
+        this.dashboardRouter.post('/create', manageDAOAccess, this.dashboardController.createDashboard);
+        this.dashboardRouter.post('/update', manageDAOAccess, this.dashboardController.updateDashboard);
         this.dashboardRouter.get('/list/:daoId', dashbhoardViewAccess, this.dashboardController.listDashboardForDAO);
-        this.dashboardRouter.delete('/delete/:dashboardId', manageDaoAccess, this.dashboardController.deleteDashboard);
+        this.dashboardRouter.delete('/delete/:dashboardId', manageDAOAccess, this.dashboardController.deleteDashboard);
         this.dashboardRouter.post(
             '/update/visibility',
-            manageDaoAccess,
+            manageDAOAccess,
             this.dashboardController.updateDashboardVisibility
         );
 
         //Widgets
 
-        this.dashboardRouter.post('/widget/create', manageDaoAccess, this.dashboardWidgetController.createWidgets);
-        this.dashboardRouter.post('/widget/update', manageDaoAccess, this.dashboardWidgetController.updateWidgets);
+        this.dashboardRouter.post('/widget/create', manageDAOAccess, this.dashboardWidgetController.createWidgets);
+        this.dashboardRouter.post('/widget/update', manageDAOAccess, this.dashboardWidgetController.updateWidgets);
         this.dashboardRouter.get(
             '/widget/list/:dashboardId',
             viewAccess,
@@ -40,12 +40,12 @@ export class DashboardRouter {
         );
         this.dashboardRouter.delete(
             '/widget/delete/:widgetId',
-            manageDaoAccess,
+            manageDAOAccess,
             this.dashboardWidgetController.deleteWidgets
         );
         this.dashboardRouter.post(
             '/widget/update/active',
-            manageDaoAccess,
+            manageDAOAccess,
             this.dashboardWidgetController.updateWidgetActive
         );
 

@@ -1,8 +1,8 @@
 import express, { Express, Router } from 'express';
 import { PaymentController } from '../../controllers/paymentController/payment';
 import { ProviderController } from '../../controllers/paymentController/provider';
-import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
-import { requireVerifyAuth } from '../../helper/verifyHelper';
+import { manageDAOAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 
 export class PaymentRouter {
     app: Express;
@@ -32,15 +32,15 @@ export class PaymentRouter {
 
         //Provider
         this.router.post('/provider/create', this.providerController.create);
-        this.router.get('/provider/get/dao/:daoId', requireVerifyAuth, this.providerController.getProviderForDao);
-        this.router.post('/provider/update', manageDaoAccess, this.providerController.updateProvider);
-        this.router.delete('/provider/delete/:providerId', manageDaoAccess, this.providerController.deleteProvider);
+        this.router.get('/provider/get/dao/:daoId', requireVerifyAuth, this.providerController.getProviderForDAO);
+        this.router.post('/provider/update', manageDAOAccess, this.providerController.updateProvider);
+        this.router.delete('/provider/delete/:providerId', manageDAOAccess, this.providerController.deleteProvider);
         this.router.get(
             '/provider/get/default/:daoId',
             requireVerifyAuth,
             this.providerController.getDAODefaultProvider
         );
-        this.router.post('/provider/update/default', manageDaoAccess, this.providerController.updateDefaultProvider);
+        this.router.post('/provider/update/default', manageDAOAccess, this.providerController.updateDefaultProvider);
 
         this.router.get('/chain/list', requireVerifyAuth, this.providerController.getChainList);
 

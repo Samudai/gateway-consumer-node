@@ -2,8 +2,8 @@ import express, { Express, Router } from 'express';
 import { TokenGatingController } from '../../controllers/web3Controller/tokenGatingController';
 import { VerifiableCredController } from '../../controllers/web3Controller/verifiableCredController';
 import { Web3Controller } from '../../controllers/web3Controller/web3Controller';
-import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
-import { requireVerifyAuth } from '../../helper/verifyHelper';
+import { manageDAOAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 
 export class Web3Router {
     app: Express;
@@ -23,11 +23,11 @@ export class Web3Router {
 
     web3Router = () => {
         //Project
-        this.router.post('/api/web3/tokengating/add', manageDaoAccess, this.tokenGatingController.addTokenGating);
+        this.router.post('/api/web3/tokengating/add', manageDAOAccess, this.tokenGatingController.addTokenGating);
         this.router.get('/api/web3/tokengating/get/:daoId', viewAccess, this.tokenGatingController.getTokenGating);
         this.router.delete(
             '/api/web3/tokengating/delete/:daoId',
-            manageDaoAccess,
+            manageDAOAccess,
             this.tokenGatingController.deleteTokenGating
         );
 

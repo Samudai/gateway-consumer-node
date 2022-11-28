@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { deleteMemberFromRedis } from '../../lib/memberUtils';
 import { upload } from '../../lib/profilePhotoUpload';
 import { MemberOnboardingFlowStep, ProfilePicture } from '../../utils/enums';
@@ -74,9 +74,8 @@ export class MemberController {
 
             if (clearRedis) {
                 new UpdateSuccess(res, 'MEMBER', { member: member, socials: socials });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: 'Redis error' });
             }
+            return res.status(500).send({ message: 'Internal server error', error: 'Redis error' });
         } catch (err: any) {
             next(new ErrorException(err, 'Error while updating a member'));
         }

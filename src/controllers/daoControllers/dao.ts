@@ -1,81 +1,80 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { getDAOForMember, getDAOInfo } from '../../lib/daoHelpers';
 import {
     AddSuccess,
     BadGateway,
     CreateSuccess,
     DeleteSuccess,
     FetchSuccess,
-    UpdateSuccess,
-} from '../../helper/SuccessHandler';
-import { getDaoForMember, getDAOInfo } from '../../lib/daoHelpers';
-import { DAOOnboardingFlow } from '../../utils/enums';
+    UpdateSuccess
+} from '../../lib/helper/Responsehandler';
 import { Dashboard } from '../dashboardController/utils/types';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
 import { DAO, MemberDAOView } from './utils/types';
 
 export class DAOProfileController {
-    createDaoProfile = async (req: Request, res: Response, next: NextFunction) => {
+    createDAOProfile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoProfile: DAO = req.body.daoProfile;
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/create`, {
                 dao: daoProfile,
             });
-            new CreateSuccess(res, 'Dao profile', result);
+            new CreateSuccess(res, 'DAO profile', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating a dao profile'));
         }
     };
 
-    getDaoProfile = async (req: Request, res: Response, next: NextFunction) => {
+    getDAOProfile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/${daoId}`);
-            new FetchSuccess(res, 'Dao Profile', result);
+            new FetchSuccess(res, 'DAO Profile', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a dao profile'));
         }
     };
 
-    getDaobyGuildId = async (req: Request, res: Response, next: NextFunction) => {
+    getDAObyGuildId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const guildId = req.params.guildId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/byguildid/${guildId}`);
             if (result.data.dao) {
-                new FetchSuccess(res, 'Dao by Guild Id', result);
+                new FetchSuccess(res, 'DAO by Guild Id', result);
             } else {
-                new FetchSuccess(res, 'Dao by Guild Id', null);
+                new FetchSuccess(res, 'DAO by Guild Id', null);
             }
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a dao by Guild Id'));
         }
     };
 
-    getDaoForMember = async (req: Request, res: Response, next: NextFunction) => {
+    getDAOForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
-            const result = await getDaoForMember(memberId);
-            new FetchSuccess(res, 'Dao for Member', result);
+            const result = await getDAOForMember(memberId);
+            new FetchSuccess(res, 'DAO for Member', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a dao for member'));
         }
     };
 
-    updateDaoProfile = async (req: Request, res: Response, next: NextFunction) => {
+    updateDAOProfile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoProfile: DAO = req.body.daoProfile;
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update`, {
                 dao: daoProfile,
             });
-            new UpdateSuccess(res, 'Dao Profile', result);
+            new UpdateSuccess(res, 'DAO Profile', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while updating a dao profile'));
         }
     };
 
-    deleteDao = async (req: Request, res: Response, next: NextFunction) => {
+    deleteDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/dao/delete/${daoId}`);
@@ -90,9 +89,9 @@ export class DAOProfileController {
             const daoId = req.params.daoId;
             const access = req.params.access;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/members/${daoId}/${access}`);
-            new FetchSuccess(res, 'Dao Members By Access', result);
+            new FetchSuccess(res, 'DAO Members By Access', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching Dao Members By Access'));
+            next(new ErrorException(err, 'Error while fetching DAO Members By Access'));
         }
     };
 
@@ -120,14 +119,14 @@ export class DAOProfileController {
 
             if (daos && daos.length > 0) {
                 const dao_id = daos.find((dao) => dao.onboarding === false)?.dao_id;
-                new FetchSuccess(res, 'Latest Dao for Member', result);
+                new FetchSuccess(res, 'Latest DAO for Member', result);
             }
-            new DeleteSuccess(res, 'Latest Dao for Member', null);
+            new DeleteSuccess(res, 'Latest DAO for Member', null);
         } catch (err: any) {
             if (err.response) {
-                new FetchSuccess(res, 'Latest Dao for Member not', null);
+                new FetchSuccess(res, 'Latest DAO for Member not', null);
             } else {
-                new FetchSuccess(res, 'Latest Dao for Member not', null);
+                new FetchSuccess(res, 'Latest DAO for Member not', null);
             }
         }
     };
@@ -208,7 +207,7 @@ export class DAOProfileController {
                 const deleteOnboarding = await axios.delete(
                     `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${dao_id}`
                 );
-                new UpdateSuccess(res, 'Onboarding for Dao', null);
+                new UpdateSuccess(res, 'Onboarding for DAO', null);
             } else {
                 new BadGateway(res, 'Onboarding');
             }

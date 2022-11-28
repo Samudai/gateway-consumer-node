@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { Collaboration } from './utils/types';
 
 export class DAOCollaborationController {
@@ -11,7 +11,7 @@ export class DAOCollaborationController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/collaboration/create`, {
                 collaboration: collaboration,
             });
-            new CreateSuccess(res, 'Dao Collaboration', result);
+            new CreateSuccess(res, 'DAO Collaboration', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating a dao collaboration'));
         }
@@ -21,7 +21,7 @@ export class DAOCollaborationController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/collaboration/list/${daoId}`);
-            new FetchSuccess(res, 'Dao Collaboration List', result);
+            new FetchSuccess(res, 'DAO Collaboration List', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a dao collaboration'));
         }
@@ -31,7 +31,7 @@ export class DAOCollaborationController {
         try {
             const collaborationId = req.params.collaborationId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/collaboration/delete/${collaborationId}`);
-            new DeleteSuccess(res, 'Dao Collaboration', result);
+            new DeleteSuccess(res, 'DAO Collaboration', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a dao collaboration'));
         }

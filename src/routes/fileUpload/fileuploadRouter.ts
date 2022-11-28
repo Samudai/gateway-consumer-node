@@ -1,7 +1,7 @@
 import express, { Express, Router } from 'express';
-import { FileController } from '../../controllers/projectController/fileUpload';
-import { requireVerifyAuth } from '../../helper/verifyHelper';
 import { SpacesFileUploadController } from '../../controllers/fileuploadController/spacesFileUpload';
+import { FileController } from '../../controllers/projectController/fileUpload';
+import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 
 export class UploadRouter {
     app: Express;

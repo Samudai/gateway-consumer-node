@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { AddSuccess, CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { AddSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { Provider } from './utils/types';
 
 export class ProviderController {
@@ -17,18 +17,14 @@ export class ProviderController {
         }
     };
 
-    getProviderForDao = async (req: Request, res: Response, next: NextFunction) => {
+    getProviderForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_DAO}/provider/list/${daoId}`);
             if (response.data.provider_list !== null) {
-                new FetchSuccess(res, 'Provider for Dao', response.data.provider_list);
-            } else {
-                return res.status(200).send({
-                    message: 'No Providers found',
-                    data: { data: [] },
-                });
+                new FetchSuccess(res, 'Provider for DAO', response.data.provider_list);
             }
+            new FetchSuccess(res, 'Provider for DAO', []);
         } catch (err: any) {
             next(new ErrorException(err, 'Provider could not be Retrieved!'));
         }
@@ -71,7 +67,7 @@ export class ProviderController {
             const response = await axios.get(`${process.env.SERVICE_DAO}/provider/default/${daoId}`);
             new FetchSuccess(res, 'Default Provider', response.data.provider);
         } catch (err: any) {
-            next(new ErrorException(err, 'Default Provider for Dao could not be Retrieved!'));
+            next(new ErrorException(err, 'Default Provider for DAO could not be Retrieved!'));
         }
     };
 

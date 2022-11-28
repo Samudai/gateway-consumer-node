@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { FavouriteJob } from './utils/types';
 
 export class JobsFavouriteController {
@@ -20,7 +20,7 @@ export class JobsFavouriteController {
     getFavouriteForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/favourite/bymemberid/${req.params.memberId}`);
-            new FetchSuccess(res, 'FAVOURITE', result);
+            new FetchSuccess(res, 'Favourite', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving a favourite'));
         }
@@ -29,7 +29,7 @@ export class JobsFavouriteController {
     deleteFavourite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/favourite/delete/${req.params.favouriteId}`);
-            new DeleteSuccess(res, 'FAVOURITE', result);
+            new DeleteSuccess(res, 'Favourite', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a favourite'));
         }
@@ -38,7 +38,7 @@ export class JobsFavouriteController {
     getCountForJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/favourite/countbyjob/${req.params.jobId}`);
-            new FetchSuccess(res, 'FAVOURITE COUNT', result);
+            new FetchSuccess(res, 'Favourite count', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving a favourite count'));
         }

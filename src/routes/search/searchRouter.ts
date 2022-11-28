@@ -1,6 +1,6 @@
 import express, { Express } from 'express';
 import { SearchController } from '../../controllers/searchController/search';
-import { requireVerifyAuth } from '../../helper/verifyHelper';
+import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 
 export class SearchRouter {
     app: Express;

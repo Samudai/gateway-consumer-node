@@ -15,7 +15,7 @@ class ErrorException extends HttpException {
         if (err.response) {
             super(err.response.status, message, err.response.data);
         } else {
-            super(500, `INTERNAL SERVER ERROR`, JSON.stringify(err));
+            super(500, `Internal server error`, JSON.stringify(err));
         }
     }
 }

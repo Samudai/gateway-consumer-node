@@ -1,8 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import { nextTick } from 'process';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { FeaturedSuccess, FoundSuccess, UpdateSuccess, VerifySuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { FeaturedSuccess, FoundSuccess, UpdateSuccess, VerifySuccess } from '../../lib/helper/Responsehandler';
 import { TwitterResponse } from './utils/types';
 
 export class TwitterController {

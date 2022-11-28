@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { Dashboard, DashboardResponse } from './utils/types';
 
 export class DashBoardController {
@@ -29,7 +29,7 @@ export class DashBoardController {
                     dashboardResponse.widgets = [];
                 }
             }
-            new CreateSuccess(res, 'DASHBOARD', { dashboard: dashboardResponse });
+            new CreateSuccess(res, 'Dashboard', { dashboard: dashboardResponse });
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating a dashboard'));
         }
@@ -39,12 +39,12 @@ export class DashBoardController {
         try {
             const result = await axios.get(`${process.env.SERVICE_DASHBOARD}/dashboard/list/${req.params.daoId}`);
             if (res.locals.default) {
-                return res.status(200).send({ message: 'Dashboard list successfully', data: result.data });
+                new FetchSuccess(res, 'Dashboard List', { dashboards: result });
             } else {
                 const dashboardList = result.data.dashboards.filter((dashboard: any) => {
                     return dashboard.default === true && dashboard.visibility === 'public';
                 });
-                new FetchSuccess(res, 'DASHBOARD LIST', { dashboards: dashboardList });
+                new FetchSuccess(res, 'Dashboard List', { dashboards: dashboardList });
             }
         } catch (err: any) {
             next(new ErrorException(err, 'Error while listing dashboards'));
@@ -57,7 +57,7 @@ export class DashBoardController {
             const result = await axios.put(`${process.env.SERVICE_DASHBOARD}/dashboard/update`, {
                 dashboard: dashboard,
             });
-            new UpdateSuccess(res, 'DASHBOARD', result);
+            new UpdateSuccess(res, 'Dashboard', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while updating a dashboard'));
         }
@@ -68,7 +68,7 @@ export class DashBoardController {
             const result = await axios.delete(
                 `${process.env.SERVICE_DASHBOARD}/dashboard/delete/${req.params.dashboardId}`
             );
-            new DeleteSuccess(res, 'DASHBOARD', result);
+            new DeleteSuccess(res, 'Dashboard', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a dashboard'));
         }
@@ -82,7 +82,7 @@ export class DashBoardController {
                 dashboard_id: dashboard_id,
                 visibility: visibility,
             });
-            new UpdateSuccess(res, 'DASHBOARD', result);
+            new UpdateSuccess(res, 'Dashboard', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while updating dashboard visibility'));
         }

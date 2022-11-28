@@ -7,7 +7,7 @@ import { JobsController } from '../../controllers/jobsController/jobs';
 import { SkillConroller } from '../../controllers/jobsController/skill';
 import { SubmissionController } from '../../controllers/jobsController/submissions';
 import { TagController } from '../../controllers/jobsController/tag';
-import { requireVerifyAuth } from '../../helper/verifyHelper';
+import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 
 export class JobsRouter {
     app: Express;
@@ -62,20 +62,17 @@ export class JobsRouter {
         this.jobRouter.get('/list/:daoId', requireVerifyAuth, this.jobController.getJobsForDAO);
         this.jobRouter.get(
             '/getjobsbymember/:memberId',
-
             requireVerifyAuth,
             this.jobController.getJobCreatedByMember
         );
         this.jobRouter.delete('/delete/:jobId', requireVerifyAuth, this.jobController.deleteJob);
         this.jobRouter.post(
             '/list/projects/member',
-
             requireVerifyAuth,
             this.jobController.listProjectJobsForMember
         );
         this.jobRouter.post(
             '/list/tasks/member',
-
             requireVerifyAuth,
             this.jobController.listTaskJobsForMember
         );
@@ -90,7 +87,6 @@ export class JobsRouter {
         this.skillRouter.get('/list/job', requireVerifyAuth, this.skillController.getSkillListForJob);
         this.skillRouter.get(
             '/list/bounty',
-
             requireVerifyAuth,
             this.skillController.getSkillListForBounty
         );
@@ -108,148 +104,49 @@ export class JobsRouter {
         //this.tagRouter.delete('/delete/:tagId', this.tagController.deleteTag);
 
         //Applicant
-        this.applicantRouter.post(
-            '/create',
+        this.applicantRouter.post('/create', requireVerifyAuth, this.applicantController.createApplicant);
+        this.applicantRouter.get('/get/:applicantId', requireVerifyAuth, this.applicantController.getApplicant);
 
-            requireVerifyAuth,
-            this.applicantController.createApplicant
-        );
-        this.applicantRouter.get(
-            '/get/:applicantId',
+        this.applicantRouter.get('/list/:jobId', requireVerifyAuth, this.applicantController.getApplicantsList);
 
-            requireVerifyAuth,
-            this.applicantController.getApplicant
-        );
+        this.applicantRouter.get('/list/member/:memberId', requireVerifyAuth, this.applicantController.getApplicantsListForMember);
 
-        this.applicantRouter.get(
-            '/list/:jobId',
+        this.applicantRouter.delete('/delete/:applicantId', requireVerifyAuth, this.applicantController.deleteApplicant);
 
-            requireVerifyAuth,
-            this.applicantController.getApplicantsList
-        );
-
-        this.applicantRouter.get(
-            '/list/member/:memberId',
-
-            requireVerifyAuth,
-            this.applicantController.getApplicantsListForMember
-        );
-
-        this.applicantRouter.delete(
-            '/delete/:applicantId',
-            requireVerifyAuth,
-            this.applicantController.deleteApplicant
-        );
-
-        this.applicantRouter.get(
-            '/list/clan/:clanId',
-
-            requireVerifyAuth,
-            this.applicantController.getApplicantsListForClan
-        );
+        this.applicantRouter.get('/list/clan/:clanId', requireVerifyAuth, this.applicantController.getApplicantsListForClan);
 
         this.applicantRouter.post('/update', requireVerifyAuth, this.applicantController.updateApplicant);
 
         //Bounty
         this.bountyRouter.post('/create', requireVerifyAuth, this.bountyController.create);
         this.bountyRouter.get('/:bountyId', requireVerifyAuth, this.bountyController.getBountyById);
-        this.bountyRouter.get(
-            '/list/:projectId',
-
-            requireVerifyAuth,
-            this.bountyController.listBountyForProject
-        );
-        this.bountyRouter.get(
-            '/list/created/:memberId',
-
-            requireVerifyAuth,
-            this.bountyController.listCreatedBountyByMember
-        );
-        this.bountyRouter.post(
-            '/list/member',
-
-            requireVerifyAuth,
-            this.bountyController.listForMember
-        );
+        this.bountyRouter.get('/list/:projectId', requireVerifyAuth, this.bountyController.listBountyForProject);
+        this.bountyRouter.get('/list/created/:memberId', requireVerifyAuth, this.bountyController.listCreatedBountyByMember);
+        this.bountyRouter.post('/list/member', requireVerifyAuth, this.bountyController.listForMember);
         this.bountyRouter.post('/update', requireVerifyAuth, this.bountyController.updateBounty);
         this.bountyRouter.delete('/delete/:bountyId', requireVerifyAuth, this.bountyController.deleteBounty);
 
         //Bounty file Router
         this.bountyFileRouter.post('/create', requireVerifyAuth, this.bountyController.bountyFileCreate);
-        this.bountyFileRouter.get(
-            '/list/:bountyId',
-
-            requireVerifyAuth,
-            this.bountyController.getBountyFile
-        );
+        this.bountyFileRouter.get('/list/:bountyId', requireVerifyAuth, this.bountyController.getBountyFile);
         this.bountyFileRouter.delete('/delete/:fileId', requireVerifyAuth, this.bountyController.deleteBountyFile);
 
         /**
          * Submissions
          */
         this.submissionRouter.post('/create', requireVerifyAuth, this.submissionController.create);
-        this.submissionRouter.get(
-            '/get/:submissionId',
-
-            requireVerifyAuth,
-            this.submissionController.getSubmissionById
-        );
-        this.submissionRouter.get(
-            '/list/bounty/:bountyId',
-
-            requireVerifyAuth,
-            this.submissionController.getSubmissionsByBounty
-        );
-        this.submissionRouter.get(
-            '/list/member/:memberId',
-
-            requireVerifyAuth,
-            this.submissionController.getSubmissionsByMember
-        );
-        this.submissionRouter.get(
-            '/list/clan/:clanId',
-
-            requireVerifyAuth,
-            this.submissionController.getSubmissionsByClan
-        );
-        this.submissionRouter.post(
-            '/review',
-
-            requireVerifyAuth,
-
-            this.submissionController.reviewSubmission
-        );
-        this.submissionRouter.delete(
-            '/delete/:submissionId',
-
-            requireVerifyAuth,
-
-            this.submissionController.deleteSubmission
-        );
+        this.submissionRouter.get('/get/:submissionId', requireVerifyAuth, this.submissionController.getSubmissionById);
+        this.submissionRouter.get('/list/bounty/:bountyId', requireVerifyAuth, this.submissionController.getSubmissionsByBounty);
+        this.submissionRouter.get('/list/member/:memberId', requireVerifyAuth, this.submissionController.getSubmissionsByMember);
+        this.submissionRouter.get('/list/clan/:clanId', requireVerifyAuth, this.submissionController.getSubmissionsByClan);
+        this.submissionRouter.post('/review', requireVerifyAuth, this.submissionController.reviewSubmission);
+        this.submissionRouter.delete('/delete/:submissionId', requireVerifyAuth, this.submissionController.deleteSubmission);
 
         //Favourtie
         this.favouriteRouter.post('/create', requireVerifyAuth, this.favouriteController.create);
-        this.favouriteRouter.get(
-            '/get/member/:memberId',
-
-            requireVerifyAuth,
-
-            this.favouriteController.getFavouriteForMember
-        );
-        this.favouriteRouter.get(
-            '/get/count/:jobId',
-
-            requireVerifyAuth,
-
-            this.favouriteController.getCountForJob
-        );
-        this.favouriteRouter.delete(
-            '/delete/:favouriteId',
-
-            requireVerifyAuth,
-
-            this.favouriteController.deleteFavourite
-        );
+        this.favouriteRouter.get('/get/member/:memberId', requireVerifyAuth, this.favouriteController.getFavouriteForMember);
+        this.favouriteRouter.get('/get/count/:jobId', requireVerifyAuth, this.favouriteController.getCountForJob);
+        this.favouriteRouter.delete('/delete/:favouriteId', requireVerifyAuth, this.favouriteController.deleteFavourite);
 
         this.app.use('/api/jobs', this.jobRouter);
         this.app.use('/api/skill', this.skillRouter);

@@ -1,7 +1,7 @@
 import axios from 'axios';
-import { Request, Response, NextFunction } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { CreateSuccess, FetchSuccess } from '../../helper/SuccessHandler';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { Activity } from './utils/types';
 
 export class ActivityController {
@@ -22,7 +22,7 @@ export class ActivityController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/dao/${daoId}`);
-            new FetchSuccess(res, 'Activity by Dao', result);
+            new FetchSuccess(res, 'Activity by DAO', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching DAO Activity'));
         }
@@ -33,7 +33,7 @@ export class ActivityController {
             const daoId = req.params.daoId;
             const action = req.params.action;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/action/${daoId}/${action}`);
-            new FetchSuccess(res, 'Activity by action for Dao', result);
+            new FetchSuccess(res, 'Activity by action for DAO', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching DAO Activity by Action'));
         }
@@ -44,7 +44,7 @@ export class ActivityController {
             const daoId = req.params.daoId;
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/member/${daoId}/${memberId}`);
-            new FetchSuccess(res, 'Activity by Member for Dao', result);
+            new FetchSuccess(res, 'Activity by Member for DAO', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching DAO Activity by Member'));
         }

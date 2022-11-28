@@ -1,11 +1,11 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { DAORole } from './utils/types';
 
 export class DAORoleController {
-    createDaoRole = async (req: Request, res: Response, next: NextFunction) => {
+    createDAORole = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const role: DAORole = req.body.role;
 
@@ -18,7 +18,7 @@ export class DAORoleController {
         }
     };
 
-    getDaoRole = async (req: Request, res: Response, next: NextFunction) => {
+    getDAORole = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/role/list/${daoId}`);
@@ -28,7 +28,7 @@ export class DAORoleController {
         }
     };
 
-    updateDaoRole = async (req: Request, res: Response, next: NextFunction) => {
+    updateDAORole = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const role: DAORole = req.body.role;
 

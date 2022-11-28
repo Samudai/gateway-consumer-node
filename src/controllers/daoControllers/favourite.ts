@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { FavouriteDAO } from './utils/types';
 
 export class DAOFavouriteController {
@@ -11,7 +11,7 @@ export class DAOFavouriteController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/favourite/create`, {
                 favourite: favouriteDAO,
             });
-            new CreateSuccess(res, 'FAVOURITE', result);
+            new CreateSuccess(res, 'Favourite', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating a favourite'));
         }
@@ -27,7 +27,7 @@ export class DAOFavouriteController {
                 limit,
                 offset,
             });
-            new FetchSuccess(res, 'FAVOURITE', result);
+            new FetchSuccess(res, 'Favourite', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a favourite'));
         }
@@ -37,7 +37,7 @@ export class DAOFavouriteController {
         try {
             const favouriteId = req.params.favouriteId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/favourite/delete/${favouriteId}`);
-            new DeleteSuccess(res, 'FAVOIRITE', result);
+            new DeleteSuccess(res, 'Favourite', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a favourite'));
         }
@@ -47,19 +47,9 @@ export class DAOFavouriteController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/favourite/countbydao/${daoId}`);
-            return res.status(200).send({
-                message: 'Favourite count fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'Favourite Count', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Error while fetching a favourite count',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching favourite count'));
         }
     };
 }

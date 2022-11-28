@@ -1,29 +1,25 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
-import { getDaoForMember } from '../../lib/daoHelpers';
-import { auth, getAllDatabase, getDatabase, getDatabaseProperties, getPageByID, getPages } from '../../lib/notion';
+import { NextFunction, Request, Response } from 'express';
+import { getDAOForMember } from '../../lib/daoHelpers';
+import { auth, getAllDatabase, getDatabase, getDatabaseProperties, getPages } from '../../lib/notion';
 import {
-    assignMemberToNotionTask,
     createProjectFromNotion,
-    createTaskFromNotion,
-    DaoDetailParam,
-    getNotionTasks,
+    createTaskFromNotion
 } from '../../lib/project';
 import { MemberOnboardingFlowStep } from '../../utils/enums';
-import { DAORole, MemberDAOView } from '../daoControllers/utils/types';
 import { CreateNotionTaskParam, PropertyValue } from './utils/types';
 
 export class NotionController {
     serviceNotion = `${process.env.SERVICE_PLUGIN}/plugins/notion`;
 
-    auth = async (req: Request, res: Response) => {
+    auth = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.body.member_id;
             const code: string = req.body.code;
             const redirect_uri: string = req.body.redirectUri;
             const result = await auth(member_id, code, redirect_uri);
-            // fetch Daos of member
-            const daos = await getDaoForMember(member_id);
+            // fetch DAOs of member
+            const daos = await getDAOForMember(member_id);
 
             // if (!!daos) {
             //     const memberDao: DaoDetailParam[] = [];
@@ -112,7 +108,7 @@ export class NotionController {
         }
     };
 
-    getAllDatabase = async (req: Request, res: Response) => {
+    getAllDatabase = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.body.member_id;
             const result = await getAllDatabase(member_id);
@@ -135,7 +131,7 @@ export class NotionController {
         }
     };
 
-    getDatabaseProperties = async (req: Request, res: Response) => {
+    getDatabaseProperties = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.body.member_id;
             const database_id = req.body.database_id;
@@ -159,7 +155,7 @@ export class NotionController {
         }
     };
 
-    importDatabase = async (req: Request, res: Response) => {
+    importDatabase = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.body.member_id;
             const database_id: string = req.body.database_id;
@@ -199,7 +195,7 @@ export class NotionController {
         }
     };
 
-    isExists = async (req: Request, res: Response) => {
+    isExists = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.params.memberId;
             const result = await axios.get(`${this.serviceNotion}/exists/${member_id}`);
@@ -222,7 +218,7 @@ export class NotionController {
         }
     };
 
-    deleteNotion = async (req: Request, res: Response) => {
+    deleteNotion = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.params.memberId;
             const result = await axios.delete(`${this.serviceNotion}/${member_id}`);

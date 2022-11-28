@@ -14,9 +14,9 @@ export class DiscoveryRouter {
 
     discoveryRouter = () => {
         //discovery
-        this.router.get('/dao', this.discoveryController.discoverDao);
+        this.router.get('/dao', this.discoveryController.discoverDAO);
         this.router.get('/member', this.discoveryController.discoverMember);
-        this.router.post('/dao/event/create', this.discoveryController.createDaoEvent);
+        this.router.post('/dao/event/create', this.discoveryController.createDAOEvent);
         this.router.post('/member/event/create', this.discoveryController.createMemberEvent);
 
         this.app.use('/api/discovery', this.router);

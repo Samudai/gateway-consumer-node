@@ -1,9 +1,11 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { Comment } from './utils/types';
 
 export class CommentsController {
-    createComment = async (req: Request, res: Response) => {
+    createComment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const comment: Comment = req.body.comment;
 
@@ -11,37 +13,25 @@ export class CommentsController {
                 comment: comment,
             });
 
-            res.status(201).send({ message: 'Comment Created Successfully', data: result.data });
+            new CreateSuccess(res, 'Comment', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Error while creating comment', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while creating comment'));
         }
     };
 
-    listComment = async (req: Request, res: Response) => {
+    listComment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { linkId } = req.params;
 
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/comment/list/${linkId}`);
 
-            res.status(201).send({ message: 'Comment List Successfully', data: result.data });
+            new FetchSuccess(res, 'Comment List', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Error while listing comment', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while listing comment'));
         }
     };
 
-    updateComment = async (req: Request, res: Response) => {
+    updateComment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const comment: Comment = req.body.comment;
 
@@ -49,33 +39,21 @@ export class CommentsController {
                 comment: comment,
             });
 
-            res.status(201).send({ message: 'Comment Updated Successfully', data: result.data });
+            new UpdateSuccess(res, 'Comment', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Error while updating comment', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating comment'));
         }
     };
 
-    deleteComment = async (req: Request, res: Response) => {
+    deleteComment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { commentId } = req.params;
 
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/comment/delete/${commentId}`);
 
-            res.status(201).send({ message: 'Comment Deleted Successfully', data: result.data });
+            new DeleteSuccess(res, 'Comment', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Error while deleting comment', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting comment'));
         }
     };
 }

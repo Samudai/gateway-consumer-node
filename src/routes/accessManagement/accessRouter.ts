@@ -1,8 +1,8 @@
 import express, { Express, Router } from 'express';
 import { AccessController } from '../../controllers/amsController/accessRole';
 import { ProjectAccessController } from '../../controllers/amsController/projectAccess';
-import { manageDaoAccess, manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
-import { requireVerifyAuth } from '../../helper/verifyHelper';
+import { manageDAOAccess, manageProjectAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 
 export class AccessRouter {
     app: Express;
@@ -21,10 +21,10 @@ export class AccessRouter {
 
     accessrouter = () => {
         //Access Roles
-        this.accessRouter.post('/create', manageDaoAccess, this.accessController.createAccess);
+        this.accessRouter.post('/create', manageDAOAccess, this.accessController.createAccess);
         this.accessRouter.get('/get/:daoId', viewAccess, this.accessController.getAccessForDAO);
-        this.accessRouter.post('/update', manageDaoAccess, this.accessController.updateAccessRole);
-        this.accessRouter.delete('/delete/:daoId', manageDaoAccess, this.accessController.deleteAccess);
+        this.accessRouter.post('/update', manageDAOAccess, this.accessController.updateAccessRole);
+        this.accessRouter.delete('/delete/:daoId', manageDAOAccess, this.accessController.deleteAccess);
         this.accessRouter.get('/:daoId/:memberId', requireVerifyAuth, this.accessController.getAccessForMember);
 
         //Project Access

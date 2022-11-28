@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { AddSuccess, FetchSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { AddSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { Analytics } from './utils/types';
 
 export class DAOAnalyticsController {
@@ -17,7 +17,7 @@ export class DAOAnalyticsController {
                 visitor_ip: analytics.visitor_ip,
                 member_id: analytics.member_id,
             });
-            new AddSuccess(res, 'Dao Analytics', result);
+            new AddSuccess(res, 'DAO Analytics', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while adding analytics'));
         }
@@ -27,7 +27,7 @@ export class DAOAnalyticsController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/analytics/${daoId}`);
-            new FetchSuccess(res, 'Dao Analytics', result);
+            new FetchSuccess(res, 'DAO Analytics', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching analytics'));
         }

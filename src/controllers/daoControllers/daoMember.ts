@@ -1,14 +1,14 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { mapMemberToUsername } from '../../lib/memberUtils';
 import { Activity } from '../activityController/utils/types';
 import { Member } from '../memberController/utils/types';
 import { DAOMember, DAORole, MemberDAOView, TeamMember, TeamMemberResponse } from './utils/types';
 
 export class DAOMemberController {
-    createDaoMember = async (req: Request, res: Response, next: NextFunction) => {
+    createDAOMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member: DAOMember = req.body.member;
             const result = await axios.post(`${process.env.SERVICE_DAO}/member/create`, {
@@ -20,7 +20,7 @@ export class DAOMemberController {
         }
     };
 
-    getDaoMember = async (req: Request, res: Response, next: NextFunction) => {
+    getDAOMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const query = req.query.query;
@@ -64,7 +64,7 @@ export class DAOMemberController {
         }
     };
 
-    deleteDaoMember = async (req: Request, res: Response, next: NextFunction) => {
+    deleteDAOMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const memberId = req.params.memberId;
@@ -76,7 +76,7 @@ export class DAOMemberController {
         }
     };
 
-    createBulkDaoMember = async (req: Request, res: Response, next: NextFunction) => {
+    createBulkDAOMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             // const memberTemp = {
             //   [dao_id, member_id, dsicord_user_id]
@@ -95,7 +95,7 @@ export class DAOMemberController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/member/listuuid/${daoId}`);
-            new FetchSuccess(res, 'DAO MEMBER', result);
+            new FetchSuccess(res, 'DAO Member', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a dao member'));
         }

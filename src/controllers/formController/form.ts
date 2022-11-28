@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
 import { Form } from './utils/types';
@@ -37,7 +37,7 @@ export class FormController {
             }
 
             form.form_id = form_id;
-            new CreateSuccess(res, 'FORM', form);
+            new CreateSuccess(res, 'Form', form);
         } catch (err: any) {
             next(new ErrorException(err, 'Form creation failed!'));
         }
@@ -49,7 +49,7 @@ export class FormController {
             const response = await axios.post(`${process.env.SERVICE_FORMS}/deal/questions/update`, {
                 form,
             });
-            new UpdateSuccess(res, 'FORM', response);
+            new UpdateSuccess(res, 'Form', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Form update failed!'));
         }
@@ -59,7 +59,7 @@ export class FormController {
         try {
             const dao_id = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/bydao/${dao_id}`);
-            new CreateSuccess(res, 'FORM', response);
+            new CreateSuccess(res, 'Form by DAO', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Form fetch failed!'));
         }
@@ -69,7 +69,7 @@ export class FormController {
         try {
             const form_id = req.params.formId;
             const response = await axios.delete(`${process.env.SERVICE_FORMS}/deal/questions/${form_id}`);
-            new DeleteSuccess(res, 'FORM', response);
+            new DeleteSuccess(res, 'Form', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Form deletion failed!'));
         }
@@ -79,7 +79,7 @@ export class FormController {
         try {
             const form_id = req.params.formId;
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/${form_id}`);
-            new FetchSuccess(res, 'FORM', response);
+            new FetchSuccess(res, 'Form by ID', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Form fetch failed!'));
         }
@@ -88,11 +88,7 @@ export class FormController {
     getSupportQuestions = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/support`);
-            new FetchSuccess(res, 'SUPPORT QUESTIONS', response);
-            return res.status(200).send({
-                message: 'Support questions fetched successfully',
-                data: response.data,
-            });
+            new FetchSuccess(res, 'Support Questions', response);
         } catch (err: any) {
             next(new ErrorException(err, 'SUPPORT QUESTIONS fetch failed!'));
         }

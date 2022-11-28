@@ -1,11 +1,11 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { CreateSuccess, FetchSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent } from './utils/types';
 
 export class DiscoveryController {
-    discoverDao = async (req: Request, res: Response, next: NextFunction) => {
+    discoverDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             // todo: optimize this
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
@@ -41,7 +41,7 @@ export class DiscoveryController {
                     });
                 });
             }
-            new FetchSuccess(res, 'DISCOVERY', discoveryList);
+            new FetchSuccess(res, 'Discovery DAO', discoveryList);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch discovery'));
         }
@@ -81,19 +81,19 @@ export class DiscoveryController {
                 });
             });
 
-            new FetchSuccess(res, 'DISCOVERY', discoveryList);
+            new FetchSuccess(res, 'Discovery Member', discoveryList);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch discovery'));
         }
     };
 
-    createDaoEvent = async (req: Request, res: Response, next: NextFunction) => {
+    createDAOEvent = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const event: DAOEvent = req.body.event;
             const result = await axios.post(`${process.env.SERVICE_DISCOVERY}/events/dao/create`, {
                 event: event,
             });
-            new CreateSuccess(res, 'DISCOVERY EVENT', result);
+            new CreateSuccess(res, 'Discovery DAO Event', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not create discovery event'));
         }
@@ -105,7 +105,7 @@ export class DiscoveryController {
             const result = await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
                 event: event,
             });
-            new CreateSuccess(res, 'DISCOVERY', result);
+            new CreateSuccess(res, 'Discovery Member Event', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not create discovery event'));
         }

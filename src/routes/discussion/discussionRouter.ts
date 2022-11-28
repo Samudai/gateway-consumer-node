@@ -1,6 +1,6 @@
 import express, { Express, Router } from 'express';
 import { DiscussionController } from '../../controllers/discussionController/discussion';
-import { requireVerifyAuth } from '../../helper/verifyHelper';
+import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 
 export class DiscussionRouter {
     app: Express;

@@ -1,8 +1,8 @@
-import { NextFunction, Request, Response } from 'express';
 import axios from 'axios';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { FetchSuccess, UniversalSuccess } from '../../lib/helper/Responsehandler';
 import { MemberReward } from './utils/types';
-import { FetchSuccess, UniversalSuccess } from '../../helper/SuccessHandler';
-import ErrorException from '../../helper/exceptionHandlerHelper';
 
 export class MemberRewardController {
     createReward = async (req: Request, res: Response, next: NextFunction) => {

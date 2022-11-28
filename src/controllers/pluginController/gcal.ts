@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { DeleteSuccess, UniversalSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { DeleteSuccess, UniversalSuccess } from '../../lib/helper/Responsehandler';
 import { DAOOnboardingFlowStep, MemberOnboardingFlowStep } from '../../utils/enums';
 
 export class GcalController {

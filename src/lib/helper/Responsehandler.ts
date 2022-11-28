@@ -1,5 +1,5 @@
 import { Response } from 'express';
-export abstract class Success {
+export abstract class CustomResponse {
     status: number;
     message: string;
     res: Response;
@@ -12,7 +12,7 @@ export abstract class Success {
     }
 }
 
-export class BadGateway extends Success {
+export class BadGateway extends CustomResponse {
     constructor(res: Response, name: string) {
         super(400, `${name} Failed`, res, null);
         res.send({
@@ -22,7 +22,7 @@ export class BadGateway extends Success {
     }
 }
 
-export class AddSuccess extends Success {
+export class AddSuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {
         if (result.data.data) {
             super(201, `${name} Added Successfully`, res, result.data.data);
@@ -38,7 +38,7 @@ export class AddSuccess extends Success {
     }
 }
 
-export class FetchSuccess extends Success {
+export class FetchSuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {
         if (result.data.data) {
             super(200, `${name} Fetched Successfully`, res, result.data.data);
@@ -54,7 +54,7 @@ export class FetchSuccess extends Success {
     }
 }
 
-export class DeleteSuccess extends Success {
+export class DeleteSuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {
         if (result.data.data) {
             super(200, `${name} Deleted Successfully`, res, result.data.data);
@@ -70,7 +70,7 @@ export class DeleteSuccess extends Success {
     }
 }
 
-export class CreateSuccess extends Success {
+export class CreateSuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {
         if (result.data.data) {
             super(201, `${name} Created Successfully`, res, result.data.data);
@@ -86,7 +86,7 @@ export class CreateSuccess extends Success {
     }
 }
 
-export class UpdateSuccess extends Success {
+export class UpdateSuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {
         if (result.data.data) {
             super(201, `${name} Updated Successfully`, res, result.data.data);
@@ -102,7 +102,7 @@ export class UpdateSuccess extends Success {
     }
 }
 
-export class VerifySuccess extends Success {
+export class VerifySuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {
         if (result.data.data) {
             super(201, `${name} Verified Successfully`, res, result.data.data);
@@ -118,7 +118,7 @@ export class VerifySuccess extends Success {
     }
 }
 
-export class FeaturedSuccess extends Success {
+export class FeaturedSuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {
         super(201, `${name} Added to Featured Successfully`, res, result);
         res.send({
@@ -128,7 +128,7 @@ export class FeaturedSuccess extends Success {
     }
 }
 
-export class UploadSuccess extends Success {
+export class UploadSuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {
         super(201, `${name} Upload Successful`, res, result);
         res.send({
@@ -138,7 +138,7 @@ export class UploadSuccess extends Success {
     }
 }
 
-export class FoundSuccess extends Success {
+export class FoundSuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {
         super(201, `${name} FOUND`, res, result);
         res.send({
@@ -148,7 +148,7 @@ export class FoundSuccess extends Success {
     }
 }
 
-export class UniversalSuccess extends Success {
+export class UniversalSuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {
         super(200, `${name} Successfully`, res, result);
         res.send({

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { AddSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { AddSuccess } from '../../lib/helper/Responsehandler';
 
 export class OnboardingController {
     addStep = async (req: Request, res: Response, next: NextFunction) => {
@@ -15,7 +15,7 @@ export class OnboardingController {
                 step_id,
                 value,
             });
-            new AddSuccess(res, 'STEP', result);
+            new AddSuccess(res, 'Step', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while adding Onboarding Step'));
         }

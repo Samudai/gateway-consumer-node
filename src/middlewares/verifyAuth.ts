@@ -21,23 +21,6 @@ declare global {
  * @param next
  */
 export const requireVerifyAuth = (req: Request, res: Response, next: NextFunction) => {
-    // const jwt = req.cookies.jwt;
-
-    // if (!jwt) {
-    //   throw new NotAuthorisedError('Token not provided');
-    // }
-
-    // next();
-
-    // const jwt = req.session?.member?.jwt;
-    // console.log(jwt);
-
-    // if (!jwt || req.session?.isChanged) {
-    //   throw new NotAuthorisedError('Token not provided');
-    // }
-
-    // next();
-
     let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
 
     /* Require Auth Stage */

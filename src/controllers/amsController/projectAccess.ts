@@ -1,8 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import { parseJsonSourceFileConfigFileContent } from 'typescript';
-import ErrorException from '../../helper/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { bulkMemberMap } from '../../lib/memberUtils';
 import { ProjectAccess, ProjectAccessResponse } from './utils/types';
 

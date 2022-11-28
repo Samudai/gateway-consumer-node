@@ -1,4 +1,4 @@
-class Success {
+export abstract class Success {
     status: number;
     message: string;
     data: any;

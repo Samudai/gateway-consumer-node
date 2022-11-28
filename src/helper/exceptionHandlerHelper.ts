@@ -1,4 +1,4 @@
-class HttpException extends Error {
+export abstract class HttpException extends Error {
     status: number;
     message: string;
     error: any;

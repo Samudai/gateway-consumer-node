@@ -41,7 +41,7 @@ export class DiscoveryController {
                     });
                 });
             }
-            next(new FetchSuccess(discoveryList, 'DISCOVERY'));
+            new FetchSuccess(res, 'DISCOVERY', discoveryList);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch discovery'));
         }
@@ -81,7 +81,7 @@ export class DiscoveryController {
                 });
             });
 
-            next(new FetchSuccess(discoveryList, 'DISCOVERY'));
+            new FetchSuccess(res, 'DISCOVERY', discoveryList);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch discovery'));
         }
@@ -93,7 +93,7 @@ export class DiscoveryController {
             const result = await axios.post(`${process.env.SERVICE_DISCOVERY}/events/dao/create`, {
                 event: event,
             });
-            next(new CreateSuccess(result, 'DISCOVERY EVENT'));
+            new CreateSuccess(res, 'DISCOVERY EVENT', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not create discovery event'));
         }
@@ -105,7 +105,7 @@ export class DiscoveryController {
             const result = await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
                 event: event,
             });
-            next(new CreateSuccess(result, 'DISCOVERY'));
+            new CreateSuccess(res, 'DISCOVERY', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not create discovery event'));
         }

@@ -16,7 +16,7 @@ export class FileController {
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({
-                    message: 'Something went wrong while creating a Project folder',
+                    message: 'Error while creating a Project folder',
                     error: err.response.data,
                 });
             } else {
@@ -35,7 +35,7 @@ export class FileController {
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({
-                    message: 'Something went wrong while retrieving project folder',
+                    message: 'Error while retrieving project folder',
                     error: err.response.data,
                 });
             } else {
@@ -54,7 +54,7 @@ export class FileController {
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({
-                    message: 'Something went wrong while retrieving project folders',
+                    message: 'Error while retrieving project folders',
                     error: err.response.data,
                 });
             } else {
@@ -77,7 +77,7 @@ export class FileController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating project folder', error: err.response.data });
+                    .send({ message: 'Error while updating project folder', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -95,7 +95,7 @@ export class FileController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting project folder', error: err.response.data });
+                    .send({ message: 'Error while deleting project folder', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -116,7 +116,7 @@ export class FileController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while adding file ', error: err.response.data });
+                    .send({ message: 'Error while adding file ', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -135,7 +135,7 @@ export class FileController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching file ', error: err.response.data });
+                    .send({ message: 'Error while fetching file ', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -154,7 +154,7 @@ export class FileController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting file ', error: err.response.data });
+                    .send({ message: 'Error while deleting file ', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -175,7 +175,7 @@ export class FileController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while adding file ', error: err.response.data });
+                    .send({ message: 'Error while adding file ', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -194,7 +194,7 @@ export class FileController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching file ', error: err.response.data });
+                    .send({ message: 'Error while fetching file ', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -213,7 +213,7 @@ export class FileController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting file ', error: err.response.data });
+                    .send({ message: 'Error while deleting file ', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

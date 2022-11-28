@@ -15,9 +15,9 @@ export class OnboardingController {
                 step_id,
                 value,
             });
-            next(new AddSuccess(result, 'STEP'));
+            new AddSuccess(res, 'STEP', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while adding Onboarding Step'));
+            next(new ErrorException(err, 'Error while adding Onboarding Step'));
         }
     };
 }

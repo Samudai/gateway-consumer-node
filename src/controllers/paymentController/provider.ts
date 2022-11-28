@@ -1,42 +1,28 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../helper/exceptionHandlerHelper';
+import { AddSuccess, CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../helper/SuccessHandler';
 import { Provider } from './utils/types';
 
 export class ProviderController {
-    create = async (req: Request, res: Response) => {
+    create = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const provider: Provider = req.body.provider;
             const response = await axios.post(`${process.env.SERVICE_DAO}/provider/create`, {
                 provider,
             });
-            res.status(200).send({
-                message: 'Provider added successfully',
-                data: response.data,
-            });
+            new AddSuccess(res, 'Provider', response);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Provider could not be added!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from Provider',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Provider could not be added!'));
         }
     };
 
-    getProviderForDao = async (req: Request, res: Response) => {
+    getProviderForDao = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_DAO}/provider/list/${daoId}`);
             if (response.data.provider_list !== null) {
-                return res.status(200).send({
-                    message: 'Providers retrieved successfully',
-                    data: { data: response.data.provider_list },
-                });
+                new FetchSuccess(res, 'Provider for Dao', response.data.provider_list);
             } else {
                 return res.status(200).send({
                     message: 'No Providers found',
@@ -44,114 +30,52 @@ export class ProviderController {
                 });
             }
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Providers could not be retrieved!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from Provider',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Provider could not be Retrieved!'));
         }
     };
 
-    updateProvider = async (req: Request, res: Response) => {
+    updateProvider = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const provider: Provider = req.body.provider;
             const response = await axios.post(`${process.env.SERVICE_DAO}/provider/update`, {
                 provider,
             });
-            res.status(200).send({
-                message: 'Provider updated successfully',
-                data: response.data.data,
-            });
+            new UpdateSuccess(res, 'Provider', response);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Provider could not be updated!',
-                    error: err.response.data.error,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from Provider',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Provider could not be Updated!'));
         }
     };
 
-    deleteProvider = async (req: Request, res: Response) => {
+    deleteProvider = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const providerId = req.params.providerId;
             const response = await axios.delete(`${process.env.SERVICE_DAO}/provider/delete/${providerId}`);
-            res.status(200).send({
-                message: 'Provider deleted successfully',
-                data: response.data,
-            });
+            new DeleteSuccess(res, 'Provider', response);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Provider could not be deleted!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from Provider',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Provider could not be Deleted!'));
         }
     };
 
-    getChainList = async (req: Request, res: Response) => {
+    getChainList = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const response = await axios.get(`${process.env.SERVICE_MEMBER}/chain/list`);
-            res.status(200).send({
-                message: 'Chain list retrieved successfully',
-                data: response.data,
-            });
+            new FetchSuccess(res, 'ChainList', response);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Chain list could not be retrieved!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from Chain list',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Chain List could not be Retrieved!'));
         }
     };
 
-    getDAODefaultProvider = async (req: Request, res: Response) => {
+    getDAODefaultProvider = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_DAO}/provider/default/${daoId}`);
-            res.status(200).send({
-                message: 'Default provider retrieved successfully',
-                data: response.data.provider,
-            });
+            new FetchSuccess(res, 'Default Provider', response.data.provider);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Default provider could not be retrieved!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from Default provider',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Default Provider for Dao could not be Retrieved!'));
         }
     };
 
-    updateDefaultProvider = async (req: Request, res: Response) => {
+    updateDefaultProvider = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.body.daoId;
             const provider_id = req.body.providerId;
@@ -161,22 +85,9 @@ export class ProviderController {
                 provider_id: provider_id.toString(),
                 is_default,
             });
-            res.status(200).send({
-                message: 'Default provider updated successfully',
-                data: response.data,
-            });
+            new UpdateSuccess(res, 'Default Provider', response);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Default provider could not be updated!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from Default provider',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Default Provider could not be Updated!'));
         }
     };
 }

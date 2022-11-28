@@ -11,36 +11,36 @@ export class BountyController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/create`, {
                 bounty: bounty,
             });
-            next(new CreateSuccess(result, 'BOUNTY'));
+            new CreateSuccess(res, 'BOUNTY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a bounty'));
+            next(new ErrorException(err, 'Error while creating a bounty'));
         }
     };
 
     getBountyById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
-            next(new FetchSuccess(result, 'BOUNTY'));
+            new FetchSuccess(res, 'BOUNTY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a bounty'));
+            next(new ErrorException(err, 'Error while fetching a bounty'));
         }
     };
 
     listBountyForProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/list/${req.params.projectId}`);
-            next(new FetchSuccess(result, 'BOUNTIES'));
+            new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching bounties'));
+            next(new ErrorException(err, 'Error while fetching bounties'));
         }
     };
 
     listCreatedBountyByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/createdby/${req.params.memberId}`);
-            next(new FetchSuccess(result, 'BOUNTIES'));
+            new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching bounties'));
+            next(new ErrorException(err, 'Error while fetching bounties'));
         }
     };
 
@@ -52,9 +52,9 @@ export class BountyController {
                 dao_ids: dao_ids,
                 filter: filter,
             });
-            next(new FetchSuccess(result, 'BOUNTIES'));
+            new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching bounties'));
+            next(new ErrorException(err, 'Error while fetching bounties'));
         }
     };
 
@@ -64,18 +64,18 @@ export class BountyController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/update`, {
                 bounty: bounty,
             });
-            next(new UpdateSuccess(result, 'BOUNTY'));
+            new UpdateSuccess(res, 'BOUNTY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating a bounty'));
+            next(new ErrorException(err, 'Error while updating a bounty'));
         }
     };
 
     deleteBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
-            next(new DeleteSuccess(result, 'BOUNTY'));
+            new DeleteSuccess(res, 'BOUNTY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a bounty'));
+            next(new ErrorException(err, 'Error while deleting a bounty'));
         }
     };
 
@@ -85,27 +85,27 @@ export class BountyController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/bountyfile/create`, {
                 bountyFile: bountyFile,
             });
-            next(new CreateSuccess(result, 'BOUNTY FILE'));
+            new CreateSuccess(res, 'BOUNTY FILE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a bounty'));
+            next(new ErrorException(err, 'Error while creating a bounty'));
         }
     };
 
     getBountyFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/bountyfile/list/${req.params.bountyId}`);
-            next(new FetchSuccess(result, 'BOUNTY FILE'));
+            new FetchSuccess(res, 'BOUNTY FILE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a bounty file'));
+            next(new ErrorException(err, 'Error while fetching a bounty file'));
         }
     };
 
     deleteBountyFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/bountyfile/${req.params.bountyFileId}`);
-            next(new DeleteSuccess(result, 'BOUNTY FILE'));
+            new DeleteSuccess(res, 'BOUNTY FILE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a bountyfile'));
+            next(new ErrorException(err, 'Error while deleting a bountyfile'));
         }
     };
 }

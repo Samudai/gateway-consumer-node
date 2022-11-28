@@ -16,7 +16,7 @@
 //     } catch (err: any) {
 //       if (err.response) {
 //         return res.status(err.response.status).send({
-//           message: 'Something went wrong while creating DAO partner social',
+//           message: 'Error while creating DAO partner social',
 //           error: err.response.data,
 //         });
 //       } else {
@@ -39,7 +39,7 @@
 //     } catch (err: any) {
 //       if (err.response) {
 //         return res.status(err.response.status).send({
-//           message: 'Something went wrong while fetching DAO partner social',
+//           message: 'Error while fetching DAO partner social',
 //           error: err.response.data,
 //         });
 //       } else {
@@ -64,7 +64,7 @@
 //     } catch (err: any) {
 //       if (err.response) {
 //         return res.status(err.response.status).send({
-//           message: 'Something went wrong while updating DAO partner social',
+//           message: 'Error while updating DAO partner social',
 //           error: err.response.data,
 //         });
 //       } else {
@@ -88,7 +88,7 @@
 //     } catch (err: any) {
 //       if (err.response) {
 //         return res.status(err.response.status).send({
-//           message: 'Something went wrong while deleting DAO partner social',
+//           message: 'Error while deleting DAO partner social',
 //           error: err.response.data,
 //         });
 //       } else {

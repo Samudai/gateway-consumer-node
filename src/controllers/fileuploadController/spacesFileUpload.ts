@@ -1,9 +1,11 @@
-import { Response, Request } from 'express';
+import { Response, Request, NextFunction } from 'express';
 import axios from 'axios';
 import { uploadFileToSpaces } from '../../lib/spacesFileUpload';
+import ErrorException from '../../helper/exceptionHandlerHelper';
+import { UploadSuccess } from '../../helper/SuccessHandler';
 
 export class SpacesFileUploadController {
-    uploadFile = async (req: Request, res: Response) => {
+    uploadFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             let file;
             if (req.files) {
@@ -11,10 +13,7 @@ export class SpacesFileUploadController {
 
                 const result = await uploadFileToSpaces(file);
 
-                return res.status(201).send({
-                    message: 'File upload successful',
-                    data: result,
-                });
+                new UploadSuccess(res, 'File', result);
             } else {
                 return res.status(404).send({
                     message: 'No File Found',
@@ -22,14 +21,7 @@ export class SpacesFileUploadController {
                 });
             }
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while uploading file to spaces',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while uploading file to spaces'));
         }
     };
 }

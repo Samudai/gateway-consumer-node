@@ -109,7 +109,7 @@ export class SignupController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_DISCORD}/discord/guildadmin/${memberId}`);
-            next(new FetchSuccess(result, 'ADMIN GUILDS'));
+            new FetchSuccess(res, 'ADMIN GUILDS', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Failed to fetch admin guilds'));
         }

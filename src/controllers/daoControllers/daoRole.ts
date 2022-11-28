@@ -12,9 +12,9 @@ export class DAORoleController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/role/create`, {
                 role: role,
             });
-            next(new CreateSuccess(result, 'DAO ROLE'));
+            new CreateSuccess(res, 'DAO ROLE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a dao role'));
+            next(new ErrorException(err, 'Error while creating a dao role'));
         }
     };
 
@@ -22,9 +22,9 @@ export class DAORoleController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/role/list/${daoId}`);
-            next(new FetchSuccess(result, 'DAO'));
+            new FetchSuccess(res, 'DAO', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a dao'));
+            next(new ErrorException(err, 'Error while fetching a dao'));
         }
     };
 
@@ -35,9 +35,9 @@ export class DAORoleController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/role/update`, {
                 role,
             });
-            next(new UpdateSuccess(result, 'DAO'));
+            new UpdateSuccess(res, 'DAO', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating a dao'));
+            next(new ErrorException(err, 'Error while updating a dao'));
         }
     };
 
@@ -46,9 +46,9 @@ export class DAORoleController {
             const daoId = req.params.daoId;
             const roleId = req.params.roleId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/role/delete/${daoId}/${roleId}`);
-            next(new DeleteSuccess(result, 'DAO'));
+            new DeleteSuccess(res, 'DAO', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a dao'));
+            next(new ErrorException(err, 'Error while deleting a dao'));
         }
     };
 
@@ -60,9 +60,9 @@ export class DAORoleController {
                 dao_id: dao_id,
                 roles: roles,
             });
-            next(new CreateSuccess(result, 'DAO'));
+            new CreateSuccess(res, 'DAO', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a dao'));
+            next(new ErrorException(err, 'Error while creating a dao'));
         }
     };
 
@@ -75,9 +75,9 @@ export class DAORoleController {
                 roles: roles,
             });
 
-            next(new UpdateSuccess(result, 'DAO'));
+            new UpdateSuccess(res, 'DAO', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating a dao'));
+            next(new ErrorException(err, 'Error while updating a dao'));
         }
     };
 
@@ -86,9 +86,9 @@ export class DAORoleController {
             const daoId = req.params.daoId;
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/role/listbymemberid/${daoId}/${memberId}`);
-            next(new FetchSuccess(result, 'MEMBER ROLES for a DAO'));
+            new FetchSuccess(res, 'MEMBER ROLES for a DAO', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a role for a member'));
+            next(new ErrorException(err, 'Error while fetching a role for a member'));
         }
     };
 }

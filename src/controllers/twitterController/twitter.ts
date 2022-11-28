@@ -13,9 +13,9 @@ export class TwitterController {
                 id: req.body.linkId,
                 address: req.body.address,
             });
-            next(new VerifySuccess(result, 'TWITTER USER'));
+            new VerifySuccess(res, 'TWITTER USER', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while verifying a twitter user'));
+            next(new ErrorException(err, 'Error while verifying a twitter user'));
         }
     };
 
@@ -46,9 +46,9 @@ export class TwitterController {
             } else {
                 tweet.links = [];
             }
-            next(new FeaturedSuccess(tweet, 'TWEET'));
+            new FeaturedSuccess(res, 'TWEET', tweet);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while adding a tweet to featured'));
+            next(new ErrorException(err, 'Error while adding a tweet to featured'));
         }
     };
 
@@ -86,12 +86,12 @@ export class TwitterController {
             // }
 
             if (tweetsData) {
-                next(new FoundSuccess(tweetsData, 'TWEET'));
+                new FoundSuccess(res, 'TWEET', tweetsData);
             } else {
-                next(new FoundSuccess([], 'TWEET NOT'));
+                new FoundSuccess(res, 'TWEET NOT', []);
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while getting a tweet from featured'));
+            next(new ErrorException(err, 'Error while getting a tweet from featured'));
         }
     };
 
@@ -122,9 +122,9 @@ export class TwitterController {
             } else {
                 tweet.links = [];
             }
-            next(new UpdateSuccess(tweet, 'TWEET'));
+            new UpdateSuccess(res, 'TWEET', tweet);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating a tweet from featured'));
+            next(new ErrorException(err, 'Error while updating a tweet from featured'));
         }
     };
 }

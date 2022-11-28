@@ -12,9 +12,9 @@ export class DAOInviteController {
                 dao_id,
                 created_by,
             });
-            next(new CreateSuccess(result, 'DAO INVITE'));
+            new CreateSuccess(res, 'Dao Invite', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a dao invite'));
+            next(new ErrorException(err, 'Error while creating a dao invite'));
         }
     };
 
@@ -23,9 +23,9 @@ export class DAOInviteController {
             const inviteId = req.params.inviteId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/daoinvite/delete/${inviteId}`);
 
-            next(new DeleteSuccess(result, 'DAO INVITE'));
+            new DeleteSuccess(res, 'Dao Invite', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a dao invite'));
+            next(new ErrorException(err, 'Error while deleting a dao invite'));
         }
     };
 
@@ -37,9 +37,9 @@ export class DAOInviteController {
                 invite_code,
                 member_id,
             });
-            next(new AddSuccess(result, 'MEMBER'));
+            new AddSuccess(res, 'Member By Invite', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while adding a member'));
+            next(new ErrorException(err, 'Error while adding a member'));
         }
     };
 }

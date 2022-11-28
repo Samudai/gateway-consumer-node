@@ -11,9 +11,9 @@ export class DashBoardWidgetController {
             const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboardwidget/create`, {
                 dashboard_widget: widgets,
             });
-            next(new CreateSuccess(result, 'WIDGETS'));
+            new CreateSuccess(res, 'WIDGETS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating widgets'));
+            next(new ErrorException(err, 'Error while creating widgets'));
         }
     };
 
@@ -22,9 +22,9 @@ export class DashBoardWidgetController {
             const result = await axios.get(
                 `${process.env.SERVICE_DASHBOARD}/dashboardwidget/list/${req.params.dashboardId}`
             );
-            next(new FetchSuccess(result, 'WIDGETS LIST'));
+            new FetchSuccess(res, 'WIDGETS LIST', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while listing widgets'));
+            next(new ErrorException(err, 'Error while listing widgets'));
         }
     };
 
@@ -36,9 +36,9 @@ export class DashBoardWidgetController {
                 dashboard_id: dashboardId,
                 dashboard_widgets: widgets,
             });
-            next(new UpdateSuccess(result, 'WIDGETS'));
+            new UpdateSuccess(res, 'WIDGETS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating widgets'));
+            next(new ErrorException(err, 'Error while updating widgets'));
         }
     };
 
@@ -47,9 +47,9 @@ export class DashBoardWidgetController {
             const result = await axios.delete(
                 `${process.env.SERVICE_DASHBOARD}/dashboardwidget/delete/${req.params.widgetId}`
             );
-            next(new DeleteSuccess(result, 'WIDGETS'));
+            new DeleteSuccess(res, 'WIDGETS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting widgets'));
+            next(new ErrorException(err, 'Error while deleting widgets'));
         }
     };
 
@@ -59,9 +59,9 @@ export class DashBoardWidgetController {
                 dashboard_widget_id: req.body.dashboard_widget_id,
                 active: req.body.active,
             });
-            next(new UpdateSuccess(result, 'WIDGET ACTIVE STATUS'));
+            new UpdateSuccess(res, 'WIDGET ACTIVE STATUS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating widget active status'));
+            next(new ErrorException(err, 'Error while updating widget active status'));
         }
     };
 }

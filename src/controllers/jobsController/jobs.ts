@@ -11,9 +11,9 @@ export class JobsController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/job/create`, {
                 opportunity: opportunity,
             });
-            next(new CreateSuccess(result, 'OPPORTUNITY'));
+            new CreateSuccess(res, 'OPPORTUNITY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating an opportunity'));
+            next(new ErrorException(err, 'Error while creating an opportunity'));
         }
     };
 
@@ -23,45 +23,45 @@ export class JobsController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/job/update`, {
                 opportunity: opportunity,
             });
-            next(new UpdateSuccess(result, 'OPPORTUNITY'));
+            new UpdateSuccess(res, 'OPPORTUNITY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating an opportunity'));
+            next(new ErrorException(err, 'Error while updating an opportunity'));
         }
     };
 
     getJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/job/${req.params.jobId}`);
-            next(new FetchSuccess(result, 'OPPORTUNITY'));
+            new FetchSuccess(res, 'OPPORTUNITY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving an opportunity'));
+            next(new ErrorException(err, 'Error while retrieving an opportunity'));
         }
     };
 
     getJobCreatedByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/job/createdby/${req.params.memberId}`);
-            next(new FetchSuccess(result, 'OPPORTUNITIES'));
+            new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving opportunities'));
+            next(new ErrorException(err, 'Error while retrieving opportunities'));
         }
     };
 
     getJobsForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/job/list/${req.params.daoId}`);
-            next(new FetchSuccess(result, 'OPPORTUNITIES'));
+            new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving opportunities'));
+            next(new ErrorException(err, 'Error while retrieving opportunities'));
         }
     };
 
     deleteJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/job/delete/${req.params.jobId}`);
-            next(new DeleteSuccess(result, 'OPPORTUNITY'));
+            new DeleteSuccess(res, 'OPPORTUNITY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting an opportunity'));
+            next(new ErrorException(err, 'Error while deleting an opportunity'));
         }
     };
 
@@ -73,9 +73,9 @@ export class JobsController {
                 user_dao_ids: user_dao_ids,
                 filter: filter,
             });
-            next(new FetchSuccess(result, 'JOBS'));
+            new FetchSuccess(res, 'JOBS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving Jobs'));
+            next(new ErrorException(err, 'Error while retrieving Jobs'));
         }
     };
 
@@ -87,9 +87,9 @@ export class JobsController {
                 user_dao_ids: user_dao_ids,
                 filter: filter,
             });
-            next(new FetchSuccess(result, 'JOBS'));
+            new FetchSuccess(res, 'JOBS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving Jobs'));
+            next(new ErrorException(err, 'Error while retrieving Jobs'));
         }
     };
 }

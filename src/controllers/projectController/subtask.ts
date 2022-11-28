@@ -16,7 +16,7 @@ export class SubTaskController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating subtask', error: err.response.data });
+                    .send({ message: 'Error while creating subtask', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -36,7 +36,7 @@ export class SubTaskController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating subtask', error: err.response.data });
+                    .send({ message: 'Error while updating subtask', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -52,7 +52,7 @@ export class SubTaskController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching subtasks', error: err.response.data });
+                    .send({ message: 'Error while fetching subtasks', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -68,7 +68,7 @@ export class SubTaskController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching subtask', error: err.response.data });
+                    .send({ message: 'Error while fetching subtask', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -84,7 +84,7 @@ export class SubTaskController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting subtask', error: err.response.data });
+                    .send({ message: 'Error while deleting subtask', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -105,7 +105,7 @@ export class SubTaskController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating subtask status', error: err.response.data });
+                    .send({ message: 'Error while updating subtask status', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

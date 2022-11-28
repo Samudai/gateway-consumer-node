@@ -29,7 +29,7 @@ export class ParcelController {
                     },
                 }
             );
-            next(new FetchSuccess(response, 'SAFES'));
+            new FetchSuccess(res, 'SAFES', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch safes'));
         }
@@ -59,7 +59,7 @@ export class ParcelController {
                     },
                 }
             );
-            next(new FetchSuccess(response, 'SAFE BALANCE'));
+            new FetchSuccess(res, 'SAFE BALANCE', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch safe balance'));
         }
@@ -92,7 +92,7 @@ export class ParcelController {
                     },
                 }
             );
-            next(new CreateSuccess(response, 'TRANSACTION'));
+            new CreateSuccess(res, 'TRANSACTION', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not create transaction'));
         }
@@ -123,7 +123,7 @@ export class ParcelController {
                     },
                 }
             );
-            next(new FetchSuccess(response, 'SAFE INFO'));
+            new FetchSuccess(res, 'SAFE INFO', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch safe info'));
         }
@@ -143,7 +143,7 @@ export class ParcelController {
                     'x-parcel-network': chainId,
                 },
             });
-            next(new FetchSuccess(response, 'PROPOSAL STATUS'));
+            new FetchSuccess(res, 'PROPOSAL STATUS', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch proposal status'));
         }

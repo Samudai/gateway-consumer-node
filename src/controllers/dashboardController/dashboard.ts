@@ -29,9 +29,9 @@ export class DashBoardController {
                     dashboardResponse.widgets = [];
                 }
             }
-            next(new CreateSuccess({ dashboard: dashboardResponse }, 'DASHBOARD'));
+            new CreateSuccess(res, 'DASHBOARD', { dashboard: dashboardResponse });
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a dashboard'));
+            next(new ErrorException(err, 'Error while creating a dashboard'));
         }
     };
 
@@ -44,10 +44,10 @@ export class DashBoardController {
                 const dashboardList = result.data.dashboards.filter((dashboard: any) => {
                     return dashboard.default === true && dashboard.visibility === 'public';
                 });
-                next(new FetchSuccess({ dashboards: dashboardList }, 'DASHBOARD LIST'));
+                new FetchSuccess(res, 'DASHBOARD LIST', { dashboards: dashboardList });
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while listing dashboards'));
+            next(new ErrorException(err, 'Error while listing dashboards'));
         }
     };
 
@@ -57,9 +57,9 @@ export class DashBoardController {
             const result = await axios.put(`${process.env.SERVICE_DASHBOARD}/dashboard/update`, {
                 dashboard: dashboard,
             });
-            next(new UpdateSuccess(result, 'DASHBOARD'));
+            new UpdateSuccess(res, 'DASHBOARD', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating a dashboard'));
+            next(new ErrorException(err, 'Error while updating a dashboard'));
         }
     };
 
@@ -68,9 +68,9 @@ export class DashBoardController {
             const result = await axios.delete(
                 `${process.env.SERVICE_DASHBOARD}/dashboard/delete/${req.params.dashboardId}`
             );
-            next(new DeleteSuccess(result, 'DASHBOARD'));
+            new DeleteSuccess(res, 'DASHBOARD', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a dashboard'));
+            next(new ErrorException(err, 'Error while deleting a dashboard'));
         }
     };
 
@@ -82,9 +82,9 @@ export class DashBoardController {
                 dashboard_id: dashboard_id,
                 visibility: visibility,
             });
-            next(new UpdateSuccess(result, 'DASHBOARD'));
+            new UpdateSuccess(res, 'DASHBOARD', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating dashboard visibility'));
+            next(new ErrorException(err, 'Error while updating dashboard visibility'));
         }
     };
 }

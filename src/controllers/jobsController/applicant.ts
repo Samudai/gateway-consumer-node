@@ -14,45 +14,45 @@ export class ApplicantController {
                 applicant: applicant,
                 type: type,
             });
-            next(new CreateSuccess(result, 'APPLICANT'));
+            new CreateSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating an applicant'));
+            next(new ErrorException(err, 'Error while creating an applicant'));
         }
     };
 
     getApplicant = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/get/${req.params.applicantId}`);
-            next(new FetchSuccess(result, 'APPLICANT'));
+            new FetchSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving applicants'));
+            next(new ErrorException(err, 'Error while retrieving applicants'));
         }
     };
 
     getApplicantsList = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/list/${req.params.jobId}`);
-            next(new FetchSuccess(result, 'APPLICANT'));
+            new FetchSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving applicants'));
+            next(new ErrorException(err, 'Error while retrieving applicants'));
         }
     };
 
     getApplicantsListForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/bymemberid/${req.params.memberId}`);
-            next(new FetchSuccess(result, 'APPLICANT'));
+            new FetchSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving applicants'));
+            next(new ErrorException(err, 'Error while retrieving applicants'));
         }
     };
 
     getApplicantsListForClan = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/byclanid/${req.params.clanId}`);
-            next(new FetchSuccess(result, 'APPLICANT'));
+            new FetchSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving applicants'));
+            next(new ErrorException(err, 'Error while retrieving applicants'));
         }
     };
 
@@ -64,17 +64,17 @@ export class ApplicantController {
                 applicant: applicant,
                 type: type,
             });
-            next(new UpdateSuccess(result, 'APPLICANT'));
+            new UpdateSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating an applicant'));
+            next(new ErrorException(err, 'Error while updating an applicant'));
         }
     };
     deleteApplicant = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/applicant/delete/${req.params.applicantId}`);
-            next(new DeleteSuccess(result, 'APPLICANT'));
+            new DeleteSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting an applicant'));
+            next(new ErrorException(err, 'Error while deleting an applicant'));
         }
     };
 }

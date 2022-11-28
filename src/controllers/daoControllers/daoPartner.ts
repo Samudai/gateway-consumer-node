@@ -18,7 +18,7 @@
 //       if (err.response) {
 //         return res
 //           .status(err.response.status)
-//           .send({ message: 'Something went wrong while creating a partner', error: err.response.data });
+//           .send({ message: 'Error while creating a partner', error: err.response.data });
 //       } else {
 //         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
 //       }
@@ -37,7 +37,7 @@
 //       if (err.response) {
 //         return res
 //           .status(err.response.status)
-//           .send({ message: 'Something went wrong while fetching a partner', error: err.response.data });
+//           .send({ message: 'Error while fetching a partner', error: err.response.data });
 //       } else {
 //         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
 //       }
@@ -57,7 +57,7 @@
 //       if (err.response) {
 //         return res
 //           .status(err.response.status)
-//           .send({ message: 'Something went wrong while deleting a partner', error: err.response.data });
+//           .send({ message: 'Error while deleting a partner', error: err.response.data });
 //       } else {
 //         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
 //       }

@@ -15,9 +15,9 @@ export class MemberWalletController {
                 wallet_address: walletAddress,
                 chain_id: chainId,
             });
-            next(new AddSuccess(result, 'MEMBER WALLET'));
+            new AddSuccess(res, 'MEMBER WALLET', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating a member'));
+            next(new ErrorException(err, 'Error while updating a member'));
         }
     };
 
@@ -27,9 +27,9 @@ export class MemberWalletController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/wallet/create`, {
                 wallet: wallet,
             });
-            next(new CreateSuccess(result, 'WALLET'));
+            new CreateSuccess(res, 'WALLET', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a wallet'));
+            next(new ErrorException(err, 'Error while creating a wallet'));
         }
     };
 
@@ -39,9 +39,9 @@ export class MemberWalletController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/wallet/update`, {
                 wallet: wallet,
             });
-            next(new UpdateSuccess(result, 'WALLET'));
+            new UpdateSuccess(res, 'WALLET', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating a wallet'));
+            next(new ErrorException(err, 'Error while updating a wallet'));
         }
     };
 
@@ -50,9 +50,9 @@ export class MemberWalletController {
             const memberId = req.params.memberId;
             const wallet_add = req.params.walletAddress;
             const result = await axios.delete(`${process.env.SERVICE_MEMBER}/wallet/delete/${memberId}/${wallet_add}`);
-            next(new DeleteSuccess(result, 'WALLET'));
+            new DeleteSuccess(res, 'WALLET', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a wallet'));
+            next(new ErrorException(err, 'Error while deleting a wallet'));
         }
     };
 
@@ -60,9 +60,9 @@ export class MemberWalletController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/wallet/default/${memberId}`);
-            next(new FetchSuccess(result, 'WALLET'));
+            new FetchSuccess(res, 'WALLET', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a wallet'));
+            next(new ErrorException(err, 'Error while fetching a wallet'));
         }
     };
 }

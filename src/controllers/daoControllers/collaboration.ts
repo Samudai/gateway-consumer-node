@@ -11,9 +11,9 @@ export class DAOCollaborationController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/collaboration/create`, {
                 collaboration: collaboration,
             });
-            next(new CreateSuccess(result, 'DAO COLLABORATION'));
+            new CreateSuccess(res, 'Dao Collaboration', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a dao collaboration'));
+            next(new ErrorException(err, 'Error while creating a dao collaboration'));
         }
     };
 
@@ -21,9 +21,9 @@ export class DAOCollaborationController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/collaboration/list/${daoId}`);
-            next(new FetchSuccess(result, 'DAO COLLABORATION'));
+            new FetchSuccess(res, 'Dao Collaboration List', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a dao collaboration'));
+            next(new ErrorException(err, 'Error while fetching a dao collaboration'));
         }
     };
 
@@ -31,9 +31,9 @@ export class DAOCollaborationController {
         try {
             const collaborationId = req.params.collaborationId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/collaboration/delete/${collaborationId}`);
-            next(new DeleteSuccess(result, 'DAO COLLABORATION'));
+            new DeleteSuccess(res, 'Dao Collaboration', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a dao collaboration'));
+            next(new ErrorException(err, 'Error while deleting a dao collaboration'));
         }
     };
 }

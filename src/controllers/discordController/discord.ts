@@ -10,9 +10,9 @@ export class DiscordController {
         try {
             const guildId: string = req.params.guildId;
             const response = await axios.get(`${process.env.SERVICE_DISCORD}/event/byguildid/${guildId}`);
-            next(new FetchSuccess(response, 'EVENTS'));
+            new FetchSuccess(res, 'EVENTS', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching events'));
+            next(new ErrorException(err, 'Error while fetching events'));
         }
     };
 
@@ -30,11 +30,11 @@ export class DiscordController {
                 const userId: string = memberData.discord.discord_user_id;
 
                 const response = await axios.get(`${process.env.SERVICE_DISCORD}/event/byuserid/${userId}`);
-                next(new FetchSuccess(response, 'EVENTS'));
+                new FetchSuccess(res, 'EVENTS', response);
             }
-            next(new FetchSuccess([], 'EVENTS'));
+            new FetchSuccess(res, 'EVENTS', []);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching events'));
+            next(new ErrorException(err, 'Error while fetching events'));
         }
     };
 
@@ -44,9 +44,9 @@ export class DiscordController {
 
             const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
 
-            next(new FetchSuccess({ guildsInfo, memberGuilds }, 'GUILDS'));
+            new FetchSuccess(res, 'GUILDS', { guildsInfo, memberGuilds });
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching events'));
+            next(new ErrorException(err, 'Error while fetching events'));
         }
     };
 }

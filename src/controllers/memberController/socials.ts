@@ -19,9 +19,9 @@ export class MemberSocialsController {
             //         socials: socials,
             //     },
             // });
-            next(new CreateSuccess(result, 'MEMBER SOCIAL'));
+            new CreateSuccess(res, 'MEMBER SOCIAL', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a member social'));
+            next(new ErrorException(err, 'Error while creating a member social'));
         }
     };
 
@@ -29,9 +29,9 @@ export class MemberSocialsController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/social/list/${memberId}`);
-            next(new FetchSuccess(result, 'MEMBER SOCIAL'));
+            new FetchSuccess(res, 'MEMBER SOCIAL', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a member social'));
+            next(new ErrorException(err, 'Error while fetching a member social'));
         }
     };
 
@@ -41,9 +41,9 @@ export class MemberSocialsController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/social/update`, {
                 socials: socials,
             });
-            next(new UpdateSuccess(result, 'MEMBER SOCIAL'));
+            new UpdateSuccess(res, 'MEMBER SOCIAL', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating a member social'));
+            next(new ErrorException(err, 'Error while updating a member social'));
         }
     };
 
@@ -51,9 +51,9 @@ export class MemberSocialsController {
         try {
             const socialId = req.params.socialId;
             const result = await axios.delete(`${process.env.SERVICE_MEMBER}/social/delete/${socialId}`);
-            next(new DeleteSuccess(result, 'MEMBER SOCIAL'));
+            new DeleteSuccess(res, 'MEMBER SOCIAL', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a member social'));
+            next(new ErrorException(err, 'Error while deleting a member social'));
         }
     };
 }

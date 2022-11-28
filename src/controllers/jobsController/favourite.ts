@@ -11,36 +11,36 @@ export class JobsFavouriteController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/favourite/create`, {
                 favourtie,
             });
-            next(new CreateSuccess(result, 'FAVOURITE'));
+            new CreateSuccess(res, 'FAVOURITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a favourite'));
+            next(new ErrorException(err, 'Error while creating a favourite'));
         }
     };
 
     getFavouriteForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/favourite/bymemberid/${req.params.memberId}`);
-            next(new FetchSuccess(result, 'FAVOURITE'));
+            new FetchSuccess(res, 'FAVOURITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving a favourite'));
+            next(new ErrorException(err, 'Error while retrieving a favourite'));
         }
     };
 
     deleteFavourite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/favourite/delete/${req.params.favouriteId}`);
-            next(new DeleteSuccess(result, 'FAVOURITE'));
+            new DeleteSuccess(res, 'FAVOURITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a favourite'));
+            next(new ErrorException(err, 'Error while deleting a favourite'));
         }
     };
 
     getCountForJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/favourite/countbyjob/${req.params.jobId}`);
-            next(new FetchSuccess(result, 'FAVOURITE COUNT'));
+            new FetchSuccess(res, 'FAVOURITE COUNT', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving a favourite count'));
+            next(new ErrorException(err, 'Error while retrieving a favourite count'));
         }
     };
 }

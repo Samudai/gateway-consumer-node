@@ -10,9 +10,9 @@ export class MemberReviewController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/reviews/create`, {
                 review: review,
             });
-            next(new CreateSuccess(result, 'REVIEW'));
+            new CreateSuccess(res, 'REVIEW', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a review'));
+            next(new ErrorException(err, 'Error while creating a review'));
         }
     };
 
@@ -20,9 +20,9 @@ export class MemberReviewController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/reviews/list/${memberId}`);
-            next(new FetchSuccess(result, 'REVIEW'));
+            new FetchSuccess(res, 'REVIEW', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a review'));
+            next(new ErrorException(err, 'Error while fetching a review'));
         }
     };
 
@@ -30,9 +30,9 @@ export class MemberReviewController {
         try {
             const reviewerId = req.params.reviewerId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/reviews/listbyreviewerid/${reviewerId}`);
-            next(new FetchSuccess(result, 'REVIEW'));
+            new FetchSuccess(res, 'REVIEW', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a review'));
+            next(new ErrorException(err, 'Error while fetching a review'));
         }
     };
 
@@ -40,9 +40,9 @@ export class MemberReviewController {
         try {
             const reviewId = req.params.reviewId;
             const result = await axios.delete(`${process.env.SERVICE_MEMBER}/reviews/delete/${reviewId}`);
-            next(new DeleteSuccess(result, 'REVIEW'));
+            new DeleteSuccess(res, 'REVIEW', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a review'));
+            next(new ErrorException(err, 'Error while deleting a review'));
         }
     };
 }

@@ -11,18 +11,18 @@ export class DAOTokenController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/token/create`, {
                 token: token,
             });
-            next(new CreateSuccess(result, 'TOKEN'));
+            new CreateSuccess(res, 'TOKEN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a Token'));
+            next(new ErrorException(err, 'Error while creating a Token'));
         }
     };
 
     getToken = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_DAO}/token/bydaoid/${req.params.daoId}`);
-            next(new FetchSuccess(result, 'TOKEN'));
+            new FetchSuccess(res, 'TOKEN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving a Token'));
+            next(new ErrorException(err, 'Error while retrieving a Token'));
         }
     };
 
@@ -32,18 +32,18 @@ export class DAOTokenController {
             const result = await axios.put(`${process.env.SERVICE_DAO}/token/update`, {
                 token: token,
             });
-            next(new UpdateSuccess(result, 'TOKEN'));
+            new UpdateSuccess(res, 'TOKEN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating token'));
+            next(new ErrorException(err, 'Error while updating token'));
         }
     };
 
     delete = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_DAO}/token/delete/${req.params.tokenId}`);
-            next(new DeleteSuccess(result, 'TOKEN'));
+            new DeleteSuccess(res, 'TOKEN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting token'));
+            next(new ErrorException(err, 'Error while deleting token'));
         }
     };
 }

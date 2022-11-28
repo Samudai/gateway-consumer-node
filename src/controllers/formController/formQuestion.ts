@@ -11,7 +11,7 @@ export class FormController {
             const response = await axios.post(`${process.env.SERVICE_FORMS}/deal/questions/create`, {
                 form,
             });
-            next(new CreateSuccess(response, 'FORM'));
+            new CreateSuccess(res, 'FORM', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Form creation failed!'));
         }
@@ -23,7 +23,7 @@ export class FormController {
             const response = await axios.put(`${process.env.SERVICE_FORMS}/deal/questions/update`, {
                 form,
             });
-            next(new UpdateSuccess(response, 'FORM'));
+            new UpdateSuccess(res, 'FORM', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Form update failed!'));
         }
@@ -33,7 +33,7 @@ export class FormController {
         try {
             const dao_id = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/${dao_id}`);
-            next(new FetchSuccess(response, 'FORM'));
+            new FetchSuccess(res, 'FORM', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Form fetch failed!'));
         }
@@ -43,7 +43,7 @@ export class FormController {
         try {
             const form_id = req.params.formId;
             const response = await axios.delete(`${process.env.SERVICE_FORMS}/deal/questions/${form_id}`);
-            next(new DeleteSuccess(response, 'FORM'));
+            new DeleteSuccess(res, 'FORM', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Form deletion failed!'));
         }

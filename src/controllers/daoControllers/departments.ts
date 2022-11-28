@@ -22,9 +22,9 @@ export class DAODepartmentController {
                 },
             });
 
-            next(new CreateSuccess(result, 'DEPARTMENT ONBOARDING'));
+            new CreateSuccess(res, 'DEPARTMENT ONBOARDING', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a department onboarding'));
+            next(new ErrorException(err, 'Error while creating a department onboarding'));
         }
     };
 
@@ -36,9 +36,9 @@ export class DAODepartmentController {
                 dao_id: daoId,
                 department: department,
             });
-            next(new CreateSuccess(result, 'DEPARTMENT'));
+            new CreateSuccess(res, 'DEPARTMENT', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a department'));
+            next(new ErrorException(err, 'Error while creating a department'));
         }
     };
 
@@ -46,9 +46,9 @@ export class DAODepartmentController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/department/list/${daoId}`);
-            next(new FetchSuccess(result, 'DEPARTMENT'));
+            new FetchSuccess(res, 'DEPARTMENT', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a department'));
+            next(new ErrorException(err, 'Error while fetching a department'));
         }
     };
 
@@ -56,9 +56,9 @@ export class DAODepartmentController {
         try {
             const departmentId = req.params.departmentId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/department/delete/${departmentId}`);
-            next(new DeleteSuccess(result, 'DEPARMENT'));
+            new DeleteSuccess(res, 'DEPARMENT', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a department'));
+            next(new ErrorException(err, 'Error while deleting a department'));
         }
     };
 }

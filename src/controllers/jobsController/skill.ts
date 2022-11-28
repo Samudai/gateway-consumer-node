@@ -15,7 +15,7 @@ export class SkillConroller {
     //     if (err.response) {
     //       return res
     //         .status(err.response.status)
-    //         .send({ message: 'Something went wrong while creating a skill', error: err.response.data });
+    //         .send({ message: 'Error while creating a skill', error: err.response.data });
     //     } else {
     //       return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
     //     }
@@ -25,18 +25,18 @@ export class SkillConroller {
     getSkillListForJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/skill/list/job`);
-            next(new FetchSuccess(result, 'SKILL'));
+            new FetchSuccess(res, 'SKILL', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving skills'));
+            next(new ErrorException(err, 'Error while retrieving skills'));
         }
     };
 
     getSkillListForBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/skill/list/bounty`);
-            next(new FetchSuccess(result, 'SKILL'));
+            new FetchSuccess(res, 'SKILL', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving skills'));
+            next(new ErrorException(err, 'Error while retrieving skills'));
         }
     };
 
@@ -48,7 +48,7 @@ export class SkillConroller {
     //     if (err.response) {
     //       return res
     //         .status(err.response.status)
-    //         .send({ message: 'Something went wrong while deleting a skill', error: err.response.data });
+    //         .send({ message: 'Error while deleting a skill', error: err.response.data });
     //     } else {
     //       return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
     //     }

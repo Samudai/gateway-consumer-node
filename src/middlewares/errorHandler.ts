@@ -9,12 +9,6 @@ export const errorHandler = (error: Error, req: Request, res: Response, next: Ne
             errors: error.serializeErrors(),
         });
     }
-    if (error instanceof Success) {
-        return res.status(error.status).json({
-            message: error.message,
-            data: error.data,
-        });
-    }
 
     if (error instanceof HttpException) {
         return res.status(error.status).json({
@@ -28,6 +22,6 @@ export const errorHandler = (error: Error, req: Request, res: Response, next: Ne
     return res.status(500).json({
         message: error.message,
         // field: 'internal',
-        // errors: [{ message: 'Something went wrong' }]
+        // errors: [{ message: 'Error' }]
     });
 };

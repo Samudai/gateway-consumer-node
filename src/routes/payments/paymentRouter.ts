@@ -24,7 +24,7 @@ export class PaymentRouter {
         this.router.get(
             '/payment/get/member/:memberId',
             requireVerifyAuth,
-            this.paymentController.getPlatformPaymentsForMemember
+            this.paymentController.getPlatformPaymentsForMember
         );
         this.router.get('/payment/get/task/:taskId', requireVerifyAuth, this.paymentController.getPaymentForTask);
         this.router.get('/payment/get/payment/:paymentId', requireVerifyAuth, this.paymentController.getPayment);

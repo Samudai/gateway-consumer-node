@@ -74,7 +74,7 @@ export class ProjectController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating a project', error: err.response.data });
+                    .send({ message: 'Error while creating a project', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -92,7 +92,7 @@ export class ProjectController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating a project', error: err.response.data });
+                    .send({ message: 'Error while updating a project', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -108,7 +108,7 @@ export class ProjectController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching projects', error: err.response.data });
+                    .send({ message: 'Error while fetching projects', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -180,7 +180,7 @@ export class ProjectController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching project', error: err.response.data });
+                    .send({ message: 'Error while fetching project', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -236,7 +236,7 @@ export class ProjectController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching projects', error: err.response.data });
+                    .send({ message: 'Error while fetching projects', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -293,7 +293,7 @@ export class ProjectController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching projects', error: err.response.data });
+                    .send({ message: 'Error while fetching projects', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -327,7 +327,7 @@ export class ProjectController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching projects', error: err.response.data });
+                    .send({ message: 'Error while fetching projects', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -355,7 +355,7 @@ export class ProjectController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting project', error: err.response.data });
+                    .send({ message: 'Error while deleting project', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -370,7 +370,7 @@ export class ProjectController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching tags', error: err.response.data });
+                    .send({ message: 'Error while fetching tags', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -389,7 +389,7 @@ export class ProjectController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while linking github', error: err.response.data });
+                    .send({ message: 'Error while linking github', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -424,7 +424,7 @@ export class ProjectController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching contributors', error: err.response.data });
+                    .send({ message: 'Error while fetching contributors', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -448,7 +448,7 @@ export class ProjectController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating project columns', error: err.response.data });
+                    .send({ message: 'Error while updating project columns', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -483,7 +483,7 @@ export class ProjectController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating project status', error: err.response.data });
+                    .send({ message: 'Error while updating project status', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -504,7 +504,7 @@ export class ProjectController {
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating project visibility',
+                    message: 'Error while updating project visibility',
                     error: err.response.data,
                 });
             } else {
@@ -520,7 +520,7 @@ export class ProjectController {
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({
-                    message: 'Something went wrong while fetching work progress',
+                    message: 'Error while fetching work progress',
                     error: err.response.data,
                 });
             } else {
@@ -543,7 +543,7 @@ export class ProjectController {
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({
-                    message: 'Something went wrong while adding invite',
+                    message: 'Error while adding invite',
                     error: err.response.data,
                 });
             } else {
@@ -560,7 +560,7 @@ export class ProjectController {
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({
-                    message: 'Something went wrong while fetching investment project',
+                    message: 'Error while fetching investment project',
                     error: err.response.data,
                 });
             } else {
@@ -594,7 +594,7 @@ export class ProjectController {
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating project pinned',
+                    message: 'Error while updating project pinned',
                     error: err.response.data,
                 });
             } else {

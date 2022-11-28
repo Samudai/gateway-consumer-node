@@ -14,45 +14,45 @@ export class SubmissionController {
                 submission: submission,
                 type: type,
             });
-            next(new CreateSuccess(result, 'SUBMISSION'));
+            new CreateSuccess(res, 'SUBMISSION', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a submission'));
+            next(new ErrorException(err, 'Error while creating a submission'));
         }
     };
 
     getSubmissionById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/submission/${req.params.submissionId}`);
-            next(new FetchSuccess(result, 'SUBMISSIONS'));
+            new FetchSuccess(res, 'SUBMISSIONS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving submissions'));
+            next(new ErrorException(err, 'Error while retrieving submissions'));
         }
     };
 
     getSubmissionsByBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/submission/list/${req.params.bountyId}`);
-            next(new FetchSuccess(result, 'SUBMISSIONS'));
+            new FetchSuccess(res, 'SUBMISSIONS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving submissions'));
+            next(new ErrorException(err, 'Error while retrieving submissions'));
         }
     };
 
     getSubmissionsByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/submission/bymemberid/${req.params.memberId}`);
-            next(new FetchSuccess(result, 'SUBMISSIONS'));
+            new FetchSuccess(res, 'SUBMISSIONS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving submissions'));
+            next(new ErrorException(err, 'Error while retrieving submissions'));
         }
     };
 
     getSubmissionsByClan = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/submission/byclanid/${req.params.clanId}`);
-            next(new FetchSuccess(result, 'SUBMISSIONS'));
+            new FetchSuccess(res, 'SUBMISSIONS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving submissions'));
+            next(new ErrorException(err, 'Error while retrieving submissions'));
         }
     };
 
@@ -62,9 +62,9 @@ export class SubmissionController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/submission/review`, {
                 submission,
             });
-            next(new UniversalSuccess(result.data, 'SUBMISSION REVIEWED'));
+            new UniversalSuccess(res, 'SUBMISSION REVIEWED', result.data);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while reviewing a submission'));
+            next(new ErrorException(err, 'Error while reviewing a submission'));
         }
     };
 
@@ -73,9 +73,9 @@ export class SubmissionController {
             const result = await axios.delete(
                 `${process.env.SERVICE_JOB}/submission/delete/${req.params.submissionId}`
             );
-            next(new DeleteSuccess(result, 'SUBMISSION'));
+            new DeleteSuccess(res, 'SUBMISSION', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a submission'));
+            next(new ErrorException(err, 'Error while deleting a submission'));
         }
     };
 }

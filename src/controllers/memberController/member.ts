@@ -52,9 +52,9 @@ export class MemberController {
                 );
                 memberResult.socials = socialsResult.data.socials;
             }
-            next(new FetchSuccess(memberResult!, 'MEMBER'));
+            new FetchSuccess(res, 'MEMBER', memberResult!);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a member'));
+            next(new ErrorException(err, 'Error while fetching a member'));
         }
     };
 
@@ -73,12 +73,12 @@ export class MemberController {
             const clearRedis = await deleteMemberFromRedis(member.member_id);
 
             if (clearRedis) {
-                next(new UpdateSuccess({ member: member, socials: socials }, 'MEMBER'));
+                new UpdateSuccess(res, 'MEMBER', { member: member, socials: socials });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: 'Redis error' });
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating a member'));
+            next(new ErrorException(err, 'Error while updating a member'));
         }
     };
 
@@ -86,9 +86,9 @@ export class MemberController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.delete(`${process.env.SERVICE_MEMBER}/member/${memberId}`);
-            next(new DeleteSuccess(result, 'MEMBER'));
+            new DeleteSuccess(res, 'MEMBER', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a member'));
+            next(new ErrorException(err, 'Error while deleting a member'));
         }
     };
 
@@ -98,9 +98,9 @@ export class MemberController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkbyid`, {
                 member_ids,
             });
-            next(new FetchSuccess(result, 'MEMBER'));
+            new FetchSuccess(res, 'MEMBER', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching members'));
+            next(new ErrorException(err, 'Error while fetching members'));
         }
     };
 
@@ -108,9 +108,9 @@ export class MemberController {
         try {
             const discordId = req.params.discordId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/bydiscorduserid/${discordId}/`);
-            next(new FetchSuccess(result, 'MEMBER'));
+            new FetchSuccess(res, 'MEMBER', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a member'));
+            next(new ErrorException(err, 'Error while fetching a member'));
         }
     };
 
@@ -120,18 +120,18 @@ export class MemberController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/filter`, {
                 filter,
             });
-            next(new FetchSuccess(result, 'MEMBERS'));
+            new FetchSuccess(res, 'MEMBERS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching members'));
+            next(new ErrorException(err, 'Error while fetching members'));
         }
     };
     checkUserName = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const username = req.params.username;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/username/exist/${username}`);
-            next(new FetchSuccess(result, 'MEMBER'));
+            new FetchSuccess(res, 'MEMBER', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a member'));
+            next(new ErrorException(err, 'Error while fetching a member'));
         }
     };
 
@@ -165,9 +165,9 @@ export class MemberController {
                     profile_picture: profilePictureUrl,
                 },
             });
-            next(new CreateSuccess(profilePictureUrl, 'MEMBER PROFILE PICTURE'));
+            new CreateSuccess(res, 'MEMBER PROFILE PICTURE', profilePictureUrl);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a member profile picture'));
+            next(new ErrorException(err, 'Error while creating a member profile picture'));
         }
     };
 
@@ -194,9 +194,9 @@ export class MemberController {
                 url: profilePictureUrl,
             });
 
-            next(new UpdateSuccess(profilePictureUrl, 'MEMBER PROFILE PICTURE'));
+            new UpdateSuccess(res, 'MEMBER PROFILE PICTURE', profilePictureUrl);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating a member profile picture'));
+            next(new ErrorException(err, 'Error while updating a member profile picture'));
         }
     };
 
@@ -208,9 +208,9 @@ export class MemberController {
                 member_id: memberId,
                 subdomain: subdomain,
             });
-            next(new UpdateSuccess(result, 'MEMBER SUBDOMAIN'));
+            new UpdateSuccess(res, 'MEMBER SUBDOMAIN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating a member'));
+            next(new ErrorException(err, 'Error while updating a member'));
         }
     };
 
@@ -218,9 +218,9 @@ export class MemberController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/invitecount/${memberId}`);
-            next(new FetchSuccess(result, 'MEMBER INVITE COUNT'));
+            new FetchSuccess(res, 'MEMBER INVITE COUNT', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a member'));
+            next(new ErrorException(err, 'Error while fetching a member'));
         }
     };
 
@@ -232,18 +232,18 @@ export class MemberController {
                 member_id: memberId,
                 skills: skills,
             });
-            next(new UpdateSuccess(result, 'MEMBER SKILLS'));
+            new UpdateSuccess(res, 'MEMBER SKILLS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating member skills'));
+            next(new ErrorException(err, 'Error while updating member skills'));
         }
     };
 
     listSkills = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/skill/list`);
-            next(new FetchSuccess(result, 'MEMBER SKILLS'));
+            new FetchSuccess(res, 'MEMBER SKILLS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a member skills'));
+            next(new ErrorException(err, 'Error while fetching a member skills'));
         }
     };
 
@@ -253,9 +253,9 @@ export class MemberController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/onboarding`, {
                 onboarding: onBoarding,
             });
-            next(new UpdateSuccess(result, 'MEMBER ONBOARDING'));
+            new UpdateSuccess(res, 'MEMBER ONBOARDING', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating a member onboarding'));
+            next(new ErrorException(err, 'Error while updating a member onboarding'));
         }
     };
 
@@ -267,9 +267,9 @@ export class MemberController {
                 member_id: member_id,
                 ceramic_stream: ceramic_stream,
             });
-            next(new UpdateSuccess(result, 'CERAMIC STREAM'));
+            new UpdateSuccess(res, 'CERAMIC STREAM', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating a ceramic stream'));
+            next(new ErrorException(err, 'Error while updating a ceramic stream'));
         }
     };
 }

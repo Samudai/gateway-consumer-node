@@ -15,7 +15,7 @@ export class TagController {
     //     if (err.response) {
     //       return res
     //         .status(err.response.status)
-    //         .send({ message: 'Something went wrong while creating a tag', error: err.response.data });
+    //         .send({ message: 'Error while creating a tag', error: err.response.data });
     //     } else {
     //       return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
     //     }
@@ -25,18 +25,18 @@ export class TagController {
     getTagListForJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/tag/list/job`);
-            next(new FetchSuccess(result, 'TAG'));
+            new FetchSuccess(res, 'TAG', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving tags'));
+            next(new ErrorException(err, 'Error while retrieving tags'));
         }
     };
 
     getTagListForBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/tag/list/bounty`);
-            next(new FetchSuccess(result, 'TAG'));
+            new FetchSuccess(res, 'TAG', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while retrieving tags'));
+            next(new ErrorException(err, 'Error while retrieving tags'));
         }
     };
 
@@ -48,7 +48,7 @@ export class TagController {
     //     if (err.response) {
     //       return res
     //         .status(err.response.status)
-    //         .send({ message: 'Something went wrong while deleting a tag', error: err.response.data });
+    //         .send({ message: 'Error while deleting a tag', error: err.response.data });
     //     } else {
     //       return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
     //     }

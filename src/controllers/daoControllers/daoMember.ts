@@ -14,9 +14,9 @@ export class DAOMemberController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/member/create`, {
                 member: member,
             });
-            next(new CreateSuccess(result, 'DAO MEMBER'));
+            new CreateSuccess(res, 'DAO MEMBER', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a dao member'));
+            next(new ErrorException(err, 'Error while creating a dao member'));
         }
     };
 
@@ -58,9 +58,9 @@ export class DAOMemberController {
                 }
             });
 
-            next(new FetchSuccess(team.slice(0, limit), 'DAO MEMBER'));
+            new FetchSuccess(res, 'DAO MEMBER', team.slice(0, limit));
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a dao member'));
+            next(new ErrorException(err, 'Error while fetching a dao member'));
         }
     };
 
@@ -70,9 +70,9 @@ export class DAOMemberController {
             const memberId = req.params.memberId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/member/delete/${daoId}/${memberId}`);
 
-            next(new DeleteSuccess(result, 'DAO MEMBER'));
+            new DeleteSuccess(res, 'DAO MEMBER', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a dao member'));
+            next(new ErrorException(err, 'Error while deleting a dao member'));
         }
     };
 
@@ -85,9 +85,9 @@ export class DAOMemberController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/member/createbulk`, {
                 members: members,
             });
-            next(new CreateSuccess(result, 'DAO MEMBER'));
+            new CreateSuccess(res, 'DAO MEMBER', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a dao member'));
+            next(new ErrorException(err, 'Error while creating a dao member'));
         }
     };
 
@@ -95,9 +95,9 @@ export class DAOMemberController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/member/listuuid/${daoId}`);
-            next(new FetchSuccess(result, 'DAO MEMBER'));
+            new FetchSuccess(res, 'DAO MEMBER', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a dao member'));
+            next(new ErrorException(err, 'Error while fetching a dao member'));
         }
     };
 
@@ -140,7 +140,7 @@ export class DAOMemberController {
                     role: rolesResult.data.roles,
                     skills: memberInfo.skills,
                 };
-                next(new FetchSuccess(teamMemberResponse, 'TEAM MEMBER'));
+                new FetchSuccess(res, 'TEAM MEMBER', teamMemberResponse);
             } else {
                 let teamMemberResponse: TeamMemberResponse = {
                     member: {
@@ -154,10 +154,10 @@ export class DAOMemberController {
                     role: rolesResult.data.roles,
                     skills: [],
                 };
-                next(new FetchSuccess(teamMemberResponse, 'TEAM MEMBER'));
+                new FetchSuccess(res, 'TEAM MEMBER', teamMemberResponse);
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a dao member'));
+            next(new ErrorException(err, 'Error while fetching a dao member'));
         }
     };
 }

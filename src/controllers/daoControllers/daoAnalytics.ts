@@ -17,9 +17,9 @@ export class DAOAnalyticsController {
                 visitor_ip: analytics.visitor_ip,
                 member_id: analytics.member_id,
             });
-            next(new AddSuccess(result, 'DAO ANALYTICS'));
+            new AddSuccess(res, 'Dao Analytics', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while adding analytics'));
+            next(new ErrorException(err, 'Error while adding analytics'));
         }
     };
 
@@ -27,9 +27,9 @@ export class DAOAnalyticsController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/analytics/${daoId}`);
-            next(new FetchSuccess(result, 'DAO ANALYTICS'));
+            new FetchSuccess(res, 'Dao Analytics', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching analytics'));
+            next(new ErrorException(err, 'Error while fetching analytics'));
         }
     };
 }

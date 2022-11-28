@@ -11,9 +11,9 @@ export class DAOFavouriteController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/favourite/create`, {
                 favourite: favouriteDAO,
             });
-            next(new CreateSuccess(result, 'FAVOURITE'));
+            new CreateSuccess(res, 'FAVOURITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating a favourite'));
+            next(new ErrorException(err, 'Error while creating a favourite'));
         }
     };
 
@@ -27,9 +27,9 @@ export class DAOFavouriteController {
                 limit,
                 offset,
             });
-            next(new FetchSuccess(result, 'FAVOURITE'));
+            new FetchSuccess(res, 'FAVOURITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching a favourite'));
+            next(new ErrorException(err, 'Error while fetching a favourite'));
         }
     };
 
@@ -37,9 +37,9 @@ export class DAOFavouriteController {
         try {
             const favouriteId = req.params.favouriteId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/favourite/delete/${favouriteId}`);
-            next(new DeleteSuccess(result, 'FAVOIRITE'));
+            new DeleteSuccess(res, 'FAVOIRITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting a favourite'));
+            next(new ErrorException(err, 'Error while deleting a favourite'));
         }
     };
 
@@ -54,7 +54,7 @@ export class DAOFavouriteController {
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({
-                    message: 'Something went wrong while fetching a favourite count',
+                    message: 'Error while fetching a favourite count',
                     error: err.response.data,
                 });
             } else {

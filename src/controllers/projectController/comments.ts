@@ -16,7 +16,7 @@ export class CommentsController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating comment', error: err.response.data });
+                    .send({ message: 'Error while creating comment', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -34,7 +34,7 @@ export class CommentsController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while listing comment', error: err.response.data });
+                    .send({ message: 'Error while listing comment', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -54,7 +54,7 @@ export class CommentsController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating comment', error: err.response.data });
+                    .send({ message: 'Error while updating comment', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
@@ -72,7 +72,7 @@ export class CommentsController {
             if (err.response) {
                 return res
                     .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting comment', error: err.response.data });
+                    .send({ message: 'Error while deleting comment', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

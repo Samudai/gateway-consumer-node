@@ -11,9 +11,9 @@ export class DAOSocialController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/social/create`, {
                 social: daoSocial,
             });
-            next(new CreateSuccess(result, 'DAO SOCIAL'));
+            new CreateSuccess(res, 'DAO SOCIAL', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while creating DAO social'));
+            next(new ErrorException(err, 'Error while creating DAO social'));
         }
     };
 
@@ -21,9 +21,9 @@ export class DAOSocialController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/social/list/${daoId}`);
-            next(new FetchSuccess(result, 'DAO SOCIAL'));
+            new FetchSuccess(res, 'DAO SOCIAL', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while fetching DAO social'));
+            next(new ErrorException(err, 'Error while fetching DAO social'));
         }
     };
 
@@ -33,9 +33,9 @@ export class DAOSocialController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/social/update`, {
                 social: daoSocial,
             });
-            next(new UpdateSuccess(result, 'DAO SOCIAL'));
+            new UpdateSuccess(res, 'DAO SOCIAL', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while updating DAO social'));
+            next(new ErrorException(err, 'Error while updating DAO social'));
         }
     };
 
@@ -44,9 +44,9 @@ export class DAOSocialController {
             const daoId = req.params.daoId;
             const socialId = req.params.socialId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/social/delete/${daoId}/${socialId}`);
-            next(new DeleteSuccess(result, 'DAO SOCIAL'));
+            new DeleteSuccess(res, 'DAO SOCIAL', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Something went wrong while deleting DAO social'));
+            next(new ErrorException(err, 'Error while deleting DAO social'));
         }
     };
 }

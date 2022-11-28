@@ -67,7 +67,7 @@ export const taskAccessAuth = async (req: Request, res: Response, next: NextFunc
         if (err.response) {
             return res
                 .status(err.response.status)
-                .send({ message: 'Something went wrong while checking task access auth', error: err.response.data });
+                .send({ message: 'Error while checking task access auth', error: err.response.data });
         } else {
             return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
         }

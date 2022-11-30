@@ -7,7 +7,7 @@ import { UniversalSearchResponse } from './utils/types';
 export class SearchController {
     memberSearch = async (req: Request, res: Response) => {
         try {
-            let query = decodeURIComponent(req.params.query);
+            let query = decodeURIComponent(req.query.query as string);
             let querySkills: string = req.query.skills as string;
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;
@@ -101,7 +101,6 @@ export class SearchController {
             const query = decodeURIComponent(req.params.query);
             console.log(query);
             const dao_id = (req.query.daoId as string) ? (req.query.daoId as string) : null;
-        
 
             if (dao_id) {
                 const projectSearchResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/search`, {

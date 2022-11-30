@@ -15,7 +15,7 @@ export class SearchRouter {
     }
 
     searchRouter = () => {
-        this.router.get('/member/:query', verifyAuth, this.searchController.memberSearch);
+        this.router.get('/member', verifyAuth, this.searchController.memberSearch);
         this.router.get('/dao/:query', verifyAuth, this.searchController.daoSearch);
         this.router.get('/daomember/:daoId', verifyAuth, this.searchController.daoMemberSearch);
         this.router.get('/project/:query', verifyAuth, this.searchController.projectSearch);

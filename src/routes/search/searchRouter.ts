@@ -1,6 +1,6 @@
 import express, { Express } from 'express';
 import { SearchController } from '../../controllers/searchController/search';
-import { verifyAuth } from '../../middlewares/verifyAuth';
+import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 
 export class SearchRouter {
     app: Express;
@@ -15,11 +15,11 @@ export class SearchRouter {
     }
 
     searchRouter = () => {
-        this.router.get('/member', verifyAuth, this.searchController.memberSearch);
-        this.router.get('/dao/:query', verifyAuth, this.searchController.daoSearch);
-        this.router.get('/daomember/:daoId', verifyAuth, this.searchController.daoMemberSearch);
-        this.router.get('/project/:query', verifyAuth, this.searchController.projectSearch);
-        this.router.get('/universal/:query', verifyAuth, this.searchController.universalSearch);
+        this.router.get('/member/:query', requireVerifyAuth, this.searchController.memberSearch);
+        this.router.get('/dao/:query', requireVerifyAuth, this.searchController.daoSearch);
+        this.router.get('/daomember/:daoId', requireVerifyAuth, this.searchController.daoMemberSearch);
+        this.router.get('/project/:query', requireVerifyAuth, this.searchController.projectSearch);
+        this.router.get('/universal/:query', requireVerifyAuth, this.searchController.universalSearch);
 
         this.app.use('/api/search', this.router);
     };

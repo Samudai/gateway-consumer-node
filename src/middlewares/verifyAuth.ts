@@ -1,7 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { NotAuthorisedError } from '../errors/authError';
-import { SiweMessage } from 'siwe';
 
 interface MemberPayload {
     member_id?: string;
@@ -15,37 +14,35 @@ declare global {
     }
 }
 
-export const verifyAuth = (req: Request, res: Response, next: NextFunction) => {
-    // const jwtToken = req.session?.member?.jwt;
-
-    // try {
-    //   const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-
-    //   // if (payload.siwe.expirationTime && Date.parse(payload.siwe.expirationTime) >= Date.now()) {
-    //   //   throw new NotAuthorisedError('Invalid token, User is not Authorized');
-    //   // }
-
-    //   req.currentMember = payload;
-    // } catch (err) {
-    //   throw new NotAuthorisedError('Invalid token, User is not Authorized');
-    // }
-
+/**
+ * VerifyAuth and RequireAuth Middleware -> Helper
+ * @param req
+ * @param res
+ * @param next
+ */
+export const requireVerifyAuth = (req: Request, res: Response, next: NextFunction) => {
     let jwtToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.jwt;
 
+    /* Require Auth Stage */
     if (jwtToken.startsWith('Bearer ')) {
         jwtToken = jwtToken.slice(7, jwtToken.length);
-    }
 
-    try {
-        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
+        if (!jwtToken || jwtToken === '') {
+            throw new NotAuthorisedError('Token not provided');
+        }
 
-        // if (payload.siwe.expirationTime && Date.parse(payload.siwe.expirationTime) >= Date.now()) {
-        //   throw new NotAuthorisedError('Invalid token, User is not Authorized');
-        // }
+        /* Verify Auth Stage */
+        try {
+            const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
 
-        req.member = payload;
-    } catch (err) {
-        throw new NotAuthorisedError('Invalid token, User is not Authorized');
+            // if (payload.siwe.expirationTime && Date.parse(payload.siwe.expirationTime) >= Date.now()) {
+            //   throw new NotAuthorisedError('Invalid token, User is not Authorized');
+            // }
+
+            req.member = payload;
+        } catch (err) {
+            throw new NotAuthorisedError('Invalid token, User is not Authorized');
+        }
     }
 
     next();

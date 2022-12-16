@@ -2,9 +2,8 @@ import express, { Express, Router } from 'express';
 import { TokenGatingController } from '../../controllers/web3Controller/tokenGatingController';
 import { VerifiableCredController } from '../../controllers/web3Controller/verifiableCredController';
 import { Web3Controller } from '../../controllers/web3Controller/web3Controller';
-import { manageDaoAccess, viewAccess } from '../../middlewares/DAORoleAuth';
-import { requireAuth } from '../../middlewares/requireAuth';
-import { verifyAuth } from '../../middlewares/verifyAuth';
+import { manageDAOAccess, viewAccess } from '../../middlewares/DAORoleAuth';
+import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 
 export class Web3Router {
     app: Express;
@@ -24,48 +23,27 @@ export class Web3Router {
 
     web3Router = () => {
         //Project
-        this.router.post(
-            '/api/web3/tokengating/add',
-            manageDaoAccess,
-            requireAuth,
-            verifyAuth,
-            this.tokenGatingController.addTokenGating
-        );
-        this.router.get(
-            '/api/web3/tokengating/get/:daoId',
-            viewAccess,
-            requireAuth,
-            verifyAuth,
-            this.tokenGatingController.getTokenGating
-        );
+        this.router.post('/api/web3/tokengating/add', manageDAOAccess, this.tokenGatingController.addTokenGating);
+        this.router.get('/api/web3/tokengating/get/:daoId', viewAccess, this.tokenGatingController.getTokenGating);
         this.router.delete(
             '/api/web3/tokengating/delete/:daoId',
-            manageDaoAccess,
-            requireAuth,
-            verifyAuth,
+            manageDAOAccess,
             this.tokenGatingController.deleteTokenGating
         );
 
         //VerifiableCred
         this.router.post(
             '/api/web3/verifiablecred/add',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.verifiableCredController.addVerifiableCred
         );
         this.router.get(
             '/api/web3/verifiablecred/get/:memberId',
-            requireAuth,
-            verifyAuth,
+            requireVerifyAuth,
             this.verifiableCredController.getVerifiableCred
         );
 
-        this.router.get(
-            '/api/web3/token/get/:address',
-            requireAuth,
-            verifyAuth,
-            this.web3Controller.getTokenFromContract
-        );
+        this.router.get('/api/web3/token/get/:address', requireVerifyAuth, this.web3Controller.getTokenFromContract);
 
         this.app.use(this.router);
     };

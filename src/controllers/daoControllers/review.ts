@@ -1,31 +1,24 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { mapMemberToUsername } from '../../lib/memberUtils';
 import { Review, ReviewResponse } from './utils/types';
 
 export class DAOReviewController {
-    createReview = async (req: Request, res: Response) => {
+    createReview = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const review: Review = req.body.review;
             const result = await axios.post(`${process.env.SERVICE_DAO}/reviews/create`, {
                 review,
             });
-            return res.status(201).send({
-                message: 'review created successfully',
-                data: result.data,
-            });
+            new CreateSuccess(res, 'REVIEW', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating a review', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while creating a Review'));
         }
     };
 
-    listReviewForDAO = async (req: Request, res: Response) => {
+    listReviewForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/reviews/list/${daoId}`);
@@ -59,37 +52,19 @@ export class DAOReviewController {
                 });
             }
 
-            return res.status(200).send({
-                message: 'review fetched successfully',
-                data: reviewResponse,
-            });
+            new FetchSuccess(res, 'REVIEW', reviewResponse);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a review', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching a Review'));
         }
     };
 
-    deleteReview = async (req: Request, res: Response) => {
+    deleteReview = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const reviewId = req.params.reviewId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/reviews/delete/${reviewId}`);
-            return res.status(200).send({
-                message: 'review deleted successfully',
-                data: result.data,
-            });
+            new DeleteSuccess(res, 'REVIEW', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting a review', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting a Review'));
         }
     };
 }

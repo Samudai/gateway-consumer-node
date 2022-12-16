@@ -1,7 +1,6 @@
 import express, { Express, Router } from 'express';
 import { TwitterController } from '../../controllers/twitterController/twitter';
-import { requireAuth } from '../../middlewares/requireAuth';
-import { verifyAuth } from '../../middlewares/verifyAuth';
+import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 
 export class TwitterRouter {
     app: Express;
@@ -17,7 +16,7 @@ export class TwitterRouter {
 
     twitterRouter = () => {
         //Project
-        this.router.post('/api/twitter/verify', requireAuth, verifyAuth, this.twitterController.verifyTwitterUser);
+        this.router.post('/api/twitter/verify', requireVerifyAuth, this.twitterController.verifyTwitterUser);
         // this.router.post(
         //     '/api/twitter/add/featured',
         //     manageDaoAccess,
@@ -25,13 +24,7 @@ export class TwitterRouter {
         //     verifyAuth,
         //     this.twitterController.addFeaturedTweet
         // );
-        this.router.get(
-            '/api/twitter/get/featured/:linkId',
-            // viewAccess,
-            // requireAuth,
-            // verifyAuth,
-            this.twitterController.getFeaturedTweet
-        );
+        this.router.get('/api/twitter/get/featured/:linkId', this.twitterController.getFeaturedTweet);
 
         // this.router.post(s
         //     '/api/twitter/update/featured',

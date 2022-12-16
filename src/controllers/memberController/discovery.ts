@@ -1,47 +1,31 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { UniversalSuccess } from '../../lib/helper/Responsehandler';
 import { MemberFilter } from './utils/types';
 
 export class MemberDiscoveryController {
-    discoverCaptain = async (req: Request, res: Response) => {
+    discoverCaptain = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const filter: MemberFilter = req.body.filter;
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/discovercaptain`, {
                 filter: filter,
             });
-            return res.status(200).send({
-                message: 'Captain discovered successfully',
-                data: result.data,
-            });
+            new UniversalSuccess(res, 'CAPTAIN Discovered', result.data);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while discovering a captain', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while discovering a captain'));
         }
     };
 
-    discoverMember = async (req: Request, res: Response) => {
+    discoverMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const filter: MemberFilter = req.body.filter;
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/discovermember`, {
                 filter: filter,
             });
-            return res.status(200).send({
-                message: 'Member discovered successfully',
-                data: result.data,
-            });
+            new UniversalSuccess(res, 'MEMBER Discovered', result.data);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while discovering a member', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while discovering a member'));
         }
     };
 }

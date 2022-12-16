@@ -1,9 +1,10 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
-import { DAOInvite } from './utils/types';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { AddSuccess, CreateSuccess, DeleteSuccess } from '../../lib/helper/Responsehandler';
 
 export class DAOInviteController {
-    create = async (req: Request, res: Response) => {
+    create = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.body.dao_id;
             const created_by: string = req.body.created_by;
@@ -11,43 +12,24 @@ export class DAOInviteController {
                 dao_id,
                 created_by,
             });
-            return res.status(200).send({
-                message: 'DAO invite created successfully',
-                data: result.data,
-            });
+            new CreateSuccess(res, 'DAO Invite', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating a dao invite', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while creating a dao invite'));
         }
     };
 
-  
-
-    deleteInvite = async (req: Request, res: Response) => {
+    deleteInvite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const inviteId = req.params.inviteId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/daoinvite/delete/${inviteId}`);
-            return res.status(200).send({
-                message: 'DAO invite deleted successfully',
-                data: result.data,
-            });
+
+            new DeleteSuccess(res, 'DAO Invite', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting a dao invite', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting a dao invite'));
         }
     };
 
-    addMemberByInvite = async (req: Request, res: Response) => {
+    addMemberByInvite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const invite_code = req.body.invite_code;
             const member_id: string = req.body.member_id;
@@ -55,18 +37,9 @@ export class DAOInviteController {
                 invite_code,
                 member_id,
             });
-            return res.status(200).send({
-                message: 'Member added successfully',
-                data: result.data,
-            });
+            new AddSuccess(res, 'Member By Invite', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while adding a member', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while adding a member'));
         }
-     }
+    };
 }

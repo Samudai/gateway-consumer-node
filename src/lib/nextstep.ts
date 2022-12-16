@@ -30,6 +30,7 @@ export const getNextStepForMember = async (member_id: string) => {
         const member_type = onboardingStep.data.data.steps[1] ? onboardingStep.data.data.steps[1].value[0].user : null;
 
         if (member_type && member_type === 'contributor') {
+            console;
             if (
                 onboardingStep.data.data.steps[onboardingStepValue - 1].step_id ===
                     MemberOnboardingFlowStep.INTEGRATIONS &&
@@ -52,7 +53,9 @@ export const getNextStepForMember = async (member_id: string) => {
             nextStep = MemberOnboardingFlow[onboardingStepValue];
         } else if (member_type && member_type === 'admin') {
             if (
-                onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === AdminOnboardingFlowStep.INTEGRATIONS
+                onboardingStep.data.data.steps[onboardingStepValue - 1].step_id ===
+                    AdminOnboardingFlowStep.INTEGRATIONS &&
+                onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== AdminIntegrations.length
             ) {
                 onboardingStepValue = onboardingStepValue - 1;
 

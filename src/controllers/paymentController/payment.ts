@@ -1,12 +1,14 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { AddSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { getMemberByWallet } from '../../lib/memberUtils';
 import { FetchMemberType } from '../memberController/utils/enums';
 import { MemberReward } from '../memberController/utils/types';
 import { IMember, Payment } from './utils/types';
 
 export class PaymentController {
-    addPayment = async (req: Request, res: Response) => {
+    addPayment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const payment: Payment = req.body.payment;
             let reward: MemberReward = req.body.reward ? req.body.reward : null;
@@ -36,118 +38,54 @@ export class PaymentController {
                     }
                 }
             }
-            res.status(200).send({
-                message: 'Payment added successfully',
-                data: response.data.data,
-            });
+            new AddSuccess(res, 'Payment', response);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Payment could not be added!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from payment',
-                    error: JSON.stringify(err.request),
-                });
-            }
+            next(new ErrorException(err, 'Payment could not be added!'));
         }
     };
 
-    getPlatformPaymentsForDAO = async (req: Request, res: Response) => {
+    getPlatformPaymentsForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/${daoId}`);
-            res.status(200).send({
-                message: 'Payments retrieved successfully',
-                data: response.data.data,
-            });
+
+            new FetchSuccess(res, 'Payments for DAO', response);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Payments could not be retrieved!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from payment',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Payment could not be retrieved!'));
         }
     };
 
-    getPlatformPaymentsForMemember = async (req: Request, res: Response) => {
+    getPlatformPaymentsForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
             const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/member/${memberId}`);
-            res.status(200).send({
-                message: 'Payments retrieved successfully',
-                data: response.data.data,
-            });
+            new FetchSuccess(res, 'Payments for Member', response);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Payments could not be retrieved!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from payment',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Payment could not be retrieved!'));
         }
     };
 
-    getPaymentForTask = async (req: Request, res: Response) => {
+    getPaymentForTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const taskId = req.params.taskId;
             const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/task/${taskId}`);
-            res.status(200).send({
-                message: 'Payments retrieved successfully',
-                data: response.data,
-            });
+            new FetchSuccess(res, 'Payment for task', response);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Payments could not be retrieved!',
-                    error: err.response.data.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from payment',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Payment could not be retrieved!'));
         }
     };
 
-    getPayment = async (req: Request, res: Response) => {
+    getPayment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const paymentId = req.params.paymentId;
             const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/payment/${paymentId}`);
-            res.status(200).send({
-                message: 'Payment retrieved successfully',
-                data: response.data.data,
-            });
+            new FetchSuccess(res, 'Payment', response);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Payment could not be retrieved!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from payment',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Payment could not be retrieved!'));
         }
     };
 
-    updateStatus = async (req: Request, res: Response) => {
+    updateStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { paymentId, completedAt, updatedBy, status } = req.body;
             const response = await axios.post(`${process.env.SERVICE_WEB3}/web3/payment/update/status`, {
@@ -156,22 +94,9 @@ export class PaymentController {
                 updated_by: updatedBy,
                 status,
             });
-            res.status(200).send({
-                message: 'Payment updated successfully',
-                data: response.data.data,
-            });
+            new UpdateSuccess(res, 'Payment', response);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Payment could not be updated!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from payment',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Payment could not be Updated!'));
         }
     };
 }

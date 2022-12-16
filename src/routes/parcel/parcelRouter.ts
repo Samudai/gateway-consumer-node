@@ -15,28 +15,10 @@ export class ParcelRouter {
 
     parcelRouter = () => {
         this.router.post('/parcel/create', this.parcelController.createTx);
-        this.router.post(
-            '/parcel/get/balance',
-            // viewAccess,
-            // requireAuth,
-            // verifyAuth,
-            this.parcelController.getSafeBalance
-        );
+        this.router.post('/parcel/get/balance', this.parcelController.getSafeBalance);
         this.router.post('/parcel/get/safes', this.parcelController.getSafes);
-        this.router.post(
-            '/parcel/get/safeInfo',
-            // viewAccess,
-            // requireAuth,
-            // verifyAuth,
-            this.parcelController.getSafeInfo
-        );
-        this.router.post(
-            '/parcel/get/status',
-            // viewAccess,
-            // requireAuth,
-            // verifyAuth,
-            this.parcelController.getProposalStatus
-        );
+        this.router.post('/parcel/get/safeInfo', this.parcelController.getSafeInfo);
+        this.router.post('/parcel/get/status', this.parcelController.getProposalStatus);
 
         this.app.use('/api', this.router);
     };

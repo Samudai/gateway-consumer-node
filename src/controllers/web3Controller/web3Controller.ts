@@ -1,8 +1,10 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { FetchSuccess } from '../../lib/helper/Responsehandler';
 
 export class Web3Controller {
-    getTokenFromContract = async (req: Request, res: Response) => {
+    getTokenFromContract = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const contractAddress = req.params.address;
 
@@ -26,17 +28,9 @@ export class Web3Controller {
             };
 
             const result = await axios(config);
-
-            res.status(200).send({ message: 'Token from contract', data: result.data.data.token });
+            new FetchSuccess(res, 'TOKEN FROM CONTRACT', result.data.data.token);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while getting token from contract',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while getting token from contract'));
         }
     };
 }

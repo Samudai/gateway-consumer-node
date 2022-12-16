@@ -1,32 +1,24 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { bulkMemberMap } from '../../lib/memberUtils';
 import { ProjectAccess, ProjectAccessResponse } from './utils/types';
 
 export class ProjectAccessController {
-    createProjectAccess = async (req: Request, res: Response) => {
+    createProjectAccess = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const projectAccess: ProjectAccess[] = req.body.projectAccess;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/create`, {
                 access: projectAccess,
             });
-            return res.status(201).send({
-                message: 'Project access created successfully',
-                data: result.data,
-            });
+            new CreateSuccess(res, 'Project Access', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while creating a project access',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while creating a Project Access'));
         }
     };
 
-    getProjectAccessForProjectId = async (req: Request, res: Response) => {
+    getProjectAccessForProjectId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const projectId = req.params.projectId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/access/listbyprojectid/${projectId}`);
@@ -40,24 +32,13 @@ export class ProjectAccessController {
                     members,
                 });
             }
-
-            return res.status(200).send({
-                message: 'Project access fetched successfully',
-                data: projectAccessResponse,
-            });
+            new FetchSuccess(res, 'Project Access for project id', projectAccessResponse);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while fetching a project access',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching a Project Access for project id'));
         }
     };
 
-    getProjectAccessForMember = async (req: Request, res: Response) => {
+    getProjectAccessForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.body.memberId;
             const project_id: string = req.body.projectId;
@@ -67,65 +48,35 @@ export class ProjectAccessController {
                 project_id,
                 roles,
             });
-            return res.status(200).send({
-                message: 'Project access fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'Project Access for member', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while fetching a project access',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching a Project Access for member'));
         }
     };
 
-    updateProjectAccess = async (req: Request, res: Response) => {
+    updateProjectAccess = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const projectAccess: ProjectAccess[] = req.body.projectAccess;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/update`, {
                 access: projectAccess,
             });
-            return res.status(200).send({
-                message: 'Project access updated successfully',
-                data: result.data,
-            });
+            new UpdateSuccess(res, 'Project Access', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating a project access',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating a Project Access'));
         }
     };
 
-    deleteProjectAccess = async (req: Request, res: Response) => {
+    deleteProjectAccess = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const projectId = req.params.projectId;
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/access/delete/${projectId}`);
-            return res.status(200).send({
-                message: 'Project access deleted successfully',
-                data: result.data,
-            });
+            new DeleteSuccess(res, 'Project Access', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while deleting a project access',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting a Project Access'));
         }
     };
 
-    updateProjectAccessVisbility = async (req: Request, res: Response) => {
+    updateProjectAccessVisbility = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const projectAccess: ProjectAccess[] = req.body.projectAccess;
             const visibility: string = req.body.visibility;
@@ -142,19 +93,9 @@ export class ProjectAccessController {
                 access: projectAccess,
             });
 
-            return res.status(200).send({
-                message: 'Project access updated successfully',
-                data: projectAccessResult.data,
-            });
+            new UpdateSuccess(res, 'Project Access Visibility', projectAccessResult);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while creating a project access',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating a Project Access Visibility'));
         }
     };
 }

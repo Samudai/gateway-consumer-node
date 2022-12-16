@@ -43,7 +43,7 @@ export class Routes {
     discordRouter: DiscordRouter;
     searchRouter: SearchRouter;
     notificationRouter: NotificationRouter;
-    discoveryRouter: DiscoveryRouter
+    discoveryRouter: DiscoveryRouter;
 
     constructor(app: Express) {
         this.app = app;

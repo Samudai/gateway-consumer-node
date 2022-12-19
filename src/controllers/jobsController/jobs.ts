@@ -69,7 +69,7 @@ export class JobsController {
         try {
             const user_dao_ids: string[] = req.body.userDAOIds;
             const filter: JobFilter = req.body.filter;
-            const result = await axios.post(`${process.env.SERVICE_JOB}/job/listproject`, {
+            const result = await axios.post(`${process.env.SERVICE_JOB}/job/search/project`, {
                 user_dao_ids: user_dao_ids,
                 filter: filter,
             });
@@ -83,7 +83,7 @@ export class JobsController {
         try {
             const user_dao_ids: string[] = req.body.userDAOIds;
             const filter: JobFilter = req.body.filter;
-            const result = await axios.post(`${process.env.SERVICE_JOB}/job/listtask`, {
+            const result = await axios.post(`${process.env.SERVICE_JOB}/job/search/task`, {
                 user_dao_ids: user_dao_ids,
                 filter: filter,
             });

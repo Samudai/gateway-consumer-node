@@ -49,7 +49,6 @@ export class DiscoveryController {
 
     discoverMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            // todo: optimize this
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
             let querySkills: string = req.query.skills as string;
             const page: string = req.query.page ? (req.query.page as string) : '1';

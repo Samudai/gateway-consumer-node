@@ -12,7 +12,7 @@ export class MemberConnectionController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/connection/create`, {
                 connection: connection,
             });
-            new CreateSuccess(res, 'CONNECTION', result);
+            new CreateSuccess(res, 'connection', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating a connection'));
         }
@@ -22,7 +22,7 @@ export class MemberConnectionController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/connection/listbysender/${memberId}`);
-            new FetchSuccess(res, 'CONNECTION', result);
+            new FetchSuccess(res, 'connection', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a connection'));
         }
@@ -32,7 +32,7 @@ export class MemberConnectionController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/connection/listbyreceiver/${memberId}`);
-            new FetchSuccess(res, 'CONNECTION', result);
+            new FetchSuccess(res, 'connection', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a connection'));
         }
@@ -42,7 +42,7 @@ export class MemberConnectionController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/connection/list/${memberId}`);
-            new FetchSuccess(res, 'CONNECTION', result);
+            new FetchSuccess(res, 'connection', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a connection'));
         }
@@ -54,7 +54,7 @@ export class MemberConnectionController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/connection/update`, {
                 connection: connection,
             });
-            new UpdateSuccess(res, 'CONNECTION', result);
+            new UpdateSuccess(res, 'connection', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while updating a connection'));
         }
@@ -67,7 +67,7 @@ export class MemberConnectionController {
             const result = await axios.delete(
                 `${process.env.SERVICE_MEMBER}/connection/delete/${senderId}/${receiverId}`
             );
-            new DeleteSuccess(res, 'CONNECTION', result);
+            new DeleteSuccess(res, 'connection', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a connection'));
         }

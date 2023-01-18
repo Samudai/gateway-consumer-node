@@ -1,7 +1,13 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { AddSuccess, CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
+import {
+    AddSuccess,
+    CreateSuccess,
+    DeleteSuccess,
+    FetchSuccess,
+    UpdateSuccess,
+} from '../../lib/helper/Responsehandler';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { getTaskContributors } from '../../lib/project';
 import { MemberEventContext, MemberEventType } from '../discoveryController/utils/enums';
@@ -85,10 +91,27 @@ export class TaskController {
 
     getTaskForProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/alltask/${req.params.projectId}`);
+            const result: any = await axios.get(`${process.env.SERVICE_PROJECT}/task/alltask/${req.params.projectId}`);
 
             const contributors = await getTaskContributors(req.params.projectId);
 
+            if (result.data.tasks.length > 0) {
+                result.data.tasks = await Promise.all(
+                    result.data.tasks.map(async (task: TaskResponse) => {
+                        const det = await mapMemberToUsername(task.created_by);
+                        if (det) {
+                            const created_by_member: IMember = {
+                                member_id: det.member_id,
+                                username: det.username,
+                                profile_picture: det.profile_picture,
+                                name: det.name,
+                            };
+                            return { ...task, created_by_member: created_by_member };
+                        }
+                        return task;
+                    })
+                );
+            }
             if (result.data.tasks) {
                 res.status(200).send({
                     message: 'Task Found Successfully',

@@ -233,7 +233,7 @@ export class DAOProfileController {
                     project_type: ProjectType.INTERNAL,
                     title: `${dao.name} Task Board`,
                     description: 'DAO Internal project Board',
-                    visibility: Visibility.PRIVATE,
+                    visibility: Visibility.PUBLIC,
                     created_by: member_id,
                     completed: false,
                     pinned: true,

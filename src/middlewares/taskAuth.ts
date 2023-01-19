@@ -61,6 +61,7 @@ export const taskAccessAuth = async (req: Request, res: Response, next: NextFunc
             next();
         }
     } catch (err: any) {
+        console.log(err);
         if (err.response) {
             return res
                 .status(err.response.status)

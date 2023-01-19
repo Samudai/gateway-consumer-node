@@ -28,7 +28,7 @@ export const getNextStepForMember = async (member_id: string) => {
         let onboardingStepValue = onboardingStep.data.data.steps.length;
 
         const member_type = onboardingStep.data.data.steps[1] ? onboardingStep.data.data.steps[1].value[0].user : null;
-
+        console.log('Member Type', member_type);
         if (member_type && member_type === 'contributor') {
             console;
             if (

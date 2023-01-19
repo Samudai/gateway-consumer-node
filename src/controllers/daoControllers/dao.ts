@@ -8,7 +8,7 @@ import {
     CreateSuccess,
     DeleteSuccess,
     FetchSuccess,
-    UpdateSuccess
+    UpdateSuccess,
 } from '../../lib/helper/Responsehandler';
 import { Dashboard } from '../dashboardController/utils/types';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
@@ -151,7 +151,7 @@ export class DAOProfileController {
                     project_type: ProjectType.INTERNAL,
                     title: `${dao.name} Task Board`,
                     description: 'DAO Internal project Board',
-                    visibility: Visibility.PUBLIC,
+                    visibility: Visibility.PRIVATE,
                     created_by: member_id,
                     completed: false,
                     pinned: true,
@@ -207,7 +207,7 @@ export class DAOProfileController {
                 const deleteOnboarding = await axios.delete(
                     `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${dao_id}`
                 );
-                new UpdateSuccess(res, 'Onboarding for DAO', null);
+                new UpdateSuccess(res, 'Onboarding for DAO', result);
             } else {
                 new BadGateway(res, 'Onboarding');
             }

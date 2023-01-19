@@ -6,6 +6,8 @@
 2. Service-discord
 3. Service-member
 4. Service-project
+5. service-dashboard
+6. Service-activity
 
 Redis is implemented in
 

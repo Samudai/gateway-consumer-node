@@ -1,5 +1,7 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { mapTaskFormResponseToTask } from '../../lib/project';
 import {
     AssignResponse,
@@ -7,30 +9,23 @@ import {
     TaskFormResponse,
     TaskResponse,
     UpdateResponseColumn,
-    UpdateResponsePosition,
+    UpdateResponsePosition
 } from './utils/types';
 
 export class TaskFormResponseController {
-    createTaskFormResponse = async (req: Request, res: Response) => {
+    createTaskFormResponse = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const formResponseTask: TaskFormResponse = req.body.formResponseTask;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/create`, {
                 response: formResponseTask,
             });
-            res.status(201).send({ message: 'Task Form Response Created Successfully', data: result.data });
+            new CreateSuccess(res, 'TASK FORM RESPONSE', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while creating task form response',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while creating task form response'));
         }
     };
 
-    getAllResponseForProject = async (req: Request, res: Response) => {
+    getAllResponseForProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const projectId = req.params.projectId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/response/allresponse/${projectId}`);
@@ -39,57 +34,35 @@ export class TaskFormResponseController {
             result.data.responses.forEach((response: TaskFormResponse) => {
                 taskFormResponses.push(mapTaskFormResponseToTask(response));
             });
-
-            res.status(200).send({ message: 'All Response for Project', data: taskFormResponses });
+            new FetchSuccess(res, 'ALL RESPONSE for PROJECT', taskFormResponses);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while getting all response for project',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while getting all response for project'));
         }
     };
 
-    getTaskFormResponse = async (req: Request, res: Response) => {
+    getTaskFormResponse = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const responseId = req.params.responseId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/response/${responseId}`);
             let taskFormResponse: Task = mapTaskFormResponseToTask(result.data);
             console.log(taskFormResponse);
-            res.status(200).send({ message: 'Task Form Response', data: taskFormResponse });
+            new FetchSuccess(res, 'TASK FORM RESPONSE', taskFormResponse);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while getting task form response',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while getting task form response'));
         }
     };
 
-    deleteTaskFormResponse = async (req: Request, res: Response) => {
+    deleteTaskFormResponse = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const responseId = req.params.responseId;
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/response/${responseId}`);
-            res.status(200).send({ message: 'Task Form Response Deleted Successfully', data: result.data });
+            new DeleteSuccess(res, 'TASK FORM RESPONSE', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while deleting task form response',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting task form response'));
         }
     };
 
-    updateTaskFormResponseColumn = async (req: Request, res: Response) => {
+    updateTaskFormResponseColumn = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const response_id = req.body.response_id;
             const col = req.body.col;
@@ -99,58 +72,37 @@ export class TaskFormResponseController {
                 col,
                 updated_by,
             });
-            res.status(200).send({ message: 'Task Form Response Column Updated Successfully', data: result.data });
+            new UpdateSuccess(res, 'TASK FORM RESPONSE COLUMN', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating task form response column',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating task form response column'));
         }
     };
 
-    updateTaskFormResponseColumnBulk = async (req: Request, res: Response) => {
+    updateTaskFormResponseColumnBulk = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const taskFormResponses: UpdateResponseColumn[] = req.body.taskFormResponses;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/columnbulk`, {
                 responses: taskFormResponses,
             });
-            res.status(200).send({ message: 'Task Form Response Column Updated Successfully', data: result.data });
+            new UpdateSuccess(res, 'TASK FORM RESPONSE COLUMN', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating task form response column',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating task form response column'));
         }
     };
 
-    updateAssignee = async (req: Request, res: Response) => {
+    updateAssignee = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const assignee: AssignResponse = req.body.assignee;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/assignee`, {
                 assignee,
             });
-            res.status(200).send({ message: 'Task Form Response Assignee Updated Successfully', data: result.data });
+            new UpdateSuccess(res, 'TASK FORM RESPONSE ASSIGNEE', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating task form response assignee',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating task form response assignee'));
         }
     };
 
-    updateTaskFormResponsePosition = async (req: Request, res: Response) => {
+    updateTaskFormResponsePosition = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const updatedPosition: UpdateResponsePosition = req.body.taskResponsePosition;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/position`, {
@@ -159,20 +111,13 @@ export class TaskFormResponseController {
                 position: updatedPosition.position,
                 updated_by: updatedPosition.updated_by,
             });
-            res.status(200).send({ message: 'Task Form Response Position Updated Successfully', data: result.data });
+            new UpdateSuccess(res, 'TASK FORM RESPONSE POSITION', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating task form response position',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating task form response position'));
         }
     };
 
-    updateTaskFormResponseDiscussion = async (req: Request, res: Response) => {
+    updateTaskFormResponseDiscussion = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const discussion_id = req.body.discussion_id;
             const response_id = req.body.response_id;
@@ -180,35 +125,21 @@ export class TaskFormResponseController {
                 discussion_id,
                 response_id,
             });
-            res.status(200).send({ message: 'Task Form Response Discussion Updated Successfully', data: result.data });
+            new UpdateSuccess(res, 'TASK FORM RESPONSE DISCUSSION', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating task form response discussion',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating task form response discussion'));
         }
     };
 
-    getTaskFormResponsebyFormResponseId = async (req: Request, res: Response) => {
+    getTaskFormResponsebyFormResponseId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const form_response_id = req.params.formResponseId;
             const result = await axios.get(
                 `${process.env.SERVICE_PROJECT}/response/byformresponse/${form_response_id}`
             );
-            res.status(200).send({ message: 'Task Form Response', data: result.data });
+            new FetchSuccess(res, 'Task Form Response', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while getting task form response',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while getting task form response'));
         }
     };
 }

@@ -1,9 +1,11 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { Dashboard, DashboardResponse } from './utils/types';
 
 export class DashBoardController {
-    createDashboard = async (req: Request, res: Response) => {
+    createDashboard = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dashboard: Dashboard = req.body.dashboard;
 
@@ -27,79 +29,52 @@ export class DashBoardController {
                     dashboardResponse.widgets = [];
                 }
             }
-
-            res.status(201).send({ message: 'Dashboard created successfully', data: { dashboard: dashboardResponse } });
+            new CreateSuccess(res, 'Dashboard', { dashboard: dashboardResponse });
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating a dashboard', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while creating a dashboard'));
         }
     };
 
-    listDashboardForDAO = async (req: Request, res: Response) => {
+    listDashboardForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_DASHBOARD}/dashboard/list/${req.params.daoId}`);
             if (res.locals.default) {
-                return res.status(200).send({ message: 'Dashboard list successfully', data: result.data });
+                new FetchSuccess(res, 'Dashboard List', { dashboards: result });
             } else {
                 const dashboardList = result.data.dashboards.filter((dashboard: any) => {
                     return dashboard.default === true && dashboard.visibility === 'public';
                 });
-                return res
-                    .status(200)
-                    .send({ message: 'Dashboard list successfully', data: { dashboards: dashboardList } });
+                new FetchSuccess(res, 'Dashboard List', { dashboards: dashboardList });
             }
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while listing dashboards', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while listing dashboards'));
         }
     };
 
-    updateDashboard = async (req: Request, res: Response) => {
+    updateDashboard = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dashboard: Dashboard = req.body.dashboard;
             const result = await axios.put(`${process.env.SERVICE_DASHBOARD}/dashboard/update`, {
                 dashboard: dashboard,
             });
-            res.status(200).send({ message: 'Dashboard updated successfully', data: result.data });
+            new UpdateSuccess(res, 'Dashboard', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating a dashboard', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating a dashboard'));
         }
     };
 
-    deleteDashboard = async (req: Request, res: Response) => {
+    deleteDashboard = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(
                 `${process.env.SERVICE_DASHBOARD}/dashboard/delete/${req.params.dashboardId}`
             );
-            res.status(200).send({ message: 'Dashboard deleted successfully', data: result.data });
+            new DeleteSuccess(res, 'Dashboard', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting a dashboard', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting a dashboard'));
         }
     };
 
-    updateDashboardVisibility = async (req: Request, res: Response) => {
+    updateDashboardVisibility = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dashboard_id = req.params.dashboardId;
             const visibility = req.body.visibility;
@@ -107,16 +82,9 @@ export class DashBoardController {
                 dashboard_id: dashboard_id,
                 visibility: visibility,
             });
-            res.status(200).send({ message: 'Dashboard visibility updated successfully', data: result.data });
+            new UpdateSuccess(res, 'Dashboard', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating dashboard visibility',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating dashboard visibility'));
         }
     };
 }

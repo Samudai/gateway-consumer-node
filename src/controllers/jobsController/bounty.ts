@@ -1,169 +1,111 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { Bounty, BountyFile, BountyFilter } from './utils/types';
 
 export class BountyController {
-  create = async (req: Request, res: Response) => {
-    try {
-      const bounty: Bounty = req.body.bounty;
-      const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/create`, {
-        bounty: bounty,
-      });
-      res.status(201).send({ message: 'Bounty Created Successfully', data: result.data });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while creating a bounty', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    create = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const bounty: Bounty = req.body.bounty;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/create`, {
+                bounty: bounty,
+            });
+            new CreateSuccess(res, 'BOUNTY', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while creating a bounty'));
+        }
+    };
 
-  getBountyById = async (req: Request, res: Response) => {
-    try {
-      const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
-      res.status(200).send({ message: 'Bounty Retrieved Successfully', data: result.data });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while retrieving a bounty', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    getBountyById = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
+            new FetchSuccess(res, 'BOUNTY', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching a bounty'));
+        }
+    };
 
-  listBountyForProject = async (req: Request, res: Response) => {
-    try {
-      const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/list/${req.params.projectId}`);
-      res.status(200).send({ message: 'Bounties Retrieved Successfully', data: result.data });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while retrieving bounties', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    listBountyForProject = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/list/${req.params.projectId}`);
+            new FetchSuccess(res, 'BOUNTIES', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching bounties'));
+        }
+    };
 
-  listCreatedBountyByMember = async (req: Request, res: Response) => {
-    try {
-      const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/createdby/${req.params.memberId}`);
-      res.status(200).send({ message: 'Bounties Retrieved Successfully', data: result.data });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while retrieving bounties', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    listCreatedBountyByMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/createdby/${req.params.memberId}`);
+            new FetchSuccess(res, 'BOUNTIES', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching bounties'));
+        }
+    };
 
-  listForMember = async (req: Request, res: Response) => {
-    try {
-      const dao_ids: string[] = req.body.dao_ids;
-      const filter: BountyFilter = req.body.filter;
-      const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/listForMember`, {
-        dao_ids: dao_ids,
-        filter: filter,
-      });
-      res.status(200).send({ message: 'Bounties Retrieved Successfully', data: result.data });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while retrieving bounties', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    listForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const dao_ids: string[] = req.body.dao_ids;
+            const filter: BountyFilter = req.body.filter;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/listForMember`, {
+                dao_ids: dao_ids,
+                filter: filter,
+            });
+            new FetchSuccess(res, 'BOUNTIES', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching bounties'));
+        }
+    };
 
-  updateBounty = async (req: Request, res: Response) => {
-    try {
-      const bounty: Bounty = req.body.bounty;
-      const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/update`, {
-        bounty: bounty,
-      });
-      res.status(200).send({ message: 'Bounty Updated Successfully', data: result.data });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while updating a bounty', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    updateBounty = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const bounty: Bounty = req.body.bounty;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/update`, {
+                bounty: bounty,
+            });
+            new UpdateSuccess(res, 'BOUNTY', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating a bounty'));
+        }
+    };
 
-  deleteBounty = async (req: Request, res: Response) => {
-    try {
-      const result = await axios.delete(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
-      res.status(200).send({ message: 'Bounty Deleted Successfully', data: result.data });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while deleting a bounty', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    deleteBounty = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.delete(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
+            new DeleteSuccess(res, 'BOUNTY', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while deleting a bounty'));
+        }
+    };
 
-  bountyFileCreate = async (req: Request, res: Response) => {
-    try {
-      const bountyFile: BountyFile = req.body.bountyFile;
-      const result = await axios.post(`${process.env.SERVICE_JOB}/bountyfile/create`, {
-        bountyFile: bountyFile,
-      });
-      res.status(201).send({ message: 'Bounty File Created Successfully', data: result.data });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while creating a bounty file', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    bountyFileCreate = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const bountyFile: BountyFile = req.body.bountyFile;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/bountyfile/create`, {
+                bountyFile: bountyFile,
+            });
+            new CreateSuccess(res, 'BOUNTY FILE', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while creating a bounty'));
+        }
+    };
 
-  getBountyFile = async (req: Request, res: Response) => {
-    try {
-      const result = await axios.get(`${process.env.SERVICE_JOB}/bountyfile/list/${req.params.bountyId}`);
-      res.status(200).send({ message: 'Bounty File Retrieved Successfully', data: result.data });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while retrieving a bounty file', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    getBountyFile = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_JOB}/bountyfile/list/${req.params.bountyId}`);
+            new FetchSuccess(res, 'BOUNTY FILE', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching a bounty file'));
+        }
+    };
 
-  deleteBountyFile = async (req: Request, res: Response) => {
-    try {
-      const result = await axios.delete(`${process.env.SERVICE_JOB}/bountyfile/${req.params.bountyFileId}`);
-      res.status(200).send({ message: 'Bounty File Deleted Successfully', data: result.data });
-    } catch (err: any) {
-      if (err.response) {
-        return res
-          .status(err.response.status)
-          .send({ message: 'Something went wrong while deleting a bounty file', error: err.response.data });
-      } else {
-        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-      }
-    }
-  };
+    deleteBountyFile = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.delete(`${process.env.SERVICE_JOB}/bountyfile/${req.params.bountyFileId}`);
+            new DeleteSuccess(res, 'BOUNTY FILE', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while deleting a bountyfile'));
+        }
+    };
 }

@@ -1,8 +1,10 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { AddSuccess } from '../../lib/helper/Responsehandler';
 
 export class OnboardingController {
-    addStep = async (req: Request, res: Response) => {
+    addStep = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const link_id: string = req.body.linkId;
             const step_id: string = req.body.stepId;
@@ -13,16 +15,9 @@ export class OnboardingController {
                 step_id,
                 value,
             });
-            res.status(201).send({ message: 'Step added successfully', data: result.data.data });
+            new AddSuccess(res, 'Step', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while adding Onboarding Step',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while adding Onboarding Step'));
         }
     };
 }

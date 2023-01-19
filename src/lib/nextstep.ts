@@ -53,7 +53,9 @@ export const getNextStepForMember = async (member_id: string) => {
             nextStep = MemberOnboardingFlow[onboardingStepValue];
         } else if (member_type && member_type === 'admin') {
             if (
-                onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === AdminOnboardingFlowStep.INTEGRATIONS
+                onboardingStep.data.data.steps[onboardingStepValue - 1].step_id ===
+                    AdminOnboardingFlowStep.INTEGRATIONS &&
+                onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== AdminIntegrations.length
             ) {
                 onboardingStepValue = onboardingStepValue - 1;
 

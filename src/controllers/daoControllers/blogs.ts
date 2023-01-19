@@ -1,10 +1,12 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import ogs from 'open-graph-scraper';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { Blog } from './utils/types';
 
 export class DAOBlogController {
-    createBlog = async (req: Request, res: Response) => {
+    createBlog = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const blog: Blog = req.body.blog;
 
@@ -18,56 +20,29 @@ export class DAOBlogController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/blog/create`, {
                 blog,
             });
-            return res.status(201).send({
-                message: 'Blog created successfully',
-                data: result.data,
-            });
+            new CreateSuccess(res, 'Blog', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating a blog', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while creating a blog'));
         }
     };
 
-    listBlogForDAO = async (req: Request, res: Response) => {
+    listBlogForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/blog/list/${daoId}`);
-            return res.status(200).send({
-                message: 'blog fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'Blog list', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a blog', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching a blog'));
         }
     };
 
-    deleteBlog = async (req: Request, res: Response) => {
+    deleteBlog = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const blogId = req.params.blogId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/blog/delete/${blogId}`);
-            return res.status(200).send({
-                message: 'blog deleted successfully',
-                data: result.data,
-            });
+            new DeleteSuccess(res, 'Blog', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting a blog', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting a blog'));
         }
     };
 }

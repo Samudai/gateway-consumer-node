@@ -1,12 +1,9 @@
-import { Response, Request, NextFunction } from 'express';
 import axios from 'axios';
-import { TaskStatus } from '../controllers/projectController/utils/enums';
+import { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import { getDAOAccessForRole, getProjectAccess } from '../lib/accessHelpers';
-import { AccessType } from '../controllers/amsController/utils/types';
 import { NotAuthorisedError } from '../errors/authError';
+import { getProjectAccess } from '../lib/accessHelpers';
 import { getProject } from '../lib/project';
-// import { getAccessRoles } from '../lib/helpers';
 
 interface MemberPayload {
     member_id: string;
@@ -68,13 +65,12 @@ export const taskAccessAuth = async (req: Request, res: Response, next: NextFunc
         if (err.response) {
             return res
                 .status(err.response.status)
-                .send({ message: 'Something went wrong while checking task access auth', error: err.response.data });
+                .send({ message: 'Error while checking task access auth', error: err.response.data });
         } else {
             return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
         }
     }
 };
-
 
 export const taskFormResponseAccessAuth = async (req: Request, res: Response, next: NextFunction) => {
     try {

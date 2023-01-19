@@ -1,5 +1,6 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
 import { generateJWT } from '../../lib/jwt';
 import { getNextStepForMember } from '../../lib/nextstep';
 import { MemberOnboardingFlow, MemberOnboardingFlowStep } from '../../utils/enums';
@@ -7,7 +8,7 @@ import { FetchMemberType } from './utils/enums';
 import { Member } from './utils/types';
 
 export class LoginController {
-    // getNonce = async (req: Request, res: Response) => {
+    // getNonce = async (req: Request, res: Response, next: NextFunction) => {
     //   const nonce = generateNonce();
     //   res.setHeader('Content-Type', 'text/plain');
     //   res
@@ -19,7 +20,7 @@ export class LoginController {
     //     .send(nonce);
     // };
 
-    login = async (req: Request, res: Response) => {
+    login = async (req: Request, res: Response, next: NextFunction) => {
         const walletAddress: string = req.body.walletAddress;
         const chainId: number = req.body.chainId;
         const member: Member = req.body.member;
@@ -121,7 +122,6 @@ export class LoginController {
                 }
 
                 const memberJWT = generateJWT(existingMember!.data.member.member_id);
-
                 res.status(200).send({
                     message: 'Successfully fetched member',
                     data: {
@@ -142,6 +142,12 @@ export class LoginController {
                     guildInfoResponse,
                     memberGuildsResponse,
                 } = await getNextStepForMember(existingMember.data.member.member_id);
+
+                // console.log('nextStep', nextStep);
+                // console.log('onboardingData', onboardingData);
+                // console.log('member_type', member_type);
+                // console.log('onboardingIntegration', onboardingIntegration);
+                // console.log('discord_bot', discord_bot);
 
                 res.status(200).send({
                     message: 'Member not onboarded',
@@ -179,20 +185,11 @@ export class LoginController {
             //     data: { member: newMember.data, jwt: 'jwt' },
             // });
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while login a member', error: err.response.data });
-            } else {
-                res.status(500).send({
-                    message: 'Error while requesting data',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Error while logging in a member'));
         }
     };
 
-    demoLogin = async (req: Request, res: Response) => {
+    demoLogin = async (req: Request, res: Response, next: NextFunction) => {
         const walletAddress: string = req.body.walletAddress;
         const chainId: number = req.body.chainId;
         const member: Member = req.body.member;
@@ -237,16 +234,7 @@ export class LoginController {
                 });
             }
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while login a member', error: err.response.data });
-            } else {
-                res.status(500).send({
-                    message: 'Error while requesting data',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Error while logging in a member'));
         }
     };
 }

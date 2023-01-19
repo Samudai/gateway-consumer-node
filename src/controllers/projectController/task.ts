@@ -1,5 +1,13 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import {
+    AddSuccess,
+    CreateSuccess,
+    DeleteSuccess,
+    FetchSuccess,
+    UpdateSuccess,
+} from '../../lib/helper/Responsehandler';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { getTaskContributors } from '../../lib/project';
 import { MemberEventContext, MemberEventType } from '../discoveryController/utils/enums';
@@ -8,7 +16,7 @@ import { ClanView } from '../memberController/utils/types';
 import { IMember, Task, TaskAssign, TaskResponse } from './utils/types';
 
 export class TaskController {
-    createTask = async (req: Request, res: Response) => {
+    createTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task: Task = req.body.task;
 
@@ -26,43 +34,30 @@ export class TaskController {
                     await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
                         event: memberEvent,
                     });
-                    res.status(201).send({ message: 'Task Created Successfully', data: result.data });
+                    new CreateSuccess(res, 'TASK', result);
                 } catch (err: any) {
-                    res.status(201).send({ message: 'Task Created Successfully', data: result.data });
+                    new CreateSuccess(res, 'TASK', result);
                 }
             }
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating task', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while creating task'));
         }
     };
 
-    updateTask = async (req: Request, res: Response) => {
+    updateTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task: Task = req.body.task;
 
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update`, {
                 task: task,
             });
-
-            res.status(201).send({ message: 'Task Updated Successfully', data: result.data });
+            new UpdateSuccess(res, 'TASK', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating task', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating task'));
         }
     };
 
-    addFeedBack = async (req: Request, res: Response) => {
+    addFeedBack = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { taskId, feedback, updated_by } = req.body;
 
@@ -71,20 +66,13 @@ export class TaskController {
                 feedback: feedback,
                 updated_by: updated_by,
             });
-
-            res.status(201).send({ message: 'Task Feedback Successfully', data: result.data });
+            new AddSuccess(res, 'TASK FEEDBACK', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while adding feedback to task', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while adding feedback to task'));
         }
     };
 
-    assignTask = async (req: Request, res: Response) => {
+    assignTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const taskAssign: TaskAssign = req.body.taskAssign;
 
@@ -95,24 +83,35 @@ export class TaskController {
                 assignee_clan: taskAssign.assignee_clan,
                 updated_by: taskAssign.updated_by,
             });
-
-            res.status(201).send({ message: 'Task Assigned Successfully', data: result.data });
+            new CreateSuccess(res, 'TASK ASSIGNED', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while assigning task', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while assigning task'));
         }
     };
 
-    getTaskForProject = async (req: Request, res: Response) => {
+    getTaskForProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/alltask/${req.params.projectId}`);
+            const result: any = await axios.get(`${process.env.SERVICE_PROJECT}/task/alltask/${req.params.projectId}`);
 
             const contributors = await getTaskContributors(req.params.projectId);
+
+            if (result.data.tasks.length > 0) {
+                result.data.tasks = await Promise.all(
+                    result.data.tasks.map(async (task: TaskResponse) => {
+                        const det = await mapMemberToUsername(task.created_by);
+                        if (det) {
+                            const created_by_member: IMember = {
+                                member_id: det.member_id,
+                                username: det.username,
+                                profile_picture: det.profile_picture,
+                                name: det.name,
+                            };
+                            return { ...task, created_by_member: created_by_member };
+                        }
+                        return task;
+                    })
+                );
+            }
             if (result.data.tasks) {
                 res.status(200).send({
                     message: 'Task Found Successfully',
@@ -123,18 +122,11 @@ export class TaskController {
                 res.status(400).send({ message: 'Task Not Found', data: [], contributors: contributors });
             }
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while fetching task for project',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching task for project'));
         }
     };
 
-    getTaskById = async (req: Request, res: Response) => {
+    getTaskById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);
             const task: Task = result.data;
@@ -191,20 +183,13 @@ export class TaskController {
                 }
             }
 
-            res.status(200).send({ message: 'Task Fetched Successfully', data: taskResponse });
+            new FetchSuccess(res, 'TASK', taskResponse);
         } catch (err: any) {
-            console.log(err);
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching task', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching task'));
         }
     };
 
-    updateTaskColumn = async (req: Request, res: Response) => {
+    updateTaskColumn = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { task_id, col, updated_by } = req.body;
 
@@ -213,21 +198,13 @@ export class TaskController {
                 col: col,
                 updated_by: updated_by,
             });
-
-            res.status(201).send({ message: 'Task Status Updated Successfully', data: result.data });
+            new UpdateSuccess(res, 'TASK STATUS', result);
         } catch (err: any) {
-            console.log(err);
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating task status', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating task status'));
         }
     };
 
-    deleteTask = async (req: Request, res: Response) => {
+    deleteTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const taskId: string = req.params.taskId;
             const member_id = res.locals.member_id;
@@ -242,20 +219,14 @@ export class TaskController {
                 await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
                     event: memberEvent,
                 });
-                res.status(201).send({ message: 'Task Deleted Successfully', data: result.data });
+                new DeleteSuccess(res, 'TASK', result);
             }
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting task', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting task'));
         }
     };
 
-    // reviewTask = async (req: Request, res: Response) => {
+    // reviewTask = async (req: Request, res: Response, next: NextFunction) => {
     //     try {
     //         const task_id = req.body.task_id;
     //         const feedback = req.body.feedback;
@@ -293,14 +264,14 @@ export class TaskController {
     //         if (err.response) {
     //             return res
     //                 .status(err.response.status)
-    //                 .send({ message: 'Something went wrong while reviewing task', error: err.response.data });
+    //                 .send({ message: 'Error while reviewing task', error: err.response.data });
     //         } else {
     //             return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
     //         }
     //     }
     // };
 
-    updateTaskPosition = async (req: Request, res: Response) => {
+    updateTaskPosition = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project_id = req.body.project_id;
             const task_id = req.body.task_id;
@@ -315,74 +286,44 @@ export class TaskController {
                 project_id: project_id,
                 status: status,
             });
-
-            res.status(201).send({ message: 'Task Position Updated Successfully', data: result.data });
+            new UpdateSuccess(res, 'TASK POSITION', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating task position', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating task position'));
         }
     };
 
-    getMemberPersonalTask = async (req: Request, res: Response) => {
+    getMemberPersonalTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/personaltask/${req.params.memberId}`);
-
-            res.status(200).send({ message: 'Member Personal Tasks Fetched Successfully', data: result.data });
+            new FetchSuccess(res, 'MEMBER PERSONAL TASKS', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while fetching member personal tasks',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching member personal tasks'));
         }
     };
 
-    getMemberAssignedTask = async (req: Request, res: Response) => {
+    getMemberAssignedTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/assignedtask/${req.params.memberId}`);
-
-            res.status(200).send({ message: 'Member Assigned Tasks Fetched Successfully', data: result.data });
+            new FetchSuccess(res, 'MEMBER ASSIGNED TASKS', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while fetching member assigned tasks',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching member assigned tasks'));
         }
     };
 
-    updateColumnBulk = async (req: Request, res: Response) => {
+    updateColumnBulk = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const tasks = req.body.tasks;
 
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/columnbulk`, {
                 tasks: tasks,
             });
-
-            res.status(201).send({ message: 'Task Status Updated Successfully', data: result.data });
+            new UpdateSuccess(res, 'Task Status', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating task status', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating task status'));
         }
     };
 
-    updateVCClaimStatus = async (req: Request, res: Response) => {
+    updateVCClaimStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task_id = req.body.task_id;
             const member_id = req.body.member_id;
@@ -391,21 +332,13 @@ export class TaskController {
                 task_id: task_id,
                 member_id: member_id,
             });
-
-            res.status(201).send({ message: 'Task VC Claim Status Updated Successfully', data: result.data });
+            new UpdateSuccess(res, 'TASK VC CLAIM STATUS', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating task vc claim status',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating task vc claim status'));
         }
     };
 
-    updateTaskPaymentStatus = async (req: Request, res: Response) => {
+    updateTaskPaymentStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task_id = req.body.task_id;
             const payment_created = req.body.payment_created;
@@ -416,21 +349,13 @@ export class TaskController {
                 payment_created: payment_created,
                 updated_by: updated_by,
             });
-
-            res.status(201).send({ message: 'Task Payment Status Updated Successfully', data: result.data });
+            new UpdateSuccess(res, 'TASK PAYMENT STATUS', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating task payment status',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating task payment status'));
         }
     };
 
-    updatePayout = async (req: Request, res: Response) => {
+    updatePayout = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task_id = req.body.task_id;
             const payout = req.body.payout;
@@ -442,16 +367,9 @@ export class TaskController {
                 updated_by: updated_by,
             });
 
-            res.status(201).send({ message: 'Task Payout Updated Successfully', data: result.data });
+            new UpdateSuccess(res, 'TASK PAYOUT', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating task payout',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating task payout'));
         }
     };
 }

@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { getDaoForMember, getDAOInfo } from '../../lib/daoHelpers';
+import { getDAOForMember, getDAOInfo } from '../../lib/daoHelpers';
 import { DAOOnboardingFlow } from '../../utils/enums';
 import { Dashboard } from '../dashboardController/utils/types';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
@@ -8,7 +8,7 @@ import { Project } from '../projectController/utils/types';
 import { DAO, MemberDAOView } from './utils/types';
 
 export class DAOProfileController {
-    createDaoProfile = async (req: Request, res: Response) => {
+    createDAOProfile = async (req: Request, res: Response) => {
         try {
             const daoProfile: DAO = req.body.daoProfile;
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/create`, {
@@ -30,7 +30,7 @@ export class DAOProfileController {
         }
     };
 
-    getDaoProfile = async (req: Request, res: Response) => {
+    getDAOProfile = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/${daoId}`);
@@ -49,7 +49,7 @@ export class DAOProfileController {
         }
     };
 
-    getDaobyGuildId = async (req: Request, res: Response) => {
+    getDAObyGuildId = async (req: Request, res: Response) => {
         try {
             const guildId = req.params.guildId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/byguildid/${guildId}`);
@@ -75,10 +75,10 @@ export class DAOProfileController {
         }
     };
 
-    getDaoForMember = async (req: Request, res: Response) => {
+    getDAOForMember = async (req: Request, res: Response) => {
         try {
             const memberId = req.params.memberId;
-            const result = await getDaoForMember(memberId);
+            const result = await getDAOForMember(memberId);
             return res.status(200).send({
                 message: 'DAO fetched successfully',
                 data: result,
@@ -94,7 +94,7 @@ export class DAOProfileController {
         }
     };
 
-    updateDaoProfile = async (req: Request, res: Response) => {
+    updateDAOProfile = async (req: Request, res: Response) => {
         try {
             const daoProfile: DAO = req.body.daoProfile;
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update`, {
@@ -115,7 +115,7 @@ export class DAOProfileController {
         }
     };
 
-    deleteDao = async (req: Request, res: Response) => {
+    deleteDAO = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/dao/delete/${daoId}`);

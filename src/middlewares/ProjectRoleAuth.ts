@@ -1,8 +1,8 @@
 import { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import { getProjectAccess } from '../lib/accessHelpers';
-import { AccessResponse, AccessType } from '../controllers/amsController/utils/types';
+import { AccessResponse } from '../controllers/amsController/utils/types';
 import { NotAuthorisedError } from '../errors/authError';
+import { getProjectAccess } from '../lib/accessHelpers';
 import { getProject } from '../lib/project';
 
 interface MemberPayload {

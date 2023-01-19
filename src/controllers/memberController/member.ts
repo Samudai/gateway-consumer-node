@@ -1,5 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { deleteMemberFromRedis } from '../../lib/memberUtils';
 import { upload } from '../../lib/profilePhotoUpload';
 import { MemberOnboardingFlowStep, ProfilePicture } from '../../utils/enums';
@@ -7,7 +9,7 @@ import { FetchMemberType } from './utils/enums';
 import { Member, MemberFetch, MemberFilter, Onboarding, Social } from './utils/types';
 
 export class MemberController {
-    fetchMember = async (req: Request, res: Response) => {
+    fetchMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member: MemberFetch = req.body.member;
             let member_id = '';
@@ -50,22 +52,13 @@ export class MemberController {
                 );
                 memberResult.socials = socialsResult.data.socials;
             }
-            return res.status(200).send({
-                message: 'Member fetched successfully',
-                data: memberResult!,
-            });
+            new FetchSuccess(res, 'MEMBER', memberResult!);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a member', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching a member'));
         }
     };
 
-    updateMember = async (req: Request, res: Response) => {
+    updateMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member: Member = req.body.member;
             const socials: Social[] = req.body.socials;
@@ -80,119 +73,64 @@ export class MemberController {
             const clearRedis = await deleteMemberFromRedis(member.member_id);
 
             if (clearRedis) {
-                return res.status(201).send({
-                    message: 'Member updated successfully',
-                    data: { member: member, socials: socials },
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: 'Redis error' });
+                new UpdateSuccess(res, 'MEMBER', { member: member, socials: socials });
             }
+            return res.status(500).send({ message: 'Internal server error', error: 'Redis error' });
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating a member', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating a member'));
         }
     };
 
-    deleteMember = async (req: Request, res: Response) => {
+    deleteMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
             const result = await axios.delete(`${process.env.SERVICE_MEMBER}/member/${memberId}`);
-            return res.status(200).send({
-                message: 'Member deleted successfully',
-                data: result.data,
-            });
+            new DeleteSuccess(res, 'MEMBER', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting a member', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting a member'));
         }
     };
 
-    getMembersBulk = async (req: Request, res: Response) => {
+    getMembersBulk = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_ids: string[] = req.body.memberIds;
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkbyid`, {
                 member_ids,
             });
-            return res.status(200).send({
-                message: 'Members fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'MEMBER', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching members', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching members'));
         }
     };
 
-    getMemberbyDiscord = async (req: Request, res: Response) => {
+    getMemberbyDiscord = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const discordId = req.params.discordId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/bydiscorduserid/${discordId}/`);
-            return res.status(200).send({
-                message: 'Member fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'MEMBER', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a member', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching a member'));
         }
     };
 
-    filterMember = async (req: Request, res: Response) => {
+    filterMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const filter: MemberFilter = req.body.filter;
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/filter`, {
                 filter,
             });
-            return res.status(200).send({
-                message: 'Members fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'MEMBERS', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching members', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching members'));
         }
     };
-    checkUserName = async (req: Request, res: Response) => {
+    checkUserName = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const username = req.params.username;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/username/exist/${username}`);
-            return res.status(200).send({
-                message: 'Member fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'MEMBER', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a member', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching a member'));
         }
     };
 
@@ -226,20 +164,9 @@ export class MemberController {
                     profile_picture: profilePictureUrl,
                 },
             });
-
-            return res.status(201).send({
-                message: 'Member profile picture created successfully',
-                data: profilePictureUrl,
-            });
+            new CreateSuccess(res, 'MEMBER PROFILE PICTURE', profilePictureUrl);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while creating a member profile picture',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while creating a member profile picture'));
         }
     };
 
@@ -266,23 +193,13 @@ export class MemberController {
                 url: profilePictureUrl,
             });
 
-            return res.status(201).send({
-                message: 'Member profile picture created successfully',
-                data: profilePictureUrl,
-            });
+            new UpdateSuccess(res, 'MEMBER PROFILE PICTURE', profilePictureUrl);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while creating a member profile picture',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating a member profile picture'));
         }
     };
 
-    updateSubdomainForMember = async (req: Request, res: Response) => {
+    updateSubdomainForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.body.memberId;
             const subdomain = req.body.subdomain;
@@ -290,41 +207,23 @@ export class MemberController {
                 member_id: memberId,
                 subdomain: subdomain,
             });
-            return res.status(201).send({
-                message: 'Member subdomain updated successfully',
-                data: result.data,
-            });
+            new UpdateSuccess(res, 'MEMBER SUBDOMAIN', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating a member', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating a member'));
         }
     };
 
-    getInviteCountForMember = async (req: Request, res: Response) => {
+    getInviteCountForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/invitecount/${memberId}`);
-            return res.status(200).send({
-                message: 'Member invite count fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'MEMBER INVITE COUNT', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a member', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching a member'));
         }
     };
 
-    updateSkillsForMember = async (req: Request, res: Response) => {
+    updateSkillsForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.body.memberId;
             const skills: string[] = req.body.skills;
@@ -332,62 +231,34 @@ export class MemberController {
                 member_id: memberId,
                 skills: skills,
             });
-            return res.status(200).send({
-                message: 'Member skills updated successfully',
-                data: result.data,
-            });
+            new UpdateSuccess(res, 'MEMBER SKILLS', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating member skills', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating member skills'));
         }
     };
 
-    listSkills = async (req: Request, res: Response) => {
+    listSkills = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/skill/list`);
-            return res.status(200).send({
-                message: 'Member skills fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'MEMBER SKILLS', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a member skills', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching a member skills'));
         }
     };
 
-    updateOnBoarding = async (req: Request, res: Response) => {
+    updateOnBoarding = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const onBoarding: Onboarding = req.body.onBoarding;
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/onboarding`, {
                 onboarding: onBoarding,
             });
-            return res.status(201).send({
-                message: 'Member onboarding updated successfully',
-                data: result.data,
-            });
+            new UpdateSuccess(res, 'MEMBER ONBOARDING', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating a member onboarding',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating a member onboarding'));
         }
     };
 
-    updateCeramicStream = async (req: Request, res: Response) => {
+    updateCeramicStream = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.body.memberId;
             const ceramic_stream = req.body.streamId;
@@ -395,18 +266,9 @@ export class MemberController {
                 member_id: member_id,
                 ceramic_stream: ceramic_stream,
             });
-            return res.status(200).send({
-                message: 'Ceramic stream updated successfully',
-                data: result.data,
-            });
+            new UpdateSuccess(res, 'CERAMIC STREAM', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating ceramic stream', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating a ceramic stream'));
         }
     };
 }

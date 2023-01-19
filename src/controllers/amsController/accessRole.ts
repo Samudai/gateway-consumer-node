@@ -1,31 +1,24 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { bulkMemberMap } from '../../lib/memberUtils';
 import { DAOAccess, DAOAccessResponse } from './utils/types';
 
 export class AccessController {
-    createAccess = async (req: Request, res: Response) => {
+    createAccess = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const access: DAOAccess = req.body.access;
             const result = await axios.post(`${process.env.SERVICE_DAO}/access/create`, {
                 access,
             });
-            return res.status(201).send({
-                message: 'Access created successfully',
-                data: result.data,
-            });
+            new CreateSuccess(res, 'Access', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating an access', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while creating an access'));
         }
     };
 
-    getAccessForDAO = async (req: Request, res: Response) => {
+    getAccessForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/access/listbydaoid/${daoId}`);
@@ -46,23 +39,13 @@ export class AccessController {
                     });
                 }
             }
-
-            return res.status(200).send({
-                message: 'Access roles fetched successfully',
-                data: daoAccessResponse,
-            });
+            new FetchSuccess(res, 'DAO Access Role', daoAccessResponse);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching access roles', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching access roles'));
         }
     };
 
-    // getAccessForMember = async (req: Request, res: Response) => {
+    // getAccessForMember = async (req: Request, res: Response, next:NextFunction) => {
     //   try {
     //     const accessRoleId = req.params.roleId;
     //     const result = await axios.get(`${process.env.SERVICE_ACCESS}/access/${accessRoleId}`);
@@ -74,53 +57,35 @@ export class AccessController {
     //     if (err.response) {
     //       return res
     //         .status(err.response.status)
-    //         .send({ message: 'Something went wrong while fetching an access role', error: err.response.data });
+    //         .send({ message: 'Error while fetching an Access Role', error: err.response.data });
     //     } else {
     //       return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
     //     }
     //   }
     // };
 
-    updateAccessRole = async (req: Request, res: Response) => {
+    updateAccessRole = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const access: DAOAccess = req.body.access;
             const result = await axios.post(`${process.env.SERVICE_DAO}/access/update`, {
                 access,
             });
-            return res.status(201).send({
-                message: 'Access role updated successfully',
-                data: result.data,
-            });
+            new UpdateSuccess(res, 'Access Role', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating an access role', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating an Access Role'));
         }
     };
 
-    deleteAccess = async (req: Request, res: Response) => {
+    deleteAccess = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_DAO}/access/delete/${req.params.daoId}`);
-            return res.status(200).send({
-                message: 'Access role deleted successfully',
-                data: result.data,
-            });
+            new DeleteSuccess(res, 'Access Role', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting an access role', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting an Access Role'));
         }
     };
 
-    getAccessForMember = async (req: Request, res: Response) => {
+    getAccessForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.params.daoId;
             const member_id = req.params.memberId;
@@ -128,18 +93,9 @@ export class AccessController {
                 dao_id,
                 member_id,
             });
-            return res.status(200).send({
-                message: 'Access roles fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'Access for member', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching access roles', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching access roles for member'));
         }
     };
 }

@@ -1,11 +1,11 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import { mapMemberToUsername } from '../../lib/memberUtils';
 import { PluginType } from './utils/enums';
 import { Plugin } from './utils/types';
 
 export class PluginController {
-    getPluginListForDAO = async (req: Request, res: Response) => {
+    getPluginListForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const link_id = req.params.linkId;
             const pluginList: Plugin[] = [];
@@ -48,24 +48,24 @@ export class PluginController {
             const daoResult = await axios.get(`${process.env.SERVICE_DAO}/dao/${link_id}`);
             daoResult.data.dao.guild_id !== ''
                 ? pluginList.push({
-                      pluginType: PluginType.DISCORD,
-                      connected: true,
-                      value: daoResult.data.dao.name,
-                  })
+                    pluginType: PluginType.DISCORD,
+                    connected: true,
+                    value: daoResult.data.dao.name,
+                })
                 : pluginList.push({
-                      pluginType: PluginType.DISCORD,
-                      connected: false,
-                  });
+                    pluginType: PluginType.DISCORD,
+                    connected: false,
+                });
             daoResult.data.dao.snapshot
                 ? pluginList.push({
-                      pluginType: PluginType.SNAPSHOT,
-                      connected: true,
-                      value: daoResult.data.dao.snapshot,
-                  })
+                    pluginType: PluginType.SNAPSHOT,
+                    connected: true,
+                    value: daoResult.data.dao.snapshot,
+                })
                 : pluginList.push({
-                      pluginType: PluginType.SNAPSHOT,
-                      connected: false,
-                  });
+                    pluginType: PluginType.SNAPSHOT,
+                    connected: false,
+                });
 
             const daoProviders = await axios.get(`${process.env.SERVICE_DAO}/provider/list/${link_id}`);
             if (daoProviders.data.provider_list) {
@@ -110,7 +110,7 @@ export class PluginController {
         }
     };
 
-    getPluginListForMember = async (req: Request, res: Response) => {
+    getPluginListForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.params.memberId;
             const pluginList: Plugin[] = [];

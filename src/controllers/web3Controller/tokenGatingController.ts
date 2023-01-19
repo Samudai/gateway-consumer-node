@@ -1,9 +1,11 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { AccessControlConditions, ResourceId } from './utils/types';
 
 export class TokenGatingController {
-    addTokenGating = async (req: Request, res: Response) => {
+    addTokenGating = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.body.daoId;
             const accessControlConditions: AccessControlConditions = req.body.accessControlConditions;
@@ -19,47 +21,29 @@ export class TokenGatingController {
                     token_gating: true,
                 });
             }
-            res.status(201).json({ message: 'Token Gating creating Successfully', data: result.data.data });
+            new CreateSuccess(res, 'TOKEN GATING', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Could not create token gating', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Error creating token gating', error: err });
-            }
+            next(new ErrorException(err, 'Could not create token gating'));
         }
     };
 
-    getTokenGating = async (req: Request, res: Response) => {
+    getTokenGating = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_WEB3}/web3/tokengating/get/${dao_id}`);
-            res.status(200).json({ message: 'Token Gating fetched Successfully', data: result.data.data });
+            new FetchSuccess(res, 'TOKEN GATING', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Could not fetch token gating', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Error fetching token gating', error: err });
-            }
+            next(new ErrorException(err, 'Could not fetch token gating'));
         }
     };
 
-    deleteTokenGating = async (req: Request, res: Response) => {
+    deleteTokenGating = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.params.daoId;
             const result = await axios.delete(`${process.env.SERVICE_WEB3}/web3/tokengating/delete/${dao_id}`);
-            res.status(200).json({ message: 'Token Gating deleted Successfully', data: result.data });
+            new DeleteSuccess(res, 'TOKEN GATING', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Could not delete token gating', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Error deleting token gating', error: err });
-            }
+            next(new ErrorException(err, 'Could not delete token gating'));
         }
     };
 }

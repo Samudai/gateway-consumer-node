@@ -1,82 +1,48 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 
 export class MemberReviewController {
-    createReview = async (req: Request, res: Response) => {
+    createReview = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const review = req.body.review;
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/reviews/create`, {
                 review: review,
             });
-            return res.status(201).send({
-                message: 'Review created successfully',
-                data: result.data,
-            });
+            new CreateSuccess(res, 'REVIEW', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating a review', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while creating a review'));
         }
     };
 
-    listReview = async (req: Request, res: Response) => {
+    listReview = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/reviews/list/${memberId}`);
-            return res.status(200).send({
-                message: 'Review fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'REVIEW', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a review', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching a review'));
         }
     };
 
-    listByReviewerId = async (req: Request, res: Response) => {
+    listByReviewerId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const reviewerId = req.params.reviewerId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/reviews/listbyreviewerid/${reviewerId}`);
-            return res.status(200).send({
-                message: 'Review fetched successfully',
-                data: result.data,
-            });
+            new FetchSuccess(res, 'REVIEW', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching a review', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching a review'));
         }
     };
 
-    deleteReview = async (req: Request, res: Response) => {
+    deleteReview = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const reviewId = req.params.reviewId;
             const result = await axios.delete(`${process.env.SERVICE_MEMBER}/reviews/delete/${reviewId}`);
-            return res.status(200).send({
-                message: 'Review deleted successfully',
-                data: result.data,
-            });
+            new DeleteSuccess(res, 'REVIEW', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting a review', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting a review'));
         }
     };
 }

@@ -1,4 +1,4 @@
-import { ValidationError } from "express-validator";
+import { ValidationError } from 'express-validator';
 
 export class RequestValidationError extends Error {
     constructor(errors: ValidationError[]) {
@@ -6,5 +6,4 @@ export class RequestValidationError extends Error {
 
         Object.setPrototypeOf(this, RequestValidationError.prototype);
     }
-
 }

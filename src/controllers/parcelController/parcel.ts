@@ -1,10 +1,12 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { Networks } from './utils/networks';
 import { Auth, TxData } from './utils/types';
 
 export class ParcelController {
-    getSafes = async (req: Request, res: Response) => {
+    getSafes = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const auth: Auth = req.body.auth;
             const chainId: number = req.body.chainId;
@@ -27,19 +29,13 @@ export class ParcelController {
                     },
                 }
             );
-            res.status(200).json({ message: 'Safes retrieved successfully', data: response.data });
+            new FetchSuccess(res, 'SAFES', response);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Could not fetch safes', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Error getting safes', error: err });
-            }
+            next(new ErrorException(err, 'Could not fetch safes'));
         }
     };
 
-    getSafeBalance = async (req: Request, res: Response) => {
+    getSafeBalance = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const auth: Auth = req.body.auth;
             const chainId: number = req.body.chainId;
@@ -63,19 +59,13 @@ export class ParcelController {
                     },
                 }
             );
-            res.status(200).json({ message: 'Safe balance retrieved successfully', data: response.data });
+            new FetchSuccess(res, 'SAFE BALANCE', response);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Could not fetch safe balance', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Error getting safe balance', error: err });
-            }
+            next(new ErrorException(err, 'Could not fetch safe balance'));
         }
     };
 
-    createTx = async (req: Request, res: Response) => {
+    createTx = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const auth: Auth = req.body.auth;
             const chainId: number = req.body.chainId;
@@ -102,19 +92,13 @@ export class ParcelController {
                     },
                 }
             );
-            res.status(200).json({ message: 'Transaction created successfully', data: response.data });
+            new CreateSuccess(res, 'TRANSACTION', response);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Could not create transaction', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Error creating transaction', error: err });
-            }
+            next(new ErrorException(err, 'Could not create transaction'));
         }
     };
 
-    getSafeInfo = async (req: Request, res: Response) => {
+    getSafeInfo = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const auth: Auth = req.body.auth;
             const chainId: number = req.body.chainId;
@@ -139,19 +123,13 @@ export class ParcelController {
                     },
                 }
             );
-            res.status(200).json({ message: 'Safe info retrieved successfully', data: response.data });
+            new FetchSuccess(res, 'SAFE INFO', response);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Could not fetch safe info', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Error getting safe info', error: err });
-            }
+            next(new ErrorException(err, 'Could not fetch safe info'));
         }
     };
 
-    getProposalStatus = async (req: Request, res: Response) => {
+    getProposalStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const chainId: number = req.body.chainId;
             const proposalId: string = req.body.proposalId;
@@ -165,15 +143,9 @@ export class ParcelController {
                     'x-parcel-network': chainId,
                 },
             });
-            res.status(200).json({ message: 'Proposal status retrieved successfully', data: response.data });
+            new FetchSuccess(res, 'PROPOSAL STATUS', response);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Could not fetch proposal status', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Error getting proposal status', error: err });
-            }
+            next(new ErrorException(err, 'Could not fetch proposal status'));
         }
     };
 }

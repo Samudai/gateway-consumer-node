@@ -1,12 +1,12 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { MemberOnboardingFlowStep } from '../../utils/enums';
 
 export class GithubController {
     serviceGithub = `${process.env.SERVICE_PLUGIN}/plugins/github`;
     serviceGithubApp = `${process.env.SERVICE_PLUGIN}/plugins/githubapp`;
 
-    auth = async (req: Request, res: Response) => {
+    auth = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.body.member_id;
             const code = req.body.code;
@@ -70,7 +70,7 @@ export class GithubController {
         }
     };
 
-    appauth = async (req: Request, res: Response) => {
+    appauth = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.body.dao_id;
             const code: string = req.body.code;
@@ -106,7 +106,7 @@ export class GithubController {
         }
     };
 
-    memberExists = async (req: Request, res: Response) => {
+    memberExists = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.params.memberId;
             const response = await axios.get(`${this.serviceGithub}/exists/${member_id}`);
@@ -129,18 +129,18 @@ export class GithubController {
         }
     };
 
-    daoExists = async (req: Request, res: Response) => {
+    daoExists = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.params.daoId;
             const response = await axios.get(`${this.serviceGithubApp}/exists/${dao_id}`);
             return res.status(200).send({
-                message: 'Dao exists successful',
+                message: 'DAO exists successful',
                 data: response.data,
             });
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({
-                    message: 'Dao exists failed!',
+                    message: 'DAO exists failed!',
                     error: err.response.data,
                 });
             } else if (err.request) {
@@ -152,7 +152,7 @@ export class GithubController {
         }
     };
 
-    getRepos = async (req: Request, res: Response) => {
+    getRepos = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.params.daoId;
             const response = await axios.get(`${this.serviceGithubApp}/getrepos/${dao_id}`);
@@ -175,7 +175,7 @@ export class GithubController {
         }
     };
 
-    fetchIssues = async (req: Request, res: Response) => {
+    fetchIssues = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.body.dao_id;
             const github_repos: string[] = req.body.github_repos;
@@ -202,7 +202,7 @@ export class GithubController {
         }
     };
 
-    fetchPullRequests = async (req: Request, res: Response) => {
+    fetchPullRequests = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.body.dao_id;
             const github_repos: string[] = req.body.github_repos;
@@ -229,7 +229,7 @@ export class GithubController {
         }
     };
 
-    deleteGithubForMember = async (req: Request, res: Response) => {
+    deleteGithubForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.params.memberId;
             const response = await axios.delete(`${this.serviceGithub}/${member_id}`);
@@ -252,7 +252,7 @@ export class GithubController {
         }
     };
 
-    deleteGithubApp = async (req: Request, res: Response) => {
+    deleteGithubApp = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.params.daoId;
             const response = await axios.delete(`${this.serviceGithubApp}/${dao_id}`);

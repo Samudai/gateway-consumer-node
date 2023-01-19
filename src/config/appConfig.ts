@@ -42,6 +42,7 @@ export class AppConfig {
                     'https://replco.util.repl.co',
                     'https://repl.co',
                     'https://dev-parcel.samudai.xyz',
+                    'https://samudai-app-view.web.app/',
                 ],
                 methods: ['GET', 'POST', 'DELETE'],
                 credentials: true,

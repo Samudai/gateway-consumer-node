@@ -1,28 +1,24 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { FeaturedSuccess, FoundSuccess, UpdateSuccess, VerifySuccess } from '../../lib/helper/Responsehandler';
 import { TwitterResponse } from './utils/types';
 
 export class TwitterController {
-    verifyTwitterUser = async (req: Request, res: Response) => {
+    verifyTwitterUser = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.post(`${process.env.SERVICE_TWITTER}/twitter/verify`, {
                 username: req.body.username,
                 id: req.body.linkId,
                 address: req.body.address,
             });
-            res.status(201).send({ message: 'Twitter user verified successfully', data: result.data });
+            new VerifySuccess(res, 'TWITTER USER', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while verifying a twitter user', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while verifying a twitter user'));
         }
     };
 
-    addFeaturedTweet = async (req: Request, res: Response) => {
+    addFeaturedTweet = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.post(`${process.env.SERVICE_TWITTER}/twitter/add/featured`, {
                 tweetId: req.body.tweetId,
@@ -49,25 +45,17 @@ export class TwitterController {
             } else {
                 tweet.links = [];
             }
-            res.status(201).send({ message: 'Tweet added to featured successfully', data: tweet });
+            new FeaturedSuccess(res, 'TWEET', tweet);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while adding a tweet to featured',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while adding a tweet to featured'));
         }
     };
 
-    getFeaturedTweet = async (req: Request, res: Response) => {
+    getFeaturedTweet = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/get/featured/${req.params.linkId}`);
 
             const tweetsData = result.data;
-
 
             // if (tweetsData) {
             //     tweetsData.forEach((tweetData: any) => {
@@ -97,23 +85,16 @@ export class TwitterController {
             // }
 
             if (tweetsData) {
-                res.status(201).send({ message: 'Tweet found', data: tweetsData });
+                new FoundSuccess(res, 'TWEET', tweetsData);
             } else {
-                res.status(201).send({ message: 'Tweet not found', data: [] });
+                new FoundSuccess(res, 'TWEET NOT', []);
             }
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while getting a tweet from featured',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while getting a tweet from featured'));
         }
     };
 
-    updateFeaturedTweet = async (req: Request, res: Response) => {
+    updateFeaturedTweet = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.put(`${process.env.SERVICE_TWITTER}/twitter/update/featured`, {
                 tweetId: req.body.tweetId,
@@ -140,16 +121,9 @@ export class TwitterController {
             } else {
                 tweet.links = [];
             }
-            res.status(201).send({ message: 'Tweet updated successfully', data: tweet });
+            new UpdateSuccess(res, 'TWEET', tweet);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating a tweet from featured',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating a tweet from featured'));
         }
     };
 }

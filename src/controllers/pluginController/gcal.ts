@@ -73,10 +73,23 @@ export class GcalController {
                     });
                 }
             }
-            new UniversalSuccess(res, 'Gcal Authenticated', response);
+            return res.status(200).send({
+                message: 'Gcal Auth successful',
+                data: response.data,
+            });
         } catch (err: any) {
-            // console.log(err);
-            next(new ErrorException(err, 'Gcal Auth failed!'));
+            console.log(err);
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Gcal Auth failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from gcal',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 

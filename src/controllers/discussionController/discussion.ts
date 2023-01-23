@@ -1,12 +1,10 @@
 import axios from 'axios';
-import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../errors/exceptionHandlerHelper';
-import { AddSuccess, CreateSuccess, FetchSuccess, UniversalSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
+import { Request, Response } from 'express';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { Discussion, DiscussionResponse, Message, MessageResponse, Participant } from './utils/types';
 
 export class DiscussionController {
-    create = async (req: Request, res: Response, next: NextFunction) => {
+    create = async (req: Request, res: Response) => {
         try {
             const discussion: Discussion = req.body.discussion;
             const participants: string[] = req.body.participants;
@@ -30,25 +28,52 @@ export class DiscussionController {
             const participantResp = await axios.post(`${process.env.SERVICE_DISCUSSION}/participant/addbulk`, {
                 participants: participantList,
             });
-            new CreateSuccess(res, 'Discussion', response);
+
+            return res.status(200).send({
+                message: 'Discussion created successfully',
+                data: response.data,
+            });
         } catch (err: any) {
-            next(new ErrorException(err, 'Discussion creation failed!'));
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion creation failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 
-    update = async (req: Request, res: Response, next: NextFunction) => {
+    update = async (req: Request, res: Response) => {
         try {
             const discussion: Discussion = req.body.discussion;
             const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/update`, {
                 discussion,
             });
-            new UpdateSuccess(res, 'Discussion', response);
+            return res.status(200).send({
+                message: 'Discussion updated successfully',
+                data: response.data,
+            });
         } catch (err: any) {
-            next(new ErrorException(err, 'Discussion update failed!'));
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion update failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 
-    close = async (req: Request, res: Response, next: NextFunction) => {
+    close = async (req: Request, res: Response) => {
         try {
             const discussion_id: string = req.body.discussion_id;
             const closed: boolean = req.body.closed;
@@ -58,23 +83,50 @@ export class DiscussionController {
                 closed,
                 updated_by,
             });
-            new UniversalSuccess(res, 'Discussion Closed', response.data);
+            return res.status(200).send({
+                message: 'Discussion closed successfully',
+                data: response.data,
+            });
         } catch (err: any) {
-            next(new ErrorException(err, 'Discussion close failed!'));
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion close failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 
-    getDiscussionById = async (req: Request, res: Response, next: NextFunction) => {
+    getDiscussionById = async (req: Request, res: Response) => {
         try {
             const discussion_id: string = req.params.discussionId;
             const response = await axios.get(`${process.env.SERVICE_DISCUSSION}/discussion/${discussion_id}`);
-            new FetchSuccess(res, 'Discussion', response);
+
+            return res.status(200).send({
+                message: 'Discussion fetched successfully',
+                data: response.data,
+            });
         } catch (err: any) {
-            next(new ErrorException(err, 'Discussion fetch failed!'));
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 
-    getDiscussionByDAO = async (req: Request, res: Response, next: NextFunction) => {
+    getDiscussionByDAO = async (req: Request, res: Response) => {
         try {
             const daoId: string = req.params.daoId;
             const empty: boolean = req.query.empty?.toString() === 'true';
@@ -133,25 +185,53 @@ export class DiscussionController {
                     });
                 }
             }
-            new FetchSuccess(res, 'Discussion', discussionResponse);
+
+            return res.status(200).send({
+                message: 'Discussion fetched successfully',
+                data: discussionResponse,
+            });
         } catch (err: any) {
-            next(new ErrorException(err, 'Discussion fetch failed!'));
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 
-    getDiscussionByProposal = async (req: Request, res: Response, next: NextFunction) => {
+    getDiscussionByProposal = async (req: Request, res: Response) => {
         try {
             const proposalId: string = req.params.proposalId;
             const discussionResult = await axios.get(
                 `${process.env.SERVICE_DISCUSSION}/discussion/byproposal/${proposalId}`
             );
-            new FetchSuccess(res, 'Discussion by Proposal', discussionResult);
+
+            return res.status(200).send({
+                message: 'Discussion fetched successfully',
+                data: discussionResult.data,
+            });
         } catch (err: any) {
-            next(new ErrorException(err, 'Discussion fetch failed!'));
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 
-    getDiscussionForMember = async (req: Request, res: Response, next: NextFunction) => {
+    getDiscussionForMember = async (req: Request, res: Response) => {
         try {
             const memberId: string = req.params.memberId;
             const daoId: string = req.query.daoId ? req.query.daoId.toString() : '';
@@ -210,62 +290,128 @@ export class DiscussionController {
                     });
                 }
             }
-            new FetchSuccess(res, 'Discussion', discussionResponse);
+
+            return res.status(200).send({
+                message: 'Discussion fetched successfully',
+                data: discussionResponse,
+            });
         } catch (err: any) {
-            next(new ErrorException(err, 'Discussion fetch failed!'));
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 
-    createMessage = async (req: Request, res: Response, next: NextFunction) => {
+    createMessage = async (req: Request, res: Response) => {
         try {
             const message: Message = req.body.message;
             const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/message/create`, {
                 message,
             });
-            new CreateSuccess(res, 'Message', response);
+            return res.status(200).send({
+                message: 'Message created successfully',
+                data: response.data,
+            });
         } catch (err: any) {
-            next(new ErrorException(err, 'Message creationg failed!'));
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Message creation failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 
-    addParticipant = async (req: Request, res: Response, next: NextFunction) => {
+    addParticipant = async (req: Request, res: Response) => {
         try {
             const participant: Participant = req.body.participant;
             const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/participant/add`, {
                 participant,
             });
-            new AddSuccess(res, 'Participant', response);
+            return res.status(200).send({
+                message: 'Participant added successfully',
+                data: response.data,
+            });
         } catch (err: any) {
-            next(new ErrorException(err, 'Participants addition failed!'));
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Participant addition failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 
-    removeParticipant = async (req: Request, res: Response, next: NextFunction) => {
+    removeParticipant = async (req: Request, res: Response) => {
         try {
             const participant: Participant = req.body.participant;
             const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/participant/remove`, {
                 participant,
             });
-            new UniversalSuccess(res, 'Participant removed', response.data);
+            return res.status(200).send({
+                message: 'Participant removed successfully',
+                data: response.data,
+            });
         } catch (err: any) {
-            next(new ErrorException(err, 'Participant removal failed!'));
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Participant removal failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 
-    isParticipant = async (req: Request, res: Response, next: NextFunction) => {
+    isParticipant = async (req: Request, res: Response) => {
         try {
             const discussionId: string = req.params.discussionId;
             const memberId: string = req.params.memberId;
             const response = await axios.get(
                 `${process.env.SERVICE_DISCUSSION}/participant/isparticipant/${discussionId}/${memberId}`
             );
-            new UniversalSuccess(res, response.data, 'Participant checked');
+            return res.status(200).send({
+                message: 'Participant check successful',
+                data: response.data,
+            });
         } catch (err: any) {
-            next(new ErrorException(err, 'Participants check failed!'));
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Participant check failed!',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({
+                    message: 'Error occurred discussion',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 
-    getMessages = async (req: Request, res: Response, next: NextFunction) => {
+    getMessages = async (req: Request, res: Response) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 50;
@@ -303,20 +449,47 @@ export class DiscussionController {
                     messageResponse.push(messageData);
                 }
             }
-            new FetchSuccess(res, 'Messages', messageResponse);
+
+            return res.status(200).send({
+                message: 'Messages fetched successfully',
+                data: messageResponse,
+            });
         } catch (err: any) {
-            next(new ErrorException(err, 'Messages fetch failed!'));
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Messages fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 
-    getParticipants = async (req: Request, res: Response, next: NextFunction) => {
+    getParticipants = async (req: Request, res: Response) => {
         try {
             const response = await axios.get(
                 `${process.env.SERVICE_DISCUSSION}/participant/${req.params.discussionId}`
             );
-            new FetchSuccess(res, 'Participants', response);
+            return res.status(200).send({
+                message: 'Participants fetched successfully',
+                data: response.data,
+            });
         } catch (err: any) {
-            next(new ErrorException(err, 'Participants fetch failed!'));
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Participants fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
         }
     };
 }

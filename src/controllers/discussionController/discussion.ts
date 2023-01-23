@@ -1,7 +1,13 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { AddSuccess, CreateSuccess, FetchSuccess, UniversalSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
+import {
+    AddSuccess,
+    CreateSuccess,
+    FetchSuccess,
+    UniversalSuccess,
+    UpdateSuccess,
+} from '../../lib/helper/Responsehandler';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { Discussion, DiscussionResponse, Message, MessageResponse, Participant } from './utils/types';
 
@@ -259,7 +265,7 @@ export class DiscussionController {
             const response = await axios.get(
                 `${process.env.SERVICE_DISCUSSION}/participant/isparticipant/${discussionId}/${memberId}`
             );
-            new UniversalSuccess(res, response.data, 'Participant checked');
+            new UniversalSuccess(res, 'Participant checked', response.data);
         } catch (err: any) {
             next(new ErrorException(err, 'Participants check failed!'));
         }

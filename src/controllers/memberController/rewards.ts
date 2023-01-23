@@ -11,7 +11,7 @@ export class MemberRewardController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/reward/create`, {
                 reward_earned: reward,
             });
-            new UniversalSuccess(res, 'Captain discovered', result);
+            new UniversalSuccess(res, 'Captain discovered', result.data);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while discovering a captain'));
         }

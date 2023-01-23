@@ -73,7 +73,7 @@ export class GcalController {
                     });
                 }
             }
-            new UniversalSuccess(res, 'Gcal Authenticated', response);
+            new UniversalSuccess(res, 'Gcal Authenticated', response.data);
         } catch (err: any) {
             // console.log(err);
             next(new ErrorException(err, 'Gcal Auth failed!'));
@@ -84,7 +84,7 @@ export class GcalController {
         try {
             const link_id = req.params.linkId;
             const response = await axios.get(`${this.serviceGcal}/access/${link_id}`);
-            new UniversalSuccess(res, 'Gcal Accessed for Member', response);
+            new UniversalSuccess(res, 'Gcal Accessed for Member', response.data);
         } catch (err: any) {
             next(new ErrorException(err, 'Gcal Access failed for Member!'));
         }
@@ -104,7 +104,7 @@ export class GcalController {
         try {
             const link_id = req.params.linkId;
             const response = await axios.get(`${this.serviceGcal}/exists/${link_id}`);
-            new UniversalSuccess(res, 'Gcal Link Exist Checked', response);
+            new UniversalSuccess(res, 'Gcal Link Exist Checked', response.data);
         } catch (err: any) {
             next(new ErrorException(err, 'Gcal Link Exist Check Failed!'));
         }

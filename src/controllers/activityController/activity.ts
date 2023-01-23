@@ -1,105 +1,165 @@
 import axios from 'axios';
-import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../errors/exceptionHandlerHelper';
-import { CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
+import { Request, Response } from 'express';
 import { Activity } from './utils/types';
 
 export class ActivityController {
-    createActivity = async (req: Request, res: Response, next: NextFunction) => {
+    createActivity = async (req: Request, res: Response) => {
         try {
             const activity: Activity = req.body.activity;
             const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/activity/add`, {
                 activity: activity,
             });
-
-            new CreateSuccess(res, 'Activity', result);
+            res.status(201).send({ message: 'Activity created successfully', data: result.data.data });
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating Activity'));
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while adding Activity',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
         }
     };
 
-    getActivityByDAO = async (req: Request, res: Response, next: NextFunction) => {
+    getActivityByDAO = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/dao/${daoId}`);
-            new FetchSuccess(res, 'Activity by DAO', result);
+            res.status(200).send({ message: 'Activity fetched successfully', data: result.data.data });
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching DAO Activity'));
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching DAO Activity',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
         }
     };
 
-    getActivitybyActionForDAO = async (req: Request, res: Response, next: NextFunction) => {
+    getActivitybyActionForDAO = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
             const action = req.params.action;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/action/${daoId}/${action}`);
-            new FetchSuccess(res, 'Activity by action for DAO', result);
+            res.status(200).send({ message: 'Activity fetched successfully', data: result.data.data });
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching DAO Activity by Action'));
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching DAO Activity',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
         }
     };
 
-    getActivitybyMemberForDAO = async (req: Request, res: Response, next: NextFunction) => {
+    getActivitybyMemberForDAO = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/member/${daoId}/${memberId}`);
-            new FetchSuccess(res, 'Activity by Member for DAO', result);
+            res.status(200).send({ message: 'Activity fetched successfully', data: result.data.data });
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching DAO Activity by Member'));
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching DAO Activity',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
         }
     };
 
-    getActivityByVisibility = async (req: Request, res: Response, next: NextFunction) => {
+    getActivityByVisibility = async (req: Request, res: Response) => {
         try {
             const visibility = req.params.visibility;
             const daoId = req.params.daoId;
             const result = await axios.get(
                 `${process.env.SERVICE_ACTIVITY}/activity/visibility/${daoId}/${visibility}`
             );
-            new FetchSuccess(res, 'Activity by Visibility', result);
+            res.status(200).send({ message: 'Activity fetched successfully', data: result.data.data });
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching Activity by Visibility'));
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching Activity',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
         }
     };
 
-    getActivityByProject = async (req: Request, res: Response, next: NextFunction) => {
+    getActivityByProject = async (req: Request, res: Response) => {
         try {
             const projectId = req.params.projectId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/project/${projectId}`);
-            new FetchSuccess(res, 'Activity by Project', result);
+            res.status(200).send({ message: 'Activity fetched successfully', data: result.data.data });
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching Project Activity'));
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching Project Activity',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
         }
     };
 
-    getActivityByTask = async (req: Request, res: Response, next: NextFunction) => {
+    getActivityByTask = async (req: Request, res: Response) => {
         try {
             const taskId = req.params.taskId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/task/${taskId}`);
-            new FetchSuccess(res, 'Activity by Task', result);
+            res.status(200).send({ message: 'Activity fetched successfully', data: result.data.data });
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching Task Activity'));
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching Task Activity',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
         }
     };
 
-    getDiscussionActivity = async (req: Request, res: Response, next: NextFunction) => {
+    getDiscussionActivity = async (req: Request, res: Response) => {
         try {
             const discussionId = req.params.discussionId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/discussion/${discussionId}`);
-            new FetchSuccess(res, 'Activity Discussion', result);
+            res.status(200).send({ message: 'Activity fetched successfully', data: result.data.data });
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching Discussion Activity'));
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching Discussion Activity',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
         }
     };
 
-    getActivityForMember = async (req: Request, res: Response, next: NextFunction) => {
+    getActivityForMember = async (req: Request, res: Response) => {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/get/member/${memberId}`);
-            new FetchSuccess(res, 'Activity for Member', result);
+            res.status(200).send({ message: 'Activity fetched successfully', data: result.data.data });
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching Member Activity'));
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching Member Activity',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
         }
     };
 }

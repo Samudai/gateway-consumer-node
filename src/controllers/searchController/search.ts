@@ -49,7 +49,7 @@ export class SearchController {
         try {
             //Get the DAO ID from the request
             const daoId = req.params.daoId;
-            const query = decodeURIComponent(req.query.query as string);
+            const query = decodeURIComponent(req.params.query as string);
 
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;

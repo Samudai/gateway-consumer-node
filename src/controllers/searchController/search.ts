@@ -9,7 +9,8 @@ import { UniversalSearchResponse } from './utils/types';
 export class SearchController {
     memberSearch = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            let query = decodeURIComponent(req.query.query as string);
+            let query = decodeURIComponent(req.params.query as string);
+            console.log(query);
             let querySkills: string = req.query.skills as string;
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;

@@ -9,7 +9,7 @@ import { UniversalSearchResponse } from './utils/types';
 export class SearchController {
     memberSearch = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            let query = decodeURIComponent(req.query.query as string);
+            let query = decodeURIComponent(req.params.query as string);
             let querySkills: string = req.query.skills as string;
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;
@@ -48,8 +48,8 @@ export class SearchController {
     daoMemberSearch = async (req: Request, res: Response, next: NextFunction) => {
         try {
             //Get the DAO ID from the request
-            const daoId = req.params.daoId;
-            const query = decodeURIComponent(req.query.query as string);
+            const daoId = decodeURIComponent(req.params.daoId as string);
+            const query = decodeURIComponent(req.params.query as string);
 
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;

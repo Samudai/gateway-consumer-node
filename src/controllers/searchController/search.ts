@@ -49,8 +49,8 @@ export class SearchController {
         try {
             //Get the DAO ID from the request
             const daoId = decodeURIComponent(req.params.daoId as string);
-            const query = decodeURIComponent(req.params.query as string);
-
+            const query = decodeURIComponent(req.query.query as string);
+            console.log(daoId, query);
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;
             const offset = (parseInt(page) - 1) * limit;
@@ -62,7 +62,7 @@ export class SearchController {
             const daoMembers = daoMembersResult.data;
 
             const daoMemberSearchResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/search`, {
-                query: query,
+                query: query ? query : '',
                 skills: [],
                 team: daoMembers,
                 limit: limit,

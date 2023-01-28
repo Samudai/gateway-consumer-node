@@ -1,4 +1,4 @@
-import 'elastic-apm-node/start';
+// import 'elastic-apm-node/start';
 import { Server } from './server';
 
 const server: Server = new Server();

@@ -6,6 +6,7 @@ export class DashBoardController {
     createDashboard = async (req: Request, res: Response) => {
         try {
             const dashboard: Dashboard = req.body.dashboard;
+            dashboard.created_at = new Date().toISOString();
 
             const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboard/create`, {
                 dashboard: dashboard,
@@ -16,7 +17,6 @@ export class DashBoardController {
                 dashboard_id: result.data.dashboard_id,
             };
             dashboardResponse.dashboard_id = result.data.dashboard_id;
-
             if (result.status === 200) {
                 const widgetResult = await axios.get(
                     `${process.env.SERVICE_DASHBOARD}/dashboardwidget/list/${dashboardResponse.dashboard_id}`
@@ -27,7 +27,6 @@ export class DashBoardController {
                     dashboardResponse.widgets = [];
                 }
             }
-
             res.status(201).send({ message: 'Dashboard created successfully', data: { dashboard: dashboardResponse } });
         } catch (err: any) {
             if (err.response) {

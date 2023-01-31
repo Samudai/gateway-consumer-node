@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Dashboard, DashboardResponse } from './utils/types';
+import { Dashboard, DashboardName, DashboardResponse } from './utils/types';
 
 export class DashBoardController {
     createDashboard = async (req: Request, res: Response) => {
@@ -70,6 +70,25 @@ export class DashBoardController {
                 dashboard: dashboard,
             });
             res.status(200).send({ message: 'Dashboard updated successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating a dashboard', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updateDashboardName = async (req: Request, res: Response) => {
+        try {
+            const dashboard: DashboardName = req.body.dashboard;
+            const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboard/update/name`, {
+                dashboard_id: dashboard.dashboard_id,
+                dashboard_name: dashboard.dashboard_name,
+            });
+            res.status(200).send({ message: 'Dashboard Name updated successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {
                 return res

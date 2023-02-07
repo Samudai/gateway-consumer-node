@@ -98,7 +98,7 @@ export class DAOProfileController {
     addSnapshot = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.body.daoId;
-            const snapshot = req.body.snapshot;
+            const snapshot = req.body.snapshot ? req.body.snapshot : null;
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/snapshot`, {
                 dao_id,
                 snapshot: snapshot,

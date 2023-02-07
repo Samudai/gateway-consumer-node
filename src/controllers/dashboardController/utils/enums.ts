@@ -19,4 +19,6 @@ export enum WidgetList {
     Proposals,
     Blogs,
     Tokens,
+    DealPipeline,
+    Links,
 }

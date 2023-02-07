@@ -4,7 +4,10 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { DashboardWidget } from './utils/types';
 
+
 export class DashBoardWidgetController {
+    
+    // This function is not in use by frontend
     createWidgets = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const widgets: DashboardWidget = req.body.widgets;

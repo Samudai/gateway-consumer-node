@@ -39,7 +39,7 @@ export class DashBoardController {
         try {
             const result = await axios.get(`${process.env.SERVICE_DASHBOARD}/dashboard/list/${req.params.daoId}`);
             if (res.locals.default) {
-                new FetchSuccess(res, 'Dashboard List', { dashboards: result });
+                new FetchSuccess(res, 'Dashboard List', result);
             } else {
                 const dashboardList = result.data.dashboards.filter((dashboard: any) => {
                     return dashboard.default === true && dashboard.visibility === 'public';

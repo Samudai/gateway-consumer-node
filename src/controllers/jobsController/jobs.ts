@@ -49,7 +49,13 @@ export class JobsController {
 
     getJobsForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/job/list/${req.params.daoId}`);
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 10;
+            const offset = (parseInt(page) - 1) * limit;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/job/list/${req.params.daoId}`, {
+                limit: limit,
+                offset: offset,
+            });
             new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving opportunities'));
@@ -69,7 +75,7 @@ export class JobsController {
         try {
             const user_dao_ids: string[] = req.body.userDAOIds;
             const filter: JobFilter = req.body.filter;
-            const result = await axios.post(`${process.env.SERVICE_JOB}/job/listproject`, {
+            const result = await axios.post(`${process.env.SERVICE_JOB}/job/search/project`, {
                 user_dao_ids: user_dao_ids,
                 filter: filter,
             });
@@ -83,7 +89,7 @@ export class JobsController {
         try {
             const user_dao_ids: string[] = req.body.userDAOIds;
             const filter: JobFilter = req.body.filter;
-            const result = await axios.post(`${process.env.SERVICE_JOB}/job/listtask`, {
+            const result = await axios.post(`${process.env.SERVICE_JOB}/job/search/task`, {
                 user_dao_ids: user_dao_ids,
                 filter: filter,
             });

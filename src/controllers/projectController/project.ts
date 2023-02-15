@@ -1,14 +1,15 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
-import { getAccessLevel, getMemberAccessForDAO, getVisibilityAccessLevel } from '../../lib/accessHelpers';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { getMemberAccessForDAO, getVisibilityAccessLevel } from '../../lib/accessHelpers';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
-import { AccessType } from '../amsController/utils/types';
 import { DAOEventContext, DAOEventType } from '../discoveryController/utils/enums';
 import { DAOEvent } from '../discoveryController/utils/types';
 import { DAODetail, IMember, Project, ProjectColumn, ProjectResponse } from './utils/types';
 
 export class ProjectController {
-    createProject = async (req: Request, res: Response) => {
+    createProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project: Project = req.body.project;
             let projectResponse: ProjectResponse;
@@ -69,53 +70,36 @@ export class ProjectController {
                     event: daoEvent,
                 });
             }
-            res.status(201).send({ message: 'Project created successfully', data: projectResponse! });
+
+            new CreateSuccess(res, 'Project', projectResponse!);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while creating a project', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while creating project'));
         }
     };
 
-    updateProject = async (req: Request, res: Response) => {
+    updateProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project: Project = req.body.project;
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/update`, {
                 project: project,
             });
-            res.status(201).send({ message: 'Project updated successfully', data: result.data });
+            new UpdateSuccess(res, 'Project', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating a project', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating project'));
         }
     };
 
-    getAllProjects = async (req: Request, res: Response) => {
+    getAllProjects = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/getall`);
 
-            res.status(200).send({ message: 'Projects fetched successfully', data: result.data });
+            new FetchSuccess(res, 'All Projects', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching projects', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching projects'));
         }
     };
 
-    getProjectById = async (req: Request, res: Response) => {
+    getProjectById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/${req.params.projectId}`);
             const projectAccess = await axios.get(
@@ -175,19 +159,13 @@ export class ProjectController {
                 project: projectResponse,
                 project_access: projectAccess.data,
             };
-            res.status(200).send({ message: 'Project fetched successfully', data: data });
+            new FetchSuccess(res, 'Project', data);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching project', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching project by ID'));
         }
     };
 
-    getProjectByMemberDAO = async (req: Request, res: Response) => {
+    getProjectByMemberDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.body.member_id;
             const daos: DAODetail[] = req.body.daos;
@@ -227,23 +205,15 @@ export class ProjectController {
                     }
                 }
 
-                return res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });
-            } else {
-                return res.status(200).send({ message: 'Projects fetched successfully', data: [] });
+                new FetchSuccess(res, 'Projects by Member DAO', projectResponses);
             }
+            new FetchSuccess(res, 'Projects by Member DAO', []);
         } catch (err: any) {
-            console.log(err);
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching projects', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching projects by Member DAO'));
         }
     };
 
-    getProjectByMember = async (req: Request, res: Response) => {
+    getProjectByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.body.member_id;
             const daos: DAODetail[] = req.body.daos;
@@ -284,23 +254,15 @@ export class ProjectController {
                     }
                 }
 
-                return res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });
-            } else {
-                return res.status(200).send({ message: 'Projects fetched successfully', data: [] });
+                new FetchSuccess(res, 'Projects by Member', projectResponses);
             }
+            new FetchSuccess(res, 'Projects by Member', []);
         } catch (err: any) {
-            console.log(err);
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching projects', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching projects by Member'));
         }
     };
 
-    getByLinkId = async (req: Request, res: Response) => {
+    getByLinkId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;
@@ -322,19 +284,13 @@ export class ProjectController {
                 projectResponses.push(projectResponse);
             }
 
-            res.status(200).send({ message: 'Projects fetched successfully', data: { projects: projectResponses } });
+            new FetchSuccess(res, 'Projects by Link ID', projectResponses);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching projects', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching projects by LinkID'));
         }
     };
 
-    deleteProject = async (req: Request, res: Response) => {
+    deleteProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const projectId: string = req.params.projectId;
             const daoId: string = req.headers.daoid as string;
@@ -350,53 +306,35 @@ export class ProjectController {
                     event: daoEvent,
                 });
             }
-            res.status(200).send({ message: 'Project deleted successfully', data: result.data });
+            new DeleteSuccess(res, 'Project', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while deleting project', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while deleting project'));
         }
     };
 
-    listTags = async (req: Request, res: Response) => {
+    listTags = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/tag/list`);
-            res.status(200).send({ message: 'Tags fetched successfully', data: result.data });
+            new FetchSuccess(res, 'Tags', result.data.tags);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching tags', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching tags'));
         }
     };
 
-    linkGithub = async (req: Request, res: Response) => {
+    linkGithub = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/linkgithub`, {
                 project_id: req.body.project_id,
                 github_repos: req.body.github_repos,
                 updated_by: req.body.updated_by,
             });
-            res.status(200).send({ message: 'Github linked successfully', data: result.data });
+            new UpdateSuccess(res, 'Github linked', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while linking github', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while linking github'));
         }
     };
 
-    getContributorByProjectId = async (req: Request, res: Response) => {
+    getContributorByProjectId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             interface IContributor {
                 [key: string]: number;
@@ -419,19 +357,13 @@ export class ProjectController {
                 };
             });
 
-            res.status(200).send({ message: 'Contributors fetched successfully', data: contributors });
+            new FetchSuccess(res, 'Contributors', contributors);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while fetching contributors', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching contributors'));
         }
     };
 
-    updateProjectColumn = async (req: Request, res: Response) => {
+    updateProjectColumn = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project_id: string = req.body.projectId;
             const columns: ProjectColumn[] = req.body.columns;
@@ -443,19 +375,13 @@ export class ProjectController {
                 updated_by: updated_by,
                 total_col: total_col,
             });
-            res.status(200).send({ message: 'Project columns updated successfully', data: result.data });
+            new UpdateSuccess(res, 'Project Columns', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating project columns', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating project columns'));
         }
     };
 
-    updateProjectCompleted = async (req: Request, res: Response) => {
+    updateProjectCompleted = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId: string = req.body.daoId;
             const projectId: string = req.body.projectId;
@@ -478,19 +404,13 @@ export class ProjectController {
                 });
             }
 
-            res.status(200).send({ message: 'Project status updated successfully', data: result.data });
+            new UpdateSuccess(res, 'Project Completed', result);
         } catch (err: any) {
-            if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while updating project status', error: err.response.data });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating project status'));
         }
     };
 
-    updateProjectVisibility = async (req: Request, res: Response) => {
+    updateProjectVisibility = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project_id: string = req.body.projectId;
             const visibility: string = req.body.visibility;
@@ -500,36 +420,24 @@ export class ProjectController {
                 visibility: visibility,
                 updated_by: updated_by,
             });
-            res.status(200).send({ message: 'Project visibility updated successfully', data: result.data });
+
+            new UpdateSuccess(res, 'Project Visibility', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating project visibility',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating project visibility'));
         }
     };
 
-    getWorkprogressForDAO = async (req: Request, res: Response) => {
+    getWorkprogressForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/workprogress/${req.params.daoId}`);
-            res.status(200).send({ message: 'Work progress fetched successfully', data: result.data });
+
+            new FetchSuccess(res, 'Workprogress', result.data);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while fetching work progress',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching work progress'));
         }
     };
 
-    addInviteForProject = async (req: Request, res: Response) => {
+    addInviteForProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const invite_code = req.params.inviteCode;
             const member_id = req.params.memberId;
@@ -539,37 +447,24 @@ export class ProjectController {
                 member_id: member_id,
             });
 
-            res.status(200).send({ message: 'Invite added successfully', data: result.data });
+            new CreateSuccess(res, 'Invite', result);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while adding invite',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while adding invite'));
         }
     };
 
-    getInvestmentProjectForDAO = async (req: Request, res: Response) => {
+    getInvestmentProjectForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/investment/${daoId}`);
-            res.status(200).send({ message: 'Investment project fetched successfully', data: result.data });
+
+            new FetchSuccess(res, 'Investment Projects', result.data);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while fetching investment project',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while fetching investment project'));
         }
     };
 
-    updatePinnedProject = async (req: Request, res: Response) => {
+    updatePinnedProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project_id: string = req.body.projectId;
             const link_id = req.body.linkId;
@@ -583,23 +478,16 @@ export class ProjectController {
             });
 
             if (pinned && result.data.updated) {
-                return res.status(200).send({ message: 'Project pinned updated successfully', data: result.data });
+                new UpdateSuccess(res, 'Project Pin', result);
             } else if (!pinned && result.data.updated) {
-                return res.status(200).send({ message: 'Project pinned updated successfully', data: result.data });
+                new UpdateSuccess(res, 'Project Unpin', result);
             } else if (pinned && !result.data.updated) {
                 return res.status(400).send({ message: 'Cannot pin more than 4 projects', data: result.data });
             } else {
                 return res.status(400).send({ message: 'Cannot unpin project', data: result.data });
             }
         } catch (err: any) {
-            if (err.response) {
-                return res.status(err.response.status).send({
-                    message: 'Something went wrong while updating project pinned',
-                    error: err.response.data,
-                });
-            } else {
-                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
-            }
+            next(new ErrorException(err, 'Error while updating project pinned'));
         }
     };
 }

@@ -38,11 +38,22 @@ export class AddSuccess extends CustomResponse {
     }
 }
 
+// function findNestedObj(entireObj: any, keyToFind: string) {
+//     let foundObj = entireObj;
+//     JSON.stringify(entireObj, (_, nestedValue) => {
+//         if (nestedValue !== null && nestedValue !== undefined && nestedValue[keyToFind]) {
+//             foundObj = nestedValue;
+//         }
+//         return nestedValue;
+//     });
+//     return foundObj;
+// }
+
 export class FetchSuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {
-        if (result.hasOwnProperty('data').hasOwnProperty('data')) {
-            super(200, `${name} Fetched Successfully`, res, result.data.data);
-        } else if (result.hasOwnProperty('data')) {
+        if (result !== null && result !== undefined && result.data) {
+            super(200, `${name} Fetched Successfully`, res, result.data);
+        } else if (result.data === null) {
             super(200, `${name} Fetched Successfully`, res, result.data);
         } else {
             super(200, `${name} Fetched Successfully`, res, result);

@@ -73,23 +73,10 @@ export class GcalController {
                     });
                 }
             }
-            return res.status(200).send({
-                message: 'Gcal Auth successful',
-                data: response.data,
-            });
+            new UniversalSuccess(res, 'Gcal Authenticated', response.data);
         } catch (err: any) {
-            console.log(err);
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Gcal Auth failed!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from gcal',
-                    error: JSON.stringify(err),
-                });
-            }
+            // console.log(err);
+            next(new ErrorException(err, 'Gcal Auth failed!'));
         }
     };
 
@@ -97,22 +84,9 @@ export class GcalController {
         try {
             const link_id = req.params.linkId;
             const response = await axios.get(`${this.serviceGcal}/access/${link_id}`);
-            return res.status(200).send({
-                message: 'Gcal Auth successful',
-                data: response.data,
-            });
+            new UniversalSuccess(res, 'Gcal Accessed for Member', response.data);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Gcal Auth failed!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from gcal',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Gcal Access failed for Member!'));
         }
     };
 
@@ -120,22 +94,9 @@ export class GcalController {
         try {
             const link_id = req.params.linkId;
             const response = await axios.delete(`${this.serviceGcal}/${link_id}`);
-            return res.status(200).send({
-                message: 'Gcal Auth successful',
-                data: response.data,
-            });
+            new DeleteSuccess(res, 'Gcal', response);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Gcal Auth failed!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from gcal',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Gcal Delete failed for Member!'));
         }
     };
 
@@ -143,22 +104,9 @@ export class GcalController {
         try {
             const link_id = req.params.linkId;
             const response = await axios.get(`${this.serviceGcal}/exists/${link_id}`);
-            return res.status(200).send({
-                message: 'Gcal Auth successful',
-                data: response.data,
-            });
+            new UniversalSuccess(res, 'Gcal Link Exist Checked', response.data);
         } catch (err: any) {
-            if (err.response) {
-                return res.status(400).send({
-                    message: 'Gcal Auth failed!',
-                    error: err.response.data,
-                });
-            } else if (err.request) {
-                return res.status(500).send({
-                    message: 'Error while requesting data from gcal',
-                    error: JSON.stringify(err),
-                });
-            }
+            next(new ErrorException(err, 'Gcal Link Exist Check Failed!'));
         }
     };
 }

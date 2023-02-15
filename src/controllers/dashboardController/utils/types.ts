@@ -12,6 +12,12 @@ export type Dashboard = {
     updated_at?: string;
 };
 
+export type DefaultDashboard = {
+    dashboard_id: string;
+    dao_id: string;
+    member_id: string;
+};
+
 export type DashboardName = {
     dashboard_name: string;
     dashboard_id: string;

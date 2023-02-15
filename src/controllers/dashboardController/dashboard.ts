@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { Dashboard, DashboardName, DashboardResponse } from './utils/types';
+import { Dashboard, DashboardName, DashboardResponse, DefaultDashboard } from './utils/types';
 export class DashBoardController {
     createDashboard = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -55,6 +55,18 @@ export class DashBoardController {
             const dashboard: Dashboard = req.body.dashboard;
             const result = await axios.put(`${process.env.SERVICE_DASHBOARD}/dashboard/update`, {
                 dashboard: dashboard,
+            });
+            new UpdateSuccess(res, 'Dashboard', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating a dashboard'));
+        }
+    };
+
+    updateDefaultDashboard = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const defaultdashboard: DefaultDashboard = req.body.default_dashboard;
+            const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboard/update/defaultdashboard`, {
+                default_dashboard: defaultdashboard,
             });
             new UpdateSuccess(res, 'Dashboard', result);
         } catch (err: any) {

@@ -21,6 +21,11 @@ export class DashboardRouter {
         //dashboard
         this.dashboardRouter.post('/create', manageDAOAccess, this.dashboardController.createDashboard);
         this.dashboardRouter.post('/update', manageDAOAccess, this.dashboardController.updateDashboard);
+        this.dashboardRouter.post(
+            '/update/defaultdashboard',
+            manageDAOAccess,
+            this.dashboardController.updateDefaultDashboard
+        );
         this.dashboardRouter.post('/update/name', manageDAOAccess, this.dashboardController.updateDashboardName);
         this.dashboardRouter.get('/list/:daoId', dashbhoardViewAccess, this.dashboardController.listDashboardForDAO);
         this.dashboardRouter.delete('/delete/:dashboardId', manageDAOAccess, this.dashboardController.deleteDashboard);

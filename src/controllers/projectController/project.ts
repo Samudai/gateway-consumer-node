@@ -206,8 +206,9 @@ export class ProjectController {
                 }
 
                 new FetchSuccess(res, 'Projects by Member DAO', projectResponses);
+            } else {
+                new FetchSuccess(res, 'Projects by Member DAO', []);
             }
-            new FetchSuccess(res, 'Projects by Member DAO', []);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching projects by Member DAO'));
         }
@@ -255,8 +256,9 @@ export class ProjectController {
                 }
 
                 new FetchSuccess(res, 'Projects by Member', projectResponses);
+            } else {
+                new FetchSuccess(res, 'Projects by Member', []);
             }
-            new FetchSuccess(res, 'Projects by Member', []);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching projects by Member'));
         }

@@ -35,7 +35,7 @@
     "multer-s3": "^3.0.1",
     "notion-types": "^6.13.4",
     "npm": "^8.13.1",
-    "open-graph-scraper": "^4.11.1",
+    "open-graph-scraper": "^5.0.5",
     "siwe": "^1.1.6",
     "socket.io": "^4.5.3",
     "ts-node": "^10.8.2",

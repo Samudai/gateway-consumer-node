@@ -26,9 +26,15 @@ export class BountyController {
         }
     };
 
-    listBountyForProject = async (req: Request, res: Response, next: NextFunction) => {
+    listBountyForDao = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/list/${req.params.projectId}`);
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 10;
+            const offset = (parseInt(page) - 1) * limit;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/list/${req.params.daoId}`, {
+                limit: limit,
+                offset: offset,
+            });
             new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching bounties'));
@@ -37,7 +43,13 @@ export class BountyController {
 
     listCreatedBountyByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/createdby/${req.params.memberId}`);
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 10;
+            const offset = (parseInt(page) - 1) * limit;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/createdby/${req.params.memberId}`, {
+                limit: limit,
+                offset: offset,
+            });
             new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching bounties'));
@@ -48,7 +60,7 @@ export class BountyController {
         try {
             const dao_ids: string[] = req.body.dao_ids;
             const filter: BountyFilter = req.body.filter;
-            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/listForMember`, {
+            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/search`, {
                 dao_ids: dao_ids,
                 filter: filter,
             });
@@ -72,7 +84,7 @@ export class BountyController {
 
     deleteBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.delete(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
+            const result = await axios.delete(`${process.env.SERVICE_JOB}/bounty/delete/${req.params.bountyId}`);
             new DeleteSuccess(res, 'BOUNTY', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a bounty'));

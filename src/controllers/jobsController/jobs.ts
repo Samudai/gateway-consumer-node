@@ -4,6 +4,7 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { JobFilter, Opportunity } from './utils/types';
 import { bulkMemberMap } from '../../lib/memberUtils';
+import { Department } from '../daoControllers/utils/types';
 
 type OpportunityResponse = {
     opportunity: Opportunity[];
@@ -67,7 +68,7 @@ export class JobsController {
         }
     };
 
-getPublicJobs = async (req: Request, res: Response, next: NextFunction) => {
+    getPublicJobs = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;
@@ -75,6 +76,27 @@ getPublicJobs = async (req: Request, res: Response, next: NextFunction) => {
             const result: any = await axios.post(`${process.env.SERVICE_JOB}/job/publiclist`, {
                 limit: limit,
                 offset: offset,
+            });
+
+            const departments = result.data.opportunities
+                .filter((job: any) => job.department)
+                .map((job: any) => {
+                    return {
+                        dao_id: job.dao_id,
+                        department_id: job.department,
+                    };
+                });
+
+            const depMap = new Map();
+            await departments.map(async (department: any) => {
+                const departmentResponse = await axios.get(
+                    `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
+                );
+                departmentResponse.data.forEach((dep: any) => {
+                    if (dep.department_id === department.department_id) {
+                        depMap.set(dep.department_id, dep.name);
+                    }
+                });
             });
 
             const created_by = result.data.opportunities.map((job: any) => job.created_by);
@@ -87,6 +109,7 @@ getPublicJobs = async (req: Request, res: Response, next: NextFunction) => {
             result.data.opportunities = result.data.opportunities.map((job: any) => {
                 job.created_by = memberMap.get(job.created_by) || job.created_by;
                 job.poc_member_id = memberMap.get(job.poc_member_id) || job.poc_member_id;
+                job.department = depMap.get(job.department) || '';
                 return job;
             });
 

@@ -3,6 +3,11 @@ import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { JobFilter, Opportunity } from './utils/types';
+import { bulkMemberMap } from '../../lib/memberUtils';
+
+type OpportunityResponse = {
+    opportunity: Opportunity[];
+};
 
 export class JobsController {
     createJob = async (req: Request, res: Response, next: NextFunction) => {
@@ -62,15 +67,29 @@ export class JobsController {
         }
     };
 
-    getPublicJobs = async (req: Request, res: Response, next: NextFunction) => {
+getPublicJobs = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;
             const offset = (parseInt(page) - 1) * limit;
-            const result = await axios.post(`${process.env.SERVICE_JOB}/job/list/public`, {
+            const result: any = await axios.post(`${process.env.SERVICE_JOB}/job/publiclist`, {
                 limit: limit,
                 offset: offset,
             });
+
+            const created_by = result.data.opportunities.map((job: any) => job.created_by);
+            const poc_list = result.data.opportunities.map((job: any) => job.poc_member_id);
+            const memberList = await bulkMemberMap([...created_by, ...poc_list]);
+            const memberMap = new Map();
+            memberList.forEach((member: any) => {
+                memberMap.set(member.member_id, member);
+            });
+            result.data.opportunities = result.data.opportunities.map((job: any) => {
+                job.created_by = memberMap.get(job.created_by) || job.created_by;
+                job.poc_member_id = memberMap.get(job.poc_member_id) || job.poc_member_id;
+                return job;
+            });
+
             new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving opportunities'));

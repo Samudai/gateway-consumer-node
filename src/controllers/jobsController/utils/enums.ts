@@ -1,3 +1,4 @@
+import { Opportunity } from './types';
 export enum JobType {
   PROJECT = 'project',
   TASK = 'task',
@@ -23,4 +24,17 @@ export enum ApplicantStatusType {
   APPLIED = 'applied',
   ACCEPTED = 'accepted',
   REJECTED = 'rejected',
+}
+
+export enum OpportunityOpenTo {
+  DAOs = "DAOs",
+  DAO_MEMBERS = "DAO Members",
+  CAPTAINS = "Captains",
+  CONTRIBUTORS = "Contributors"
+}
+
+export enum JobFormat {
+  FULL_TIME = 'Full Time',
+  REMOTE = 'Remote',
+  FREELANCE = 'Freelance'
 }

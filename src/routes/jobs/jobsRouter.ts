@@ -150,6 +150,7 @@ export class JobsRouter {
         this.favouriteRouter.delete('/delete/:favouriteId', requireVerifyAuth, this.favouriteController.deleteFavourite);
 
         this.app.use('/api/jobs', this.jobRouter);
+        this.app.use('/api/jobsFile', this.jobFileRouter);
         this.app.use('/api/skill', this.skillRouter);
         this.app.use('/api/tag', this.tagRouter);
         this.app.use('/api/applicant', this.applicantRouter);

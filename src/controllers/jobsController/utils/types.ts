@@ -87,9 +87,9 @@ export type JobFile = {
 export type Bounty = {
     bounty_id: string;
     dao_id: string;
-    project_id: string;
+    project_id?: string;
     title: string;
-    description: string;
+    description?: string;
     payout_amount: number;
     payout_currency: string;
     winner_count: number;

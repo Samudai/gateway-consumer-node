@@ -100,11 +100,12 @@ export type Bounty = {
     start_date?: string;
     end_date?: string;
 
-    req_people_count: number;
-    poc_member_id: string;
+    req_people_count?: number;
+    poc_member_id?: string;
 
-    tags: string[];
-    skills: string[];
+    department?: string;
+    tags?: string[];
+    skills?: string[];
 
     created_at?: string;
     updated_at?: string;

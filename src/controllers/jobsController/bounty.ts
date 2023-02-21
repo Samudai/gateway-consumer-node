@@ -114,9 +114,10 @@ export class BountyController {
 
     bountyFileCreate = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const bountyFile: BountyFile = req.body.bountyFile;
+            const bounty_file: BountyFile = req.body.bountyFile;
+            
             const result = await axios.post(`${process.env.SERVICE_JOB}/bountyfile/create`, {
-                bountyFile: bountyFile,
+                bounty_file: bounty_file,
             });
             return new CreateSuccess(res, 'BOUNTY FILE', result);
         } catch (err: any) {

@@ -118,7 +118,7 @@ export class JobsRouter {
         //Bounty
         this.bountyRouter.post('/create', requireVerifyAuth, this.bountyController.create);
         this.bountyRouter.get('/:bountyId', requireVerifyAuth, this.bountyController.getBountyById);
-        this.bountyRouter.get('/list/:projectId', requireVerifyAuth, this.bountyController.listBountyForDao);
+        this.bountyRouter.get('/list/:daoId', requireVerifyAuth, this.bountyController.listBountyForDao);
         this.bountyRouter.get(
             '/list/created/:memberId',
             requireVerifyAuth,

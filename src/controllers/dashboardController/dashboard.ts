@@ -7,7 +7,7 @@ export class DashBoardController {
     createDashboard = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dashboard: Dashboard = req.body.dashboard;
-
+            dashboard.created_at = new Date().toISOString();
             const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboard/create`, {
                 dashboard: dashboard,
             });

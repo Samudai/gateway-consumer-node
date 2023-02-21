@@ -91,6 +91,27 @@ export class BountyController {
         }
     };
 
+    getBountyFiles = async (req : Request, res : Response, next : NextFunction) => {
+        try{
+            const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
+
+            const bountyfiles = await axios.get(`${process.env.SERVICE_JOB}/bountyfile/list/${req.params.bountyId}`);
+            
+            if (result.data.bounty) {
+                res.status(200).send({
+                    message: 'OPPORTUNITY Found Successfully',
+                    data: result.data.bounty,
+                    bountyfiles: bountyfiles.data,
+                });
+            } else {
+                res.status(400).send({ message: 'OPPORTUNITY Not Found', data: [], bountyfiles: bountyfiles.data });
+            }
+        }
+        catch (err : any) {
+            next(new ErrorException(err, 'Error while fetching a bounty file'));
+        }
+    }
+
     bountyFileCreate = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const bountyFile: BountyFile = req.body.bountyFile;

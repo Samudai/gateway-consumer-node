@@ -48,26 +48,13 @@ export class AddSuccess extends CustomResponse {
 
 export class FetchSuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {
-        if (
-            result !== null &&
-            result !== undefined &&
-            result.data != null &&
-            result.data != undefined &&
-            result.data.data === null
-        ) {
+        if (result != null && result.data != null && result.data.data == null) {
             super(200, `${name} Fetched Successfully`, res, result.data.data);
-        } else if (
-            result !== null &&
-            result !== undefined &&
-            result.data != null &&
-            result.data != undefined &&
-            result.data.data !== undefined &&
-            result.data.data
-        ) {
+        } else if (result != null && result.data != null && result.data.data !== undefined && result.data.data) {
             super(200, `${name} Fetched Successfully`, res, result.data.data);
-        } else if (result !== null && result !== undefined && result.data != undefined && result.data === null) {
+        } else if (result != null && result.data == null) {
             super(200, `${name} Fetched Successfully`, res, result.data);
-        } else if (result !== null && result !== undefined && result.data != undefined && result.data) {
+        } else if (result != null && result.data !== undefined && result.data) {
             super(200, `${name} Fetched Successfully`, res, result.data);
         } else {
             super(200, `${name} Fetched Successfully`, res, result);

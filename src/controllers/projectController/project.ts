@@ -286,7 +286,7 @@ export class ProjectController {
                 projectResponses.push(projectResponse);
             }
 
-            new FetchSuccess(res, 'Projects by Link ID', projectResponses);
+            new FetchSuccess(res, 'Projects by Link ID', { projects: projectResponses });
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching projects by LinkID'));
         }

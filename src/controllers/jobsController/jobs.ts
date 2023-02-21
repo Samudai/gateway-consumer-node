@@ -335,4 +335,51 @@ export class JobsController {
             return next(new ErrorException(err, 'Error while retrieving Jobs'));
         }
     };
+
+    getJobFiles = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_JOB}/job/${req.params.jobId}`);
+
+            const jobfiles = await axios.get(`${process.env.SERVICE_JOB}/jobfile/list/${req.params.jobId}`);
+
+            if (result.data.opportunity) {
+                console.log("here");
+                
+                const job = result.data.opportunity;
+
+                const depMap = new Map();
+                const departmentResponse = await axios.get(`${process.env.SERVICE_DAO}/department/list/${job.dao_id}`);
+
+                departmentResponse.data.forEach((dep: any) => {
+                    if (dep.department_id === job.department) {
+                        depMap.set(dep.department_id, dep.name);
+                    }
+                });
+
+                const created_by = result.data.opportunity.created_by;
+                const poc_list = result.data.opportunity.poc_member_id;
+                const memberList = await bulkMemberMap([...[created_by], ...[poc_list]]);
+                const memberMap = new Map();
+                memberList.forEach((member: any) => {
+                    memberMap.set(member.member_id, member);
+                });
+
+                job.created_by = memberMap.get(job.created_by) || job.created_by;
+                job.poc_member_id = memberMap.get(job.poc_member_id) || job.poc_member_id;
+                job.department = depMap.get(job.department) || '';
+                console.log(job);
+            }      
+            if (result.data.opportunity) {
+                res.status(200).send({
+                    message: 'OPPORTUNITY Found Successfully',
+                    data: result.data.opportunity,
+                    jobfiles: jobfiles.data,
+                });
+            } else {
+                res.status(400).send({ message: 'OPPORTUNITY Not Found', data: [], jobfiles: jobfiles.data });
+            }
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching jobFiles for Job'));
+        }
+    };
 }

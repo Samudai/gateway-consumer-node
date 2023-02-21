@@ -22,7 +22,7 @@ export class JobsFavouriteController {
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;
             const offset = (parseInt(page) - 1) * limit;
-            const result = await axios.post(`${process.env.SERVICE_JOB}/favourite/bymember/${req.params.memberId}`,{
+            const result = await axios.post(`${process.env.SERVICE_JOB}/favourite/bymember/${req.params.memberId}`, {
                 limit: limit,
                 offset: offset,
             });

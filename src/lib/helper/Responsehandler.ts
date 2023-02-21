@@ -9,6 +9,11 @@ export abstract class CustomResponse {
         this.message = message;
         this.res = res;
         this.data = data;
+
+        // res.send({
+        //     message: message,
+        //     data: data,
+        // });
     }
 }
 
@@ -56,7 +61,7 @@ export class FetchSuccess extends CustomResponse {
             result !== undefined &&
             result.data != null &&
             result.data != undefined &&
-            result.data.data
+            result.data.data === null
         ) {
             super(200, `${name} Fetched Successfully`, res, result.data.data);
         } else if (
@@ -65,12 +70,12 @@ export class FetchSuccess extends CustomResponse {
             result.data != null &&
             result.data != undefined &&
             result.data.data !== undefined &&
-            result.data.data == null
+            result.data.data
         ) {
             super(200, `${name} Fetched Successfully`, res, result.data.data);
-        } else if (result !== null && result !== undefined && result.data) {
+        } else if (result !== null && result !== undefined && result.data != undefined && result.data === null) {
             super(200, `${name} Fetched Successfully`, res, result.data);
-        } else if (result.data === null) {
+        } else if (result !== null && result !== undefined && result.data != undefined && result.data) {
             super(200, `${name} Fetched Successfully`, res, result.data);
         } else {
             super(200, `${name} Fetched Successfully`, res, result);
@@ -81,6 +86,30 @@ export class FetchSuccess extends CustomResponse {
         });
     }
 }
+
+// export class FetchSuccess extends CustomResponse {
+//     constructor(res: Response, name: string, result: any) {
+//         if (result !== null && result !== undefined) {
+//             if (result.data != null && result.data != undefined && result.data.data !== undefined) {
+//                 if (result.data.data) {
+//                     super(200, `${name} Fetched Successfully`, res, result.data.data);
+//                 } else if (result.data.data == null) {
+//                     super(200, `${name} Fetched Successfully`, res, result.data.data);
+//                 }
+//             } else if (result.data === null) {
+//                 super(200, `${name} Fetched Successfully`, res, result.data);
+//             } else {
+//                 super(200, `${name} Fetched Successfully`, res, result);
+//             }
+//         } else {
+//             super(200, `${name} Fetched Successfully`, res, result);
+//         }
+//         res.send({
+//             message: this.message,
+//             data: this.data,
+//         });
+//     }
+// }
 
 export class DeleteSuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {

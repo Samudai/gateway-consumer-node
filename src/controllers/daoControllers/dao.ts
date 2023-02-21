@@ -121,13 +121,9 @@ export class DAOProfileController {
                 const dao_id = daos.find((dao) => dao.onboarding === false)?.dao_id;
                 new FetchSuccess(res, 'Latest DAO for Member', dao_id);
             }
-            new DeleteSuccess(res, 'Latest DAO for Member', null);
+            new FetchSuccess(res, 'Latest DAO for Member', null);
         } catch (err: any) {
-            if (err.response) {
-                new FetchSuccess(res, 'Latest DAO for Member not', null);
-            } else {
-                new FetchSuccess(res, 'Latest DAO for Member not', null);
-            }
+            next(new ErrorException(err, 'Error while fetching DAO'));
         }
     };
 

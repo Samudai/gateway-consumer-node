@@ -119,7 +119,7 @@ export class DAOProfileController {
 
             if (daos && daos.length > 0) {
                 const dao_id = daos.find((dao) => dao.onboarding === false)?.dao_id;
-                new FetchSuccess(res, 'Latest DAO for Member', result);
+                new FetchSuccess(res, 'Latest DAO for Member', dao_id);
             }
             new DeleteSuccess(res, 'Latest DAO for Member', null);
         } catch (err: any) {
@@ -151,7 +151,7 @@ export class DAOProfileController {
                     project_type: ProjectType.INTERNAL,
                     title: `${dao.name} Task Board`,
                     description: 'DAO Internal project Board',
-                    visibility: Visibility.PRIVATE,
+                    visibility: Visibility.PUBLIC,
                     created_by: member_id,
                     completed: false,
                     pinned: true,

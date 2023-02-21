@@ -40,7 +40,7 @@ export class SubmissionController {
 
     getSubmissionsByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/submission/bymemberid/${req.params.memberId}`);
+            const result = await axios.get(`${process.env.SERVICE_JOB}/submission/bymember/${req.params.memberId}`);
             new FetchSuccess(res, 'SUBMISSIONS', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving submissions'));
@@ -49,7 +49,7 @@ export class SubmissionController {
 
     getSubmissionsByClan = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/submission/byclanid/${req.params.clanId}`);
+            const result = await axios.get(`${process.env.SERVICE_JOB}/submission/byclan/${req.params.clanId}`);
             new FetchSuccess(res, 'SUBMISSIONS', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving submissions'));

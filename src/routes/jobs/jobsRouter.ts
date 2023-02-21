@@ -60,6 +60,7 @@ export class JobsRouter {
         this.jobRouter.post('/update', requireVerifyAuth, this.jobController.updateJob);
         this.jobRouter.get('/get/:jobId', requireVerifyAuth, this.jobController.getJob);
         this.jobRouter.get('/list/:daoId', requireVerifyAuth, this.jobController.getJobsForDAO);
+        this.jobRouter.get('/publiclist', requireVerifyAuth, this.jobController.getPublicJobs);
         this.jobRouter.get(
             '/getjobsbymember/:memberId',
             requireVerifyAuth,
@@ -120,7 +121,7 @@ export class JobsRouter {
         //Bounty
         this.bountyRouter.post('/create', requireVerifyAuth, this.bountyController.create);
         this.bountyRouter.get('/:bountyId', requireVerifyAuth, this.bountyController.getBountyById);
-        this.bountyRouter.get('/list/:projectId', requireVerifyAuth, this.bountyController.listBountyForProject);
+        this.bountyRouter.get('/list/:projectId', requireVerifyAuth, this.bountyController.listBountyForDao);
         this.bountyRouter.get('/list/created/:memberId', requireVerifyAuth, this.bountyController.listCreatedBountyByMember);
         this.bountyRouter.post('/list/member', requireVerifyAuth, this.bountyController.listForMember);
         this.bountyRouter.post('/update', requireVerifyAuth, this.bountyController.updateBounty);
@@ -149,6 +150,7 @@ export class JobsRouter {
         this.favouriteRouter.delete('/delete/:favouriteId', requireVerifyAuth, this.favouriteController.deleteFavourite);
 
         this.app.use('/api/jobs', this.jobRouter);
+        this.app.use('/api/jobsFile', this.jobFileRouter);
         this.app.use('/api/skill', this.skillRouter);
         this.app.use('/api/tag', this.tagRouter);
         this.app.use('/api/applicant', this.applicantRouter);

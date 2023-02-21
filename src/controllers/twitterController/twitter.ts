@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { FeaturedSuccess, FoundSuccess, UpdateSuccess, VerifySuccess } from '../../lib/helper/Responsehandler';
+import { FeaturedSuccess, FoundSuccess, UpdateSuccess, VerifySuccess, DeleteSuccess } from '../../lib/helper/Responsehandler';
 import { TwitterResponse } from './utils/types';
 
 export class TwitterController {
@@ -96,7 +96,7 @@ export class TwitterController {
 
     updateFeaturedTweet = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.put(`${process.env.SERVICE_TWITTER}/twitter/update/featured`, {
+            const result = await axios.post(`${process.env.SERVICE_TWITTER}/twitter/update/featured`, {
                 tweetId: req.body.tweetId,
                 linkId: req.body.linkId,
             });
@@ -126,4 +126,15 @@ export class TwitterController {
             next(new ErrorException(err, 'Error while updating a tweet from featured'));
         }
     };
+
+    deleteTweet = async (req: Request, res: Response, next: NextFunction) => {
+        try{
+            const linkId = req.params.linkId;
+            const result = await axios.delete(`${process.env.SERVICE_TWITTER}/twitter/delete/${linkId}`);
+            new DeleteSuccess(res, 'TWEET', result);
+        }
+        catch (err : any) {
+            next(new ErrorException(err, 'Error while deleting the Tweet'));
+        }
+    }
 }

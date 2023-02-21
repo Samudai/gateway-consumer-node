@@ -20,7 +20,6 @@ export class SearchRouter {
         this.router.get('/daomember/:daoId', requireVerifyAuth, this.searchController.daoMemberSearch);
         this.router.get('/project/:query', requireVerifyAuth, this.searchController.projectSearch);
         this.router.get('/universal/:query', requireVerifyAuth, this.searchController.universalSearch);
-
         this.app.use('/api/search', this.router);
     };
 }

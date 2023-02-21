@@ -73,10 +73,10 @@ export class GcalController {
                     });
                 }
             }
-            new UniversalSuccess(res, 'Gcal Authenticated', response.data);
+            return new UniversalSuccess(res, 'Gcal Authenticated', response.data);
         } catch (err: any) {
             // console.log(err);
-            next(new ErrorException(err, 'Gcal Auth failed!'));
+            return next(new ErrorException(err, 'Gcal Auth failed!'));
         }
     };
 
@@ -84,9 +84,9 @@ export class GcalController {
         try {
             const link_id = req.params.linkId;
             const response = await axios.get(`${this.serviceGcal}/access/${link_id}`);
-            new UniversalSuccess(res, 'Gcal Accessed for Member', response.data);
+            return new UniversalSuccess(res, 'Gcal Accessed for Member', response.data);
         } catch (err: any) {
-            next(new ErrorException(err, 'Gcal Access failed for Member!'));
+            return next(new ErrorException(err, 'Gcal Access failed for Member!'));
         }
     };
 
@@ -94,9 +94,9 @@ export class GcalController {
         try {
             const link_id = req.params.linkId;
             const response = await axios.delete(`${this.serviceGcal}/${link_id}`);
-            new DeleteSuccess(res, 'Gcal', response);
+            return new DeleteSuccess(res, 'Gcal', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Gcal Delete failed for Member!'));
+            return next(new ErrorException(err, 'Gcal Delete failed for Member!'));
         }
     };
 
@@ -104,9 +104,9 @@ export class GcalController {
         try {
             const link_id = req.params.linkId;
             const response = await axios.get(`${this.serviceGcal}/exists/${link_id}`);
-            new UniversalSuccess(res, 'Gcal Link Exist Checked', response.data);
+            return new UniversalSuccess(res, 'Gcal Link Exist Checked', response.data);
         } catch (err: any) {
-            next(new ErrorException(err, 'Gcal Link Exist Check Failed!'));
+            return next(new ErrorException(err, 'Gcal Link Exist Check Failed!'));
         }
     };
 }

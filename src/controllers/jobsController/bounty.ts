@@ -11,18 +11,18 @@ export class BountyController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/create`, {
                 bounty: bounty,
             });
-            new CreateSuccess(res, 'BOUNTY', result);
+            return new CreateSuccess(res, 'BOUNTY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a bounty'));
+            return next(new ErrorException(err, 'Error while creating a bounty'));
         }
     };
 
     getBountyById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
-            new FetchSuccess(res, 'BOUNTY', result);
+            return new FetchSuccess(res, 'BOUNTY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a bounty'));
+            return next(new ErrorException(err, 'Error while fetching a bounty'));
         }
     };
 
@@ -35,9 +35,9 @@ export class BountyController {
                 limit: limit,
                 offset: offset,
             });
-            new FetchSuccess(res, 'BOUNTIES', result);
+            return new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching bounties'));
+            return next(new ErrorException(err, 'Error while fetching bounties'));
         }
     };
 
@@ -50,9 +50,9 @@ export class BountyController {
                 limit: limit,
                 offset: offset,
             });
-            new FetchSuccess(res, 'BOUNTIES', result);
+            return new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching bounties'));
+            return next(new ErrorException(err, 'Error while fetching bounties'));
         }
     };
 
@@ -64,9 +64,9 @@ export class BountyController {
                 dao_ids: dao_ids,
                 filter: filter,
             });
-            new FetchSuccess(res, 'BOUNTIES', result);
+            return new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching bounties'));
+            return next(new ErrorException(err, 'Error while fetching bounties'));
         }
     };
 
@@ -76,18 +76,18 @@ export class BountyController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/update`, {
                 bounty: bounty,
             });
-            new UpdateSuccess(res, 'BOUNTY', result);
+            return new UpdateSuccess(res, 'BOUNTY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating a bounty'));
+            return next(new ErrorException(err, 'Error while updating a bounty'));
         }
     };
 
     deleteBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/bounty/delete/${req.params.bountyId}`);
-            new DeleteSuccess(res, 'BOUNTY', result);
+            return new DeleteSuccess(res, 'BOUNTY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting a bounty'));
+            return next(new ErrorException(err, 'Error while deleting a bounty'));
         }
     };
 
@@ -97,27 +97,27 @@ export class BountyController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/bountyfile/create`, {
                 bountyFile: bountyFile,
             });
-            new CreateSuccess(res, 'BOUNTY FILE', result);
+            return new CreateSuccess(res, 'BOUNTY FILE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a bounty'));
+            return next(new ErrorException(err, 'Error while creating a bounty'));
         }
     };
 
     getBountyFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/bountyfile/list/${req.params.bountyId}`);
-            new FetchSuccess(res, 'BOUNTY FILE', result);
+            return new FetchSuccess(res, 'BOUNTY FILE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a bounty file'));
+            return next(new ErrorException(err, 'Error while fetching a bounty file'));
         }
     };
 
     deleteBountyFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/bountyfile/${req.params.bountyFileId}`);
-            new DeleteSuccess(res, 'BOUNTY FILE', result);
+            return new DeleteSuccess(res, 'BOUNTY FILE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting a bountyfile'));
+            return next(new ErrorException(err, 'Error while deleting a bountyfile'));
         }
     };
 }

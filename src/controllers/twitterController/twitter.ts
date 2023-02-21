@@ -1,7 +1,13 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { FeaturedSuccess, FoundSuccess, UpdateSuccess, VerifySuccess, DeleteSuccess } from '../../lib/helper/Responsehandler';
+import {
+    FeaturedSuccess,
+    FoundSuccess,
+    UpdateSuccess,
+    VerifySuccess,
+    DeleteSuccess,
+} from '../../lib/helper/Responsehandler';
 import { TwitterResponse } from './utils/types';
 
 export class TwitterController {
@@ -12,9 +18,9 @@ export class TwitterController {
                 id: req.body.linkId,
                 address: req.body.address,
             });
-            new VerifySuccess(res, 'TWITTER USER', result);
+            return new VerifySuccess(res, 'TWITTER USER', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while verifying a twitter user'));
+            return next(new ErrorException(err, 'Error while verifying a twitter user'));
         }
     };
 
@@ -45,9 +51,9 @@ export class TwitterController {
             } else {
                 tweet.links = [];
             }
-            new FeaturedSuccess(res, 'TWEET', tweet);
+            return new FeaturedSuccess(res, 'TWEET', tweet);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while adding a tweet to featured'));
+            return next(new ErrorException(err, 'Error while adding a tweet to featured'));
         }
     };
 
@@ -85,12 +91,12 @@ export class TwitterController {
             // }
 
             if (tweetsData) {
-                new FoundSuccess(res, 'TWEET', tweetsData);
+                return new FoundSuccess(res, 'TWEET', tweetsData);
             } else {
-                new FoundSuccess(res, 'TWEET NOT', []);
+                return new FoundSuccess(res, 'TWEET NOT', []);
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while getting a tweet from featured'));
+            return next(new ErrorException(err, 'Error while getting a tweet from featured'));
         }
     };
 
@@ -121,20 +127,19 @@ export class TwitterController {
             } else {
                 tweet.links = [];
             }
-            new UpdateSuccess(res, 'TWEET', tweet);
+            return new UpdateSuccess(res, 'TWEET', tweet);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating a tweet from featured'));
+            return next(new ErrorException(err, 'Error while updating a tweet from featured'));
         }
     };
 
     deleteTweet = async (req: Request, res: Response, next: NextFunction) => {
-        try{
+        try {
             const linkId = req.params.linkId;
             const result = await axios.delete(`${process.env.SERVICE_TWITTER}/twitter/delete/${linkId}`);
-            new DeleteSuccess(res, 'TWEET', result);
+            return new DeleteSuccess(res, 'TWEET', result);
+        } catch (err: any) {
+            return next(new ErrorException(err, 'Error while deleting the Tweet'));
         }
-        catch (err : any) {
-            next(new ErrorException(err, 'Error while deleting the Tweet'));
-        }
-    }
+    };
 }

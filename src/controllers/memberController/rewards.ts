@@ -11,9 +11,9 @@ export class MemberRewardController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/reward/create`, {
                 reward_earned: reward,
             });
-            new UniversalSuccess(res, 'Captain discovered', result.data);
+            return new UniversalSuccess(res, 'Captain discovered', result.data);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while discovering a captain'));
+            return next(new ErrorException(err, 'Error while discovering a captain'));
         }
     };
 
@@ -25,9 +25,9 @@ export class MemberRewardController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/reward/formember`, {
                 member_id,
             });
-            new FetchSuccess(res, 'Rewards', result);
+            return new FetchSuccess(res, 'Rewards', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching rewards'));
+            return next(new ErrorException(err, 'Error while fetching rewards'));
         }
     };
 }

@@ -22,9 +22,9 @@ export class DAOProfileController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/create`, {
                 dao: daoProfile,
             });
-            new CreateSuccess(res, 'DAO profile', result);
+            return new CreateSuccess(res, 'DAO profile', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a dao profile'));
+            return next(new ErrorException(err, 'Error while creating a dao profile'));
         }
     };
 
@@ -32,9 +32,9 @@ export class DAOProfileController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/${daoId}`);
-            new FetchSuccess(res, 'DAO Profile', result);
+            return new FetchSuccess(res, 'DAO Profile', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a dao profile'));
+            return next(new ErrorException(err, 'Error while fetching a dao profile'));
         }
     };
 
@@ -43,12 +43,12 @@ export class DAOProfileController {
             const guildId = req.params.guildId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/byguildid/${guildId}`);
             if (result.data.dao) {
-                new FetchSuccess(res, 'DAO by Guild Id', result);
+                return new FetchSuccess(res, 'DAO by Guild Id', result);
             } else {
-                new FetchSuccess(res, 'DAO by Guild Id', null);
+                return new FetchSuccess(res, 'DAO by Guild Id', null);
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a dao by Guild Id'));
+            return next(new ErrorException(err, 'Error while fetching a dao by Guild Id'));
         }
     };
 
@@ -56,9 +56,9 @@ export class DAOProfileController {
         try {
             const memberId = req.params.memberId;
             const result = await getDAOForMember(memberId);
-            new FetchSuccess(res, 'DAO for Member', result);
+            return new FetchSuccess(res, 'DAO for Member', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a dao for member'));
+            return next(new ErrorException(err, 'Error while fetching a dao for member'));
         }
     };
 
@@ -68,9 +68,9 @@ export class DAOProfileController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update`, {
                 dao: daoProfile,
             });
-            new UpdateSuccess(res, 'DAO Profile', result);
+            return new UpdateSuccess(res, 'DAO Profile', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating a dao profile'));
+            return next(new ErrorException(err, 'Error while updating a dao profile'));
         }
     };
 
@@ -78,9 +78,9 @@ export class DAOProfileController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/dao/delete/${daoId}`);
-            new DeleteSuccess(res, 'DAO', result);
+            return new DeleteSuccess(res, 'DAO', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting a dao'));
+            return next(new ErrorException(err, 'Error while deleting a dao'));
         }
     };
 
@@ -89,9 +89,9 @@ export class DAOProfileController {
             const daoId = req.params.daoId;
             const access = req.params.access;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/members/${daoId}/${access}`);
-            new FetchSuccess(res, 'DAO Members By Access', result);
+            return new FetchSuccess(res, 'DAO Members By Access', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching DAO Members By Access'));
+            return next(new ErrorException(err, 'Error while fetching DAO Members By Access'));
         }
     };
 
@@ -103,9 +103,9 @@ export class DAOProfileController {
                 dao_id,
                 snapshot: snapshot,
             });
-            new AddSuccess(res, 'Snapshot', result);
+            return new AddSuccess(res, 'Snapshot', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while adding a snapshot'));
+            return next(new ErrorException(err, 'Error while adding a snapshot'));
         }
     };
 
@@ -119,11 +119,11 @@ export class DAOProfileController {
 
             if (daos && daos.length > 0) {
                 const dao_id = daos.find((dao) => dao.onboarding === false)?.dao_id;
-                new FetchSuccess(res, 'Latest DAO for Member', dao_id);
+                return new FetchSuccess(res, 'Latest DAO for Member', dao_id);
             }
-            new FetchSuccess(res, 'Latest DAO for Member', null);
+            return new FetchSuccess(res, 'Latest DAO for Member', null);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching DAO'));
+            return next(new ErrorException(err, 'Error while fetching DAO'));
         }
     };
 
@@ -203,12 +203,12 @@ export class DAOProfileController {
                 const deleteOnboarding = await axios.delete(
                     `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${dao_id}`
                 );
-                new UpdateSuccess(res, 'Onboarding for DAO', result);
+                return new UpdateSuccess(res, 'Onboarding for DAO', result);
             } else {
-                new BadGateway(res, 'Onboarding');
+                return new BadGateway(res, 'Onboarding');
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating onboarding'));
+            return next(new ErrorException(err, 'Error while updating onboarding'));
         }
     };
 }

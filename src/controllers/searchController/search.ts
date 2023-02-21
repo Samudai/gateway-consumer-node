@@ -22,9 +22,9 @@ export class SearchController {
                 limit,
                 offset,
             });
-            new FetchSuccess(res, 'MEMBER Searched /', memberSearchResult);
+            return new FetchSuccess(res, 'MEMBER Searched /', memberSearchResult);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while searching'));
+            return next(new ErrorException(err, 'Error while searching'));
         }
     };
 
@@ -39,9 +39,9 @@ export class SearchController {
                 limit: limit,
                 offset: offset,
             });
-            new FetchSuccess(res, 'DAO Searched /', daoSearchResult.data.daos);
+            return new FetchSuccess(res, 'DAO Searched /', daoSearchResult.data.daos);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while searching'));
+            return next(new ErrorException(err, 'Error while searching'));
         }
     };
 
@@ -68,9 +68,9 @@ export class SearchController {
                 limit: limit,
                 offset: offset,
             });
-            new FetchSuccess(res, 'DAO MEMBER Searched /', daoMemberSearchResult);
+            return new FetchSuccess(res, 'DAO MEMBER Searched /', daoMemberSearchResult);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while searching'));
+            return next(new ErrorException(err, 'Error while searching'));
         }
     };
 
@@ -85,15 +85,15 @@ export class SearchController {
                     query: query,
                     dao_id: dao_id,
                 });
-                new FetchSuccess(res, 'PROJECT Searched /', projectSearchResult.data.projects);
+                return new FetchSuccess(res, 'PROJECT Searched /', projectSearchResult.data.projects);
             } else {
                 const projectSearchResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/search`, {
                     query: query,
                 });
-                new FetchSuccess(res, 'PROJECT Searched /', projectSearchResult.data.projects);
+                return new FetchSuccess(res, 'PROJECT Searched /', projectSearchResult.data.projects);
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while searching'));
+            return next(new ErrorException(err, 'Error while searching'));
         }
     };
 
@@ -141,9 +141,9 @@ export class SearchController {
                     });
                 });
             }
-            new FetchSuccess(res, 'Universal Search', universalSearchResponse);
+            return new FetchSuccess(res, 'Universal Search', universalSearchResponse);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while searching'));
+            return next(new ErrorException(err, 'Error while searching'));
         }
     };
 }

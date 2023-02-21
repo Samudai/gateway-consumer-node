@@ -56,22 +56,22 @@ export class FormResponseController {
                 discussion_id: createDiscussion.data.discussion_id,
                 title: 'Response ' + (count + 1),
             });
-            new CreateSuccess(res, 'RESPONSE', {
+            return new CreateSuccess(res, 'RESPONSE', {
                 response_id: response.data,
                 project_id: projectId,
                 discussion_id: createDiscussion.data,
             });
         } catch (err: any) {
-            next(new ErrorException(err, 'Response creation failed'));
+            return next(new ErrorException(err, 'Response creation failed'));
         }
     };
 
     getFormResponse = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/${req.params.responseId}`);
-            new FetchSuccess(res, 'RESPONSE', response);
+            return new FetchSuccess(res, 'RESPONSE', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Response fetch failed'));
+            return next(new ErrorException(err, 'Response fetch failed'));
         }
     };
 
@@ -80,9 +80,9 @@ export class FormResponseController {
             const form_id = req.params.formId;
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
 
-            new FetchSuccess(res, 'RESPONSE', response);
+            return new FetchSuccess(res, 'RESPONSE', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Response fetch failed'));
+            return next(new ErrorException(err, 'Response fetch failed'));
         }
     };
 
@@ -95,9 +95,9 @@ export class FormResponseController {
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
 
             //console.log(response.data);
-            new FetchSuccess(res, 'RESPONSE', response);
+            return new FetchSuccess(res, 'RESPONSE', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Response fetch failed'));
+            return next(new ErrorException(err, 'Response fetch failed'));
         }
     };
 
@@ -105,9 +105,9 @@ export class FormResponseController {
         try {
             const response_id = req.params.responseId;
             const response = await axios.delete(`${process.env.SERVICE_FORMS}/deal/response/${response_id}`);
-            new DeleteSuccess(res, 'RESPONSE', response);
+            return new DeleteSuccess(res, 'RESPONSE', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Response delete failed'));
+            return next(new ErrorException(err, 'Response delete failed'));
         }
     };
 }

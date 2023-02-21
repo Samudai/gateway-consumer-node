@@ -17,9 +17,9 @@ export class JobsController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/job/create`, {
                 opportunity: opportunity,
             });
-            new CreateSuccess(res, 'OPPORTUNITY', result);
+            return new CreateSuccess(res, 'OPPORTUNITY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating an opportunity'));
+            return next(new ErrorException(err, 'Error while creating an opportunity'));
         }
     };
 
@@ -29,9 +29,9 @@ export class JobsController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/job/update`, {
                 opportunity: opportunity,
             });
-            new UpdateSuccess(res, 'OPPORTUNITY', result);
+            return new UpdateSuccess(res, 'OPPORTUNITY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating an opportunity'));
+            return next(new ErrorException(err, 'Error while updating an opportunity'));
         }
     };
 
@@ -64,9 +64,9 @@ export class JobsController {
                 job.department = depMap.get(job.department) || '';
                 console.log(job);
             }
-            new FetchSuccess(res, 'OPPORTUNITY', result);
+            return new FetchSuccess(res, 'OPPORTUNITY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving an opportunity'));
+            return next(new ErrorException(err, 'Error while retrieving an opportunity'));
         }
     };
 
@@ -116,9 +116,9 @@ export class JobsController {
                     return job;
                 });
             }
-            new FetchSuccess(res, 'OPPORTUNITIES', result);
+            return new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving opportunities'));
+            return next(new ErrorException(err, 'Error while retrieving opportunities'));
         }
     };
 
@@ -131,7 +131,7 @@ export class JobsController {
                 limit: limit,
                 offset: offset,
             });
-            
+
             if (result.data.opportunities) {
                 const departments = result.data.opportunities
                     .filter((job: any) => job.department)
@@ -168,9 +168,9 @@ export class JobsController {
                     return job;
                 });
             }
-            new FetchSuccess(res, 'OPPORTUNITIES', result);
+            return new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving opportunities'));
+            return next(new ErrorException(err, 'Error while retrieving opportunities'));
         }
     };
 
@@ -220,18 +220,18 @@ export class JobsController {
                     return job;
                 });
             }
-            new FetchSuccess(res, 'OPPORTUNITIES', result);
+            return new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving opportunities'));
+            return next(new ErrorException(err, 'Error while retrieving opportunities'));
         }
     };
 
     deleteJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/job/delete/${req.params.jobId}`);
-            new DeleteSuccess(res, 'OPPORTUNITY', result);
+            return new DeleteSuccess(res, 'OPPORTUNITY', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting an opportunity'));
+            return next(new ErrorException(err, 'Error while deleting an opportunity'));
         }
     };
 
@@ -280,9 +280,9 @@ export class JobsController {
                     return job;
                 });
             }
-            new FetchSuccess(res, 'JOBS', result);
+            return new FetchSuccess(res, 'JOBS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving Jobs'));
+            return next(new ErrorException(err, 'Error while retrieving Jobs'));
         }
     };
 
@@ -330,9 +330,9 @@ export class JobsController {
                 });
             }
 
-            new FetchSuccess(res, 'JOBS', result);
+            return new FetchSuccess(res, 'JOBS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving Jobs'));
+            return next(new ErrorException(err, 'Error while retrieving Jobs'));
         }
     };
 }

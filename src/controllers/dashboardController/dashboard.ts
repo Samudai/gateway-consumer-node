@@ -28,9 +28,9 @@ export class DashBoardController {
                     dashboardResponse.widgets = [];
                 }
             }
-            new CreateSuccess(res, 'Dashboard', { dashboard: dashboardResponse });
+            return new CreateSuccess(res, 'Dashboard', { dashboard: dashboardResponse });
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a dashboard'));
+            return next(new ErrorException(err, 'Error while creating a dashboard'));
         }
     };
 
@@ -38,15 +38,15 @@ export class DashBoardController {
         try {
             const result = await axios.get(`${process.env.SERVICE_DASHBOARD}/dashboard/list/${req.params.daoId}`);
             if (res.locals.default) {
-                new FetchSuccess(res, 'Dashboard List', result);
+                return new FetchSuccess(res, 'Dashboard List', result);
             } else {
                 const dashboardList = result.data.dashboards.filter((dashboard: any) => {
                     return dashboard.default === true && dashboard.visibility === 'public';
                 });
-                new FetchSuccess(res, 'Dashboard List', { dashboards: dashboardList });
+                return new FetchSuccess(res, 'Dashboard List', { dashboards: dashboardList });
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while listing dashboards'));
+            return next(new ErrorException(err, 'Error while listing dashboards'));
         }
     };
 
@@ -56,9 +56,9 @@ export class DashBoardController {
             const result = await axios.put(`${process.env.SERVICE_DASHBOARD}/dashboard/update`, {
                 dashboard: dashboard,
             });
-            new UpdateSuccess(res, 'Dashboard', result);
+            return new UpdateSuccess(res, 'Dashboard', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating a dashboard'));
+            return next(new ErrorException(err, 'Error while updating a dashboard'));
         }
     };
 
@@ -68,9 +68,9 @@ export class DashBoardController {
             const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboard/update/defaultdashboard`, {
                 default_dashboard: defaultdashboard,
             });
-            new UpdateSuccess(res, 'Dashboard', result);
+            return new UpdateSuccess(res, 'Dashboard', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating a dashboard'));
+            return next(new ErrorException(err, 'Error while updating a dashboard'));
         }
     };
 
@@ -79,9 +79,9 @@ export class DashBoardController {
             const result = await axios.delete(
                 `${process.env.SERVICE_DASHBOARD}/dashboard/delete/${req.params.dashboardId}`
             );
-            new DeleteSuccess(res, 'Dashboard', result);
+            return new DeleteSuccess(res, 'Dashboard', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting a dashboard'));
+            return next(new ErrorException(err, 'Error while deleting a dashboard'));
         }
     };
 
@@ -93,9 +93,9 @@ export class DashBoardController {
                 dashboard_id: dashboard_id,
                 visibility: visibility,
             });
-            new UpdateSuccess(res, 'Dashboard', result);
+            return new UpdateSuccess(res, 'Dashboard', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating dashboard visibility'));
+            return next(new ErrorException(err, 'Error while updating dashboard visibility'));
         }
     };
 

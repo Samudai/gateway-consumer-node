@@ -12,9 +12,9 @@ export class DAOReviewController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/reviews/create`, {
                 review,
             });
-            new CreateSuccess(res, 'REVIEW', result);
+            return new CreateSuccess(res, 'REVIEW', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a Review'));
+            return next(new ErrorException(err, 'Error while creating a Review'));
         }
     };
 
@@ -52,9 +52,9 @@ export class DAOReviewController {
                 });
             }
 
-            new FetchSuccess(res, 'REVIEW', reviewResponse);
+            return new FetchSuccess(res, 'REVIEW', reviewResponse);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a Review'));
+            return next(new ErrorException(err, 'Error while fetching a Review'));
         }
     };
 
@@ -62,9 +62,9 @@ export class DAOReviewController {
         try {
             const reviewId = req.params.reviewId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/reviews/delete/${reviewId}`);
-            new DeleteSuccess(res, 'REVIEW', result);
+            return new DeleteSuccess(res, 'REVIEW', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting a Review'));
+            return next(new ErrorException(err, 'Error while deleting a Review'));
         }
     };
 }

@@ -11,27 +11,27 @@ export class FileController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/folder/create`, {
                 folder: fileFolder,
             });
-            new CreateSuccess(res, 'Project Folder', result);
+            return new CreateSuccess(res, 'Project Folder', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating project folder'));
+            return next(new ErrorException(err, 'Error while creating project folder'));
         }
     };
 
     getProjectFolderById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/folder/${req.params.folderId}`);
-            new FetchSuccess(res, 'Project Folder', result);
+            return new FetchSuccess(res, 'Project Folder', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving project folder'));
+            return next(new ErrorException(err, 'Error while retrieving project folder'));
         }
     };
 
     getProjectFileFolders = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/folder/byproject/${req.params.projectId}`);
-            new FetchSuccess(res, 'Project Folder', result);
+            return new FetchSuccess(res, 'Project Folder', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving project folders'));
+            return next(new ErrorException(err, 'Error while retrieving project folders'));
         }
     };
 
@@ -41,18 +41,18 @@ export class FileController {
             const result = await axios.put(`${process.env.SERVICE_PROJECT}/folder/update`, {
                 folder: fileFolder,
             });
-            new UpdateSuccess(res, 'Project Folder', result);
+            return new UpdateSuccess(res, 'Project Folder', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating project folder'));
+            return next(new ErrorException(err, 'Error while updating project folder'));
         }
     };
 
     deleteProjectFolder = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/folder/delete/${req.params.folderId}`);
-            new DeleteSuccess(res, 'Project Folder', result);
+            return new DeleteSuccess(res, 'Project Folder', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting project folder'));
+            return next(new ErrorException(err, 'Error while deleting project folder'));
         }
     };
 
@@ -62,9 +62,9 @@ export class FileController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/projectfile/create`, {
                 project_file,
             });
-            new CreateSuccess(res, 'Project File', result);
+            return new CreateSuccess(res, 'Project File', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while uploading project file'));
+            return next(new ErrorException(err, 'Error while uploading project file'));
         }
     };
 
@@ -72,9 +72,9 @@ export class FileController {
         try {
             const folder_id: string = req.params.projectId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/projectfile/list/${folder_id}`);
-            new FetchSuccess(res, 'Project Files', result);
+            return new FetchSuccess(res, 'Project Files', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching files'));
+            return next(new ErrorException(err, 'Error while fetching files'));
         }
     };
 
@@ -82,9 +82,9 @@ export class FileController {
         try {
             const project_file_id: string = req.params.projectFileId;
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/projectfile/${project_file_id}`);
-            new DeleteSuccess(res, 'Project File', result);
+            return new DeleteSuccess(res, 'Project File', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting file'));
+            return next(new ErrorException(err, 'Error while deleting file'));
         }
     };
 
@@ -94,9 +94,9 @@ export class FileController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/taskfile/create`, {
                 task_file,
             });
-            new CreateSuccess(res, 'Task File', result);
+            return new CreateSuccess(res, 'Task File', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while uploading file'));
+            return next(new ErrorException(err, 'Error while uploading file'));
         }
     };
 
@@ -104,9 +104,9 @@ export class FileController {
         try {
             const task_id: string = req.params.taskId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/taskfile/${task_id}`);
-            new FetchSuccess(res, 'Task File', result);
+            return new FetchSuccess(res, 'Task File', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching file'));
+            return next(new ErrorException(err, 'Error while fetching file'));
         }
     };
 
@@ -114,9 +114,9 @@ export class FileController {
         try {
             const task_file_id: string = req.params.taskFileId;
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/taskfile/${task_file_id}`);
-            new DeleteSuccess(res, 'Task File', result);
+            return new DeleteSuccess(res, 'Task File', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting file'));
+            return next(new ErrorException(err, 'Error while deleting file'));
         }
     };
 }

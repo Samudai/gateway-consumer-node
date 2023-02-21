@@ -101,7 +101,7 @@ export class SignupController {
                 });
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Failed to link discord'));
+            return next(new ErrorException(err, 'Failed to link discord'));
         }
     };
 
@@ -109,9 +109,9 @@ export class SignupController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_DISCORD}/discord/guildadmin/${memberId}`);
-            new FetchSuccess(res, 'ADMIN GUILDS', result);
+            return new FetchSuccess(res, 'ADMIN GUILDS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Failed to fetch admin guilds'));
+            return next(new ErrorException(err, 'Failed to fetch admin guilds'));
         }
     };
 
@@ -176,7 +176,7 @@ export class SignupController {
                 },
             });
         } catch (err: any) {
-            next(new ErrorException(err, 'Failed to complete memeber onboarding'));
+            return next(new ErrorException(err, 'Failed to complete memeber onboarding'));
         }
     };
 }

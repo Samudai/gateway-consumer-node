@@ -185,7 +185,7 @@ export class LoginController {
             //     data: { member: newMember.data, jwt: 'jwt' },
             // });
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while logging in a member'));
+            return next(new ErrorException(err, 'Error while logging in a member'));
         }
     };
 
@@ -234,7 +234,7 @@ export class LoginController {
                 });
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while logging in a member'));
+            return next(new ErrorException(err, 'Error while logging in a member'));
         }
     };
 }

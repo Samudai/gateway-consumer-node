@@ -25,18 +25,18 @@ export class TagController {
     getTagListForJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/tag/list/job`);
-            new FetchSuccess(res, 'TAG', result);
+            return new FetchSuccess(res, 'TAG', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving tags'));
+            return next(new ErrorException(err, 'Error while retrieving tags'));
         }
     };
 
     getTagListForBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/tag/list/bounty`);
-            new FetchSuccess(res, 'TAG', result);
+            return new FetchSuccess(res, 'TAG', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving tags'));
+            return next(new ErrorException(err, 'Error while retrieving tags'));
         }
     };
 

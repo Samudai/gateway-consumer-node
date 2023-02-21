@@ -16,9 +16,9 @@ export class VerifiableCredController {
                 stream_id: stream_id,
                 verifiableCredential: verifiableCredential,
             });
-            new CreateSuccess(res, 'VERIFIABLE CREDENTIAL', result);
+            return new CreateSuccess(res, 'VERIFIABLE CREDENTIAL', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Could not create verifiable credential'));
+            return next(new ErrorException(err, 'Could not create verifiable credential'));
         }
     };
 
@@ -28,12 +28,12 @@ export class VerifiableCredController {
             const result = await axios.get(`${process.env.SERVICE_WEB3}/web3/verifiablecred/get/${member_id}`);
             //console.log(result.data.data);
             if (result.data.data) {
-                new FetchSuccess(res, 'VERIFIABLE CREDENTIAL', result.data.data.verifiableCredential);
+                return new FetchSuccess(res, 'VERIFIABLE CREDENTIAL', result.data.data.verifiableCredential);
             } else {
-                new FetchSuccess(res, 'VERIFIABLE CREDENTIAL', []);
+                return new FetchSuccess(res, 'VERIFIABLE CREDENTIAL', []);
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Could not fetch verifiable credential'));
+            return next(new ErrorException(err, 'Could not fetch verifiable credential'));
         }
     };
 }

@@ -12,9 +12,9 @@ export class ProjectAccessController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/create`, {
                 access: projectAccess,
             });
-            new CreateSuccess(res, 'Project Access', result);
+            return new CreateSuccess(res, 'Project Access', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a Project Access'));
+            return next(new ErrorException(err, 'Error while creating a Project Access'));
         }
     };
 
@@ -32,9 +32,9 @@ export class ProjectAccessController {
                     members,
                 });
             }
-            new FetchSuccess(res, 'Project Access for project id', projectAccessResponse);
+            return new FetchSuccess(res, 'Project Access for project id', projectAccessResponse);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a Project Access for project id'));
+            return next(new ErrorException(err, 'Error while fetching a Project Access for project id'));
         }
     };
 
@@ -48,9 +48,9 @@ export class ProjectAccessController {
                 project_id,
                 roles,
             });
-            new FetchSuccess(res, 'Project Access for member', result);
+            return new FetchSuccess(res, 'Project Access for member', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a Project Access for member'));
+            return next(new ErrorException(err, 'Error while fetching a Project Access for member'));
         }
     };
 
@@ -60,9 +60,9 @@ export class ProjectAccessController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/update`, {
                 access: projectAccess,
             });
-            new UpdateSuccess(res, 'Project Access', result);
+            return new UpdateSuccess(res, 'Project Access', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating a Project Access'));
+            return next(new ErrorException(err, 'Error while updating a Project Access'));
         }
     };
 
@@ -70,9 +70,9 @@ export class ProjectAccessController {
         try {
             const projectId = req.params.projectId;
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/access/delete/${projectId}`);
-            new DeleteSuccess(res, 'Project Access', result);
+            return new DeleteSuccess(res, 'Project Access', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting a Project Access'));
+            return next(new ErrorException(err, 'Error while deleting a Project Access'));
         }
     };
 
@@ -93,9 +93,9 @@ export class ProjectAccessController {
                 access: projectAccess,
             });
 
-            new UpdateSuccess(res, 'Project Access Visibility', projectAccessResult);
+            return new UpdateSuccess(res, 'Project Access Visibility', projectAccessResult);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating a Project Access Visibility'));
+            return next(new ErrorException(err, 'Error while updating a Project Access Visibility'));
         }
     };
 }

@@ -11,9 +11,9 @@ export class DAOFavouriteController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/favourite/create`, {
                 favourite: favouriteDAO,
             });
-            new CreateSuccess(res, 'Favourite', result);
+            return new CreateSuccess(res, 'Favourite', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a favourite'));
+            return next(new ErrorException(err, 'Error while creating a favourite'));
         }
     };
 
@@ -27,9 +27,9 @@ export class DAOFavouriteController {
                 limit,
                 offset,
             });
-            new FetchSuccess(res, 'Favourite', result);
+            return new FetchSuccess(res, 'Favourite', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a favourite'));
+            return next(new ErrorException(err, 'Error while fetching a favourite'));
         }
     };
 
@@ -37,9 +37,9 @@ export class DAOFavouriteController {
         try {
             const favouriteId = req.params.favouriteId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/favourite/delete/${favouriteId}`);
-            new DeleteSuccess(res, 'Favourite', result);
+            return new DeleteSuccess(res, 'Favourite', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting a favourite'));
+            return next(new ErrorException(err, 'Error while deleting a favourite'));
         }
     };
 
@@ -47,9 +47,9 @@ export class DAOFavouriteController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/favourite/countbydao/${daoId}`);
-            new FetchSuccess(res, 'Favourite Count', result);
+            return new FetchSuccess(res, 'Favourite Count', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching favourite count'));
+            return next(new ErrorException(err, 'Error while fetching favourite count'));
         }
     };
 }

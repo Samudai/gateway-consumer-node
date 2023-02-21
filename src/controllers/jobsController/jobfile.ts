@@ -11,27 +11,27 @@ export class JobFileController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/jobfile/create`, {
                 job_file: job_file,
             });
-            new CreateSuccess(res, 'Job File', result);
+            return new CreateSuccess(res, 'Job File', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a job file'));
+            return next(new ErrorException(err, 'Error while creating a job file'));
         }
     };
 
     getJobFiles = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/jobfile/list/${req.params.jobId}`);
-            new FetchSuccess(res, 'Job Files', result);
+            return new FetchSuccess(res, 'Job Files', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving job files'));
+            return next(new ErrorException(err, 'Error while retrieving job files'));
         }
     };
 
     deleteFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/jobfile/${req.params.fileId}`);
-            new DeleteSuccess(res, 'Job File', result);
+            return new DeleteSuccess(res, 'Job File', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting a job file'));
+            return next(new ErrorException(err, 'Error while deleting a job file'));
         }
     };
 }

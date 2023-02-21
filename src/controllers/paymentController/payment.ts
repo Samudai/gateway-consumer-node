@@ -38,9 +38,9 @@ export class PaymentController {
                     }
                 }
             }
-            new AddSuccess(res, 'Payment', response);
+            return new AddSuccess(res, 'Payment', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Payment could not be added!'));
+            return next(new ErrorException(err, 'Payment could not be added!'));
         }
     };
 
@@ -49,9 +49,9 @@ export class PaymentController {
             const daoId = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/${daoId}`);
 
-            new FetchSuccess(res, 'Payments for DAO', response);
+            return new FetchSuccess(res, 'Payments for DAO', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Payment could not be retrieved!'));
+            return next(new ErrorException(err, 'Payment could not be retrieved!'));
         }
     };
 
@@ -59,9 +59,9 @@ export class PaymentController {
         try {
             const memberId = req.params.memberId;
             const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/member/${memberId}`);
-            new FetchSuccess(res, 'Payments for Member', response);
+            return new FetchSuccess(res, 'Payments for Member', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Payment could not be retrieved!'));
+            return next(new ErrorException(err, 'Payment could not be retrieved!'));
         }
     };
 
@@ -69,9 +69,9 @@ export class PaymentController {
         try {
             const taskId = req.params.taskId;
             const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/task/${taskId}`);
-            new FetchSuccess(res, 'Payment for task', response);
+            return new FetchSuccess(res, 'Payment for task', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Payment could not be retrieved!'));
+            return next(new ErrorException(err, 'Payment could not be retrieved!'));
         }
     };
 
@@ -79,9 +79,9 @@ export class PaymentController {
         try {
             const paymentId = req.params.paymentId;
             const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/payment/${paymentId}`);
-            new FetchSuccess(res, 'Payment', response);
+            return new FetchSuccess(res, 'Payment', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Payment could not be retrieved!'));
+            return next(new ErrorException(err, 'Payment could not be retrieved!'));
         }
     };
 
@@ -94,9 +94,9 @@ export class PaymentController {
                 updated_by: updatedBy,
                 status,
             });
-            new UpdateSuccess(res, 'Payment', response);
+            return new UpdateSuccess(res, 'Payment', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Payment could not be Updated!'));
+            return next(new ErrorException(err, 'Payment could not be Updated!'));
         }
     };
 }

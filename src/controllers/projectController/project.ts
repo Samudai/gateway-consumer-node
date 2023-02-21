@@ -71,9 +71,9 @@ export class ProjectController {
                 });
             }
 
-            new CreateSuccess(res, 'Project', projectResponse!);
+            return new CreateSuccess(res, 'Project', projectResponse!);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating project'));
+            return next(new ErrorException(err, 'Error while creating project'));
         }
     };
 
@@ -83,9 +83,9 @@ export class ProjectController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/update`, {
                 project: project,
             });
-            new UpdateSuccess(res, 'Project', result);
+            return new UpdateSuccess(res, 'Project', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating project'));
+            return next(new ErrorException(err, 'Error while updating project'));
         }
     };
 
@@ -93,9 +93,9 @@ export class ProjectController {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/getall`);
 
-            new FetchSuccess(res, 'All Projects', result);
+            return new FetchSuccess(res, 'All Projects', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching projects'));
+            return next(new ErrorException(err, 'Error while fetching projects'));
         }
     };
 
@@ -159,9 +159,9 @@ export class ProjectController {
                 project: projectResponse,
                 project_access: projectAccess.data,
             };
-            new FetchSuccess(res, 'Project', data);
+            return new FetchSuccess(res, 'Project', data);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching project by ID'));
+            return next(new ErrorException(err, 'Error while fetching project by ID'));
         }
     };
 
@@ -205,12 +205,12 @@ export class ProjectController {
                     }
                 }
 
-                new FetchSuccess(res, 'Projects by Member DAO', projectResponses);
+                return new FetchSuccess(res, 'Projects by Member DAO', projectResponses);
             } else {
-                new FetchSuccess(res, 'Projects by Member DAO', []);
+                return new FetchSuccess(res, 'Projects by Member DAO', []);
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching projects by Member DAO'));
+            return next(new ErrorException(err, 'Error while fetching projects by Member DAO'));
         }
     };
 
@@ -255,12 +255,12 @@ export class ProjectController {
                     }
                 }
 
-                new FetchSuccess(res, 'Projects by Member', projectResponses);
+                return new FetchSuccess(res, 'Projects by Member', projectResponses);
             } else {
-                new FetchSuccess(res, 'Projects by Member', []);
+                return new FetchSuccess(res, 'Projects by Member', []);
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching projects by Member'));
+            return next(new ErrorException(err, 'Error while fetching projects by Member'));
         }
     };
 
@@ -286,9 +286,9 @@ export class ProjectController {
                 projectResponses.push(projectResponse);
             }
 
-            new FetchSuccess(res, 'Projects by Link ID', { projects: projectResponses });
+            return new FetchSuccess(res, 'Projects by Link ID', { projects: projectResponses });
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching projects by LinkID'));
+            return next(new ErrorException(err, 'Error while fetching projects by LinkID'));
         }
     };
 
@@ -308,18 +308,18 @@ export class ProjectController {
                     event: daoEvent,
                 });
             }
-            new DeleteSuccess(res, 'Project', result);
+            return new DeleteSuccess(res, 'Project', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting project'));
+            return next(new ErrorException(err, 'Error while deleting project'));
         }
     };
 
     listTags = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/tag/list`);
-            new FetchSuccess(res, 'Tags', result.data.tags);
+            return new FetchSuccess(res, 'Tags', result.data.tags);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching tags'));
+            return next(new ErrorException(err, 'Error while fetching tags'));
         }
     };
 
@@ -330,9 +330,9 @@ export class ProjectController {
                 github_repos: req.body.github_repos,
                 updated_by: req.body.updated_by,
             });
-            new UpdateSuccess(res, 'Github linked', result);
+            return new UpdateSuccess(res, 'Github linked', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while linking github'));
+            return next(new ErrorException(err, 'Error while linking github'));
         }
     };
 
@@ -359,9 +359,9 @@ export class ProjectController {
                 };
             });
 
-            new FetchSuccess(res, 'Contributors', contributors);
+            return new FetchSuccess(res, 'Contributors', contributors);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching contributors'));
+            return next(new ErrorException(err, 'Error while fetching contributors'));
         }
     };
 
@@ -377,9 +377,9 @@ export class ProjectController {
                 updated_by: updated_by,
                 total_col: total_col,
             });
-            new UpdateSuccess(res, 'Project Columns', result);
+            return new UpdateSuccess(res, 'Project Columns', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating project columns'));
+            return next(new ErrorException(err, 'Error while updating project columns'));
         }
     };
 
@@ -406,9 +406,9 @@ export class ProjectController {
                 });
             }
 
-            new UpdateSuccess(res, 'Project Completed', result);
+            return new UpdateSuccess(res, 'Project Completed', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating project status'));
+            return next(new ErrorException(err, 'Error while updating project status'));
         }
     };
 
@@ -423,9 +423,9 @@ export class ProjectController {
                 updated_by: updated_by,
             });
 
-            new UpdateSuccess(res, 'Project Visibility', result);
+            return new UpdateSuccess(res, 'Project Visibility', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating project visibility'));
+            return next(new ErrorException(err, 'Error while updating project visibility'));
         }
     };
 
@@ -433,9 +433,9 @@ export class ProjectController {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/workprogress/${req.params.daoId}`);
 
-            new FetchSuccess(res, 'Workprogress', result.data);
+            return new FetchSuccess(res, 'Workprogress', result.data);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching work progress'));
+            return next(new ErrorException(err, 'Error while fetching work progress'));
         }
     };
 
@@ -449,9 +449,9 @@ export class ProjectController {
                 member_id: member_id,
             });
 
-            new CreateSuccess(res, 'Invite', result);
+            return new CreateSuccess(res, 'Invite', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while adding invite'));
+            return next(new ErrorException(err, 'Error while adding invite'));
         }
     };
 
@@ -460,9 +460,9 @@ export class ProjectController {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/investment/${daoId}`);
 
-            new FetchSuccess(res, 'Investment Projects', result.data);
+            return new FetchSuccess(res, 'Investment Projects', result.data);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching investment project'));
+            return next(new ErrorException(err, 'Error while fetching investment project'));
         }
     };
 
@@ -480,16 +480,16 @@ export class ProjectController {
             });
 
             if (pinned && result.data.updated) {
-                new UpdateSuccess(res, 'Project Pin', result);
+                return new UpdateSuccess(res, 'Project Pin', result);
             } else if (!pinned && result.data.updated) {
-                new UpdateSuccess(res, 'Project Unpin', result);
+                return new UpdateSuccess(res, 'Project Unpin', result);
             } else if (pinned && !result.data.updated) {
                 return res.status(400).send({ message: 'Cannot pin more than 4 projects', data: result.data });
             } else {
                 return res.status(400).send({ message: 'Cannot unpin project', data: result.data });
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating project pinned'));
+            return next(new ErrorException(err, 'Error while updating project pinned'));
         }
     };
 }

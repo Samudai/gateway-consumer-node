@@ -12,9 +12,9 @@ export class AccessController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/access/create`, {
                 access,
             });
-            new CreateSuccess(res, 'Access', result);
+            return new CreateSuccess(res, 'Access', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating an access'));
+            return next(new ErrorException(err, 'Error while creating an access'));
         }
     };
 
@@ -39,9 +39,9 @@ export class AccessController {
                     });
                 }
             }
-            new FetchSuccess(res, 'DAO Access Role', daoAccessResponse);
+            return new FetchSuccess(res, 'DAO Access Role', daoAccessResponse);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching access roles'));
+            return next(new ErrorException(err, 'Error while fetching access roles'));
         }
     };
 
@@ -70,18 +70,18 @@ export class AccessController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/access/update`, {
                 access,
             });
-            new UpdateSuccess(res, 'Access Role', result);
+            return new UpdateSuccess(res, 'Access Role', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating an Access Role'));
+            return next(new ErrorException(err, 'Error while updating an Access Role'));
         }
     };
 
     deleteAccess = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_DAO}/access/delete/${req.params.daoId}`);
-            new DeleteSuccess(res, 'Access Role', result);
+            return new DeleteSuccess(res, 'Access Role', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting an Access Role'));
+            return next(new ErrorException(err, 'Error while deleting an Access Role'));
         }
     };
 
@@ -93,9 +93,9 @@ export class AccessController {
                 dao_id,
                 member_id,
             });
-            new FetchSuccess(res, 'Access for member', result);
+            return new FetchSuccess(res, 'Access for member', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching access roles for member'));
+            return next(new ErrorException(err, 'Error while fetching access roles for member'));
         }
     };
 }

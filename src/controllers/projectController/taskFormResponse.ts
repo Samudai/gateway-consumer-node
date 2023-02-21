@@ -9,7 +9,7 @@ import {
     TaskFormResponse,
     TaskResponse,
     UpdateResponseColumn,
-    UpdateResponsePosition
+    UpdateResponsePosition,
 } from './utils/types';
 
 export class TaskFormResponseController {
@@ -19,9 +19,9 @@ export class TaskFormResponseController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/create`, {
                 response: formResponseTask,
             });
-            new CreateSuccess(res, 'TASK FORM RESPONSE', result);
+            return new CreateSuccess(res, 'TASK FORM RESPONSE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating task form response'));
+            return next(new ErrorException(err, 'Error while creating task form response'));
         }
     };
 
@@ -34,9 +34,9 @@ export class TaskFormResponseController {
             result.data.responses.forEach((response: TaskFormResponse) => {
                 taskFormResponses.push(mapTaskFormResponseToTask(response));
             });
-            new FetchSuccess(res, 'ALL RESPONSE for PROJECT', taskFormResponses);
+            return new FetchSuccess(res, 'ALL RESPONSE for PROJECT', taskFormResponses);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while getting all response for project'));
+            return next(new ErrorException(err, 'Error while getting all response for project'));
         }
     };
 
@@ -46,9 +46,9 @@ export class TaskFormResponseController {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/response/${responseId}`);
             let taskFormResponse: Task = mapTaskFormResponseToTask(result.data);
             console.log(taskFormResponse);
-            new FetchSuccess(res, 'TASK FORM RESPONSE', taskFormResponse);
+            return new FetchSuccess(res, 'TASK FORM RESPONSE', taskFormResponse);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while getting task form response'));
+            return next(new ErrorException(err, 'Error while getting task form response'));
         }
     };
 
@@ -56,9 +56,9 @@ export class TaskFormResponseController {
         try {
             const responseId = req.params.responseId;
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/response/${responseId}`);
-            new DeleteSuccess(res, 'TASK FORM RESPONSE', result);
+            return new DeleteSuccess(res, 'TASK FORM RESPONSE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting task form response'));
+            return next(new ErrorException(err, 'Error while deleting task form response'));
         }
     };
 
@@ -72,9 +72,9 @@ export class TaskFormResponseController {
                 col,
                 updated_by,
             });
-            new UpdateSuccess(res, 'TASK FORM RESPONSE COLUMN', result);
+            return new UpdateSuccess(res, 'TASK FORM RESPONSE COLUMN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating task form response column'));
+            return next(new ErrorException(err, 'Error while updating task form response column'));
         }
     };
 
@@ -84,9 +84,9 @@ export class TaskFormResponseController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/columnbulk`, {
                 responses: taskFormResponses,
             });
-            new UpdateSuccess(res, 'TASK FORM RESPONSE COLUMN', result);
+            return new UpdateSuccess(res, 'TASK FORM RESPONSE COLUMN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating task form response column'));
+            return next(new ErrorException(err, 'Error while updating task form response column'));
         }
     };
 
@@ -96,9 +96,9 @@ export class TaskFormResponseController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/response/update/assignee`, {
                 assignee,
             });
-            new UpdateSuccess(res, 'TASK FORM RESPONSE ASSIGNEE', result);
+            return new UpdateSuccess(res, 'TASK FORM RESPONSE ASSIGNEE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating task form response assignee'));
+            return next(new ErrorException(err, 'Error while updating task form response assignee'));
         }
     };
 
@@ -111,9 +111,9 @@ export class TaskFormResponseController {
                 position: updatedPosition.position,
                 updated_by: updatedPosition.updated_by,
             });
-            new UpdateSuccess(res, 'TASK FORM RESPONSE POSITION', result);
+            return new UpdateSuccess(res, 'TASK FORM RESPONSE POSITION', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating task form response position'));
+            return next(new ErrorException(err, 'Error while updating task form response position'));
         }
     };
 
@@ -125,9 +125,9 @@ export class TaskFormResponseController {
                 discussion_id,
                 response_id,
             });
-            new UpdateSuccess(res, 'TASK FORM RESPONSE DISCUSSION', result);
+            return new UpdateSuccess(res, 'TASK FORM RESPONSE DISCUSSION', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating task form response discussion'));
+            return next(new ErrorException(err, 'Error while updating task form response discussion'));
         }
     };
 
@@ -137,9 +137,9 @@ export class TaskFormResponseController {
             const result = await axios.get(
                 `${process.env.SERVICE_PROJECT}/response/byformresponse/${form_response_id}`
             );
-            new FetchSuccess(res, 'Task Form Response', result);
+            return new FetchSuccess(res, 'Task Form Response', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while getting task form response'));
+            return next(new ErrorException(err, 'Error while getting task form response'));
         }
     };
 }

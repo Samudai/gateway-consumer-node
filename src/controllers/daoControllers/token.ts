@@ -11,18 +11,18 @@ export class DAOTokenController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/token/create`, {
                 token: token,
             });
-            new CreateSuccess(res, 'TOKEN', result);
+            return new CreateSuccess(res, 'TOKEN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a Token'));
+            return next(new ErrorException(err, 'Error while creating a Token'));
         }
     };
 
     getToken = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_DAO}/token/bydaoid/${req.params.daoId}`);
-            new FetchSuccess(res, 'TOKEN', result);
+            return new FetchSuccess(res, 'TOKEN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving a Token'));
+            return next(new ErrorException(err, 'Error while retrieving a Token'));
         }
     };
 
@@ -32,18 +32,18 @@ export class DAOTokenController {
             const result = await axios.put(`${process.env.SERVICE_DAO}/token/update`, {
                 token: token,
             });
-            new UpdateSuccess(res, 'TOKEN', result);
+            return new UpdateSuccess(res, 'TOKEN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating token'));
+            return next(new ErrorException(err, 'Error while updating token'));
         }
     };
 
     delete = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_DAO}/token/delete/${req.params.tokenId}`);
-            new DeleteSuccess(res, 'TOKEN', result);
+            return new DeleteSuccess(res, 'TOKEN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting token'));
+            return next(new ErrorException(err, 'Error while deleting token'));
         }
     };
 }

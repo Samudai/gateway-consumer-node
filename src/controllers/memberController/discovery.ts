@@ -11,9 +11,9 @@ export class MemberDiscoveryController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/discovercaptain`, {
                 filter: filter,
             });
-            new UniversalSuccess(res, 'CAPTAIN Discovered', result.data);
+            return new UniversalSuccess(res, 'CAPTAIN Discovered', result.data);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while discovering a captain'));
+            return next(new ErrorException(err, 'Error while discovering a captain'));
         }
     };
 
@@ -23,9 +23,9 @@ export class MemberDiscoveryController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/discovermember`, {
                 filter: filter,
             });
-            new UniversalSuccess(res, 'MEMBER Discovered', result.data);
+            return new UniversalSuccess(res, 'MEMBER Discovered', result.data);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while discovering a member'));
+            return next(new ErrorException(err, 'Error while discovering a member'));
         }
     };
 }

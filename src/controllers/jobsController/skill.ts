@@ -25,18 +25,18 @@ export class SkillConroller {
     getSkillListForJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/skill/list/job`);
-            new FetchSuccess(res, 'SKILL', result);
+            return new FetchSuccess(res, 'SKILL', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving skills'));
+            return next(new ErrorException(err, 'Error while retrieving skills'));
         }
     };
 
     getSkillListForBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/skill/list/bounty`);
-            new FetchSuccess(res, 'SKILL', result);
+            return new FetchSuccess(res, 'SKILL', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving skills'));
+            return next(new ErrorException(err, 'Error while retrieving skills'));
         }
     };
 

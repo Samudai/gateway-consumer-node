@@ -29,9 +29,9 @@ export class ParcelController {
                     },
                 }
             );
-            new FetchSuccess(res, 'SAFES', response);
+            return new FetchSuccess(res, 'SAFES', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Could not fetch safes'));
+            return next(new ErrorException(err, 'Could not fetch safes'));
         }
     };
 
@@ -59,9 +59,9 @@ export class ParcelController {
                     },
                 }
             );
-            new FetchSuccess(res, 'SAFE BALANCE', response);
+            return new FetchSuccess(res, 'SAFE BALANCE', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Could not fetch safe balance'));
+            return next(new ErrorException(err, 'Could not fetch safe balance'));
         }
     };
 
@@ -92,9 +92,9 @@ export class ParcelController {
                     },
                 }
             );
-            new CreateSuccess(res, 'TRANSACTION', response);
+            return new CreateSuccess(res, 'TRANSACTION', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Could not create transaction'));
+            return next(new ErrorException(err, 'Could not create transaction'));
         }
     };
 
@@ -123,9 +123,9 @@ export class ParcelController {
                     },
                 }
             );
-            new FetchSuccess(res, 'SAFE INFO', response);
+            return new FetchSuccess(res, 'SAFE INFO', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Could not fetch safe info'));
+            return next(new ErrorException(err, 'Could not fetch safe info'));
         }
     };
 
@@ -143,9 +143,9 @@ export class ParcelController {
                     'x-parcel-network': chainId,
                 },
             });
-            new FetchSuccess(res, 'PROPOSAL STATUS', response);
+            return new FetchSuccess(res, 'PROPOSAL STATUS', response);
         } catch (err: any) {
-            next(new ErrorException(err, 'Could not fetch proposal status'));
+            return next(new ErrorException(err, 'Could not fetch proposal status'));
         }
     };
 }

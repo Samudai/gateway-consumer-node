@@ -12,9 +12,9 @@ export class MemberConnectionController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/connection/create`, {
                 connection: connection,
             });
-            new CreateSuccess(res, 'connection', result);
+            return new CreateSuccess(res, 'connection', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a connection'));
+            return next(new ErrorException(err, 'Error while creating a connection'));
         }
     };
 
@@ -22,9 +22,9 @@ export class MemberConnectionController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/connection/listbysender/${memberId}`);
-            new FetchSuccess(res, 'connection', result);
+            return new FetchSuccess(res, 'connection', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a connection'));
+            return next(new ErrorException(err, 'Error while fetching a connection'));
         }
     };
 
@@ -32,9 +32,9 @@ export class MemberConnectionController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/connection/listbyreceiver/${memberId}`);
-            new FetchSuccess(res, 'connection', result);
+            return new FetchSuccess(res, 'connection', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a connection'));
+            return next(new ErrorException(err, 'Error while fetching a connection'));
         }
     };
 
@@ -42,9 +42,9 @@ export class MemberConnectionController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/connection/list/${memberId}`);
-            new FetchSuccess(res, 'connection', result);
+            return new FetchSuccess(res, 'connection', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a connection'));
+            return next(new ErrorException(err, 'Error while fetching a connection'));
         }
     };
 
@@ -54,9 +54,9 @@ export class MemberConnectionController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/connection/update`, {
                 connection: connection,
             });
-            new UpdateSuccess(res, 'connection', result);
+            return new UpdateSuccess(res, 'connection', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating a connection'));
+            return next(new ErrorException(err, 'Error while updating a connection'));
         }
     };
 
@@ -67,9 +67,9 @@ export class MemberConnectionController {
             const result = await axios.delete(
                 `${process.env.SERVICE_MEMBER}/connection/delete/${senderId}/${receiverId}`
             );
-            new DeleteSuccess(res, 'connection', result);
+            return new DeleteSuccess(res, 'connection', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting a connection'));
+            return next(new ErrorException(err, 'Error while deleting a connection'));
         }
     };
 
@@ -79,9 +79,9 @@ export class MemberConnectionController {
             const memberId = req.params.memberId;
 
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/connection/status/${viewerId}/${memberId}`);
-            new FetchSuccess(res, 'CONNECTION STATUS', result);
+            return new FetchSuccess(res, 'CONNECTION STATUS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a connection'));
+            return next(new ErrorException(err, 'Error while fetching a connection'));
         }
     };
 }

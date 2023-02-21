@@ -11,9 +11,9 @@ export class MemberRoleController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/memberrole/create`, {
                 member_role: member_role,
             });
-            new CreateSuccess(res, 'Member Role', result);
+            return new CreateSuccess(res, 'Member Role', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a MemberRole'));
+            return next(new ErrorException(err, 'Error while creating a MemberRole'));
         }
     };
 
@@ -21,9 +21,9 @@ export class MemberRoleController {
         try {
             const member_role_id = req.params.memberRoleId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/memberrole/delete/${member_role_id}`);
-            new DeleteSuccess(res, 'Member Role', result);
+            return new DeleteSuccess(res, 'Member Role', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting a MemberRole'));
+            return next(new ErrorException(err, 'Error while deleting a MemberRole'));
         }
     };
 }

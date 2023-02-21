@@ -12,7 +12,7 @@ export class SpacesFileUploadController {
 
                 const result = await uploadFileToSpaces(file);
 
-                new UploadSuccess(res, 'File', result);
+                return new UploadSuccess(res, 'File', result);
             } else {
                 return res.status(404).send({
                     message: 'No File Found',
@@ -20,7 +20,7 @@ export class SpacesFileUploadController {
                 });
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while uploading file to spaces'));
+            return next(new ErrorException(err, 'Error while uploading file to spaces'));
         }
     };
 }

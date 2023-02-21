@@ -34,13 +34,13 @@ export class TaskController {
                     await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
                         event: memberEvent,
                     });
-                    new CreateSuccess(res, 'TASK', result);
+                    return new CreateSuccess(res, 'TASK', result);
                 } catch (err: any) {
-                    new CreateSuccess(res, 'TASK', result);
+                    return new CreateSuccess(res, 'TASK', result);
                 }
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating task'));
+            return next(new ErrorException(err, 'Error while creating task'));
         }
     };
 
@@ -51,9 +51,9 @@ export class TaskController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update`, {
                 task: task,
             });
-            new UpdateSuccess(res, 'TASK', result);
+            return new UpdateSuccess(res, 'TASK', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating task'));
+            return next(new ErrorException(err, 'Error while updating task'));
         }
     };
 
@@ -66,9 +66,9 @@ export class TaskController {
                 feedback: feedback,
                 updated_by: updated_by,
             });
-            new AddSuccess(res, 'TASK FEEDBACK', result);
+            return new AddSuccess(res, 'TASK FEEDBACK', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while adding feedback to task'));
+            return next(new ErrorException(err, 'Error while adding feedback to task'));
         }
     };
 
@@ -83,9 +83,9 @@ export class TaskController {
                 assignee_clan: taskAssign.assignee_clan,
                 updated_by: taskAssign.updated_by,
             });
-            new CreateSuccess(res, 'TASK ASSIGNED', result);
+            return new CreateSuccess(res, 'TASK ASSIGNED', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while assigning task'));
+            return next(new ErrorException(err, 'Error while assigning task'));
         }
     };
 
@@ -122,7 +122,7 @@ export class TaskController {
                 res.status(400).send({ message: 'Task Not Found', data: [], contributors: contributors });
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching task for project'));
+            return next(new ErrorException(err, 'Error while fetching task for project'));
         }
     };
 
@@ -183,9 +183,9 @@ export class TaskController {
                 }
             }
 
-            new FetchSuccess(res, 'TASK', taskResponse);
+            return new FetchSuccess(res, 'TASK', taskResponse);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching task'));
+            return next(new ErrorException(err, 'Error while fetching task'));
         }
     };
 
@@ -198,9 +198,9 @@ export class TaskController {
                 col: col,
                 updated_by: updated_by,
             });
-            new UpdateSuccess(res, 'TASK STATUS', result);
+            return new UpdateSuccess(res, 'TASK STATUS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating task status'));
+            return next(new ErrorException(err, 'Error while updating task status'));
         }
     };
 
@@ -219,10 +219,10 @@ export class TaskController {
                 await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
                     event: memberEvent,
                 });
-                new DeleteSuccess(res, 'TASK', result);
+                return new DeleteSuccess(res, 'TASK', result);
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting task'));
+            return next(new ErrorException(err, 'Error while deleting task'));
         }
     };
 
@@ -286,27 +286,27 @@ export class TaskController {
                 project_id: project_id,
                 status: status,
             });
-            new UpdateSuccess(res, 'TASK POSITION', result);
+            return new UpdateSuccess(res, 'TASK POSITION', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating task position'));
+            return next(new ErrorException(err, 'Error while updating task position'));
         }
     };
 
     getMemberPersonalTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/personaltask/${req.params.memberId}`);
-            new FetchSuccess(res, 'MEMBER PERSONAL TASKS', result);
+            return new FetchSuccess(res, 'MEMBER PERSONAL TASKS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching member personal tasks'));
+            return next(new ErrorException(err, 'Error while fetching member personal tasks'));
         }
     };
 
     getMemberAssignedTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/assignedtask/${req.params.memberId}`);
-            new FetchSuccess(res, 'MEMBER ASSIGNED TASKS', result);
+            return new FetchSuccess(res, 'MEMBER ASSIGNED TASKS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching member assigned tasks'));
+            return next(new ErrorException(err, 'Error while fetching member assigned tasks'));
         }
     };
 
@@ -317,9 +317,9 @@ export class TaskController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/columnbulk`, {
                 tasks: tasks,
             });
-            new UpdateSuccess(res, 'Task Status', result);
+            return new UpdateSuccess(res, 'Task Status', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating task status'));
+            return next(new ErrorException(err, 'Error while updating task status'));
         }
     };
 
@@ -332,9 +332,9 @@ export class TaskController {
                 task_id: task_id,
                 member_id: member_id,
             });
-            new UpdateSuccess(res, 'TASK VC CLAIM STATUS', result);
+            return new UpdateSuccess(res, 'TASK VC CLAIM STATUS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating task vc claim status'));
+            return next(new ErrorException(err, 'Error while updating task vc claim status'));
         }
     };
 
@@ -349,9 +349,9 @@ export class TaskController {
                 payment_created: payment_created,
                 updated_by: updated_by,
             });
-            new UpdateSuccess(res, 'TASK PAYMENT STATUS', result);
+            return new UpdateSuccess(res, 'TASK PAYMENT STATUS', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating task payment status'));
+            return next(new ErrorException(err, 'Error while updating task payment status'));
         }
     };
 
@@ -367,9 +367,9 @@ export class TaskController {
                 updated_by: updated_by,
             });
 
-            new UpdateSuccess(res, 'TASK PAYOUT', result);
+            return new UpdateSuccess(res, 'TASK PAYOUT', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating task payout'));
+            return next(new ErrorException(err, 'Error while updating task payout'));
         }
     };
 }

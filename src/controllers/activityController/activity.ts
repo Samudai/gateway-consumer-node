@@ -12,9 +12,9 @@ export class ActivityController {
                 activity: activity,
             });
 
-            new CreateSuccess(res, 'Activity', result);
+            return new CreateSuccess(res, 'Activity', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating Activity'));
+            return next(new ErrorException(err, 'Error while creating Activity'));
         }
     };
 
@@ -22,9 +22,9 @@ export class ActivityController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/dao/${daoId}`);
-            new FetchSuccess(res, 'Activity by DAO', result);
+            return new FetchSuccess(res, 'Activity by DAO', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching DAO Activity'));
+            return next(new ErrorException(err, 'Error while fetching DAO Activity'));
         }
     };
 
@@ -33,9 +33,9 @@ export class ActivityController {
             const daoId = req.params.daoId;
             const action = req.params.action;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/action/${daoId}/${action}`);
-            new FetchSuccess(res, 'Activity by action for DAO', result);
+            return new FetchSuccess(res, 'Activity by action for DAO', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching DAO Activity by Action'));
+            return next(new ErrorException(err, 'Error while fetching DAO Activity by Action'));
         }
     };
 
@@ -44,9 +44,9 @@ export class ActivityController {
             const daoId = req.params.daoId;
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/member/${daoId}/${memberId}`);
-            new FetchSuccess(res, 'Activity by Member for DAO', result);
+            return new FetchSuccess(res, 'Activity by Member for DAO', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching DAO Activity by Member'));
+            return next(new ErrorException(err, 'Error while fetching DAO Activity by Member'));
         }
     };
 
@@ -57,9 +57,9 @@ export class ActivityController {
             const result = await axios.get(
                 `${process.env.SERVICE_ACTIVITY}/activity/visibility/${daoId}/${visibility}`
             );
-            new FetchSuccess(res, 'Activity by Visibility', result);
+            return new FetchSuccess(res, 'Activity by Visibility', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching Activity by Visibility'));
+            return next(new ErrorException(err, 'Error while fetching Activity by Visibility'));
         }
     };
 
@@ -67,9 +67,9 @@ export class ActivityController {
         try {
             const projectId = req.params.projectId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/project/${projectId}`);
-            new FetchSuccess(res, 'Activity by Project', result);
+            return new FetchSuccess(res, 'Activity by Project', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching Project Activity'));
+            return next(new ErrorException(err, 'Error while fetching Project Activity'));
         }
     };
 
@@ -77,9 +77,9 @@ export class ActivityController {
         try {
             const taskId = req.params.taskId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/task/${taskId}`);
-            new FetchSuccess(res, 'Activity by Task', result);
+            return new FetchSuccess(res, 'Activity by Task', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching Task Activity'));
+            return next(new ErrorException(err, 'Error while fetching Task Activity'));
         }
     };
 
@@ -87,9 +87,9 @@ export class ActivityController {
         try {
             const discussionId = req.params.discussionId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/discussion/${discussionId}`);
-            new FetchSuccess(res, 'Activity Discussion', result);
+            return new FetchSuccess(res, 'Activity Discussion', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching Discussion Activity'));
+            return next(new ErrorException(err, 'Error while fetching Discussion Activity'));
         }
     };
 
@@ -97,9 +97,9 @@ export class ActivityController {
         try {
             const memberId = req.params.memberId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/get/member/${memberId}`);
-            new FetchSuccess(res, 'Activity for Member', result);
+            return new FetchSuccess(res, 'Activity for Member', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching Member Activity'));
+            return next(new ErrorException(err, 'Error while fetching Member Activity'));
         }
     };
 }

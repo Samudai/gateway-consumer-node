@@ -28,9 +28,9 @@ export class Web3Controller {
             };
 
             const result = await axios(config);
-            new FetchSuccess(res, 'TOKEN FROM CONTRACT', result.data.data.token);
+            return new FetchSuccess(res, 'TOKEN FROM CONTRACT', result.data.data.token);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while getting token from contract'));
+            return next(new ErrorException(err, 'Error while getting token from contract'));
         }
     };
 }

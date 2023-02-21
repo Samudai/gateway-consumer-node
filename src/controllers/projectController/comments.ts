@@ -13,9 +13,9 @@ export class CommentsController {
                 comment: comment,
             });
 
-            new CreateSuccess(res, 'Comment', result);
+            return new CreateSuccess(res, 'Comment', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating comment'));
+            return next(new ErrorException(err, 'Error while creating comment'));
         }
     };
 
@@ -25,9 +25,9 @@ export class CommentsController {
 
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/comment/list/${linkId}`);
 
-            new FetchSuccess(res, 'Comment List', result);
+            return new FetchSuccess(res, 'Comment List', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while listing comment'));
+            return next(new ErrorException(err, 'Error while listing comment'));
         }
     };
 
@@ -39,9 +39,9 @@ export class CommentsController {
                 comment: comment,
             });
 
-            new UpdateSuccess(res, 'Comment', result);
+            return new UpdateSuccess(res, 'Comment', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating comment'));
+            return next(new ErrorException(err, 'Error while updating comment'));
         }
     };
 
@@ -51,9 +51,9 @@ export class CommentsController {
 
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/comment/delete/${commentId}`);
 
-            new DeleteSuccess(res, 'Comment', result);
+            return new DeleteSuccess(res, 'Comment', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting comment'));
+            return next(new ErrorException(err, 'Error while deleting comment'));
         }
     };
 }

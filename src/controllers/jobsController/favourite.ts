@@ -11,9 +11,9 @@ export class JobsFavouriteController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/favourite/create`, {
                 favourtie,
             });
-            new CreateSuccess(res, 'FAVOURITE', result);
+            return new CreateSuccess(res, 'FAVOURITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a favourite'));
+            return next(new ErrorException(err, 'Error while creating a favourite'));
         }
     };
 
@@ -26,27 +26,27 @@ export class JobsFavouriteController {
                 limit: limit,
                 offset: offset,
             });
-            new FetchSuccess(res, 'Favourite', result);
+            return new FetchSuccess(res, 'Favourite', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving a favourite'));
+            return next(new ErrorException(err, 'Error while retrieving a favourite'));
         }
     };
 
     deleteFavourite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/favourite/delete/${req.params.favouriteId}`);
-            new DeleteSuccess(res, 'Favourite', result);
+            return new DeleteSuccess(res, 'Favourite', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting a favourite'));
+            return next(new ErrorException(err, 'Error while deleting a favourite'));
         }
     };
 
     getCountForJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/favourite/countbyjob/${req.params.jobId}`);
-            new FetchSuccess(res, 'Favourite count', result);
+            return new FetchSuccess(res, 'Favourite count', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while retrieving a favourite count'));
+            return next(new ErrorException(err, 'Error while retrieving a favourite count'));
         }
     };
 }

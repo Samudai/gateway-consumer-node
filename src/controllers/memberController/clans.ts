@@ -8,7 +8,7 @@ import {
     DeleteSuccess,
     FetchSuccess,
     UniversalSuccess,
-    UpdateSuccess
+    UpdateSuccess,
 } from '../../lib/helper/Responsehandler';
 import { ClanRole, FetchMemberType } from './utils/enums';
 import { Clan, ClanInvite, ClanMember, ClanMemberInfo, ClanProjectInfo, ClanResponse, ClanView } from './utils/types';
@@ -41,9 +41,9 @@ export class ClansController {
                 });
             }
 
-            new CreateSuccess(res, 'CLAN', result);
+            return new CreateSuccess(res, 'CLAN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a clan'));
+            return next(new ErrorException(err, 'Error while creating a clan'));
         }
     };
 
@@ -54,9 +54,9 @@ export class ClansController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/clan/addmember`, {
                 clan_member,
             });
-            new AddSuccess(res, 'CLAN', result);
+            return new AddSuccess(res, 'CLAN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while adding a clan member'));
+            return next(new ErrorException(err, 'Error while adding a clan member'));
         }
     };
 
@@ -115,12 +115,12 @@ export class ClansController {
                     created_at: clan.created_at,
                     updated_at: clan.updated_at,
                 };
-                new FetchSuccess(res, 'CLAN', clanResponse!);
+                return new FetchSuccess(res, 'CLAN', clanResponse!);
             } else {
-                new BadGateway(res, 'CLAN Finding');
+                return new BadGateway(res, 'CLAN Finding');
             }
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a clan'));
+            return next(new ErrorException(err, 'Error while fetching a clan'));
         }
     };
 
@@ -131,9 +131,9 @@ export class ClansController {
             const result = await axios.put(`${process.env.SERVICE_MEMBER}/clan/update`, {
                 clan,
             });
-            new UpdateSuccess(res, 'CLAN', result);
+            return new UpdateSuccess(res, 'CLAN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating a clan'));
+            return next(new ErrorException(err, 'Error while updating a clan'));
         }
     };
 
@@ -142,9 +142,9 @@ export class ClansController {
             const clanId = req.params.clanId;
 
             const result = await axios.delete(`${process.env.SERVICE_MEMBER}/clan/${clanId}`);
-            new DeleteSuccess(res, 'CLAN', result);
+            return new DeleteSuccess(res, 'CLAN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting a clan'));
+            return next(new ErrorException(err, 'Error while deleting a clan'));
         }
     };
 
@@ -156,9 +156,9 @@ export class ClansController {
             const result = await axios.delete(
                 `${process.env.SERVICE_MEMBER}/clan/removemember/${clan_id}/${member_id}`
             );
-            new UniversalSuccess(res, 'CLAN MEMBER removed', result.data);
+            return new UniversalSuccess(res, 'CLAN MEMBER removed', result.data);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while removing a clan member'));
+            return next(new ErrorException(err, 'Error while removing a clan member'));
         }
     };
 
@@ -168,9 +168,9 @@ export class ClansController {
 
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/clan/bymember/${memberId}`);
 
-            new FetchSuccess(res, 'CLAN', result);
+            return new FetchSuccess(res, 'CLAN', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching clans'));
+            return next(new ErrorException(err, 'Error while fetching clans'));
         }
     };
 
@@ -183,9 +183,9 @@ export class ClansController {
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/claninvite/create`, {
                 clan_invite,
             });
-            new CreateSuccess(res, 'CLAN INVITE', result);
+            return new CreateSuccess(res, 'CLAN INVITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a clan invite'));
+            return next(new ErrorException(err, 'Error while creating a clan invite'));
         }
     };
 
@@ -194,9 +194,9 @@ export class ClansController {
             const clanId = req.params.clanId;
 
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/claninvite/list/${clanId}`);
-            new FetchSuccess(res, 'CLAN INVITE', result);
+            return new FetchSuccess(res, 'CLAN INVITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a clan invite'));
+            return next(new ErrorException(err, 'Error while fetching a clan invite'));
         }
     };
 
@@ -207,9 +207,9 @@ export class ClansController {
             const result = await axios.put(`${process.env.SERVICE_MEMBER}/claninvite/update`, {
                 clanInvite,
             });
-            new UpdateSuccess(res, 'CLAN INVITE', result);
+            return new UpdateSuccess(res, 'CLAN INVITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating a clan invite'));
+            return next(new ErrorException(err, 'Error while updating a clan invite'));
         }
     };
 
@@ -218,9 +218,9 @@ export class ClansController {
             const receiverId = req.params.receiverId;
 
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/claninvite/byreceiverid/${receiverId}`);
-            new FetchSuccess(res, 'CLAN INVITE', result);
+            return new FetchSuccess(res, 'CLAN INVITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while fetching a clan invite'));
+            return next(new ErrorException(err, 'Error while fetching a clan invite'));
         }
     };
 
@@ -230,9 +230,9 @@ export class ClansController {
 
             const result = await axios.delete(`${process.env.SERVICE_MEMBER}/claninvite/delete/${clanInviteId}`);
 
-            new DeleteSuccess(res, 'CLAN INVITE', result);
+            return new DeleteSuccess(res, 'CLAN INVITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting a clan invite'));
+            return next(new ErrorException(err, 'Error while deleting a clan invite'));
         }
     };
 }

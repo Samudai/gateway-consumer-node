@@ -4,9 +4,7 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { DashboardWidget } from './utils/types';
 
-
 export class DashBoardWidgetController {
-    
     // This function is not in use by frontend
     createWidgets = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -14,9 +12,9 @@ export class DashBoardWidgetController {
             const result = await axios.post(`${process.env.SERVICE_DASHBOARD}/dashboardwidget/create`, {
                 dashboard_widget: widgets,
             });
-            new CreateSuccess(res, 'Widgets', result);
+            return new CreateSuccess(res, 'Widgets', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating widgets'));
+            return next(new ErrorException(err, 'Error while creating widgets'));
         }
     };
 
@@ -25,9 +23,9 @@ export class DashBoardWidgetController {
             const result = await axios.get(
                 `${process.env.SERVICE_DASHBOARD}/dashboardwidget/list/${req.params.dashboardId}`
             );
-            new FetchSuccess(res, 'Widgets List', result);
+            return new FetchSuccess(res, 'Widgets List', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while listing widgets'));
+            return next(new ErrorException(err, 'Error while listing widgets'));
         }
     };
 
@@ -39,9 +37,9 @@ export class DashBoardWidgetController {
                 dashboard_id: dashboardId,
                 dashboard_widgets: widgets,
             });
-            new UpdateSuccess(res, 'Widgets', result);
+            return new UpdateSuccess(res, 'Widgets', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating widgets'));
+            return next(new ErrorException(err, 'Error while updating widgets'));
         }
     };
 
@@ -50,9 +48,9 @@ export class DashBoardWidgetController {
             const result = await axios.delete(
                 `${process.env.SERVICE_DASHBOARD}/dashboardwidget/delete/${req.params.widgetId}`
             );
-            new DeleteSuccess(res, 'Widgets', result);
+            return new DeleteSuccess(res, 'Widgets', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while deleting widgets'));
+            return next(new ErrorException(err, 'Error while deleting widgets'));
         }
     };
 
@@ -62,9 +60,9 @@ export class DashBoardWidgetController {
                 dashboard_widget_id: req.body.dashboard_widget_id,
                 active: req.body.active,
             });
-            new UpdateSuccess(res, 'Widgets active status', result);
+            return new UpdateSuccess(res, 'Widgets active status', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating widget active status'));
+            return next(new ErrorException(err, 'Error while updating widget active status'));
         }
     };
 }

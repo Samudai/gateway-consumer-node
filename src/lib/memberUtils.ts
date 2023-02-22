@@ -7,8 +7,7 @@ import { IMember } from '../controllers/projectController/utils/types';
 export const mapMemberToUsername = async (memberId: string): Promise<MemberResponse | null> => {
     try {
         //Check if in members cache
-        // const memberData = await redis.get(`member${memberId}`);
-        const memberData = false;
+        const memberData = await redis.get(`member${memberId}`);
         if (memberData) {
             const memberObj = JSON.parse(memberData);
             return memberObj;
@@ -19,7 +18,7 @@ export const mapMemberToUsername = async (memberId: string): Promise<MemberRespo
             });
 
             //with expiry of 15mins
-            // await redis.setex(`member${memberId}`, 900, JSON.stringify(memberResponse.data.member));
+            await redis.setex(`member${memberId}`, 900, JSON.stringify(memberResponse.data.member));
 
             return memberResponse.data.member;
         }

@@ -65,7 +65,6 @@ export class JobsRouter {
         this.jobRouter.delete('/delete/:jobId', requireVerifyAuth, this.jobController.deleteJob);
         this.jobRouter.post('/list/projects/member', requireVerifyAuth, this.jobController.listProjectJobsForMember);
         this.jobRouter.post('/list/tasks/member', requireVerifyAuth, this.jobController.listTaskJobsForMember);
-        this.jobRouter.get('/get/jobfiles/:jobId', requireVerifyAuth, this.jobController.getJobFiles);
 
         //Job file
         this.jobFileRouter.post('/create', requireVerifyAuth, this.jobFileController.createJobFile);
@@ -119,6 +118,7 @@ export class JobsRouter {
         this.bountyRouter.post('/create', requireVerifyAuth, this.bountyController.create);
         this.bountyRouter.get('/:bountyId', requireVerifyAuth, this.bountyController.getBountyById);
         this.bountyRouter.get('/list/:daoId', requireVerifyAuth, this.bountyController.listBountyForDao);
+        this.bountyRouter.get('/get/openlist', requireVerifyAuth, this.bountyController.listOpenBounty);
         this.bountyRouter.get(
             '/list/created/:memberId',
             requireVerifyAuth,
@@ -127,7 +127,6 @@ export class JobsRouter {
         this.bountyRouter.post('/list/member', requireVerifyAuth, this.bountyController.listForMember);
         this.bountyRouter.post('/update', requireVerifyAuth, this.bountyController.updateBounty);
         this.bountyRouter.delete('/delete/:bountyId', requireVerifyAuth, this.bountyController.deleteBounty);
-        this.bountyRouter.get('/get/bountyiles/:bountyId', requireVerifyAuth, this.bountyController.getBountyFiles);
 
         //Bounty file Router
         this.bountyFileRouter.post('/create', requireVerifyAuth, this.bountyController.bountyFileCreate);

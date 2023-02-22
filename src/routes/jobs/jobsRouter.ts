@@ -80,7 +80,7 @@ export class JobsRouter {
 
         //Job file
         this.jobFileRouter.post('/create', requireVerifyAuth, this.jobFileController.createJobFile);
-        this.jobFileRouter.post('/get/:jobId', requireVerifyAuth, this.jobFileController.getJobFiles);
+        this.jobFileRouter.get('/get/:jobId', requireVerifyAuth, this.jobFileController.getJobFiles);
         this.jobFileRouter.delete('/delete/:fileId', requireVerifyAuth, this.jobFileController.deleteFile);
 
         //Skill
@@ -121,7 +121,8 @@ export class JobsRouter {
         //Bounty
         this.bountyRouter.post('/create', requireVerifyAuth, this.bountyController.create);
         this.bountyRouter.get('/:bountyId', requireVerifyAuth, this.bountyController.getBountyById);
-        this.bountyRouter.get('/list/:projectId', requireVerifyAuth, this.bountyController.listBountyForDao);
+        this.bountyRouter.get('/list/:daoId', requireVerifyAuth, this.bountyController.listBountyForDao);
+        this.bountyRouter.get('/get/openlist', requireVerifyAuth, this.bountyController.listOpenBounty)
         this.bountyRouter.get('/list/created/:memberId', requireVerifyAuth, this.bountyController.listCreatedBountyByMember);
         this.bountyRouter.post('/list/member', requireVerifyAuth, this.bountyController.listForMember);
         this.bountyRouter.post('/update', requireVerifyAuth, this.bountyController.updateBounty);

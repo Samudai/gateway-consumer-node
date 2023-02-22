@@ -3,8 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { JobFilter, Opportunity } from './utils/types';
-import { bulkMemberMap } from '../../lib/memberUtils';
-import { Department } from '../daoControllers/utils/types';
+import { getAttachmentJobs, getAttachmentJob } from '../../lib/job';
 
 type OpportunityResponse = {
     opportunity: Opportunity[];
@@ -38,33 +37,8 @@ export class JobsController {
     getJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/job/${req.params.jobId}`);
-
             if (result.data.opportunity) {
-                const job = result.data.opportunity;
-
-                const depMap = new Map();
-                const departmentResponse = await axios.get(`${process.env.SERVICE_DAO}/department/list/${job.dao_id}`);
-
-                departmentResponse.data.forEach((dep: any) => {
-                    if (dep.department_id === job.department) {
-                        depMap.set(dep.department_id, dep.name);
-                    }
-                });
-    
-                const jobfiles = await axios.get(`${process.env.SERVICE_JOB}/jobfile/list/${req.params.jobId}`);
-
-                const created_by = result.data.opportunity.created_by;
-                const poc_list = result.data.opportunity.poc_member_id;
-                const memberList = await bulkMemberMap([...[created_by], ...[poc_list]]);
-                const memberMap = new Map();
-                memberList.forEach((member: any) => {
-                    memberMap.set(member.member_id, member);
-                });
-
-                job.created_by = memberMap.get(job.created_by) || job.created_by;
-                job.poc_member_id = memberMap.get(job.poc_member_id) || job.poc_member_id;
-                job.department = depMap.get(job.department) || '';
-                job.files = jobfiles.data || '';
+                result.data.opportunity = await getAttachmentJob(result.data.opportunity);
             }
             return new FetchSuccess(res, 'OPPORTUNITY', result);
         } catch (err: any) {
@@ -83,47 +57,7 @@ export class JobsController {
             });
 
             if (result.data.opportunities) {
-                const departments = result.data.opportunities
-                    .filter((job: any) => job.department)
-                    .map((job: any) => {
-                        return {
-                            dao_id: job.dao_id,
-                            department_id: job.department,
-                        };
-                    });
-
-                const depMap = new Map();
-                await departments.map(async (department: any) => {
-                    const departmentResponse = await axios.get(
-                        `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
-                    );
-                    departmentResponse.data.forEach((dep: any) => {
-                        if (dep.department_id === department.department_id) {
-                            depMap.set(dep.department_id, dep.name);
-                        }
-                    });
-                });
-
-                const fileMap = new Map();
-                await result.data.opportunities.map(async(job: any) => {
-                    const jobfiles = await axios.get(`${process.env.SERVICE_JOB}/jobfile/list/${job.job_id}`);
-                    fileMap.set(job.job_id, jobfiles.data);
-                });
-
-                const created_by = result.data.opportunities.map((job: any) => job.created_by);
-                const poc_list = result.data.opportunities.map((job: any) => job.poc_member_id);
-                const memberList = await bulkMemberMap([...created_by, ...poc_list]);
-                const memberMap = new Map();
-                memberList.forEach((member: any) => {
-                    memberMap.set(member.member_id, member);
-                });
-                result.data.opportunities = result.data.opportunities.map((job: any) => {
-                    job.created_by = memberMap.get(job.created_by) || job.created_by;
-                    job.poc_member_id = memberMap.get(job.poc_member_id) || job.poc_member_id;
-                    job.department = depMap.get(job.department) || '';
-                    job.files = fileMap.get(job.job_id) || '';
-                    return job;
-                });
+                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
             }
             return new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
@@ -142,48 +76,7 @@ export class JobsController {
             });
 
             if (result.data.opportunities) {
-                const departments = result.data.opportunities
-                    .filter((job: any) => job.department)
-                    .map((job: any) => {
-                        return {
-                            dao_id: job.dao_id,
-                            department_id: job.department,
-                        };
-                    });
-
-                const depMap = new Map();
-                await departments.map(async (department: any) => {
-                    const departmentResponse = await axios.get(
-                        `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
-                    );
-                    departmentResponse.data.forEach((dep: any) => {
-                        if (dep.department_id === department.department_id) {
-                            depMap.set(dep.department_id, dep.name);
-                        }
-                    });
-                });
-
-                const fileMap = new Map();
-                await result.data.opportunities.map(async(job: any) => {
-                    const jobfiles = await axios.get(`${process.env.SERVICE_JOB}/jobfile/list/${job.job_id}`);
-                    fileMap.set(job.job_id, jobfiles.data);
-                });
-
-                
-                const created_by = result.data.opportunities.map((job: any) => job.created_by);
-                const poc_list = result.data.opportunities.map((job: any) => job.poc_member_id);
-                const memberList = await bulkMemberMap([...created_by, ...poc_list]);
-                const memberMap = new Map();
-                memberList.forEach((member: any) => {
-                    memberMap.set(member.member_id, member);
-                });
-                result.data.opportunities = result.data.opportunities.map((job: any) => {
-                    job.created_by = memberMap.get(job.created_by) || job.created_by;
-                    job.poc_member_id = memberMap.get(job.poc_member_id) || job.poc_member_id;
-                    job.department = depMap.get(job.department) || '';
-                    job.files = fileMap.get(job.job_id) || '';
-                    return job;
-                });
+                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
             }
             return new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
@@ -202,47 +95,7 @@ export class JobsController {
             });
 
             if (result.data.opportunities) {
-                const departments = result.data.opportunities
-                    .filter((job: any) => job.department)
-                    .map((job: any) => {
-                        return {
-                            dao_id: job.dao_id,
-                            department_id: job.department,
-                        };
-                    });
-
-                const depMap = new Map();
-                await departments.map(async (department: any) => {
-                    const departmentResponse = await axios.get(
-                        `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
-                    );
-                    departmentResponse.data.forEach((dep: any) => {
-                        if (dep.department_id === department.department_id) {
-                            depMap.set(dep.department_id, dep.name);
-                        }
-                    });
-                });
-
-                const fileMap = new Map();
-                await result.data.opportunities.map(async(job: any) => {
-                    const jobfiles = await axios.get(`${process.env.SERVICE_JOB}/jobfile/list/${job.job_id}`);
-                    fileMap.set(job.job_id, jobfiles.data);
-                });
-
-                const created_by = result.data.opportunities.map((job: any) => job.created_by);
-                const poc_list = result.data.opportunities.map((job: any) => job.poc_member_id);
-                const memberList = await bulkMemberMap([...created_by, ...poc_list]);
-                const memberMap = new Map();
-                memberList.forEach((member: any) => {
-                    memberMap.set(member.member_id, member);
-                });
-                result.data.opportunities = result.data.opportunities.map((job: any) => {
-                    job.created_by = memberMap.get(job.created_by) || job.created_by;
-                    job.poc_member_id = memberMap.get(job.poc_member_id) || job.poc_member_id;
-                    job.department = depMap.get(job.department) || '';
-                    job.files = fileMap.get(job.job_id) || '';
-                    return job;
-                });
+                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
             }
             return new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
@@ -269,47 +122,7 @@ export class JobsController {
             });
 
             if (result.data.opportunities) {
-                const departments = result.data.opportunities
-                    .filter((job: any) => job.department)
-                    .map((job: any) => {
-                        return {
-                            dao_id: job.dao_id,
-                            department_id: job.department,
-                        };
-                    });
-
-                const depMap = new Map();
-                await departments.map(async (department: any) => {
-                    const departmentResponse = await axios.get(
-                        `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
-                    );
-                    departmentResponse.data.forEach((dep: any) => {
-                        if (dep.department_id === department.department_id) {
-                            depMap.set(dep.department_id, dep.name);
-                        }
-                    });
-                });
-
-                const fileMap = new Map();
-                await result.data.opportunities.map(async(job: any) => {
-                    const jobfiles = await axios.get(`${process.env.SERVICE_JOB}/jobfile/list/${job.job_id}`);
-                    fileMap.set(job.job_id, jobfiles.data);
-                });
-
-                const created_by = result.data.opportunities.map((job: any) => job.created_by);
-                const poc_list = result.data.opportunities.map((job: any) => job.poc_member_id);
-                const memberList = await bulkMemberMap([...created_by, ...poc_list]);
-                const memberMap = new Map();
-                memberList.forEach((member: any) => {
-                    memberMap.set(member.member_id, member);
-                });
-                result.data.opportunities = result.data.opportunities.map((job: any) => {
-                    job.created_by = memberMap.get(job.created_by) || job.created_by;
-                    job.poc_member_id = memberMap.get(job.poc_member_id) || job.poc_member_id;
-                    job.department = depMap.get(job.department) || '';
-                    job.files = fileMap.get(job.job_id) || '';
-                    return job;
-                });
+                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
             }
             return new FetchSuccess(res, 'JOBS', result);
         } catch (err: any) {
@@ -327,46 +140,7 @@ export class JobsController {
             });
 
             if (result.data.opportunities) {
-                const departments = result.data.opportunities
-                    .filter((job: any) => job.department)
-                    .map((job: any) => {
-                        return {
-                            dao_id: job.dao_id,
-                            department_id: job.department,
-                        };
-                    });
-                const depMap = new Map();
-                await departments.map(async (department: any) => {
-                    const departmentResponse = await axios.get(
-                        `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
-                    );
-                    departmentResponse.data.forEach((dep: any) => {
-                        if (dep.department_id === department.department_id) {
-                            depMap.set(dep.department_id, dep.name);
-                        }
-                    });
-                });
-
-                const fileMap = new Map();
-                await result.data.opportunities.map(async(job: any) => {
-                    const jobfiles = await axios.get(`${process.env.SERVICE_JOB}/jobfile/list/${job.job_id}`);
-                    fileMap.set(job.job_id, jobfiles.data);
-                });
-
-                const created_by = result.data.opportunities.map((job: any) => job.created_by);
-                const poc_list = result.data.opportunities.map((job: any) => job.poc_member_id);
-                const memberList = await bulkMemberMap([...created_by, ...poc_list]);
-                const memberMap = new Map();
-                memberList.forEach((member: any) => {
-                    memberMap.set(member.member_id, member);
-                });
-                result.data.opportunities = result.data.opportunities.map((job: any) => {
-                    job.created_by = memberMap.get(job.created_by) || job.created_by;
-                    job.poc_member_id = memberMap.get(job.poc_member_id) || job.poc_member_id;
-                    job.department = depMap.get(job.department) || '';
-                    job.files = fileMap.get(job.job_id) || '';
-                    return job;
-                });
+                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
             }
 
             return new FetchSuccess(res, 'JOBS', result);

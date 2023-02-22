@@ -3,7 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { Bounty, BountyFile, BountyFilter } from './utils/types';
-import { bulkMemberMap } from '../../lib/memberUtils';
+import { getAttachmentBounties, getAttachmentBounty } from '../../lib/job';
 
 export class BountyController {
     create = async (req: Request, res: Response, next: NextFunction) => {
@@ -23,33 +23,7 @@ export class BountyController {
             const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
 
             if (result.data.bounty) {
-                const bounty = result.data.bounty;
-
-                const depMap = new Map();
-                const departmentResponse = await axios.get(
-                    `${process.env.SERVICE_DAO}/department/list/${bounty.dao_id}`
-                );
-
-                departmentResponse.data.forEach((dep: any) => {
-                    if (dep.department_id === bounty.department) {
-                        depMap.set(dep.department_id, dep.name);
-                    }
-                });
-
-                const created_by = result.data.bounty.created_by;
-                const poc_list = result.data.bounty.poc_member_id;
-                const memberList = await bulkMemberMap([...[created_by], ...[poc_list]]);
-                const memberMap = new Map();
-                memberList.forEach((member: any) => {
-                    memberMap.set(member.member_id, member);
-                });
-
-                const bountyFiles = await axios.get(`${process.env.SERVICE_JOB}/bountyfile/list/${bounty.bounty_id}`);
-
-                bounty.created_by = memberMap.get(bounty.created_by) || bounty.created_by;
-                bounty.poc_member_id = memberMap.get(bounty.poc_member_id) || bounty.poc_member_id;
-                bounty.department = depMap.get(bounty.department) || '';
-                bounty.files = bountyFiles.data || '';
+                result.data.bounty = await getAttachmentBounty(result.data.bounty);
             }
 
             return new FetchSuccess(res, 'BOUNTY', result);
@@ -69,52 +43,10 @@ export class BountyController {
             });
 
             if (result.data.bounty) {
-                const departments = result.data.bounty
-                    .filter((bounty: any) => bounty.department)
-                    .map((bounty: any) => {
-                        return {
-                            dao_id: bounty.dao_id,
-                            department_id: bounty.department,
-                        };
-                    });
-
-                const depMap = new Map();
-                await departments.map(async (department: any) => {
-                    const departmentResponse = await axios.get(
-                        `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
-                    );
-                    departmentResponse.data.forEach((dep: any) => {
-                        if (dep.department_id === department.department_id) {
-                            depMap.set(dep.department_id, dep.name);
-                        }
-                    });
-                });
-
-                const fileMap = new Map();
-                await result.data.bounty.map(async (bounty: any) => {
-                    const bountyFiles = await axios.get(
-                        `${process.env.SERVICE_JOB}/bountyfile/list/${bounty.bounty_id}`
-                    );
-                    fileMap.set(bounty.bounty_id, bountyFiles.data);
-                });
-
-                const created_by = result.data.bounty.map((bounty: any) => bounty.created_by);
-                const poc_list = result.data.bounty.map((bounty: any) => bounty.poc_member_id);
-                const memberList = await bulkMemberMap([...created_by, ...poc_list]);
-                const memberMap = new Map();
-                memberList.forEach((member: any) => {
-                    memberMap.set(member.member_id, member);
-                });
-                result.data.bounty = result.data.bounty.map((bounty: any) => {
-                    bounty.created_by = memberMap.get(bounty.created_by) || bounty.created_by;
-                    bounty.poc_member_id = memberMap.get(bounty.poc_member_id) || bounty.poc_member_id;
-                    bounty.department = depMap.get(bounty.department) || '';
-                    bounty.files = fileMap.get(bounty.bounty_id) || '';
-                    return bounty;
-                });
+                result.data.bounty = await getAttachmentBounties(result.data.bounty);
             }
 
-            return new FetchSuccess(res, 'BOUNTY', result);
+            return new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
             return next(new ErrorException(err, 'Error while fetching bounties'));
         }
@@ -131,52 +63,10 @@ export class BountyController {
             });
 
             if (result.data.bounty) {
-                const departments = result.data.bounty
-                    .filter((bounty: any) => bounty.department)
-                    .map((bounty: any) => {
-                        return {
-                            dao_id: bounty.dao_id,
-                            department_id: bounty.department,
-                        };
-                    });
-
-                const depMap = new Map();
-                await departments.map(async (department: any) => {
-                    const departmentResponse = await axios.get(
-                        `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
-                    );
-                    departmentResponse.data.forEach((dep: any) => {
-                        if (dep.department_id === department.department_id) {
-                            depMap.set(dep.department_id, dep.name);
-                        }
-                    });
-                });
-
-                const fileMap = new Map();
-                await result.data.bounty.map(async (bounty: any) => {
-                    const bountyFiles = await axios.get(
-                        `${process.env.SERVICE_JOB}/bountyfile/list/${bounty.bounty_id}`
-                    );
-                    fileMap.set(bounty.bounty_id, bountyFiles.data);
-                });
-
-                const created_by = result.data.bounty.map((bounty: any) => bounty.created_by);
-                const poc_list = result.data.bounty.map((bounty: any) => bounty.poc_member_id);
-                const memberList = await bulkMemberMap([...created_by, ...poc_list]);
-                const memberMap = new Map();
-                memberList.forEach((member: any) => {
-                    memberMap.set(member.member_id, member);
-                });
-                result.data.bounty = result.data.bounty.map((bounty: any) => {
-                    bounty.created_by = memberMap.get(bounty.created_by) || bounty.created_by;
-                    bounty.poc_member_id = memberMap.get(bounty.poc_member_id) || bounty.poc_member_id;
-                    bounty.department = depMap.get(bounty.department) || '';
-                    bounty.files = fileMap.get(bounty.bounty_id) || '';
-                    return bounty;
-                });
+                result.data.bounty = await getAttachmentBounties(result.data.bounty);
             }
 
-            new FetchSuccess(res, 'BOUNTY', result);
+            return new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err) {
             next(new ErrorException(err, 'Error while fetching bounties'));
         }
@@ -192,55 +82,11 @@ export class BountyController {
                 offset: offset,
             });
 
-            console.log(result.data);
-
             if (result.data.bounties) {
-                const departments = result.data.bounties
-                    .filter((bounty: any) => bounty.department)
-                    .map((bounty: any) => {
-                        return {
-                            dao_id: bounty.dao_id,
-                            department_id: bounty.department,
-                        };
-                    });
-
-                const depMap = new Map();
-                await departments.map(async (department: any) => {
-                    const departmentResponse = await axios.get(
-                        `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
-                    );
-                    departmentResponse.data.forEach((dep: any) => {
-                        if (dep.department_id === department.department_id) {
-                            depMap.set(dep.department_id, dep.name);
-                        }
-                    });
-                });
-
-                const fileMap = new Map();
-                await result.data.bounties.map(async (bounty: any) => {
-                    const bountyFiles = await axios.get(
-                        `${process.env.SERVICE_JOB}/bountyfile/list/${bounty.bounty_id}`
-                    );
-                    fileMap.set(bounty.bounty_id, bountyFiles.data);
-                });
-
-                const created_by = result.data.bounties.map((bounty: any) => bounty.created_by);
-                const poc_list = result.data.bounties.map((bounty: any) => bounty.poc_member_id);
-                const memberList = await bulkMemberMap([...created_by, ...poc_list]);
-                const memberMap = new Map();
-                memberList.forEach((member: any) => {
-                    memberMap.set(member.member_id, member);
-                });
-                result.data.bounties = result.data.bounties.map((bounty: any) => {
-                    bounty.created_by = memberMap.get(bounty.created_by) || bounty.created_by;
-                    bounty.poc_member_id = memberMap.get(bounty.poc_member_id) || bounty.poc_member_id;
-                    bounty.department = depMap.get(bounty.department) || '';
-                    bounty.files = fileMap.get(bounty.bounty_id) || '';
-                    return bounty;
-                });
+                result.data.bounty = await getAttachmentBounties(result.data.bounties);
             }
 
-            return new FetchSuccess(res, 'BOUNTY', result);
+            return new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
             return next(new ErrorException(err, 'Error while fetching bounties'));
         }
@@ -256,52 +102,10 @@ export class BountyController {
             });
 
             if (result.data.bounties) {
-                const departments = result.data.bounties
-                    .filter((bounty: any) => bounty.department)
-                    .map((bounty: any) => {
-                        return {
-                            dao_id: bounty.dao_id,
-                            department_id: bounty.department,
-                        };
-                    });
-
-                const depMap = new Map();
-                await departments.map(async (department: any) => {
-                    const departmentResponse = await axios.get(
-                        `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
-                    );
-                    departmentResponse.data.forEach((dep: any) => {
-                        if (dep.department_id === department.department_id) {
-                            depMap.set(dep.department_id, dep.name);
-                        }
-                    });
-                });
-
-                const fileMap = new Map();
-                await result.data.bounties.map(async (bounty: any) => {
-                    const bountyFiles = await axios.get(
-                        `${process.env.SERVICE_JOB}/bountyfile/list/${bounty.bounty_id}`
-                    );
-                    fileMap.set(bounty.bounty_id, bountyFiles.data);
-                });
-
-                const created_by = result.data.bounties.map((bounty: any) => bounty.created_by);
-                const poc_list = result.data.bounties.map((bounty: any) => bounty.poc_member_id);
-                const memberList = await bulkMemberMap([...created_by, ...poc_list]);
-                const memberMap = new Map();
-                memberList.forEach((member: any) => {
-                    memberMap.set(member.member_id, member);
-                });
-                result.data.bounties = result.data.bounties.map((bounty: any) => {
-                    bounty.created_by = memberMap.get(bounty.created_by) || bounty.created_by;
-                    bounty.poc_member_id = memberMap.get(bounty.poc_member_id) || bounty.poc_member_id;
-                    bounty.department = depMap.get(bounty.department) || '';
-                    bounty.files = fileMap.get(bounty.bounty_id) || '';
-                    return bounty;
-                });
+                result.data.bounty = await getAttachmentBounties(result.data.bounties);
             }
 
-            return new FetchSuccess(res, 'BOUNTY', result);
+            return new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
             return next(new ErrorException(err, 'Error while fetching bounties'));
         }

@@ -27,7 +27,7 @@ export const getAttachmentJob = async (job: any) => {
         job.created_by = memberMap.get(job.created_by) || job.created_by;
         job.poc_member_id = memberMap.get(job.poc_member_id) || job.poc_member_id;
         job.department = depMap.get(job.department) || '';
-        job.files = jobfiles.data || '';
+        job.files = jobfiles.data || [];
 
         return job;
     } catch (err) {
@@ -76,7 +76,7 @@ export const getAttachmentJobs = async (jobs: Opportunity[]) => {
             job.created_by = memberMap.get(job.created_by) || job.created_by;
             job.poc_member_id = memberMap.get(job.poc_member_id) || job.poc_member_id;
             job.department = depMap.get(job.department) || '';
-            job.files = fileMap.get(job.job_id) || '';
+            job.files = fileMap.get(job.job_id) || [];
             return job;
         });
 
@@ -110,7 +110,7 @@ export const getAttachmentBounty = async (bounty: any) => {
         bounty.created_by = memberMap.get(bounty.created_by) || bounty.created_by;
         bounty.poc_member_id = memberMap.get(bounty.poc_member_id) || bounty.poc_member_id;
         bounty.department = depMap.get(bounty.department) || '';
-        bounty.files = bountyFiles.data || '';
+        bounty.files = bountyFiles.data || [];
         return bounty;
     } catch (err) {
         return null;
@@ -154,15 +154,14 @@ export const getAttachmentBounties = async (bounties: Bounty[]) => {
             memberMap.set(member.member_id, member);
         });
 
-        
         bounties = bounties.map((bounty: any) => {
             bounty.created_by = memberMap.get(bounty.created_by) || bounty.created_by;
             bounty.poc_member_id = memberMap.get(bounty.poc_member_id) || bounty.poc_member_id;
             bounty.department = depMap.get(bounty.department) || '';
-            bounty.files = fileMap.get(bounty.bounty_id) || '';
+            bounty.files = fileMap.get(bounty.bounty_id) || [];
             return bounty;
         });
-        
+
         return bounties;
     } catch (err) {
         return null;

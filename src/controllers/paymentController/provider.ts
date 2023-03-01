@@ -22,7 +22,9 @@ export class ProviderController {
             const daoId = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_DAO}/provider/list/${daoId}`);
             if (response.data.provider_list !== null) {
-                return new FetchSuccess(res, 'Provider for DAO', response.data.provider_list);
+                return new FetchSuccess(res, 'Provider for DAO', {
+                    data: { data: { data: response.data.provider_list } },
+                });
             }
             return new FetchSuccess(res, 'Provider for DAO', []);
         } catch (err: any) {

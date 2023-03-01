@@ -25,7 +25,6 @@ export class BountyController {
             if (result.data.bounty) {
                 result.data.bounty = await getAttachmentBounty(result.data.bounty);
             }
-
             return new FetchSuccess(res, 'BOUNTY', result);
         } catch (err: any) {
             return next(new ErrorException(err, 'Error while fetching a bounty'));
@@ -45,7 +44,6 @@ export class BountyController {
             if (result.data.bounty) {
                 result.data.bounty = await getAttachmentBounties(result.data.bounty);
             }
-
             return new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
             return next(new ErrorException(err, 'Error while fetching bounties'));
@@ -72,6 +70,26 @@ export class BountyController {
         }
     };
 
+    listOpenBounty = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 25;
+            const offset = (parseInt(page) - 1) * limit;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/openlist`, {
+                limit: limit,
+                offset: offset,
+            });
+
+            if (result.data.bounty) {
+                result.data.bounty = await getAttachmentBounties(result.data.bounty);
+            }
+
+            new FetchSuccess(res, 'BOUNTIES', result);
+        } catch (err) {
+            next(new ErrorException(err, 'Error while fetching bounties'));
+        }
+    };
+
     listCreatedBountyByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
@@ -85,7 +103,6 @@ export class BountyController {
             if (result.data.bounties) {
                 result.data.bounty = await getAttachmentBounties(result.data.bounties);
             }
-
             return new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
             return next(new ErrorException(err, 'Error while fetching bounties'));
@@ -104,7 +121,6 @@ export class BountyController {
             if (result.data.bounties) {
                 result.data.bounty = await getAttachmentBounties(result.data.bounties);
             }
-
             return new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
             return next(new ErrorException(err, 'Error while fetching bounties'));

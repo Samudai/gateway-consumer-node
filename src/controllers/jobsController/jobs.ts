@@ -55,7 +55,6 @@ export class JobsController {
                 limit: limit,
                 offset: offset,
             });
-
             if (result.data.opportunities) {
                 result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
             }
@@ -74,7 +73,6 @@ export class JobsController {
                 limit: limit,
                 offset: offset,
             });
-
             if (result.data.opportunities) {
                 result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
             }
@@ -93,7 +91,6 @@ export class JobsController {
                 limit: limit,
                 offset: offset,
             });
-
             if (result.data.opportunities) {
                 result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
             }
@@ -120,7 +117,6 @@ export class JobsController {
                 user_dao_ids: user_dao_ids,
                 filter: filter,
             });
-
             if (result.data.opportunities) {
                 result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
             }
@@ -138,7 +134,6 @@ export class JobsController {
                 user_dao_ids: user_dao_ids,
                 filter: filter,
             });
-
             if (result.data.opportunities) {
                 result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
             }

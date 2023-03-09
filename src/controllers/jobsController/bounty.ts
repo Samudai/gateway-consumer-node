@@ -3,6 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { Bounty, BountyFile, BountyFilter } from './utils/types';
+import { getAttachmentBounties, getAttachmentBounty } from '../../lib/job';
 
 export class BountyController {
     create = async (req: Request, res: Response, next: NextFunction) => {
@@ -20,24 +21,71 @@ export class BountyController {
     getBountyById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
+
+            if (result.data.bounty) {
+                result.data.bounty = await getAttachmentBounty(result.data.bounty);
+            }
+
             new FetchSuccess(res, 'BOUNTY', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a bounty'));
         }
     };
 
-    listBountyForProject = async (req: Request, res: Response, next: NextFunction) => {
+    listBountyForDao = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/list/${req.params.projectId}`);
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 25;
+            const offset = (parseInt(page) - 1) * limit;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/list/${req.params.daoId}`, {
+                limit: limit,
+                offset: offset,
+            });
+
+            if (result.data.bounty) {
+                result.data.bounty = await getAttachmentBounties(result.data.bounty);
+            }
+
             new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching bounties'));
         }
     };
 
+    listOpenBounty = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 25;
+            const offset = (parseInt(page) - 1) * limit;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/openlist`, {
+                limit: limit,
+                offset: offset,
+            });
+
+            if (result.data.bounty) {
+                result.data.bounty = await getAttachmentBounties(result.data.bounty);
+            }
+
+            new FetchSuccess(res, 'BOUNTIES', result);
+        } catch (err) {
+            next(new ErrorException(err, 'Error while fetching bounties'));
+        }
+    };
+
     listCreatedBountyByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/createdby/${req.params.memberId}`);
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 25;
+            const offset = (parseInt(page) - 1) * limit;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/createdby/${req.params.memberId}`, {
+                limit: limit,
+                offset: offset,
+            });
+
+            if (result.data.bounties) {
+                result.data.bounty = await getAttachmentBounties(result.data.bounties);
+            }
+
             new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching bounties'));
@@ -48,10 +96,15 @@ export class BountyController {
         try {
             const dao_ids: string[] = req.body.dao_ids;
             const filter: BountyFilter = req.body.filter;
-            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/listForMember`, {
+            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/search`, {
                 dao_ids: dao_ids,
                 filter: filter,
             });
+
+            if (result.data.bounties) {
+                result.data.bounty = await getAttachmentBounties(result.data.bounties);
+            }
+
             new FetchSuccess(res, 'BOUNTIES', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching bounties'));
@@ -72,7 +125,7 @@ export class BountyController {
 
     deleteBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.delete(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
+            const result = await axios.delete(`${process.env.SERVICE_JOB}/bounty/delete/${req.params.bountyId}`);
             new DeleteSuccess(res, 'BOUNTY', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a bounty'));
@@ -81,9 +134,10 @@ export class BountyController {
 
     bountyFileCreate = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const bountyFile: BountyFile = req.body.bountyFile;
+            const bounty_file: BountyFile = req.body.bountyFile;
+
             const result = await axios.post(`${process.env.SERVICE_JOB}/bountyfile/create`, {
-                bountyFile: bountyFile,
+                bounty_file: bounty_file,
             });
             new CreateSuccess(res, 'BOUNTY FILE', result);
         } catch (err: any) {

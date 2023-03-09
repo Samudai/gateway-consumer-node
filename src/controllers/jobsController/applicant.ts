@@ -22,7 +22,7 @@ export class ApplicantController {
 
     getApplicant = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/get/${req.params.applicantId}`);
+            const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/${req.params.applicantId}`);
             new FetchSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving applicants'));
@@ -40,7 +40,7 @@ export class ApplicantController {
 
     getApplicantsListForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/bymemberid/${req.params.memberId}`);
+            const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/bymember/${req.params.memberId}`);
             new FetchSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving applicants'));
@@ -49,7 +49,7 @@ export class ApplicantController {
 
     getApplicantsListForClan = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/byclanid/${req.params.clanId}`);
+            const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/byclan/${req.params.clanId}`);
             new FetchSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving applicants'));
@@ -60,7 +60,7 @@ export class ApplicantController {
         try {
             const applicant: Applicant = req.body.applicant;
             const type: ApplicantType = req.body.type;
-            const result = await axios.put(`${process.env.SERVICE_JOB}/applicant/update`, {
+            const result = await axios.post(`${process.env.SERVICE_JOB}/applicant/update`, {
                 applicant: applicant,
                 type: type,
             });

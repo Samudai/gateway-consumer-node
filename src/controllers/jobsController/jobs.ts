@@ -3,6 +3,11 @@ import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { JobFilter, Opportunity } from './utils/types';
+import { getAttachmentJobs, getAttachmentJob } from '../../lib/job';
+
+type OpportunityResponse = {
+    opportunity: Opportunity[];
+};
 
 export class JobsController {
     createJob = async (req: Request, res: Response, next: NextFunction) => {
@@ -32,6 +37,10 @@ export class JobsController {
     getJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/job/${req.params.jobId}`);
+            if(result.data.opportunity){
+                result.data.opportunity = await getAttachmentJob(result.data.opportunity);
+            }
+
             new FetchSuccess(res, 'OPPORTUNITY', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving an opportunity'));
@@ -40,7 +49,18 @@ export class JobsController {
 
     getJobCreatedByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/job/createdby/${req.params.memberId}`);
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 25;
+            const offset = (parseInt(page) - 1) * limit;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/job/createdby/${req.params.memberId}`, {
+                limit: limit,
+                offset: offset,
+            });
+
+            if(result.data.opportunities){
+                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
+            }
+
             new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving opportunities'));
@@ -49,7 +69,38 @@ export class JobsController {
 
     getJobsForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/job/list/${req.params.daoId}`);
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 25;
+            const offset = (parseInt(page) - 1) * limit;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/job/list/${req.params.daoId}`, {
+                limit: limit,
+                offset: offset,
+            });
+
+            if(result.data.opportunities){
+                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
+            }
+
+            new FetchSuccess(res, 'OPPORTUNITIES', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while retrieving opportunities'));
+        }
+    };
+
+    getPublicJobs = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 25;
+            const offset = (parseInt(page) - 1) * limit;
+            const result: any = await axios.post(`${process.env.SERVICE_JOB}/job/publiclist`, {
+                limit: limit,
+                offset: offset,
+            });
+
+            if(result.data.opportunities){
+                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
+            }
+
             new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving opportunities'));
@@ -69,11 +120,16 @@ export class JobsController {
         try {
             const user_dao_ids: string[] = req.body.userDAOIds;
             const filter: JobFilter = req.body.filter;
-            const result = await axios.post(`${process.env.SERVICE_JOB}/job/listproject`, {
+            const result = await axios.post(`${process.env.SERVICE_JOB}/job/search/project`, {
                 user_dao_ids: user_dao_ids,
                 filter: filter,
             });
-            new FetchSuccess(res, 'JOBS', result);
+
+            if(result.data.opportunities){
+                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
+            }
+
+            new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving Jobs'));
         }
@@ -83,11 +139,16 @@ export class JobsController {
         try {
             const user_dao_ids: string[] = req.body.userDAOIds;
             const filter: JobFilter = req.body.filter;
-            const result = await axios.post(`${process.env.SERVICE_JOB}/job/listtask`, {
+            const result = await axios.post(`${process.env.SERVICE_JOB}/job/search/task`, {
                 user_dao_ids: user_dao_ids,
                 filter: filter,
             });
-            new FetchSuccess(res, 'JOBS', result);
+
+            if(result.data.opportunities){
+                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
+            }
+
+            new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving Jobs'));
         }

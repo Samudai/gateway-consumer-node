@@ -8,6 +8,11 @@ export enum AccessType {
     MANAGE_DAO = 'manage_dao',
 }
 
+/**
+ * ProjectAccess Type
+ * @typedef {ProjectAccess} ProjectAccess
+ *
+ */
 export type ProjectAccess = {
     id?: string;
     project_id: string;
@@ -19,6 +24,11 @@ export type ProjectAccess = {
     updated_at?: string;
 };
 
+/**
+ * ProjectAccessResponse Type
+ * @typedef {ProjectAccessResponse} ProjectAccessResponse
+ *
+ */
 export type ProjectAccessResponse = {
     id?: string;
     project_id: string;
@@ -30,6 +40,11 @@ export type ProjectAccessResponse = {
     updated_at?: string;
 };
 
+/**
+ * DAOAccess Type
+ * @typedef {DAOAccess} DAOAccess
+ *
+ */
 export type DAOAccess = {
     id: string;
     dao_id: string;
@@ -41,6 +56,11 @@ export type DAOAccess = {
     updated_at?: string;
 };
 
+/**
+ * DAOAccessResponse Type
+ * @typedef {DAOAccessResponse} DAOAccessResponse
+ *
+ */
 export type DAOAccessResponse = {
     id: string;
     dao_id: string;
@@ -52,6 +72,11 @@ export type DAOAccessResponse = {
     updated_at?: string;
 };
 
+/**
+ * AccessResponse Type
+ * @typedef {AccessResponse} AccessResponse
+ *
+ */
 export type AccessResponse = {
     access: {
         manage_dao: boolean;

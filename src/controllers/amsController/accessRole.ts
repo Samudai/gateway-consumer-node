@@ -6,6 +6,15 @@ import { bulkMemberMap } from '../../lib/memberUtils';
 import { DAOAccess, DAOAccessResponse } from './utils/types';
 
 export class AccessController {
+    /**
+     * POST /api/access/create
+     * @summary createAccess
+     * @tags access
+     * @security BasicAuth
+     * @param {DAOAccess} request.body.required - DAO Access type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createAccess = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const access: DAOAccess = req.body.access;
@@ -18,6 +27,15 @@ export class AccessController {
         }
     };
 
+    /**
+     * GET /api/access/get/{daoId}
+     * @summary getAccessForDAO
+     * @tags access
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getAccessForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -64,6 +82,15 @@ export class AccessController {
     //   }
     // };
 
+    /**
+     * POST /api/access/update
+     * @summary updateAccessRole
+     * @tags access
+     * @security BasicAuth
+     * @param {DAOAccess} request.body.required - DAO Access type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateAccessRole = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const access: DAOAccess = req.body.access;
@@ -76,6 +103,15 @@ export class AccessController {
         }
     };
 
+    /**
+     * DELETE /api/access/delete/{daoId}
+     * @summary deleteAccess
+     * @tags access
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteAccess = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_DAO}/access/delete/${req.params.daoId}`);
@@ -85,6 +121,16 @@ export class AccessController {
         }
     };
 
+    /**
+     * GET /api/access/{daoId}/{memberId}
+     * @summary getAccessForMember
+     * @tags access
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getAccessForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.params.daoId;

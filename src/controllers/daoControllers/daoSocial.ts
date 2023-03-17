@@ -5,6 +5,15 @@ import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../..
 import { DAOSocial } from './utils/types';
 
 export class DAOSocialController {
+    /**
+     * POST /api/dao/social/create
+     * @summary createSocial
+     * @tags dao
+     * @security BasicAuth
+     * @param {Array<DAOSocial>} request.body.required - DAOSocial type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createSocial = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoSocial: DAOSocial[] = req.body.daoSocial;
@@ -17,6 +26,15 @@ export class DAOSocialController {
         }
     };
 
+    /**
+     * GET /api/dao/social/get/{daoId}
+     * @summary getSocial
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getSocial = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -27,6 +45,15 @@ export class DAOSocialController {
         }
     };
 
+    /**
+     * POST /api/dao/social/update
+     * @summary updateSocial
+     * @tags dao
+     * @security BasicAuth
+     * @param {Array<DAOSocial>} request.body.required - DAOSocial type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateSocial = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoSocial: DAOSocial[] = req.body.daoSocial;
@@ -39,6 +66,16 @@ export class DAOSocialController {
         }
     };
 
+    /**
+     * DELETE /api/dao/social/delete/{daoId}/{socialId}
+     * @summary deleteSocial
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @param {string} socialId.path - Enter a socialId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteSocial = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;

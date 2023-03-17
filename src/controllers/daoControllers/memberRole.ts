@@ -5,6 +5,15 @@ import { CreateSuccess, DeleteSuccess } from '../../lib/helper/Responsehandler';
 import { DAOMemberRole } from './utils/types';
 
 export class MemberRoleController {
+    /**
+     * POST /api/dao/memberrole/create
+     * @summary create
+     * @tags dao
+     * @security BasicAuth
+     * @param {DAOMemberRole} request.body.required - DAOMemberRole type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_role: DAOMemberRole = req.body.memberRole;
@@ -17,6 +26,15 @@ export class MemberRoleController {
         }
     };
 
+    /**
+     * DELETE /api/dao/memberrole/delete/{memberRoleId}
+     * @summary delete
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} memberRoleId.path - Enter a memberRoleId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     delete = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_role_id = req.params.memberRoleId;

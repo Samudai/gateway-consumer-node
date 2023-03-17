@@ -5,6 +5,15 @@ import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Res
 import { FavouriteDAO } from './utils/types';
 
 export class DAOFavouriteController {
+    /**
+     * POST /api/dao/favourites/create
+     * @summary createFavourite
+     * @tags dao
+     * @security BasicAuth
+     * @param {FavouriteDAO} request.body.required - FavouriteDAO type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createFavourite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const favouriteDAO: FavouriteDAO = req.body.favouriteDAO;
@@ -17,6 +26,16 @@ export class DAOFavouriteController {
         }
     };
 
+    /**
+     * GET /api/dao/favourites/get/{memberId}
+     * @summary getFavourite
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @param {string} page.query.required  - Enter a page number
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getFavourite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.params.memberId;
@@ -33,6 +52,15 @@ export class DAOFavouriteController {
         }
     };
 
+    /**
+     * DELETE /api/dao/favourites/delete/{favouriteId}
+     * @summary deleteFavourite
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} favouriteId.path - Enter a favouriteId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteFavourite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const favouriteId = req.params.favouriteId;
@@ -43,6 +71,15 @@ export class DAOFavouriteController {
         }
     };
 
+    /**
+     * GET /api/dao/favourites/countfordao/{daoId}
+     * @summary countFavouriteForDAO
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     countFavouriteForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;

@@ -5,6 +5,15 @@ import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Res
 import { Collaboration } from './utils/types';
 
 export class DAOCollaborationController {
+    /**
+     * POST /api/dao/collaboration/create
+     * @summary create
+     * @tags dao
+     * @security BasicAuth
+     * @param {Collaboration} request.body.required - Collaboration type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const collaboration: Collaboration = req.body.collaboration;
@@ -17,6 +26,15 @@ export class DAOCollaborationController {
         }
     };
 
+    /**
+     * GET /api/dao/collaboration/get/{daoId}
+     * @summary listForDAO
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -27,6 +45,15 @@ export class DAOCollaborationController {
         }
     };
 
+    /**
+     * DELETE /api/dao/collaboration/delete/{collaborationId}
+     * @summary deleteCollaboration
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} collaborationId.path - Enter a collaborationId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteCollaboration = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const collaborationId = req.params.collaborationId;

@@ -16,6 +16,15 @@ import { Project } from '../projectController/utils/types';
 import { DAO, MemberDAOView } from './utils/types';
 
 export class DAOProfileController {
+    /**
+     * POST /api/dao/create
+     * @summary createDAOProfile
+     * @tags dao
+     * @security BasicAuth
+     * @param {DAO} request.body.required - daoProfile type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createDAOProfile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoProfile: DAO = req.body.daoProfile;
@@ -28,6 +37,15 @@ export class DAOProfileController {
         }
     };
 
+    /**
+     * GET /api/dao/get/{daoId}
+     * @summary getDAOProfile
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getDAOProfile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -38,6 +56,15 @@ export class DAOProfileController {
         }
     };
 
+    /**
+     * GET /api/dao/getbyguildid/{guildId}
+     * @summary getDAObyGuildId
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} guildId.path - Enter a guildId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getDAObyGuildId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const guildId = req.params.guildId;
@@ -52,6 +79,15 @@ export class DAOProfileController {
         }
     };
 
+    /**
+     * GET /api/dao/getformember/{memberId}
+     * @summary getDAOForMember
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getDAOForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -62,6 +98,15 @@ export class DAOProfileController {
         }
     };
 
+    /**
+     * POST /api/dao/update
+     * @summary updateDAOProfile
+     * @tags dao
+     * @security BasicAuth
+     * @param {DAO} request.body.required - daoProfile type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateDAOProfile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoProfile: DAO = req.body.daoProfile;
@@ -74,6 +119,15 @@ export class DAOProfileController {
         }
     };
 
+    /**
+     * DELETE /api/dao/delete/{daoId}
+     * @summary deleteDAO
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -84,6 +138,16 @@ export class DAOProfileController {
         }
     };
 
+    /**
+     * GET /api/dao/members/{daoId}/{access}
+     * @summary getMembersByAccess
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @param {string} access.path - Enter a access
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getMembersByAccess = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -95,6 +159,22 @@ export class DAOProfileController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} Snap
+     * @property {string} daoId.required - The dao id
+     * @property {string} snapshot - The snapshot
+     */
+
+    /**
+     * POST /api/dao/add/snapshot
+     * @summary addSnapshot
+     * @tags dao
+     * @security BasicAuth
+     * @param {Snap} request.body.required - Snap type
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     addSnapshot = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.body.daoId;
@@ -109,6 +189,15 @@ export class DAOProfileController {
         }
     };
 
+    /**
+     * GET /api/dao/getlastestdao/{memberId}
+     * @summary getLatestDAOForMember
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getLatestDAOForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -127,6 +216,23 @@ export class DAOProfileController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} Onboard
+     * @property {string} daoId.required - The daoId
+     * @property {string} onboarding - The onboarding
+     * @property {string} member_id - The member id
+     */
+
+    /**
+     * POST /api/dao/update/onboarding
+     * @summary updateOnBoardingForDAO
+     * @tags dao
+     * @security BasicAuth
+     * @param {Onboard} request.body.required - Onboard type
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     updateOnBoardingForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.body.daoId;

@@ -5,6 +5,15 @@ import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../..
 import { DAORole } from './utils/types';
 
 export class DAORoleController {
+    /**
+     * POST /api/dao/role/create
+     * @summary createDAORole
+     * @tags dao
+     * @security BasicAuth
+     * @param {DAORole} request.body.required - DAORole type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createDAORole = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const role: DAORole = req.body.role;
@@ -18,6 +27,15 @@ export class DAORoleController {
         }
     };
 
+    /**
+     * GET /api/dao/role/get/{daoId}
+     * @summary getDAORole
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getDAORole = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -28,6 +46,15 @@ export class DAORoleController {
         }
     };
 
+    /**
+     * POST /api/dao/role/update
+     * @summary updateDAORole
+     * @tags dao
+     * @security BasicAuth
+     * @param {DAORole} request.body.required - DAORole type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateDAORole = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const role: DAORole = req.body.role;
@@ -41,6 +68,16 @@ export class DAORoleController {
         }
     };
 
+    /**
+     * GET /api/dao/role/delete/{daoId}/{roleId}
+     * @summary deleteRole
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @param {string} roleId.path - Enter a roleId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteRole = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -52,6 +89,22 @@ export class DAORoleController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} createBulkRole
+     * @property {string} dao_id.required - The dao_id
+     * @property {string} roles.required - The roles
+     */
+
+    /**
+     * POST /api/dao/role/createbulk
+     * @summary createBulkRole
+     * @tags dao
+     * @security BasicAuth
+     * @param {createBulkRole} request.body.required - createBulkRole type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createBulkRole = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { dao_id, roles } = req.body;
@@ -66,6 +119,15 @@ export class DAORoleController {
         }
     };
 
+    /**
+     * POST /api/dao/role/updatediscord
+     * @summary updateDiscordRole
+     * @tags dao
+     * @security BasicAuth
+     * @param {createBulkRole} request.body.required - updateDiscordRole type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateDiscordRole = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { dao_id, roles } = req.body;
@@ -81,6 +143,16 @@ export class DAORoleController {
         }
     };
 
+    /**
+     * GET /api/dao/role/get/member/{daoId}/{memberId}
+     * @summary getMemberRole
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getMemberRole = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;

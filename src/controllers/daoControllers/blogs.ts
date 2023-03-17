@@ -6,6 +6,15 @@ import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Res
 import { Blog } from './utils/types';
 
 export class DAOBlogController {
+    /**
+     * POST /api/dao/blog/create
+     * @summary createBlog
+     * @tags dao
+     * @security BasicAuth
+     * @param {Blog} request.body.required - Blog type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createBlog = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const blog: Blog = req.body.blog;
@@ -26,6 +35,15 @@ export class DAOBlogController {
         }
     };
 
+    /**
+     * GET /api/dao/blog/get/{daoId}
+     * @summary listBlogForDAO
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listBlogForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -36,6 +54,15 @@ export class DAOBlogController {
         }
     };
 
+    /**
+     * DELETE /api/dao/blog/delete/{blogId}
+     * @summary deleteBlog
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} blogId.path - Enter a blogId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteBlog = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const blogId = req.params.blogId;

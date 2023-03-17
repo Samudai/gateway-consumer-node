@@ -5,6 +5,15 @@ import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../..
 import { Token } from './utils/types';
 
 export class DAOTokenController {
+    /**
+     * POST /api/dao/token/create
+     * @summary create
+     * @tags dao
+     * @security BasicAuth
+     * @param {Token} request.body.required - Token type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const token: Token = req.body.token;
@@ -17,6 +26,15 @@ export class DAOTokenController {
         }
     };
 
+    /**
+     * GET /api/dao/token/get/{daoId}
+     * @summary getToken
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getToken = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_DAO}/token/bydaoid/${req.params.daoId}`);
@@ -26,6 +44,15 @@ export class DAOTokenController {
         }
     };
 
+    /**
+     * POST /api/dao/token/update
+     * @summary update
+     * @tags dao
+     * @security BasicAuth
+     * @param {Token} request.body.required - Token type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     update = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const token: Token = req.body.token;
@@ -38,6 +65,15 @@ export class DAOTokenController {
         }
     };
 
+    /**
+     * DELETE /api/dao/token/delete/{tokenId}
+     * @summary delete
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} tokenId.path - Enter a tokenId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     delete = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_DAO}/token/delete/${req.params.tokenId}`);

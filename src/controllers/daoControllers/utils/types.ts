@@ -5,6 +5,11 @@ interface Requirements {
     [key: string]: string;
 }
 
+/**
+ * DAO Type
+ * @typedef {DAO} DAO
+ *
+ */
 export type DAO = {
     dao_id: string;
     name: string;
@@ -20,6 +25,11 @@ export type DAO = {
     updated_at?: string;
 };
 
+/**
+ * DAOMember Type
+ * @typedef {DAOMember} DAOMember
+ *
+ */
 export type DAOMember = {
     dao_id: string;
     member_id: string;
@@ -27,6 +37,11 @@ export type DAOMember = {
     created_at?: string;
 };
 
+/**
+ * DAORole Type
+ * @typedef {DAORole} DAORole
+ *
+ */
 export type DAORole = {
     dao_id: string;
     role_id: string;
@@ -37,18 +52,33 @@ export type DAORole = {
     updated_at?: string;
 };
 
+/**
+ * DAOMemberRole Type
+ * @typedef {DAOMemberRole} DAOMemberRole
+ *
+ */
 export type DAOMemberRole = {
     dao_id: string;
     member_id: string;
     role_id: string;
 };
 
+/**
+ * MemberRoleDiscord Type
+ * @typedef {MemberRoleDiscord} MemberRoleDiscord
+ *
+ */
 export type MemberRoleDiscord = {
     dao_id: string;
     member_id: string;
     discord_role_id: string[];
 };
 
+/**
+ * DAOView Type
+ * @typedef {DAOView} DAOView
+ *
+ */
 export type DAOView = {
     dao_id: string;
     guild_id: string;
@@ -72,6 +102,11 @@ export type DAOView = {
     updated_at?: string;
 };
 
+/**
+ * DAOInvite Type
+ * @typedef {DAOInvite} DAOInvite
+ *
+ */
 export type DAOInvite = {
     id: number;
     dao_id: string;
@@ -84,6 +119,11 @@ export type DAOInvite = {
     updated_at?: string;
 };
 
+/**
+ * MemberDAOView Type
+ * @typedef {MemberDAOView} MemberDAOView
+ *
+ */
 export type MemberDAOView = {
     member_id: string;
     dao_id: string;
@@ -106,6 +146,11 @@ export type MemberDAOView = {
     member_joined?: string;
 };
 
+/**
+ * DAOSocial Type
+ * @typedef {DAOSocial} DAOSocial
+ *
+ */
 export type DAOSocial = {
     id: number;
     dao_id: string;
@@ -116,6 +161,11 @@ export type DAOSocial = {
     updated_at?: string;
 };
 
+/**
+ * FavouriteDAO Type
+ * @typedef {FavouriteDAO} FavouriteDAO
+ *
+ */
 export type FavouriteDAO = {
     favourite_id: string;
     dao_id: string;
@@ -124,6 +174,11 @@ export type FavouriteDAO = {
     created_at?: string;
 };
 
+/**
+ * Department Type
+ * @typedef {Department} Department
+ *
+ */
 export type Department = {
     department_id: string;
     dao_id: string;
@@ -133,6 +188,11 @@ export type Department = {
     updated_at?: string;
 };
 
+/**
+ * Collaboration Type
+ * @typedef {Collaboration} Collaboration
+ *
+ */
 export type Collaboration = {
     collaboration_id: string;
     applying_member_id: string;
@@ -152,6 +212,11 @@ export type Collaboration = {
     updated_at?: string;
 };
 
+/**
+ * Token Type
+ * @typedef {Token} Token
+ *
+ */
 export type Token = {
     id: number;
     dao_id: string;
@@ -164,6 +229,11 @@ export type Token = {
     updated_at?: string;
 };
 
+/**
+ * TokenGating Type
+ * @typedef {TokenGating} TokenGating
+ *
+ */
 export type TokenGating = {
     id: number;
     dao_id: string;
@@ -176,6 +246,11 @@ export type TokenGating = {
     updated_at?: string;
 };
 
+/**
+ * Blog Type
+ * @typedef {Blog} Blog
+ *
+ */
 export type Blog = {
     id: number;
     dao_id: string;
@@ -183,6 +258,12 @@ export type Blog = {
     metadata?: any;
     created_at?: string;
 };
+
+/**
+ * Review Type
+ * @typedef {Review} Review
+ *
+ */
 export type Review = {
     id: number;
     dao_id: string;
@@ -193,6 +274,11 @@ export type Review = {
     created_at?: string;
 };
 
+/**
+ * ReviewResponse Type
+ * @typedef {ReviewResponse} ReviewResponse
+ *
+ */
 export type ReviewResponse = {
     id: number;
     dao_id: string;
@@ -203,17 +289,32 @@ export type ReviewResponse = {
     created_at?: string;
 };
 
+/**
+ * Analytics Type
+ * @typedef {Analytics} Analytics
+ *
+ */
 export type Analytics = {
     dao_id: string;
     member_id: string;
     visitor_ip: string;
 };
 
+/**
+ * DataPoint Type
+ * @typedef {DataPoint} DataPoint
+ *
+ */
 export type DataPoint = {
     date: string;
     value: number;
 };
 
+/**
+ * TeamMemberResponse Type
+ * @typedef {TeamMemberResponse} TeamMemberResponse
+ *
+ */
 export type TeamMemberResponse = {
     member: IMember;
     projects: ProjectResponse[];
@@ -223,6 +324,11 @@ export type TeamMemberResponse = {
     member_since?: string;
 };
 
+/**
+ * TeamMember Type
+ * @typedef {TeamMember} TeamMember
+ *
+ */
 export type TeamMember = {
     member_id: string;
     name?: string;
@@ -238,6 +344,11 @@ export type TeamMember = {
     member_joined?: string;
 };
 
+/**
+ * FavouriteDAOResponse Type
+ * @typedef {FavouriteDAOResponse} FavouriteDAOResponse
+ *
+ */
 export type FavouriteDAOResponse = {
     favourite_id: string;
     dao_id: string;

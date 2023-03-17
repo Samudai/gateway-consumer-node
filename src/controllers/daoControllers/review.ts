@@ -6,6 +6,15 @@ import { mapMemberToUsername } from '../../lib/memberUtils';
 import { Review, ReviewResponse } from './utils/types';
 
 export class DAOReviewController {
+    /**
+     * POST /api/dao/review/create
+     * @summary create
+     * @tags dao
+     * @security BasicAuth
+     * @param {Review} request.body.required - Review type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createReview = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const review: Review = req.body.review;
@@ -18,6 +27,15 @@ export class DAOReviewController {
         }
     };
 
+    /**
+     * GET /api/dao/review/get/{daoId}
+     * @summary listReviewForDAO
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listReviewForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -58,6 +76,15 @@ export class DAOReviewController {
         }
     };
 
+    /**
+     * DELETE /api/dao/review/delete/{reviewId}
+     * @summary deleteReview
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} reviewId.path - Enter a reviewId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteReview = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const reviewId = req.params.reviewId;

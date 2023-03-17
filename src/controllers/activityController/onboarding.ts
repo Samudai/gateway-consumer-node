@@ -9,7 +9,7 @@ export class OnboardingController {
      * @typedef {object} Onboard
      * @property {string} linkId.required - The link id
      * @property {string} stepId.required - The step id
-     * @property {any} value - A value
+     * @property {object} value - A value
      */
     /**
      * POST /api/onboarding/add

@@ -1,9 +1,14 @@
+/**
+ * EventData Type
+ * @typedef {EventData} EventData
+ *
+ */
 export type EventData = {
     id: string;
-    guild_id: string
+    guild_id: string;
     channel_id: string | null;
     creator_id: string | null;
-    name: string
+    name: string;
     description: string | null;
     scheduled_start_timestamp: string | null;
     scheduled_end_timestamp: string | null;
@@ -17,9 +22,14 @@ export type EventData = {
         location: string | null;
     } | null;
     image: string | null;
-    users?: UserData[]
+    users?: UserData[];
 };
 
+/**
+ * UserData Type
+ * @typedef {UserData} UserData
+ *
+ */
 export type UserData = {
     id: string;
     bot: boolean | undefined;
@@ -27,4 +37,4 @@ export type UserData = {
     discriminator: string | undefined;
     avatar: string | null | undefined;
     created_at: string;
-}
+};

@@ -7,7 +7,7 @@ export class DashBoardController {
     /**
      * POST /api/dashboard/create
      * @summary createDashboard
-     * @tags dao
+     * @tags dashboard
      * @security BasicAuth
      * @param {Dashboard} request.body.required - Dashboard type
      * @return {object} 200 - success response object
@@ -46,7 +46,7 @@ export class DashBoardController {
     /**
      * GET /api/dashboard/list/{daoId}
      * @summary listDashboardForDAO
-     * @tags dao
+     * @tags dashboard
      * @security BasicAuth
      * @param {string} daoId.path - Enter a daoId
      * @return {object} 200 - A success response - application/json
@@ -71,7 +71,7 @@ export class DashBoardController {
     /**
      * POST /api/dashboard/update
      * @summary updateDashboard
-     * @tags dao
+     * @tags dashboard
      * @security BasicAuth
      * @param {Dashboard} request.body.required - Dashboard type
      * @return {object} 200 - success response object
@@ -92,7 +92,7 @@ export class DashBoardController {
     /**
      * POST /api/dashboard/update/defaultdashboard
      * @summary updateDefaultDashboard
-     * @tags dao
+     * @tags dashboard
      * @security BasicAuth
      * @param {DefaultDashboard} request.body.required - DefaultDashboard type
      * @return {object} 200 - success response object
@@ -113,7 +113,7 @@ export class DashBoardController {
     /**
      * GET /api/dashboard/delete/{dashboardId}
      * @summary deleteDashboard
-     * @tags dao
+     * @tags dashboard
      * @security BasicAuth
      * @param {string} dashboardId.path - Enter a dashboardId
      * @return {object} 200 - A success response - application/json
@@ -140,7 +140,7 @@ export class DashBoardController {
     /**
      * POST /api/dashboard/update/visibility
      * @summary updateDashboardVisibility
-     * @tags dao
+     * @tags dashboard
      * @security BasicAuth
      * @param {dashVis} request.body.required - dashVis type
      * @return {object} 200 - success response object
@@ -163,7 +163,7 @@ export class DashBoardController {
     /**
      * POST /api/dashboard/update/name
      * @summary updateDashboardName
-     * @tags dao
+     * @tags dashboard
      * @security BasicAuth
      * @param {DashboardName} request.body.required - DashboardName type
      * @return {object} 200 - success response object

@@ -8,7 +8,7 @@ export class DashBoardWidgetController {
     /**
      * POST /api/dashboard/widget/create
      * @summary createWidgets
-     * @tags dao
+     * @tags dashboard
      * @security BasicAuth
      * @param {DashboardWidget} request.body.required - DashboardWidget type
      * @return {object} 200 - success response object
@@ -31,7 +31,7 @@ export class DashBoardWidgetController {
     /**
      * GET /api/dashboard/widget/list/{dashboardId}
      * @summary listWidgetsForDashboard
-     * @tags dao
+     * @tags dashboard
      * @security BasicAuth
      * @param {string} dashboardId.path - Enter a dashboardId
      * @return {object} 200 - A success response - application/json
@@ -58,7 +58,7 @@ export class DashBoardWidgetController {
     /**
      * POST /api/dashboard/widget/update
      * @summary updateWidgets
-     * @tags dao
+     * @tags dashboard
      * @security BasicAuth
      * @param {updateWid} request.body.required - updateWid type
      * @return {object} 200 - success response object
@@ -81,7 +81,7 @@ export class DashBoardWidgetController {
     /**
      * GET /api/dashboard/widget/delete/{widgetId}
      * @summary deleteWidgets
-     * @tags dao
+     * @tags dashboard
      * @security BasicAuth
      * @param {string} widgetId.path - Enter a widgetId
      * @return {object} 200 - A success response - application/json
@@ -108,7 +108,7 @@ export class DashBoardWidgetController {
     /**
      * POST /api/dashboard/widget/update/active
      * @summary updateWidgetActive
-     * @tags dao
+     * @tags dashboard
      * @security BasicAuth
      * @param {updateWidAc} request.body.required - updateWidAc type
      * @return {object} 200 - success response object

@@ -12,6 +12,22 @@ import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { Discussion, DiscussionResponse, Message, MessageResponse, Participant } from './utils/types';
 
 export class DiscussionController {
+    /**
+     * A type
+     * @typedef {object} createDis
+     * @property {Discussion} discussion.required - The discussion
+     * @property {Array<string>} participants.required - The participants array
+     */
+
+    /**
+     * POST /api/discussion/create
+     * @summary create
+     * @tags discussion
+     * @security BasicAuth
+     * @param {createDis} request.body.required - createDis type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const discussion: Discussion = req.body.discussion;
@@ -42,6 +58,15 @@ export class DiscussionController {
         }
     };
 
+    /**
+     * POST /api/discussion/update
+     * @summary update
+     * @tags discussion
+     * @security BasicAuth
+     * @param {Discussion} request.body.required - createDis type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     update = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const discussion: Discussion = req.body.discussion;
@@ -54,6 +79,23 @@ export class DiscussionController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} closeDis
+     * @property {string} discussion_id.required - The discussion_id
+     * @property {boolean} closed.required - The closed
+     * @property {string} updated_by.required - The updated_by
+     */
+
+    /**
+     * POST /api/discussion/close
+     * @summary close
+     * @tags discussion
+     * @security BasicAuth
+     * @param {closeDis} request.body.required - createDis type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     close = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const discussion_id: string = req.body.discussion_id;
@@ -70,6 +112,15 @@ export class DiscussionController {
         }
     };
 
+    /**
+     * GET /api/discussion/get/{discussionId}
+     * @summary getDiscussionById
+     * @tags discussion
+     * @security BasicAuth
+     * @param {string} discussionId.path - Enter a discussionId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getDiscussionById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const discussion_id: string = req.params.discussionId;
@@ -80,6 +131,15 @@ export class DiscussionController {
         }
     };
 
+    /**
+     * GET /api/discussion/getall/{daoId}
+     * @summary getDiscussionByDAO
+     * @tags discussion
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getDiscussionByDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId: string = req.params.daoId;
@@ -145,6 +205,15 @@ export class DiscussionController {
         }
     };
 
+    /**
+     * GET /api/discussion/byproposal/{proposalId}
+     * @summary getDiscussionByProposal
+     * @tags discussion
+     * @security BasicAuth
+     * @param {string} proposalId.path - Enter a proposalId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getDiscussionByProposal = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const proposalId: string = req.params.proposalId;
@@ -157,6 +226,16 @@ export class DiscussionController {
         }
     };
 
+    /**
+     * GET /api/discussion/getfor/{memberId}
+     * @summary getDiscussionForMember
+     * @tags discussion
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @param {string} daoId.query.required  - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getDiscussionForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.params.memberId;
@@ -222,6 +301,15 @@ export class DiscussionController {
         }
     };
 
+    /**
+     * POST /api/discussion/message/create
+     * @summary createMessage
+     * @tags discussion
+     * @security BasicAuth
+     * @param {Message} request.body.required - Message type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createMessage = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const message: Message = req.body.message;
@@ -234,6 +322,15 @@ export class DiscussionController {
         }
     };
 
+    /**
+     * POST /api/discussion/participant/add
+     * @summary addParticipant
+     * @tags discussion
+     * @security BasicAuth
+     * @param {Message} request.body.required - Message type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     addParticipant = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const participant: Participant = req.body.participant;
@@ -246,6 +343,15 @@ export class DiscussionController {
         }
     };
 
+    /**
+     * POST /api/discussion/participant/remove
+     * @summary removeParticipant
+     * @tags discussion
+     * @security BasicAuth
+     * @param {Participant} request.body.required - Participant type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     removeParticipant = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const participant: Participant = req.body.participant;
@@ -258,6 +364,16 @@ export class DiscussionController {
         }
     };
 
+    /**
+     * GET /api/discussion/isparticipant/{discussionId}/{memberId}
+     * @summary isParticipant
+     * @tags discussion
+     * @security BasicAuth
+     * @param {string} discussionId.path - Enter a discussionId
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     isParticipant = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const discussionId: string = req.params.discussionId;
@@ -271,6 +387,16 @@ export class DiscussionController {
         }
     };
 
+    /**
+     * GET /api/discussion/message/{discussionId}
+     * @summary getMessages
+     * @tags discussion
+     * @security BasicAuth
+     * @param {string} discussionId.path - Enter a discussionId
+     * @param {string} page.query.required - Enter a page number
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getMessages = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
@@ -315,6 +441,15 @@ export class DiscussionController {
         }
     };
 
+    /**
+     * GET /api/discussion/participant/{discussionId}
+     * @summary getParticipants
+     * @tags discussion
+     * @security BasicAuth
+     * @param {string} discussionId.path - Enter a discussionId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getParticipants = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const response = await axios.get(

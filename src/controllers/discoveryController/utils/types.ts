@@ -1,5 +1,10 @@
 import { DAOEventContext, DAOEventType, MemberEventContext, MemberEventType } from './enums';
 
+/**
+ * DiscoverDAOResponse Type
+ * @typedef {DiscoverDAOResponse} DiscoverDAOResponse
+ *
+ */
 export type DiscoverDAOResponse = {
     dao_id: string;
     name: string;
@@ -15,6 +20,11 @@ export type DiscoverDAOResponse = {
     projects_completed: number;
 };
 
+/**
+ * DiscoverMemberResponse Type
+ * @typedef {DiscoverMemberResponse} DiscoverMemberResponse
+ *
+ */
 export type DiscoverMemberResponse = {
     member_id: string;
     username: string;
@@ -28,12 +38,22 @@ export type DiscoverMemberResponse = {
     tasks_completed?: number;
 };
 
+/**
+ * DAOEvent Type
+ * @typedef {DAOEvent} DAOEvent
+ *
+ */
 export type DAOEvent = {
     dao_id: string;
     event_type: DAOEventType;
     event_context: DAOEventContext;
 };
 
+/**
+ * MemberEvent Type
+ * @typedef {MemberEvent} MemberEvent
+ *
+ */
 export type MemberEvent = {
     member_id: string;
     event_type: MemberEventType;

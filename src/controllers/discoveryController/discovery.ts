@@ -8,7 +8,7 @@ export class DiscoveryController {
     /**
      * GET /api/discovery/dao
      * @summary discoverDAO
-     * @tags discover
+     * @tags discovery
      * @security BasicAuth
      * @param {string} query.query.required  - Enter a query
      * @param {string} page.query.required  - Enter a page no.
@@ -60,7 +60,7 @@ export class DiscoveryController {
     /**
      * GET /api/discovery/member
      * @summary discoverMember
-     * @tags discover
+     * @tags discovery
      * @security BasicAuth
      * @param {string} query.query.required  - Enter a query
      * @param {string} page.query.required  - Enter a page no.

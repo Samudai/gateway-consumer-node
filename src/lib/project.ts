@@ -5,6 +5,7 @@ import { IMember, Project, Task, TaskFormResponse } from '../controllers/project
 import { NotionTaskResponse } from '../utils/types';
 import { bulkMemberMap } from './memberUtils';
 import { getMemberIDs } from './notion';
+import { ProjectResponse } from '../controllers/projectController/utils/types';
 
 const projectService = process.env.SERVICE_PROJECT;
 
@@ -209,3 +210,34 @@ export const getProject = async (project_id: string): Promise<Project | null> =>
         return null;
     }
 };
+
+export const getDepartments = async (projects : ProjectResponse[]) : Promise<any | null>  => {
+    try {
+        const departments = projects
+                    .filter((project: any) => project.department)
+                    .map((project: any) => {
+                        return {
+                            dao_id: project.link_id,
+                            department_id: project.department,
+                        };
+                    });
+
+                const depMap = new Map();
+                await Promise.all(
+                    departments.map(async (department: any) => {
+                        const departmentResponse = await axios.get(
+                            `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
+                        );
+                        departmentResponse.data.forEach((dep: any) => {
+                            if (dep.department_id === department.department_id) {
+                                depMap.set(dep.department_id, dep.name);
+                            }
+                        });
+                    })
+                );
+                return depMap;
+    }
+    catch(err){
+        return err;
+    }
+}

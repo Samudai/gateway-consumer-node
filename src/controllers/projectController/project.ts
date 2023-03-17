@@ -2,6 +2,7 @@ import axios from 'axios';
 import { Request, Response } from 'express';
 import { getAccessLevel, getMemberAccessForDAO, getVisibilityAccessLevel } from '../../lib/accessHelpers';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
+import { getDepartments } from '../../lib/project';
 import { AccessType } from '../amsController/utils/types';
 import { DAOEventContext, DAOEventType } from '../discoveryController/utils/enums';
 import { DAOEvent } from '../discoveryController/utils/types';
@@ -201,6 +202,7 @@ export class ProjectController {
             let projectResponses: ProjectResponse[] = [];
             let memberList: IMember[] = [];
             if (projects) {
+                const depMap = await getDepartments(projects);
                 for (const project of projects) {
                     const daoAccess = await getMemberAccessForDAO(memberId, project.link_id);
                     let highestAccess = getVisibilityAccessLevel(
@@ -226,7 +228,10 @@ export class ProjectController {
                         });
                     }
                 }
-
+                projectResponses = projectResponses.map((project: any) => {
+                    project.department = depMap.get(project.department) || '';
+                    return project;
+                });
                 return res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });
             } else {
                 return res.status(200).send({ message: 'Projects fetched successfully', data: [] });
@@ -258,6 +263,8 @@ export class ProjectController {
             let projectResponses: ProjectResponse[] = [];
             let memberList: IMember[] = [];
             if (projects) {
+                const depMap = await getDepartments(projects);
+
                 for (const project of projects) {
                     const daoAccess = await getMemberAccessForDAO(member_id, project.link_id);
                     console.log(daoAccess);
@@ -283,6 +290,11 @@ export class ProjectController {
                         });
                     }
                 }
+
+                projectResponses = projectResponses.map((project: any) => {
+                    project.department = depMap.get(project.department) || '';
+                    return project;
+                });
 
                 return res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });
             } else {

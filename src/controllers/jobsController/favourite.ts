@@ -5,6 +5,15 @@ import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Res
 import { FavouriteJob } from './utils/types';
 
 export class JobsFavouriteController {
+    /**
+     * POST /api/favourite/create
+     * @summary create
+     * @tags favourite
+     * @security BasicAuth
+     * @param {FavouriteJob} request.body.required
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const favourtie: FavouriteJob = req.body.favourtie;
@@ -17,6 +26,16 @@ export class JobsFavouriteController {
         }
     };
 
+    /**
+     * GET /api/favourite/get/member/{memberId}
+     * @summary getFavouriteForMember
+     * @tags bounty
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @param {string} page.query.required - Enter a page no.
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getFavouriteForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
@@ -32,6 +51,15 @@ export class JobsFavouriteController {
         }
     };
 
+    /**
+     * DELETE /api/favourite/delete/{favouriteId}
+     * @summary deleteFavourite
+     * @tags favourite
+     * @security BasicAuth
+     * @param {string} favouriteId.path - Enter a favouriteId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteFavourite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/favourite/delete/${req.params.favouriteId}`);
@@ -41,6 +69,15 @@ export class JobsFavouriteController {
         }
     };
 
+    /**
+     * GET /api/favourite/get/count/{jobId}
+     * @summary getCountForJob
+     * @tags favourite
+     * @security BasicAuth
+     * @param {string} jobId.path - Enter a jobId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getCountForJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/favourite/countbyjob/${req.params.jobId}`);

@@ -6,6 +6,25 @@ import { Networks } from './utils/networks';
 import { Auth, TxData } from './utils/types';
 
 export class ParcelController {
+    /**
+     * A type
+     * @typedef {object} getSf
+     * @property {Auth} auth - The auth
+     * @property {number} chainId - The chainId
+     * @property {string} proposalId - The proposalId
+     * @property {string} safeAddress - The safeAddress
+     * @property {TxData} txData - The txData
+     */
+
+    /**
+     * POST /api/parcel/get/safes
+     * @summary getSafes
+     * @tags parcel
+     * @security BasicAuth
+     * @param {getSf} request.body.required - getSf type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     getSafes = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const auth: Auth = req.body.auth;
@@ -35,6 +54,15 @@ export class ParcelController {
         }
     };
 
+    /**
+     * POST /api/parcel/get/balance
+     * @summary getSafeBalance
+     * @tags parcel
+     * @security BasicAuth
+     * @param {getSf} request.body.required - getSf type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     getSafeBalance = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const auth: Auth = req.body.auth;
@@ -65,6 +93,15 @@ export class ParcelController {
         }
     };
 
+    /**
+     * POST /api/parcel/create
+     * @summary createTx
+     * @tags parcel
+     * @security BasicAuth
+     * @param {getSf} request.body.required - getSf type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createTx = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const auth: Auth = req.body.auth;
@@ -98,6 +135,15 @@ export class ParcelController {
         }
     };
 
+    /**
+     * POST /api/parcel/get/safeInfo
+     * @summary getSafeInfo
+     * @tags parcel
+     * @security BasicAuth
+     * @param {getSf} request.body.required - getSf type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     getSafeInfo = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const auth: Auth = req.body.auth;
@@ -129,6 +175,15 @@ export class ParcelController {
         }
     };
 
+    /**
+     * POST /api/parcel/get/status
+     * @summary getProposalStatus
+     * @tags parcel
+     * @security BasicAuth
+     * @param {getSf} request.body.required - getSf type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     getProposalStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const chainId: number = req.body.chainId;

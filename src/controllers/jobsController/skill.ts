@@ -22,6 +22,14 @@ export class SkillConroller {
     //   }
     // };
 
+    /**
+     * GET /api/skill/list/job
+     * @summary getSkillListForJob
+     * @tags skill
+     * @security BasicAuth
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getSkillListForJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/skill/list/job`);
@@ -31,6 +39,14 @@ export class SkillConroller {
         }
     };
 
+    /**
+     * GET /api/skill/list/bounty
+     * @summary getSkillListForBounty
+     * @tags skill
+     * @security BasicAuth
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getSkillListForBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/skill/list/bounty`);

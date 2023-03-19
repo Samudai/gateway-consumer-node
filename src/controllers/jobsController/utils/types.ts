@@ -12,6 +12,11 @@ interface Metadata {
     [key: string]: any;
 }
 
+/**
+ * Opportunity Type
+ * @typedef {Opportunity} Opportunity
+ *
+ */
 export type Opportunity = {
     job_id: string;
     dao_id: string;
@@ -47,6 +52,11 @@ export type Opportunity = {
     payout_currency: string;
 };
 
+/**
+ * Applicant Type
+ * @typedef {Applicant} Applicant
+ *
+ */
 export type Applicant = {
     applicant_id: string;
     job_id: string;
@@ -60,6 +70,11 @@ export type Applicant = {
     updated_at?: string;
 };
 
+/**
+ * JobFilter Type
+ * @typedef {JobFilter} JobFilter
+ *
+ */
 export type JobFilter = {
     dao_ids?: string[];
     tags?: string[];
@@ -71,6 +86,11 @@ export type JobFilter = {
     };
 };
 
+/**
+ * JobFile Type
+ * @typedef {JobFile} JobFile
+ *
+ */
 export type JobFile = {
     job_file_id: string;
     job_id: string;
@@ -84,6 +104,11 @@ export type JobFile = {
 
 //Bounty
 
+/**
+ * Bounty Type
+ * @typedef {Bounty} Bounty
+ *
+ */
 export type Bounty = {
     bounty_id: string;
     dao_id: string;
@@ -111,6 +136,11 @@ export type Bounty = {
     updated_at?: string;
 };
 
+/**
+ * Submission Type
+ * @typedef {Submission} Submission
+ *
+ */
 export type Submission = {
     submission_id: string;
     bounty_id: string;
@@ -126,6 +156,11 @@ export type Submission = {
     updated_at?: string;
 };
 
+/**
+ * BountyFilter Type
+ * @typedef {BountyFilter} BountyFilter
+ *
+ */
 export type BountyFilter = {
     dao_ids?: string[];
     tags?: string[];
@@ -136,6 +171,11 @@ export type BountyFilter = {
     };
 };
 
+/**
+ * BountyFile Type
+ * @typedef {BountyFile} BountyFile
+ *
+ */
 export type BountyFile = {
     bounty_file_id: string;
     bounty_id: string;
@@ -147,6 +187,11 @@ export type BountyFile = {
     updated_at?: string;
 };
 
+/**
+ * FavouriteJob Type
+ * @typedef {FavouriteJob} FavouriteJob
+ *
+ */
 export type FavouriteJob = {
     favourite_id: string;
     job_id: string;

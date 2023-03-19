@@ -9,6 +9,15 @@ import { FetchMemberType } from './utils/enums';
 import { Member, MemberFetch, MemberFilter, Onboarding, Social } from './utils/types';
 
 export class MemberController {
+    /**
+     * POST /api/member/fetch
+     * @summary fetchMember
+     * @tags member
+     * @security BasicAuth
+     * @param {MemberFetch} request.body.required - MemberFetch type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     fetchMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member: MemberFetch = req.body.member;
@@ -58,6 +67,22 @@ export class MemberController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} updateMem
+     * @property {Member} member.required - The Member
+     * @property {Array<Social>} socials.required - The socials
+     */
+
+    /**
+     * POST /api/member/update
+     * @summary updateMember
+     * @tags member
+     * @security BasicAuth
+     * @param {updateMem} request.body.required - updateMem type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member: Member = req.body.member;
@@ -81,6 +106,15 @@ export class MemberController {
         }
     };
 
+    /**
+     * DELETE /api/member/delete/{memberId}
+     * @summary deleteMember
+     * @tags member
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -91,6 +125,15 @@ export class MemberController {
         }
     };
 
+    /**
+     * POST /api/member/getmembers
+     * @summary getMembersBulk
+     * @tags member
+     * @security BasicAuth
+     * @param {Array<string>} request.body.required - memberIds type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     getMembersBulk = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_ids: string[] = req.body.memberIds;
@@ -124,6 +167,16 @@ export class MemberController {
             return next(new ErrorException(err, 'Error while fetching members'));
         }
     };
+
+    /**
+     * GET /api/member/checkusername/{username}
+     * @summary checkUserName
+     * @tags member
+     * @security BasicAuth
+     * @param {string} username.path - Enter a username
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     checkUserName = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const username = req.params.username;
@@ -134,6 +187,23 @@ export class MemberController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} createProf
+     * @property {string} memberId.required - The memberId
+     * @property {string} nftProfileLink.required - The nftProfileLink
+     * @property {string} typeOfProfilePicture.required - The typeOfProfilePicture
+     */
+
+    /**
+     * POST /api/member/uploadProfilePicture
+     * @summary createProfilePicture
+     * @tags member
+     * @security BasicAuth
+     * @param {createProf} request.body.required - createProf type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createProfilePicture = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.body.memberId;
@@ -170,6 +240,15 @@ export class MemberController {
         }
     };
 
+    /**
+     * POST /api/member/update/pfp
+     * @summary updateProfilePicture
+     * @tags member
+     * @security BasicAuth
+     * @param {createProf} request.body.required - createProf type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateProfilePicture = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.body.memberId;
@@ -199,6 +278,22 @@ export class MemberController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} updateSubdom
+     * @property {string} memberId.required - The memberId
+     * @property {string} subdomain.required - The subdomain
+     */
+
+    /**
+     * POST /api/member/update/subdomain
+     * @summary updateSubdomainForMember
+     * @tags member
+     * @security BasicAuth
+     * @param {updateSubdom} request.body.required - updateSubdom type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateSubdomainForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.body.memberId;
@@ -213,6 +308,15 @@ export class MemberController {
         }
     };
 
+    /**
+     * GET /api/member/get/invitecount/{memberId}
+     * @summary getInviteCountForMember
+     * @tags member
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getInviteCountForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -223,6 +327,22 @@ export class MemberController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} updateSkill
+     * @property {string} memberId.required - The memberId
+     * @property {Array<string>} skills.required - The skills
+     */
+
+    /**
+     * POST /api/member/update/subdomain
+     * @summary updateSkillsForMember
+     * @tags member
+     * @security BasicAuth
+     * @param {updateSkill} request.body.required - updateSkill type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateSkillsForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.body.memberId;
@@ -237,6 +357,14 @@ export class MemberController {
         }
     };
 
+    /**
+     * GET /api/member/skill/getall
+     * @summary listSkills
+     * @tags member
+     * @security BasicAuth
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listSkills = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/skill/list`);
@@ -246,6 +374,15 @@ export class MemberController {
         }
     };
 
+    /**
+     * POST /api/member/onboarding
+     * @summary updateOnBoarding
+     * @tags member
+     * @security BasicAuth
+     * @param {Onboarding} request.body.required - Onboarding type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateOnBoarding = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const onBoarding: Onboarding = req.body.onBoarding;
@@ -258,6 +395,22 @@ export class MemberController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} updateCer
+     * @property {string} memberId.required - The memberId
+     * @property {string} streamId.required - The streamId
+     */
+
+    /**
+     * POST /api/member/update/ceramic
+     * @summary updateCeramicStream
+     * @tags member
+     * @security BasicAuth
+     * @param {updateCer} request.body.required - updateCer type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateCeramicStream = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.body.memberId;

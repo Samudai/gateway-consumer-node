@@ -13,6 +13,15 @@ import {
 import { ClanRole, FetchMemberType } from './utils/enums';
 import { Clan, ClanInvite, ClanMember, ClanMemberInfo, ClanProjectInfo, ClanResponse, ClanView } from './utils/types';
 export class ClansController {
+    /**
+     * POST /api/clan/create
+     * @summary createClan
+     * @tags clan
+     * @security BasicAuth
+     * @param {Clan} request.body.required - Clan type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createClan = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const clan: Clan = req.body.clan;
@@ -47,6 +56,15 @@ export class ClansController {
         }
     };
 
+    /**
+     * POST /api/clan/addmember
+     * @summary addClanMember
+     * @tags clan
+     * @security BasicAuth
+     * @param {ClanMember} request.body.required - ClanMember type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     addClanMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const clan_member: ClanMember = req.body.clanMember;
@@ -60,6 +78,15 @@ export class ClansController {
         }
     };
 
+    /**
+     * GET /api/clan/get/{clanId}
+     * @summary getClan
+     * @tags clan
+     * @security BasicAuth
+     * @param {string} clanId.path - Enter a clanId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getClan = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const clanId = req.params.clanId;
@@ -124,6 +151,15 @@ export class ClansController {
         }
     };
 
+    /**
+     * POST /api/clan/update
+     * @summary updateClan
+     * @tags clan
+     * @security BasicAuth
+     * @param {Clan} request.body.required - Clan type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateClan = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const clan: Clan = req.body.clan;
@@ -137,6 +173,15 @@ export class ClansController {
         }
     };
 
+    /**
+     * DELETE /api/clan/delete/{clanId}
+     * @summary deleteClan
+     * @tags clan
+     * @security BasicAuth
+     * @param {string} clanId.path - Enter a clanId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteClan = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const clanId = req.params.clanId;
@@ -148,6 +193,16 @@ export class ClansController {
         }
     };
 
+    /**
+     * DELETE /api/clan/removemember/{clanId}/{memberId}
+     * @summary removeClanMember
+     * @tags clan
+     * @security BasicAuth
+     * @param {string} clanId.path - Enter a clanId
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     removeClanMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.params.memberId;
@@ -162,6 +217,15 @@ export class ClansController {
         }
     };
 
+    /**
+     * GET /api/clan/get/bymember/{memberId}
+     * @summary getClansByMember
+     * @tags clan
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getClansByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -174,8 +238,16 @@ export class ClansController {
         }
     };
 
+    /**
+     * POST /api/clan/invite/create
+     * @summary createClanInvite
+     * @tags clan
+     * @security BasicAuth
+     * @param {ClanInvite} request.body.required - ClanInvite type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     //Clan invites
-
     createClanInvite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const clan_invite: ClanInvite = req.body.clanInvite;
@@ -189,6 +261,15 @@ export class ClansController {
         }
     };
 
+    /**
+     * GET /api/clan/invite/get/{clanId}
+     * @summary getClanInvite
+     * @tags clan
+     * @security BasicAuth
+     * @param {string} clanId.path - Enter a clanId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getClanInvite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const clanId = req.params.clanId;
@@ -200,6 +281,15 @@ export class ClansController {
         }
     };
 
+    /**
+     * POST /api/clan/invite/update
+     * @summary updateClanInvite
+     * @tags clan
+     * @security BasicAuth
+     * @param {ClanInvite} request.body.required - ClanInvite type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateClanInvite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const clanInvite: ClanInvite = req.body.clanInvite;
@@ -213,6 +303,15 @@ export class ClansController {
         }
     };
 
+    /**
+     * GET /api/clan/invite/receiver/{receiverId}
+     * @summary getClanInviteForReceiver
+     * @tags clan
+     * @security BasicAuth
+     * @param {string} receiverId.path - Enter a receiverId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getClanInviteForReceiver = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const receiverId = req.params.receiverId;
@@ -224,6 +323,15 @@ export class ClansController {
         }
     };
 
+    /**
+     * DELETE /api/clan/invite/delete/{inviteId}
+     * @summary getClanInviteForReceiver
+     * @tags clan
+     * @security BasicAuth
+     * @param {string} inviteId.path - Enter a inviteId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteClanInvite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const clanInviteId = req.params.clanInviteId;

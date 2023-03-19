@@ -8,6 +8,22 @@ import { MemberReward } from '../memberController/utils/types';
 import { IMember, Payment } from './utils/types';
 
 export class PaymentController {
+    /**
+     * A type
+     * @typedef {object} addPay
+     * @property {Payment} payment - The payment
+     * @property {MemberReward} reward - The reward
+     */
+
+    /**
+     * POST /api/payment/add
+     * @summary addPayment
+     * @tags payment
+     * @security BasicAuth
+     * @param {addPay} request.body.required - addPay type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     addPayment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const payment: Payment = req.body.payment;
@@ -44,6 +60,15 @@ export class PaymentController {
         }
     };
 
+    /**
+     * GET /api/payment/get/dao/{daoId}
+     * @summary getPlatformPaymentsForDAO
+     * @tags payment
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getPlatformPaymentsForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -55,6 +80,15 @@ export class PaymentController {
         }
     };
 
+    /**
+     * GET /api/payment/get/member/{memberId}
+     * @summary getPlatformPaymentsForMember
+     * @tags payment
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getPlatformPaymentsForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -65,6 +99,15 @@ export class PaymentController {
         }
     };
 
+    /**
+     * GET /api/payment/get/task/{taskId}
+     * @summary getPaymentForTask
+     * @tags payment
+     * @security BasicAuth
+     * @param {string} taskId.path - Enter a taskId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getPaymentForTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const taskId = req.params.taskId;
@@ -75,6 +118,15 @@ export class PaymentController {
         }
     };
 
+    /**
+     * GET /api/payment/get/payment/{paymentId}
+     * @summary getPayment
+     * @tags payment
+     * @security BasicAuth
+     * @param {string} paymentId.path - Enter a paymentId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getPayment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const paymentId = req.params.paymentId;
@@ -85,6 +137,24 @@ export class PaymentController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} updateStat
+     * @property {string} paymentId - The paymentId
+     * @property {string} completedAt - The completedAt
+     * @property {string} updatedBy - The updatedBy
+     * @property {string} status - The status
+     */
+
+    /**
+     * POST /api/payment/update/status
+     * @summary updateStatus
+     * @tags payment
+     * @security BasicAuth
+     * @param {updateStat} request.body.required - updateStat type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { paymentId, completedAt, updatedBy, status } = req.body;

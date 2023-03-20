@@ -2,16 +2,22 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import { getDAOForMember } from '../../lib/daoHelpers';
 import { auth, getAllDatabase, getDatabase, getDatabaseProperties, getPages } from '../../lib/notion';
-import {
-    createProjectFromNotion,
-    createTaskFromNotion
-} from '../../lib/project';
+import { createProjectFromNotion, createTaskFromNotion } from '../../lib/project';
 import { MemberOnboardingFlowStep } from '../../utils/enums';
 import { CreateNotionTaskParam, PropertyValue } from './utils/types';
 
 export class NotionController {
     serviceNotion = `${process.env.SERVICE_PLUGIN}/plugins/notion`;
 
+    /**
+     * POST /api/plugin/notion/auth
+     * @summary auth
+     * @tags plugin
+     * @security BasicAuth
+     * @param {authGit} request.body.required - authGit type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     auth = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.body.member_id;
@@ -108,6 +114,15 @@ export class NotionController {
         }
     };
 
+    /**
+     * POST /api/plugin/notion/getalldatabase
+     * @summary getAllDatabase
+     * @tags plugin
+     * @security BasicAuth
+     * @param {string} request.body.required - member_id type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     getAllDatabase = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.body.member_id;
@@ -131,6 +146,22 @@ export class NotionController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} getData
+     * @property {string} member_id - The member_id
+     * @property {string} database_id - The database_id
+     */
+
+    /**
+     * POST /api/plugin/notion/getdatabaseproperties
+     * @summary getDatabaseProperties
+     * @tags plugin
+     * @security BasicAuth
+     * @param {getData} request.body.required - getData type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     getDatabaseProperties = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.body.member_id;
@@ -155,6 +186,26 @@ export class NotionController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} impData
+     * @property {string} member_id - The member_id
+     * @property {string} database_id - The database_id
+     * @property {string} dao_id - The dao_id
+     * @property {Array<PropertyValue>} property - The property
+     * @property {string} department - The department
+     * @property {string} notion_property - The notion_property
+     */
+
+    /**
+     * POST /api/plugin/notion/getdatabaseproperties
+     * @summary importDatabase
+     * @tags plugin
+     * @security BasicAuth
+     * @param {getData} request.body.required - getData type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     importDatabase = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.body.member_id;
@@ -195,6 +246,15 @@ export class NotionController {
         }
     };
 
+    /**
+     * GET /api/plugin/notion/exists/{memberId}
+     * @summary isExists
+     * @tags plugin
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     isExists = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.params.memberId;
@@ -218,6 +278,15 @@ export class NotionController {
         }
     };
 
+    /**
+     * DELETE /api/plugin/notion/delete/{memberId}
+     * @summary deleteNotion
+     * @tags plugin
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteNotion = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.params.memberId;

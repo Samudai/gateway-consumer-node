@@ -7,6 +7,23 @@ import { DAOOnboardingFlowStep, MemberOnboardingFlowStep } from '../../utils/enu
 export class GcalController {
     serviceGcal = `${process.env.SERVICE_PLUGIN}/plugins/gcal`;
 
+    /**
+     * A type
+     * @typedef {object} authG
+     * @property {string} linkId - The linkId
+     * @property {string} code - The code
+     * @property {string} redirectUri - The redirectUri
+     */
+
+    /**
+     * POST /api/plugin/gcal/auth
+     * @summary auth
+     * @tags plugin
+     * @security BasicAuth
+     * @param {authG} request.body.required - authG type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     auth = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const link_id = req.body.linkId;
@@ -80,6 +97,15 @@ export class GcalController {
         }
     };
 
+    /**
+     * GET /api/plugin/gcal/get/access/{linkId}
+     * @summary getCalAccessForMember
+     * @tags plugin
+     * @security BasicAuth
+     * @param {string} linkId.path - Enter a linkId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getCalAccessForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const link_id = req.params.linkId;
@@ -90,6 +116,15 @@ export class GcalController {
         }
     };
 
+    /**
+     * DELETE /api/plugin/gcal/delete/{linkId}
+     * @summary deleteGcalAccessForMember
+     * @tags plugin
+     * @security BasicAuth
+     * @param {string} linkId.path - Enter a linkId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteGcalAccessForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const link_id = req.params.linkId;

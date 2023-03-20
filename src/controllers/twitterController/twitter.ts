@@ -11,6 +11,23 @@ import {
 import { TwitterResponse } from './utils/types';
 
 export class TwitterController {
+    /**
+     * A type
+     * @typedef {object} verifyTw
+     * @property {string} username - The username
+     * @property {string} linkId - The linkId
+     * @property {string} address - The address
+     */
+
+    /**
+     * POST /api/twitter/verify
+     * @summary verifyTwitterUser
+     * @tags twitter
+     * @security BasicAuth
+     * @param {verifyTw} request.body.required - verifyTw type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     verifyTwitterUser = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.post(`${process.env.SERVICE_TWITTER}/twitter/verify`, {
@@ -57,6 +74,15 @@ export class TwitterController {
         }
     };
 
+    /**
+     * GET /api/twitter/get/featured/{linkId}
+     * @summary getFeaturedTweet
+     * @tags twitter
+     * @security BasicAuth
+     * @param {string} linkId.path - Enter a linkId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getFeaturedTweet = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/get/featured/${req.params.linkId}`);
@@ -133,6 +159,15 @@ export class TwitterController {
         }
     };
 
+    /**
+     * DELETE /api/twitter/delete/{linkId}
+     * @summary deleteTweet
+     * @tags twitter
+     * @security BasicAuth
+     * @param {string} linkId.path - Enter a linkId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteTweet = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const linkId = req.params.linkId;

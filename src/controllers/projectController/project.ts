@@ -9,6 +9,15 @@ import { DAOEvent } from '../discoveryController/utils/types';
 import { DAODetail, IMember, Project, ProjectColumn, ProjectResponse } from './utils/types';
 
 export class ProjectController {
+    /**
+     * POST /api/project/create
+     * @summary createProject
+     * @tags project
+     * @security BasicAuth
+     * @param {Project} request.body.required - Project type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project: Project = req.body.project;
@@ -77,6 +86,15 @@ export class ProjectController {
         }
     };
 
+    /**
+     * POST /api/project/update
+     * @summary updateProject
+     * @tags project
+     * @security BasicAuth
+     * @param {Project} request.body.required - Project type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project: Project = req.body.project;
@@ -89,6 +107,14 @@ export class ProjectController {
         }
     };
 
+    /**
+     * GET /api/project/getall
+     * @summary getAllProjects
+     * @tags project
+     * @security BasicAuth
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getAllProjects = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/getall`);
@@ -99,6 +125,15 @@ export class ProjectController {
         }
     };
 
+    /**
+     * GET /api/project/{projectId}
+     * @summary getProjectById
+     * @tags project
+     * @security BasicAuth
+     * @param {string} projectId.path - Enter a projectId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getProjectById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/${req.params.projectId}`);
@@ -165,6 +200,22 @@ export class ProjectController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} getProDao
+     * @property {string} member_id.required - The member_id
+     * @property {Array<DAODetail>} daos.required - The daos
+     */
+
+    /**
+     * POST /api/project/get/bymemberdao
+     * @summary getProjectByMemberDAO
+     * @tags project
+     * @security BasicAuth
+     * @param {getProDao} request.body.required
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     getProjectByMemberDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.body.member_id;
@@ -214,6 +265,15 @@ export class ProjectController {
         }
     };
 
+    /**
+     * POST /api/project/get/bymember
+     * @summary getProjectByMember
+     * @tags project
+     * @security BasicAuth
+     * @param {getProDao} request.body.required
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     getProjectByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.body.member_id;
@@ -264,6 +324,16 @@ export class ProjectController {
         }
     };
 
+    /**
+     * GET /api/project/getall/{linkId}
+     * @summary getByLinkId
+     * @tags provider
+     * @security BasicAuth
+     * @param {string} linkId.path.required - Enter a linkId
+     * @param {string} page.query - Enter a page query
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getByLinkId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
@@ -292,6 +362,17 @@ export class ProjectController {
         }
     };
 
+    /**
+     * DELETE /api/project/delete/{projectId}
+     * @summary deleteProject
+     * @tags project
+     * @security BasicAuth
+     * @param {string} projectId.path.required - Enter a projectId
+     * @param {string} daoid.header - Enter a daoid header
+     * @param {string} page.query - Enter a page query
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const projectId: string = req.params.projectId;
@@ -314,6 +395,14 @@ export class ProjectController {
         }
     };
 
+    /**
+     * GET /api/project/list/tags
+     * @summary listTags
+     * @tags project
+     * @security BasicAuth
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listTags = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/tag/list`);
@@ -336,6 +425,15 @@ export class ProjectController {
         }
     };
 
+    /**
+     * GET /api/project/contributor/{projectId}
+     * @summary listTags
+     * @tags project
+     * @security BasicAuth
+     * @param {string} projectId.path.required - Enter a projectId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getContributorByProjectId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             interface IContributor {
@@ -365,6 +463,24 @@ export class ProjectController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} upProCol
+     * @property {string} projectId - The projectId
+     * @property {Array<ProjectColumn>} columns - The columns
+     * @property {string} updatedBy - The updatedBy
+     * @property {string} totalCol - The totalCol
+     */
+
+    /**
+     * POST /api/project/update/columns
+     * @summary updateProjectColumn
+     * @tags project
+     * @security BasicAuth
+     * @param {upProCol} request.body.required - upProCol type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateProjectColumn = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project_id: string = req.body.projectId;
@@ -383,6 +499,24 @@ export class ProjectController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} upProCom
+     * @property {string} daoId - The daoId
+     * @property {string} projectId - The projectId
+     * @property {string} completed - The completed
+     * @property {string} updatedBy - The updatedBy
+     */
+
+    /**
+     * POST /api/project/update/status
+     * @summary updateProjectCompleted
+     * @tags project
+     * @security BasicAuth
+     * @param {upProCom} request.body.required - upProCom type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateProjectCompleted = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId: string = req.body.daoId;
@@ -412,6 +546,23 @@ export class ProjectController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} upProVis
+     * @property {string} projectId - The projectId
+     * @property {string} visibility - The visibility
+     * @property {string} updated_by - The updated_by
+     */
+
+    /**
+     * POST /api/project/update/visibility
+     * @summary updateProjectVisibility
+     * @tags project
+     * @security BasicAuth
+     * @param {upProVis} request.body.required - upProVis type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateProjectVisibility = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project_id: string = req.body.projectId;
@@ -429,6 +580,15 @@ export class ProjectController {
         }
     };
 
+    /**
+     * GET /api/project/get/workprogress/{daoId}
+     * @summary getWorkprogressForDAO
+     * @tags project
+     * @security BasicAuth
+     * @param {string} daoId.path.required - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getWorkprogressForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/project/workprogress/${req.params.daoId}`);
@@ -439,6 +599,16 @@ export class ProjectController {
         }
     };
 
+    /**
+     * GET /api/project/invite/access/{inviteCode}/{memberId}
+     * @summary addInviteForProject
+     * @tags project
+     * @security BasicAuth
+     * @param {string} inviteCode.path.required - Enter a inviteCode
+     * @param {string} memberId.path.required - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     addInviteForProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const invite_code = req.params.inviteCode;
@@ -455,6 +625,15 @@ export class ProjectController {
         }
     };
 
+    /**
+     * GET /api/project/get/investment/{daoId}
+     * @summary getInvestmentProjectForDAO
+     * @tags project
+     * @security BasicAuth
+     * @param {string} daoId.path.required - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getInvestmentProjectForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -466,6 +645,24 @@ export class ProjectController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} upPin
+     * @property {string} projectId - The projectId
+     * @property {string} linkId - The linkId
+     * @property {boolean} pinned - The pinned
+     * @property {string} updatedBy - The updatedBy
+     */
+
+    /**
+     * POST /api/project/update/pinned
+     * @summary updatePinnedProject
+     * @tags project
+     * @security BasicAuth
+     * @param {upPin} request.body.required - upProVis type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updatePinnedProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project_id: string = req.body.projectId;

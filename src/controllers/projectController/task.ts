@@ -16,6 +16,15 @@ import { ClanView } from '../memberController/utils/types';
 import { IMember, Task, TaskAssign, TaskResponse } from './utils/types';
 
 export class TaskController {
+    /**
+     * POST /api/task/create
+     * @summary createTask
+     * @tags task
+     * @security BasicAuth
+     * @param {Task} request.body.required - Task type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task: Task = req.body.task;
@@ -44,6 +53,15 @@ export class TaskController {
         }
     };
 
+    /**
+     * POST /api/task/update
+     * @summary updateTask
+     * @tags task
+     * @security BasicAuth
+     * @param {Task} request.body.required - Task type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task: Task = req.body.task;
@@ -57,6 +75,23 @@ export class TaskController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} addFeed
+     * @property {string} taskId.required - The taskId
+     * @property {string} feedback.required - The feedback
+     * @property {string} updated_by.required - The updated_by
+     */
+
+    /**
+     * POST /api/task/feedback
+     * @summary addFeedBack
+     * @tags task
+     * @security BasicAuth
+     * @param {addFeed} request.body.required - addFeed type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     addFeedBack = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { taskId, feedback, updated_by } = req.body;
@@ -72,6 +107,15 @@ export class TaskController {
         }
     };
 
+    /**
+     * POST /api/task/assign
+     * @summary assignTask
+     * @tags task
+     * @security BasicAuth
+     * @param {TaskAssign} request.body.required - TaskAssign type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     assignTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const taskAssign: TaskAssign = req.body.taskAssign;
@@ -89,6 +133,15 @@ export class TaskController {
         }
     };
 
+    /**
+     * GET /api/task/alltask/{projectId}
+     * @summary getTaskForProject
+     * @tags task
+     * @security BasicAuth
+     * @param {string} projectId.path.required - Enter a projectId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getTaskForProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result: any = await axios.get(`${process.env.SERVICE_PROJECT}/task/alltask/${req.params.projectId}`);
@@ -126,6 +179,15 @@ export class TaskController {
         }
     };
 
+    /**
+     * GET /api/task/{taskId}
+     * @summary getTaskById
+     * @tags task
+     * @security BasicAuth
+     * @param {string} taskId.path.required - Enter a taskId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getTaskById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);
@@ -189,6 +251,23 @@ export class TaskController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} upTCol
+     * @property {string} taskId.required - The taskId
+     * @property {string} col.required - The col
+     * @property {string} updated_by.required - The updated_by
+     */
+
+    /**
+     * POST /api/task/update/column
+     * @summary updateTaskColumn
+     * @tags task
+     * @security BasicAuth
+     * @param {upTCol} request.body.required - upTCol type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateTaskColumn = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { task_id, col, updated_by } = req.body;
@@ -204,6 +283,15 @@ export class TaskController {
         }
     };
 
+    /**
+     * DELETE /api/task/delete/{taskId}
+     * @summary getTaskById
+     * @tags task
+     * @security BasicAuth
+     * @param {string} taskId.path.required - Enter a taskId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const taskId: string = req.params.taskId;
@@ -271,6 +359,25 @@ export class TaskController {
     //     }
     // };
 
+    /**
+     * A type
+     * @typedef {object} upTPos
+     * @property {string} project_id.required - The project_id
+     * @property {string} task_id.required - The task_id
+     * @property {string} position.required - The position
+     * @property {string} col.required - The col
+     * @property {string} updated_by.required - The updated_by
+     */
+
+    /**
+     * POST /api/task/update/position
+     * @summary updateTaskPosition
+     * @tags task
+     * @security BasicAuth
+     * @param {upTPos} request.body.required - upTPos type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateTaskPosition = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const project_id = req.body.project_id;
@@ -292,6 +399,15 @@ export class TaskController {
         }
     };
 
+    /**
+     * GET /api/task/get/personaltask/{memberId}
+     * @summary getMemberPersonalTask
+     * @tags task
+     * @security BasicAuth
+     * @param {string} memberId.path.required - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getMemberPersonalTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/personaltask/${req.params.memberId}`);
@@ -301,6 +417,15 @@ export class TaskController {
         }
     };
 
+    /**
+     * GET /api/task/get/assignedtask/{memberId}
+     * @summary getMemberAssignedTask
+     * @tags task
+     * @security BasicAuth
+     * @param {string} memberId.path.required - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getMemberAssignedTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/assignedtask/${req.params.memberId}`);
@@ -310,6 +435,15 @@ export class TaskController {
         }
     };
 
+    /**
+     * POST /api/task/update/column/bulk
+     * @summary updateColumnBulk
+     * @tags task
+     * @security BasicAuth
+     * @param {Array<Task>} request.body.required - Task type array
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateColumnBulk = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const tasks = req.body.tasks;
@@ -323,6 +457,21 @@ export class TaskController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} upVC
+     * @property {string} task_id.required - The task_id
+     * @property {string} member_id.required - The member_id
+     */
+    /**
+     * POST /api/task/update/vcstatus
+     * @summary updateVCClaimStatus
+     * @tags task
+     * @security BasicAuth
+     * @param {upVC} request.body.required - upVC type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateVCClaimStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task_id = req.body.task_id;
@@ -338,6 +487,22 @@ export class TaskController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} upTPay
+     * @property {string} task_id.required - The task_id
+     * @property {string} payment_created.required - The payment_created
+     * @property {string} updated_by.required - The updated_by
+     */
+    /**
+     * POST /api/task/update/payment
+     * @summary updateTaskPaymentStatus
+     * @tags task
+     * @security BasicAuth
+     * @param {upTPay} request.body.required - upTPay type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateTaskPaymentStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task_id = req.body.task_id;
@@ -355,6 +520,22 @@ export class TaskController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} upPout
+     * @property {string} task_id.required - The task_id
+     * @property {string} payout.required - The payout
+     * @property {string} updated_by.required - The updated_by
+     */
+    /**
+     * POST /api/task/update/payout
+     * @summary updatePayout
+     * @tags task
+     * @security BasicAuth
+     * @param {upPout} request.body.required - upPout type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updatePayout = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task_id = req.body.task_id;

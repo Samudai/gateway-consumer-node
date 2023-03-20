@@ -5,6 +5,23 @@ import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Res
 import { AccessControlConditions, ResourceId } from './utils/types';
 
 export class TokenGatingController {
+    /**
+     * A type
+     * @typedef {object} addTok
+     * @property {string} daoId - The daoId
+     * @property {AccessControlConditions} accessControlConditions - The accessControlConditions
+     * @property {ResourceId} resourceId - The resourceId
+     */
+
+    /**
+     * POST /api/web3/tokengating/add
+     * @summary addTokenGating
+     * @tags web3
+     * @security BasicAuth
+     * @param {addTok} request.body.required - addTok type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     addTokenGating = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.body.daoId;
@@ -27,6 +44,15 @@ export class TokenGatingController {
         }
     };
 
+    /**
+     * GET /api/web3/tokengating/get/{daoId}
+     * @summary getTokenGating
+     * @tags web3
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getTokenGating = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.params.daoId;
@@ -37,6 +63,15 @@ export class TokenGatingController {
         }
     };
 
+    /**
+     * DELETE /api/web3/tokengating/delete/{daoId}
+     * @summary deleteTokenGating
+     * @tags web3
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteTokenGating = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.params.daoId;

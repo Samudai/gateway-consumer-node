@@ -4,6 +4,15 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { FetchSuccess } from '../../lib/helper/Responsehandler';
 
 export class Web3Controller {
+    /**
+     * GET /api/web3/token/get/{address}
+     * @summary getTokenFromContract
+     * @tags web3
+     * @security BasicAuth
+     * @param {string} address.path - Enter a contract address
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getTokenFromContract = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const contractAddress = req.params.address;

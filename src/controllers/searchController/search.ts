@@ -7,6 +7,17 @@ import { MemberResponse } from '../memberController/utils/types';
 import { UniversalSearchResponse } from './utils/types';
 
 export class SearchController {
+    /**
+     * GET /api/search/member/{query}
+     * @summary memberSearch
+     * @tags search
+     * @security BasicAuth
+     * @param {string} query.path.required - Enter a query
+     * @param {string} skills.query - Enter a skills query
+     * @param {string} page.query - Enter a page query
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     memberSearch = async (req: Request, res: Response, next: NextFunction) => {
         try {
             let query = decodeURIComponent(req.params.query as string);
@@ -28,6 +39,16 @@ export class SearchController {
         }
     };
 
+    /**
+     * GET /api/search/dao/{query}
+     * @summary daoSearch
+     * @tags search
+     * @security BasicAuth
+     * @param {string} query.path.required - Enter a query
+     * @param {string} page.query - Enter a page query
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     daoSearch = async (req: Request, res: Response, next: NextFunction) => {
         try {
             let query = decodeURIComponent(req.params.query);
@@ -45,6 +66,17 @@ export class SearchController {
         }
     };
 
+    /**
+     * GET /api/search/daomember/{daoId}
+     * @summary daoMemberSearch
+     * @tags search
+     * @security BasicAuth
+     * @param {string} daoId.path.required - Enter a daoId
+     * @param {string} query.query.required - Enter a "query" query
+     * @param {string} page.query.required - Enter a page query
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     daoMemberSearch = async (req: Request, res: Response, next: NextFunction) => {
         try {
             //Get the DAO ID from the request
@@ -74,6 +106,16 @@ export class SearchController {
         }
     };
 
+    /**
+     * GET /api/search/project/{query}
+     * @summary projectSearch
+     * @tags search
+     * @security BasicAuth
+     * @param {string} query.path.required - Enter a query
+     * @param {string} daoId.query - Enter a "daoId" query
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     projectSearch = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const query = decodeURIComponent(req.params.query);
@@ -97,6 +139,16 @@ export class SearchController {
         }
     };
 
+    /**
+     * GET /api/search/universal/{query}
+     * @summary universalSearch
+     * @tags search
+     * @security BasicAuth
+     * @param {string} query.path.required - Enter a query
+     * @param {string} page.query - Enter a "page" query
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     universalSearch = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const query = decodeURIComponent(req.params.query);

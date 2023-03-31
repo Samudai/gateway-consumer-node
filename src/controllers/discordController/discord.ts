@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { getGuildsWithSteps } from '../../lib/guilds';
-import { FetchSuccess } from '../../lib/helper/Responsehandler';
+import { DeleteSuccess, FetchSuccess, UniversalSuccess } from '../../lib/helper/Responsehandler';
 import { FetchMemberType } from '../memberController/utils/enums';
 
 export class DiscordController {
@@ -45,6 +45,20 @@ export class DiscordController {
             const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
 
             return new FetchSuccess(res, 'Guilds', { guildsInfo, memberGuilds });
+        } catch (err: any) {
+            return next(new ErrorException(err, 'Error while fetching events'));
+        }
+    };
+
+    disconnectDiscord = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.params.memberId;
+            const discordId = await axios.get(`${process.env.SERVICE_MEMBER}/member/fetch/discordid/${memberId}`);
+            console.log(discordId.data.discord_user_id);
+            const result = await axios.delete(
+                `${process.env.SERVICE_DISCORD}/discord/disconnect/${memberId}/${discordId.data.discord_user_id}`
+            );
+            return new DeleteSuccess(res, 'Disconnect', result);
         } catch (err: any) {
             return next(new ErrorException(err, 'Error while fetching events'));
         }

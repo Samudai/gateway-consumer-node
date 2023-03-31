@@ -16,7 +16,7 @@ export class DiscordRouter {
         this.router.get('/get/events/byguild/:guildId', this.discordController.getEventsByGuildId);
         this.router.get('/get/events/bymember/:memberId', this.discordController.getEventsByMemberId);
         this.router.get('/get/guilds/:memberId', this.discordController.getMemberGuildsForOnboarding);
-
+        this.router.post('/disconnect/:memberId', this.discordController.disconnectDiscord);
         this.app.use('/api/discord', this.router);
     };
 }

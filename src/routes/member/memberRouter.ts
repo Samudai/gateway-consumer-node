@@ -53,7 +53,7 @@ export class MemberRouter {
         this.router.post('/completeOnboarding', this.signupController.completeMemberOnboarding);
 
         //Member -
-        this.router.get('/fetch/:type/:value', requireVerifyAuth, this.memberController.fetchMember);
+        this.router.post('/fetch', requireVerifyAuth, this.memberController.fetchMember);
         this.router.post('/getmembers', requireVerifyAuth, this.memberController.getMembersBulk);
         this.router.post('/update', requireVerifyAuth, this.memberController.updateMember);
         this.router.delete('/delete/:memberId', requireVerifyAuth, this.memberController.deleteMember);

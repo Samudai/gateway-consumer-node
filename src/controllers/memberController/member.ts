@@ -11,36 +11,35 @@ import { Member, MemberFetch, MemberFilter, Onboarding, Social } from './utils/t
 export class MemberController {
     fetchMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const type = req.params.type;
-            const value = req.params.value
+            const member: MemberFetch = req.body.member;
             let member_id = '';
             let username = '';
             let wallet_address = '';
             let discord_user_id = '';
             let memberResult: any;
-            if (type === FetchMemberType.MEMBER_ID) {
-                member_id = value;
+            if (member.type === FetchMemberType.MEMBER_ID) {
+                member_id = member.value;
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                     type: FetchMemberType.MEMBER_ID,
                     member_id,
                 });
                 memberResult = result.data;
-            } else if (type === FetchMemberType.USERNAME) {
-                username = value;
+            } else if (member.type === FetchMemberType.USERNAME) {
+                username = member.value;
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                     type: FetchMemberType.USERNAME,
                     username,
                 });
                 memberResult = result.data;
-            } else if (type === FetchMemberType.WALLET_ADDRESS) {
-                wallet_address = value;
+            } else if (member.type === FetchMemberType.WALLET_ADDRESS) {
+                wallet_address = member.value;
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                     type: FetchMemberType.WALLET_ADDRESS,
                     wallet_address,
                 });
                 memberResult = result.data;
-            } else if (type === FetchMemberType.DISCORD_ID) {
-                discord_user_id = value;
+            } else if (member.type === FetchMemberType.DISCORD_ID) {
+                discord_user_id = member.value;
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                     type: FetchMemberType.DISCORD_ID,
                     discord_user_id,

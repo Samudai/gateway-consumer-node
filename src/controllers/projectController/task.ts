@@ -372,4 +372,59 @@ export class TaskController {
             next(new ErrorException(err, 'Error while updating task payout'));
         }
     };
+
+    archiveTask = async (req : Request, res : Response, next : NextFunction) => {
+        try{
+            const task_id = req.body.task_id;
+            const archive = req.body.archive;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/archivetask`, {
+                task_id: task_id,
+                archive: archive
+            });
+
+            new UpdateSuccess(res, 'ARCHIVE TASK', result);
+        }
+        catch (err: any) {
+            next(new ErrorException(err, 'Error while archiving Task'));
+        }
+    }
+
+    getArchivedTaskForProject = async (req : Request, res : Response, next : NextFunction) => {
+        try{
+            const result: any = await axios.get(`${process.env.SERVICE_PROJECT}/task/allarchivetask/${req.params.projectId}`);
+
+            const contributors = await getTaskContributors(req.params.projectId);
+
+            if (result.data.tasks.length > 0) {
+                result.data.tasks = await Promise.all(
+                    result.data.tasks.map(async (task: TaskResponse) => {
+                        const det = await mapMemberToUsername(task.created_by);
+                        if (det) {
+                            const created_by_member: IMember = {
+                                member_id: det.member_id,
+                                username: det.username,
+                                profile_picture: det.profile_picture,
+                                name: det.name,
+                            };
+                            return { ...task, created_by_member: created_by_member };
+                        }
+                        return task;
+                    })
+                );
+            }
+            if (result.data.tasks) {
+                res.status(200).send({
+                    message: 'Task Found Successfully',
+                    data: result.data.tasks,
+                    contributors: contributors,
+                });
+            } else {
+                res.status(400).send({ message: 'Task Not Found', data: [], contributors: contributors });
+            }
+        }
+        catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching archived task for project'));
+        }
+    }
 }

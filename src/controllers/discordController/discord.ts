@@ -60,7 +60,15 @@ export class DiscordController {
             );
             return new DeleteSuccess(res, 'Disconnect', result);
         } catch (err: any) {
-            return next(new ErrorException(err, 'Error while fetching events'));
+            return next(new ErrorException(err, 'Error while Disconnecting Discord'));
         }
     };
+
+    // reconnectDiscord = async (req: Request, res:Response, next:NextFunction) => {
+    //     try{
+
+    //     }catch (err: any) {
+    //         return next(new ErrorException(err, 'Error while Reconnecting Discord'));
+    //     }
+    // }
 }

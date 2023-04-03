@@ -146,7 +146,7 @@ export class PluginController {
             // }
 
             const discordId = await axios.get(`${process.env.SERVICE_MEMBER}/member/fetch/discordid/${member_id}`);
-            const discordResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/discord/exists/${discordId}`);
+            const discordResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/discord/exists/${discordId.data.discord_user_id}`);
             pluginList.push({
                 pluginType: PluginType.DISCORD,
                 connected: discordResult.data.exists,

@@ -2,8 +2,9 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { getGuildsWithSteps } from '../../lib/guilds';
-import { FetchSuccess } from '../../lib/helper/Responsehandler';
+import { DeleteSuccess, FetchSuccess, UniversalSuccess } from '../../lib/helper/Responsehandler';
 import { FetchMemberType } from '../memberController/utils/enums';
+import { MemberDiscord } from '../memberController/utils/types';
 
 export class DiscordController {
     getEventsByGuildId = async (req: Request, res: Response, next: NextFunction) => {
@@ -49,4 +50,61 @@ export class DiscordController {
             return next(new ErrorException(err, 'Error while fetching events'));
         }
     };
+
+    disconnectDiscord = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.params.memberId;
+            const discordId = await axios.get(`${process.env.SERVICE_MEMBER}/member/fetch/discordid/${memberId}`);
+            console.log(discordId.data.discord_user_id);
+            const result = await axios.delete(
+                `${process.env.SERVICE_DISCORD}/discord/disconnect/${memberId}/${discordId.data.discord_user_id}`
+            );
+            return new DeleteSuccess(res, 'Disconnect', result);
+        } catch (err: any) {
+            return next(new ErrorException(err, 'Error while Disconnecting Discord'));
+        }
+    };
+
+    reconnectDiscord = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.body.memberId;
+            const code = req.body.code;
+            const redirectUri = req.body.redirectUri;
+
+            const discordResult = await axios.post(`${process.env.SERVICE_DISCORD}/discord/authuser`, {
+                member_id: memberId,
+                auth_code: code,
+                redirect_uri: redirectUri,
+            });
+
+            const discord: MemberDiscord = discordResult.data.user_data;
+
+            const result = await axios.post(`${process.env.SERVICE_DISCORD}/member/addmembers`, {
+                members : [
+                    discord,
+                ]
+            })
+            if(!result){
+                res.status(500).send({
+                    message : 'Error adding member'
+                })
+            }
+
+            return res.status(201).send({
+                message: 'Discord reconnected successfully',
+                data: discord
+            });
+        }
+        catch (err: any) {
+            return next(new ErrorException(err, 'Error while Reconnecting Discord'));
+        }
+    }
+
+    // reconnectDiscord = async (req: Request, res:Response, next:NextFunction) => {
+    //     try{
+
+    //     }catch (err: any) {
+    //         return next(new ErrorException(err, 'Error while Reconnecting Discord'));
+    //     }
+    // }
 }

@@ -48,24 +48,24 @@ export class PluginController {
             const daoResult = await axios.get(`${process.env.SERVICE_DAO}/dao/${link_id}`);
             daoResult.data.dao.guild_id !== ''
                 ? pluginList.push({
-                    pluginType: PluginType.DISCORD,
-                    connected: true,
-                    value: daoResult.data.dao.name,
-                })
+                      pluginType: PluginType.DISCORD,
+                      connected: true,
+                      value: daoResult.data.dao.name,
+                  })
                 : pluginList.push({
-                    pluginType: PluginType.DISCORD,
-                    connected: false,
-                });
+                      pluginType: PluginType.DISCORD,
+                      connected: false,
+                  });
             daoResult.data.dao.snapshot
                 ? pluginList.push({
-                    pluginType: PluginType.SNAPSHOT,
-                    connected: true,
-                    value: daoResult.data.dao.snapshot,
-                })
+                      pluginType: PluginType.SNAPSHOT,
+                      connected: true,
+                      value: daoResult.data.dao.snapshot,
+                  })
                 : pluginList.push({
-                    pluginType: PluginType.SNAPSHOT,
-                    connected: false,
-                });
+                      pluginType: PluginType.SNAPSHOT,
+                      connected: false,
+                  });
 
             const daoProviders = await axios.get(`${process.env.SERVICE_DAO}/provider/list/${link_id}`);
             if (daoProviders.data.provider_list) {
@@ -136,14 +136,22 @@ export class PluginController {
                 value: githubResult.data.username,
             });
 
-            const memberInfo = await mapMemberToUsername(member_id);
-            if (memberInfo) {
-                pluginList.push({
-                    pluginType: PluginType.DISCORD,
-                    connected: true,
-                    value: memberInfo.discord.username,
-                });
-            }
+            // const memberInfo = await mapMemberToUsername(member_id);
+            // if (memberInfo) {
+            //     pluginList.push({
+            //         pluginType: PluginType.DISCORD,
+            //         connected: true,
+            //         value: memberInfo.discord.username,
+            //     });
+            // }
+
+            const discordId = await axios.get(`${process.env.SERVICE_MEMBER}/member/fetch/discordid/${member_id}`);
+            const discordResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/discord/exists/${discordId.data.discord_user_id}`);
+            pluginList.push({
+                pluginType: PluginType.DISCORD,
+                connected: discordResult.data.exists,
+                value: discordResult.data.username,
+            });
 
             // const twitterResult = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/verified/${link_id}`);
             // if (twitterResult.data.data) {

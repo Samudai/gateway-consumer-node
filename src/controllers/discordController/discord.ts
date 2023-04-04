@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { getGuildsWithSteps } from '../../lib/guilds';
-import { DeleteSuccess, FetchSuccess, UniversalSuccess } from '../../lib/helper/Responsehandler';
+import { DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { FetchMemberType } from '../memberController/utils/enums';
 import { MemberDiscord } from '../memberController/utils/types';
 

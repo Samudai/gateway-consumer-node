@@ -11,9 +11,9 @@ export class DiscordController {
         try {
             const guildId: string = req.params.guildId;
             const response = await axios.get(`${process.env.SERVICE_DISCORD}/event/byguildid/${guildId}`);
-            return new FetchSuccess(res, 'Events', response);
+            new FetchSuccess(res, 'Events', response);
         } catch (err: any) {
-            return next(new ErrorException(err, 'Error while fetching events'));
+            next(new ErrorException(err, 'Error while fetching events'));
         }
     };
 
@@ -31,11 +31,11 @@ export class DiscordController {
                 const userId: string = memberData.discord.discord_user_id;
 
                 const response = await axios.get(`${process.env.SERVICE_DISCORD}/event/byuserid/${userId}`);
-                return new FetchSuccess(res, 'EVENTS', response);
+                new FetchSuccess(res, 'EVENTS', response);
             }
-            return new FetchSuccess(res, 'Events', []);
+            new FetchSuccess(res, 'Events', []);
         } catch (err: any) {
-            return next(new ErrorException(err, 'Error while fetching events'));
+            next(new ErrorException(err, 'Error while fetching events'));
         }
     };
 
@@ -45,9 +45,9 @@ export class DiscordController {
 
             const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
 
-            return new FetchSuccess(res, 'Guilds', { guildsInfo, memberGuilds });
+            new FetchSuccess(res, 'Guilds', { guildsInfo, memberGuilds });
         } catch (err: any) {
-            return next(new ErrorException(err, 'Error while fetching events'));
+            next(new ErrorException(err, 'Error while fetching events'));
         }
     };
 
@@ -59,9 +59,9 @@ export class DiscordController {
             const result = await axios.delete(
                 `${process.env.SERVICE_DISCORD}/discord/disconnect/${memberId}/${discordId.data.discord_user_id}`
             );
-            return new DeleteSuccess(res, 'Disconnect', result);
+            new DeleteSuccess(res, 'Disconnect', result);
         } catch (err: any) {
-            return next(new ErrorException(err, 'Error while Disconnecting Discord'));
+            next(new ErrorException(err, 'Error while Disconnecting Discord'));
         }
     };
 
@@ -93,7 +93,7 @@ export class DiscordController {
                 data: discord,
             });
         } catch (err: any) {
-            return next(new ErrorException(err, 'Error while Reconnecting Discord'));
+            next(new ErrorException(err, 'Error while Reconnecting Discord'));
         }
     };
 }

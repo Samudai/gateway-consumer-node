@@ -59,9 +59,11 @@ export class DiscordController {
             const result = await axios.delete(
                 `${process.env.SERVICE_DISCORD}/discord/disconnect/${memberId}/${discordId.data.discord_user_id}`
             );
+            axios.delete(`${process.env.SERVICE_MEMBER}/member/discord/${memberId}`);
+
             new DeleteSuccess(res, 'Disconnect', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while Disconnecting Discord'));
+            next(new ErrorException(err, 'Error while Disconnecting or Deleting data of Discord'));
         }
     };
 
@@ -85,6 +87,16 @@ export class DiscordController {
             if (!result) {
                 res.status(500).send({
                     message: 'Error adding member',
+                });
+            }
+
+            const result1 = await axios.post(`${process.env.SERVICE_MEMBER}/member/creatediscord`, {
+                member_id: memberId,
+                discord: discord,
+            });
+            if (!result1) {
+                res.status(500).send({
+                    message: 'Error creating member discord',
                 });
             }
 

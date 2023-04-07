@@ -145,14 +145,11 @@ export class PluginController {
             //     });
             // }
 
-            const discordId = await axios.get(`${process.env.SERVICE_MEMBER}/member/fetch/discordid/${member_id}`);
-            const discordResult = await axios.get(
-                `${process.env.SERVICE_PLUGIN}/plugins/discord/exists/${discordId.data.discord_user_id}`
-            );
+            const discord = await axios.get(`${process.env.SERVICE_MEMBER}/member/discord/exist/${member_id}`);
             pluginList.push({
                 pluginType: PluginType.DISCORD,
-                connected: discordResult.data.exists,
-                value: discordResult.data.username,
+                connected: discord.data.exist,
+                value: discord.data.username,
             });
 
             // const twitterResult = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/verified/${link_id}`);

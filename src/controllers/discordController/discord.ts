@@ -54,10 +54,9 @@ export class DiscordController {
     disconnectDiscord = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.params.memberId;
-            const discordId = await axios.get(`${process.env.SERVICE_MEMBER}/member/fetch/discordid/${memberId}`);
-            console.log(discordId.data.discord_user_id);
+            
             const result = await axios.delete(
-                `${process.env.SERVICE_DISCORD}/discord/disconnect/${memberId}/${discordId.data.discord_user_id}`
+                `${process.env.SERVICE_DISCORD}/discord/disconnect/${memberId}`
             );
             axios.delete(`${process.env.SERVICE_MEMBER}/member/discord/${memberId}`);
 
@@ -81,20 +80,11 @@ export class DiscordController {
 
             const discord: MemberDiscord = discordResult.data.user_data;
 
-            const result = await axios.post(`${process.env.SERVICE_DISCORD}/member/addmembers`, {
-                members: [discord],
-            });
-            if (!result) {
-                res.status(500).send({
-                    message: 'Error adding member',
-                });
-            }
-
-            const result1 = await axios.post(`${process.env.SERVICE_MEMBER}/member/creatediscord`, {
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/creatediscord`, {
                 member_id: memberId,
                 discord: discord,
             });
-            if (!result1) {
+            if (!result) {
                 res.status(500).send({
                     message: 'Error creating member discord',
                 });

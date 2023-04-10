@@ -22,8 +22,8 @@ export type Project = {
     type: LinkType;
     project_type: ProjectType;
     title: string;
-    description: string;
-    visibility: Visibility;
+    description?: string;
+    visibility?: Visibility;
     start_date?: string;
     end_date?: string;
     created_by: string;
@@ -31,7 +31,7 @@ export type Project = {
     department?: string;
     columns?: ProjectColumn[];
     total_col?: number;
-    pinned: boolean;
+    pinned?: boolean;
 
     github_repos?: string[];
     poc_member_id?: string;
@@ -39,7 +39,7 @@ export type Project = {
     captain?: string;
     budget_amount?: number;
     budget_currency?: string;
-    completed: boolean;
+    completed?: boolean;
 
     contributors?: string[];
     contributor_list?: IMember[];
@@ -60,10 +60,11 @@ export type ProjectFile = {
 };
 
 export type Task = {
-    task_id: string;
+    task_id?: string;
     project_id: string;
     title: string;
-    description: string;
+    description?: string;
+    description_raw?: string;
     col: number;
     created_by: string;
     updated_by?: string;
@@ -72,6 +73,7 @@ export type Task = {
     poc_member_id?: string;
     github_issue?: number;
     notion_page?: string;
+    notion_property?: string;
     tags?: string[];
     deadline?: string;
     assignee_member?: string[];
@@ -122,10 +124,29 @@ export type TaskFile = {
 };
 
 export type SubTask = {
-    subtask_id: string;
+    subtask_id?: string;
+	project_id: string;
     task_id: string;
     title: string;
-    completed: boolean;
+    created_by: string;
+    updated_by?: string;
+    description?: string;
+	description_raw?: string; 
+    deadline?: string;
+	completed?: boolean;
+    poc_member_id: string;
+    assignee_member?: string[];
+    github_issue?: string;
+    position: string; 
+    notion_page?: string;
+    notion_property?: string;
+    col?: string; 
+    payout?: Payout;
+    payment_created?: boolean;
+    github_pr?: string; 
+    archived?: boolean; 
+    associated_job_type?: string; 
+    associated_job_id?: string;
 
     created_at?: string;
     updated_at?: string;
@@ -177,8 +198,8 @@ export type ProjectResponse = {
     type: LinkType;
     project_type: ProjectType;
     title: string;
-    description: string;
-    visibility: Visibility;
+    description?: string;
+    visibility?: Visibility;
     start_date?: string;
     end_date?: string;
     created_by: string;
@@ -186,7 +207,7 @@ export type ProjectResponse = {
     department?: string;
     columns?: ProjectColumn[];
     total_col?: number;
-    pinned: boolean;
+    pinned?: boolean;
 
     github_repos?: string[];
     poc_member_id?: string;
@@ -194,7 +215,7 @@ export type ProjectResponse = {
     captain?: string;
     budget_amount?: number;
     budget_currency?: string;
-    completed: boolean;
+    completed?: boolean;
 
     access?: string;
     task_count?: number;
@@ -213,10 +234,11 @@ export type ProjectResponse = {
 };
 
 export type TaskResponse = {
-    task_id: string;
+    task_id?: string;
     project_id: string;
     title: string;
-    description: string;
+    description?: string;
+    description_raw?: string;
     col: number;
     created_by: string;
     updated_by?: string;
@@ -225,6 +247,7 @@ export type TaskResponse = {
     poc_member_id?: string;
     github_issue?: number;
     notion_page?: string;
+    notion_property?: string;
     tags?: string[];
     deadline?: string;
     assignee_member?: string[];

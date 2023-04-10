@@ -3,6 +3,12 @@ import { Request, Response } from 'express';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { Discussion, DiscussionResponse, Message, MessageResponse, Participant } from './utils/types';
 
+type UpdateBookmark = {
+    discussion_id: string;
+    pinned: boolean;
+    updated_by: string;
+};
+
 export class DiscussionController {
     create = async (req: Request, res: Response) => {
         try {
@@ -62,6 +68,31 @@ export class DiscussionController {
             if (err.response) {
                 return res.status(400).send({
                     message: 'Discussion update failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    updateBookmark = async (req: Request, res: Response) => {
+        try {
+            const discussion: UpdateBookmark = req.body.discussion;
+            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/updatebookmark`, {
+                discussion,
+            });
+            return res.status(200).send({
+                message: 'Discussion bookmarked successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion bookmarked failed!',
                     error: err.response.data,
                 });
             } else if (err.request) {

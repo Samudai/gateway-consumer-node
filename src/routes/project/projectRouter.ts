@@ -44,7 +44,7 @@ export class ProjectManagementRouter {
 
     projectManagementRouter = () => {
         //Project
-        this.projectRouter.post('/create', this.projectController.createProject);
+        this.projectRouter.post('/create', manageProjectAccess, this.projectController.createProject);
         this.projectRouter.post('/update', projectManageAccess, this.projectController.updateProject);
         this.projectRouter.get('/getall', viewAccess, this.projectController.getAllProjects);
         this.projectRouter.get('/:projectId', projectViewAccess, this.projectController.getProjectById);
@@ -83,7 +83,7 @@ export class ProjectManagementRouter {
         this.projectRouter.get('/list/tags', requireVerifyAuth, this.projectController.listTags);
 
         //Task
-        this.taskRouter.post('/create', this.taskController.createTask);
+        this.taskRouter.post('/create', taskCreateAccess, this.taskController.createTask);
         this.taskRouter.post('/update', projectManageAccess, this.taskController.updateTask);
         this.taskRouter.post('/feedback', requireVerifyAuth, this.taskController.addFeedBack);
         this.taskRouter.get(

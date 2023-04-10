@@ -98,7 +98,7 @@ export type GithubPR = {
     title: string;
     html_url: string;
     state: string;
-}
+};
 
 export type Payout = {
     id: string;
@@ -125,27 +125,27 @@ export type TaskFile = {
 
 export type SubTask = {
     subtask_id?: string;
-	project_id: string;
+    project_id: string;
     task_id: string;
     title: string;
     created_by: string;
     updated_by?: string;
     description?: string;
-	description_raw?: string; 
+    description_raw?: string;
     deadline?: string;
-	completed?: boolean;
+    completed?: boolean;
     poc_member_id: string;
     assignee_member?: string[];
     github_issue?: string;
-    position: string; 
+    position: string;
     notion_page?: string;
     notion_property?: string;
-    col?: string; 
+    col?: string;
     payout?: Payout;
     payment_created?: boolean;
-    github_pr?: string; 
-    archived?: boolean; 
-    associated_job_type?: string; 
+    github_pr?: string;
+    archived?: boolean;
+    associated_job_type?: string;
     associated_job_id?: string;
 
     created_at?: string;

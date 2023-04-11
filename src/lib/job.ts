@@ -47,7 +47,7 @@ export const getAttachmentJobs = async (jobs: Opportunity[]) => {
             });
 
         const depMap = new Map();
-        await departments.map(async (department: any) => {
+        await Promise.all(departments.map(async (department: any) => {
             const departmentResponse = await axios.get(
                 `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
             );
@@ -56,14 +56,14 @@ export const getAttachmentJobs = async (jobs: Opportunity[]) => {
                     depMap.set(dep.department_id, dep.name);
                 }
             });
-        });
+        }));
 
         const fileMap = new Map();
-        await jobs.map(async (job: any) => {
+        await Promise.all(jobs.map(async (job: any) => {
             const jobfiles = await axios.get(`${process.env.SERVICE_JOB}/jobfile/list/${job.job_id}`);
 
             fileMap.set(job.job_id, jobfiles.data);
-        });
+        }));
 
         const created_by = jobs.map((job: any) => job.created_by);
         const poc_list = jobs.map((job: any) => job.poc_member_id);
@@ -129,7 +129,7 @@ export const getAttachmentBounties = async (bounties: Bounty[]) => {
             });
 
         const depMap = new Map();
-        departments.map(async (department: any) => {
+        await Promise.all(departments.map(async (department: any) => {
             const departmentResponse = await axios.get(
                 `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
             );
@@ -138,13 +138,13 @@ export const getAttachmentBounties = async (bounties: Bounty[]) => {
                     depMap.set(dep.department_id, dep.name);
                 }
             });
-        });
+        }));
 
         const fileMap = new Map();
-        bounties.map(async (bounty: any) => {
+        await Promise.all(bounties.map(async (bounty: any) => {
             const bountyFiles = await axios.get(`${process.env.SERVICE_JOB}/bountyfile/list/${bounty.bounty_id}`);
             fileMap.set(bounty.bounty_id, bountyFiles.data);
-        });
+        }));
 
         const created_by = bounties.map((bounty: any) => bounty.created_by);
         const poc_list = bounties.map((bounty: any) => bounty.poc_member_id);

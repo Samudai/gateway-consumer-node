@@ -127,11 +127,20 @@ export class ProjectManagementRouter {
         this.subTaskRouter.get('/allsubtask/:projectId', requireVerifyAuth, this.subtaskController.getAllSubtasks);
         this.subTaskRouter.get('/:subtaskId', requireVerifyAuth, this.subtaskController.getSubtask);
         this.subTaskRouter.delete('/:subtaskId', requireVerifyAuth, this.subtaskController.deleteSubtask);
-        this.subTaskRouter.post('/update/status', requireVerifyAuth, this.subtaskController.updateSubtaskStatus);
-        this.subTaskRouter.post('/update/column', requireVerifyAuth, this.subtaskController.updateSubtaskColumn);
+        this.subTaskRouter.post('/update/status', requireVerifyAuth, this.subtaskController.updateSubTaskStatus);
+        this.subTaskRouter.post('/update/column', requireVerifyAuth, this.subtaskController.updateSubTaskColumn);
+        this.subTaskRouter.post(
+            '/update/column/bulk',
+            requireVerifyAuth,
+            this.subtaskController.updateSubTaskColumnBulk
+        );
         this.subTaskRouter.post('/update/position', requireVerifyAuth, this.subtaskController.updateSubtaskPosition);
         this.subTaskRouter.post('/archive', requireVerifyAuth, this.subtaskController.archiveSubtask);
-        this.subTaskRouter.get('/getall/archived/:projectId',requireVerifyAuth, this.subtaskController.getAllArchivedSubtask)
+        this.subTaskRouter.get(
+            '/getall/archived/:projectId',
+            requireVerifyAuth,
+            this.subtaskController.getAllArchivedSubtask
+        );
 
         //Comments
         this.commentRouter.post('/create', requireVerifyAuth, this.commentController.createComment);

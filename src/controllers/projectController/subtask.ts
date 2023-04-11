@@ -1,6 +1,8 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import { SubTask } from './utils/types';
+import { UpdateSuccess } from '../../lib/helper/Responsehandler';
+import ErrorException from '../../errors/exceptionHandlerHelper';
 
 export class SubTaskController {
     createSubtask = async (req: Request, res: Response, next: NextFunction) => {
@@ -40,6 +42,19 @@ export class SubTaskController {
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
+        }
+    };
+
+    updateSubTaskColumnBulk = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const subtasks = req.body.subtasks;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/columnbulk`, {
+                subtasks: subtasks,
+            });
+            new UpdateSuccess(res, 'SubTask ColumnBulk', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating subtask columnbulk'));
         }
     };
 
@@ -91,7 +106,7 @@ export class SubTaskController {
         }
     };
 
-    updateSubtaskStatus = async (req: Request, res: Response, next: NextFunction) => {
+    updateSubTaskStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const subtask_id: string = req.body.subtaskId;
             const completed: boolean = req.body.completed;
@@ -112,8 +127,8 @@ export class SubTaskController {
         }
     };
 
-    updateSubtaskColumn = async (req: Request, res: Response, next: NextFunction) => {
-        try{
+    updateSubTaskColumn = async (req: Request, res: Response, next: NextFunction) => {
+        try {
             const subtask_id: string = req.body.subtaskId;
             const col: number = req.body.col;
             const updated_by: string = req.body.updatedBy;
@@ -121,10 +136,10 @@ export class SubTaskController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/column`, {
                 subtask_id,
                 col,
-                updated_by
+                updated_by,
             });
             res.status(201).send({ message: 'Subtask column updated successfully', data: result.data });
-        }catch (err: any) {
+        } catch (err: any) {
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -133,10 +148,10 @@ export class SubTaskController {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
+    };
 
     updateSubtaskPosition = async (req: Request, res: Response, next: NextFunction) => {
-        try{
+        try {
             const subtask_id: string = req.body.subtaskId;
             const position: number = req.body.position;
             const updated_by: string = req.body.updatedBy;
@@ -144,10 +159,10 @@ export class SubTaskController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/position`, {
                 subtask_id,
                 position,
-                updated_by
+                updated_by,
             });
             res.status(201).send({ message: 'Subtask position updated successfully', data: result.data });
-        }catch (err: any) {
+        } catch (err: any) {
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -156,10 +171,10 @@ export class SubTaskController {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
+    };
 
     archiveSubtask = async (req: Request, res: Response, next: NextFunction) => {
-        try{
+        try {
             const subtask_id: string = req.body.subtaskId;
             const archived: number = req.body.archived;
             const updated_by: string = req.body.updatedBy;
@@ -167,11 +182,10 @@ export class SubTaskController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/archive`, {
                 subtask_id,
                 archived,
-                updated_by
+                updated_by,
             });
             res.status(201).send({ message: 'Subtask archive updated successfully', data: result.data });
-        }
-        catch(err : any) {
+        } catch (err: any) {
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -180,11 +194,13 @@ export class SubTaskController {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
+    };
 
     getAllArchivedSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/getall/archived/${req.params.projectId}`);
+            const result = await axios.get(
+                `${process.env.SERVICE_PROJECT}/subtask/getall/archived/${req.params.projectId}`
+            );
 
             res.status(201).send({ message: 'Archived Subtasks fetched successfully', data: result.data });
         } catch (err: any) {
@@ -196,5 +212,5 @@ export class SubTaskController {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
+    };
 }

@@ -127,7 +127,8 @@ export class ProjectManagementRouter {
         this.subTaskRouter.get('/:subtaskId', requireVerifyAuth, this.subtaskController.getSubtask);
         this.subTaskRouter.delete('/:subtaskId', requireVerifyAuth, this.subtaskController.deleteSubtask);
         this.subTaskRouter.post('/update/status', this.subtaskController.updateSubtaskStatus);
-
+        this.subTaskRouter.post('/update/column', this.subtaskController.updateSubtaskColumn);
+        this.subTaskRouter.post('/update/position', this.subtaskController.updateSubtaskPosition);
         //Comments
         this.commentRouter.post('/create', requireVerifyAuth, this.commentController.createComment);
         this.commentRouter.get('/list/linkId', requireVerifyAuth, this.commentController.listComment);

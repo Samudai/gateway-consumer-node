@@ -111,4 +111,50 @@ export class SubTaskController {
             }
         }
     };
+
+    updateSubtaskColumn = async (req: Request, res: Response, next: NextFunction) => {
+        try{
+            const subtask_id: string = req.body.subtaskId;
+            const col: number = req.body.col;
+            const updated_by: string = req.body.updatedBy;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/column`, {
+                subtask_id,
+                col,
+                updated_by
+            });
+            res.status(201).send({ message: 'Subtask column updated successfully', data: result.data });
+        }catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Error while updating subtask column', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
+
+    updateSubtaskPosition = async (req: Request, res: Response, next: NextFunction) => {
+        try{
+            const subtask_id: string = req.body.subtaskId;
+            const position: number = req.body.position;
+            const updated_by: string = req.body.updatedBy;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/position`, {
+                subtask_id,
+                position,
+                updated_by
+            });
+            res.status(201).send({ message: 'Subtask position updated successfully', data: result.data });
+        }catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Error while updating subtask status', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
 }

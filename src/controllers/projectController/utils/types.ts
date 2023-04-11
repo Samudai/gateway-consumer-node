@@ -137,10 +137,10 @@ export type SubTask = {
     poc_member_id: string;
     assignee_member?: string[];
     github_issue?: string;
-    position: string;
+    position: number;
     notion_page?: string;
     notion_property?: string;
-    col?: string;
+    col?: number;
     payout?: Payout;
     payment_created?: boolean;
     github_pr?: string;

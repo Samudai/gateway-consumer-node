@@ -16,6 +16,7 @@ export class DiscussionRouter {
     discussionRouter = () => {
         this.router.post('/create', requireVerifyAuth, this.discussionController.create);
         this.router.post('/update', requireVerifyAuth, this.discussionController.update);
+        this.router.post('/updatebookmark', requireVerifyAuth, this.discussionController.updateBookmark);
         this.router.post('/close', requireVerifyAuth, this.discussionController.close);
         this.router.get('/get/:discussionId', requireVerifyAuth, this.discussionController.getDiscussionById);
         this.router.get('/getall/:daoId', requireVerifyAuth, this.discussionController.getDiscussionByDAO);

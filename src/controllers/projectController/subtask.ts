@@ -157,4 +157,44 @@ export class SubTaskController {
             }
         }
     }
+
+    archiveSubtask = async (req: Request, res: Response, next: NextFunction) => {
+        try{
+            const subtask_id: string = req.body.subtaskId;
+            const archived: number = req.body.archived;
+            const updated_by: string = req.body.updatedBy;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/archive`, {
+                subtask_id,
+                archived,
+                updated_by
+            });
+            res.status(201).send({ message: 'Subtask archive updated successfully', data: result.data });
+        }
+        catch(err : any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Error while archiving subtask', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
+
+    getAllArchivedSubtask = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/getall/archived/${req.params.projectId}`);
+
+            res.status(201).send({ message: 'Archived Subtasks fetched successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Error while fetching subtasks', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
 }

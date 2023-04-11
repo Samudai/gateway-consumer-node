@@ -614,4 +614,28 @@ export class ProjectController {
             }
         }
     };
+
+    archiveProject = async (req: Request, res: Response) => {
+        try{
+            const project_id = req.body.projectId;
+            const is_archived = req.body.archived;
+            const updated_by = req.body.updatedBy
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/archive`, {
+                project_id,
+                is_archived,
+                updated_by
+            });
+            res.status(201).send({ message: 'Subtask archive updated successfully', data: result.data });
+        }
+        catch(err : any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Error while archiving project', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
 }

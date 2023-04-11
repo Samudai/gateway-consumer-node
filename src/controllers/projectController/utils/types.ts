@@ -85,7 +85,7 @@ export type Task = {
     created_at?: string;
     updated_at?: string;
     github_pr?: GithubPR;
-
+    archived?: boolean;
     //Formresponse optional fields
     response_id?: string;
     response_type?: ResponseType;
@@ -255,6 +255,7 @@ export type TaskResponse = {
     feedback?: string;
     payout: Payout[];
     github_pr?: GithubPR;
+    archived?: boolean;
 
     vc_claim?: string[];
     payment_created?: boolean;

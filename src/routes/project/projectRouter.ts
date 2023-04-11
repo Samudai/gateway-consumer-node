@@ -78,6 +78,7 @@ export class ProjectManagementRouter {
             this.projectController.getInvestmentProjectForDAO
         );
         this.projectRouter.post('/update/pinned', requireVerifyAuth, this.projectController.updatePinnedProject);
+        this.projectRouter.post('/archive', requireVerifyAuth, this.projectController.archiveProject)
 
         //Tags
         this.projectRouter.get('/list/tags', requireVerifyAuth, this.projectController.listTags);
@@ -126,9 +127,12 @@ export class ProjectManagementRouter {
         this.subTaskRouter.get('/allsubtask/:projectId', requireVerifyAuth, this.subtaskController.getAllSubtasks);
         this.subTaskRouter.get('/:subtaskId', requireVerifyAuth, this.subtaskController.getSubtask);
         this.subTaskRouter.delete('/:subtaskId', requireVerifyAuth, this.subtaskController.deleteSubtask);
-        this.subTaskRouter.post('/update/status', this.subtaskController.updateSubtaskStatus);
-        this.subTaskRouter.post('/update/column', this.subtaskController.updateSubtaskColumn);
-        this.subTaskRouter.post('/update/position', this.subtaskController.updateSubtaskPosition);
+        this.subTaskRouter.post('/update/status', requireVerifyAuth, this.subtaskController.updateSubtaskStatus);
+        this.subTaskRouter.post('/update/column', requireVerifyAuth, this.subtaskController.updateSubtaskColumn);
+        this.subTaskRouter.post('/update/position', requireVerifyAuth, this.subtaskController.updateSubtaskPosition);
+        this.subTaskRouter.post('/archive', requireVerifyAuth, this.subtaskController.archiveSubtask);
+        this.subTaskRouter.get('/getall/archived/:projectId',requireVerifyAuth, this.subtaskController.getAllArchivedSubtask)
+
         //Comments
         this.commentRouter.post('/create', requireVerifyAuth, this.commentController.createComment);
         this.commentRouter.get('/list/linkId', requireVerifyAuth, this.commentController.listComment);

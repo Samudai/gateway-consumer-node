@@ -78,7 +78,7 @@ export class ProjectManagementRouter {
             this.projectController.getInvestmentProjectForDAO
         );
         this.projectRouter.post('/update/pinned', requireVerifyAuth, this.projectController.updatePinnedProject);
-        this.projectRouter.post('/archive', requireVerifyAuth, this.projectController.archiveProject)
+        this.projectRouter.post('/archive', requireVerifyAuth, this.projectController.archiveProject);
 
         //Tags
         this.projectRouter.get('/list/tags', requireVerifyAuth, this.projectController.listTags);

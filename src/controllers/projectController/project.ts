@@ -617,16 +617,16 @@ export class ProjectController {
 
     archiveProject = async (req: Request, res: Response) => {
         try{
-            const project_id = req.body.projectId;
-            const is_archived = req.body.archived;
-            const updated_by = req.body.updatedBy
+            const project_id : string = req.body.projectId;
+            const is_archived : boolean = req.body.archived;
+            const updated_by : string = req.body.updatedBy;
 
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/archive`, {
                 project_id,
                 is_archived,
                 updated_by
             });
-            res.status(201).send({ message: 'Subtask archive updated successfully', data: result.data });
+            res.status(201).send({ message: 'Project archive updated successfully', data: result.data });
         }
         catch(err : any) {
             if (err.response) {
@@ -638,4 +638,4 @@ export class ProjectController {
             }
         }
     }
-}
+ }

@@ -45,7 +45,7 @@ export class SubTaskController {
 
     getAllSubtasks = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/allsubtask/${req.params.taskId}`);
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/allsubtask/${req.params.projectId}`);
 
             res.status(201).send({ message: 'Subtasks fetched successfully', data: result.data });
         } catch (err: any) {

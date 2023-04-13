@@ -104,6 +104,31 @@ export class DiscussionController {
         }
     };
 
+    updateView = async (req: Request, res: Response) => {
+        try {
+            const discussion_id: string = req.params.discussionId;
+            const response = await axios.get(
+                `${process.env.SERVICE_DISCUSSION}/discussion/updateview/${discussion_id}`
+            );
+
+            return res.status(200).send({
+                message: 'Discussion view added successfully',
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Discussion view add failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
     close = async (req: Request, res: Response) => {
         try {
             const discussion_id: string = req.body.discussion_id;
@@ -146,6 +171,30 @@ export class DiscussionController {
             if (err.response) {
                 return res.status(400).send({
                     message: 'Discussion fetch failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    getTagsForDAO = async (req: Request, res: Response) => {
+        try {
+            const dao_id: string = req.params.daoId;
+            const response = await axios.get(`${process.env.SERVICE_DISCUSSION}/discussion/gettags/${dao_id}`);
+
+            return res.status(200).send({
+                message: 'Tags fetched successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Tags fetch failed!',
                     error: err.response.data,
                 });
             } else if (err.request) {

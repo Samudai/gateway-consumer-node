@@ -13,11 +13,12 @@ export type Discussion = {
     description_raw?: string;
     created_by?: string;
     updated_by?: string;
-    
+
     proposal_id?: string;
     tags?: string[];
     pinned?: boolean;
     last_comment_at?: string;
+    views?: number;
 
     created_at?: string;
     updated_at?: string;
@@ -76,6 +77,7 @@ export type DiscussionResponse = {
 
     created_at: string;
     updated_at: string;
+    views?: number;
 
     created_by: IMember;
 

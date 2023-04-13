@@ -79,7 +79,11 @@ export class ProjectManagementRouter {
         );
         this.projectRouter.post('/update/pinned', requireVerifyAuth, this.projectController.updatePinnedProject);
         this.projectRouter.post('/archive', requireVerifyAuth, this.projectController.archiveProject);
-        this.projectRouter.post('/get/archived/bymemberdao',  viewAccess, this.projectController.getArchivedProjectByMemberDAO)
+        this.projectRouter.post(
+            '/get/archived/bymemberdao',
+            viewAccess,
+            this.projectController.getArchivedProjectByMemberDAO
+        );
 
         //Tags
         this.projectRouter.get('/list/tags', requireVerifyAuth, this.projectController.listTags);
@@ -128,6 +132,7 @@ export class ProjectManagementRouter {
         this.subTaskRouter.get('/allsubtask/:projectId', requireVerifyAuth, this.subtaskController.getAllSubtasks);
         this.subTaskRouter.get('/:subtaskId', requireVerifyAuth, this.subtaskController.getSubtask);
         this.subTaskRouter.delete('/:subtaskId', requireVerifyAuth, this.subtaskController.deleteSubtask);
+        this.subTaskRouter.post('/update/payout', manageProjectAccess, this.subtaskController.updatePayout);
         this.subTaskRouter.post('/update/status', requireVerifyAuth, this.subtaskController.updateSubTaskStatus);
         this.subTaskRouter.post('/update/column', requireVerifyAuth, this.subtaskController.updateSubTaskColumn);
         this.subTaskRouter.post(

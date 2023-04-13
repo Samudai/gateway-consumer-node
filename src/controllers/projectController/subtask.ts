@@ -106,6 +106,24 @@ export class SubTaskController {
         }
     };
 
+    updatePayout = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const subtask_id = req.body.subtask_id;
+            const payout = req.body.payout;
+            const updated_by = req.body.updated_by;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/payout`, {
+                subtask_id: subtask_id,
+                payout: payout,
+                updated_by: updated_by,
+            });
+
+            new UpdateSuccess(res, 'SUBTASK PAYOUT', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating subtask payout'));
+        }
+    };
+
     updateSubTaskStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const subtask_id: string = req.body.subtaskId;

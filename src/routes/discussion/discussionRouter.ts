@@ -17,6 +17,7 @@ export class DiscussionRouter {
         this.router.post('/create', requireVerifyAuth, this.discussionController.create);
         this.router.post('/update', requireVerifyAuth, this.discussionController.update);
         this.router.post('/updatebookmark', requireVerifyAuth, this.discussionController.updateBookmark);
+        this.router.get('/updateview/:discussionId', requireVerifyAuth, this.discussionController.updateView);
         this.router.post('/close', requireVerifyAuth, this.discussionController.close);
         this.router.get('/get/:discussionId', requireVerifyAuth, this.discussionController.getDiscussionById);
         this.router.get('/getall/:daoId', requireVerifyAuth, this.discussionController.getDiscussionByDAO);
@@ -26,6 +27,7 @@ export class DiscussionRouter {
             this.discussionController.getDiscussionByProposal
         );
         this.router.get('/getfor/:memberId', requireVerifyAuth, this.discussionController.getDiscussionForMember);
+        this.router.get('/gettags/:daoId', requireVerifyAuth, this.discussionController.getTagsForDAO);
 
         this.router.post('/message/create', requireVerifyAuth, this.discussionController.createMessage);
         this.router.get('/message/:discussionId', requireVerifyAuth, this.discussionController.getMessages);

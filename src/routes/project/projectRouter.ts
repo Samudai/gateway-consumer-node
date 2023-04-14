@@ -4,6 +4,7 @@ import { ProjectController } from '../../controllers/projectController/project';
 import { SubTaskController } from '../../controllers/projectController/subtask';
 import { TaskController } from '../../controllers/projectController/task';
 import { TaskFormResponseController } from '../../controllers/projectController/taskFormResponse';
+import { PayoutController } from '../../controllers/projectController/payout';
 import { manageProjectAccess, memberProjectViewAccess, viewAccess } from '../../middlewares/DAORoleAuth';
 import { projectManageAccess, projectViewAccess, taskCreateAccess } from '../../middlewares/ProjectRoleAuth';
 import { taskAccessAuth, taskFormResponseAccessAuth } from '../../middlewares/taskAuth';
@@ -16,12 +17,14 @@ export class ProjectManagementRouter {
     private subTaskRouter: Router;
     private commentRouter: Router;
     private taskFormResponseRouter: Router;
+    private payoutRouter : Router;
 
     private projectController: ProjectController;
     private taskController: TaskController;
     private subtaskController: SubTaskController;
     private commentController: CommentsController;
     private taskFormResponseController: TaskFormResponseController;
+    private payoutController : PayoutController;
 
     constructor(app: Express) {
         this.app = app;
@@ -40,6 +43,9 @@ export class ProjectManagementRouter {
 
         this.taskFormResponseRouter = express.Router();
         this.taskFormResponseController = new TaskFormResponseController();
+
+        this.payoutRouter = express.Router();
+        this.payoutController = new PayoutController();
     }
 
     projectManagementRouter = () => {
@@ -148,6 +154,12 @@ export class ProjectManagementRouter {
             this.subtaskController.getAllArchivedSubtask
         );
 
+        // Payout 
+        this.payoutRouter.post('/create', requireVerifyAuth, this.payoutController.createPayout);
+        this.payoutRouter.post('/update', requireVerifyAuth, this.payoutController.updatePayout);
+        this.payoutRouter.delete('/delete/:payoutId', requireVerifyAuth, this.payoutController.deletePayout);
+        this.payoutRouter.get('/get/:payoutId', requireVerifyAuth, this.payoutController.getPayoutById);
+
         //Comments
         this.commentRouter.post('/create', requireVerifyAuth, this.commentController.createComment);
         this.commentRouter.get('/list/linkId', requireVerifyAuth, this.commentController.listComment);
@@ -196,6 +208,7 @@ export class ProjectManagementRouter {
         this.app.use('/api/project', this.projectRouter);
         this.app.use('/api/task', this.taskRouter);
         this.app.use('/api/subtask', this.subTaskRouter);
+        this.app.use('/api/payout', this.payoutRouter);
         this.app.use('/api/comment', this.commentRouter);
         this.app.use('/api/taskformresponse', this.taskFormResponseRouter);
     };

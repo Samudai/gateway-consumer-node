@@ -26,7 +26,7 @@ export class DiscussionRouter {
             requireVerifyAuth,
             this.discussionController.getDiscussionByProposal
         );
-        this.router.get('/getfor/:memberId', requireVerifyAuth, this.discussionController.getDiscussionForMember);
+        this.router.get('/getfor/:memberId/:daoId', requireVerifyAuth, this.discussionController.getDiscussionForMember);
         this.router.get('/gettags/:daoId', requireVerifyAuth, this.discussionController.getTagsForDAO);
 
         this.router.post('/message/create', requireVerifyAuth, this.discussionController.createMessage);

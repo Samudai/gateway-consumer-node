@@ -314,7 +314,7 @@ export class DiscussionController {
     getDiscussionForMember = async (req: Request, res: Response) => {
         try {
             const memberId: string = req.params.memberId;
-            const daoId: string = req.query.daoId ? req.query.daoId.toString() : '';
+            const daoId: string = req.params.daoId ? req.params.daoId : '';
             // const page: string = req.query.page ? (req.query.page as string) : '1';
             // const limit = 10;
             // const offset = (parseInt(page) - 1) * limit;

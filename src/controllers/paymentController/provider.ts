@@ -151,6 +151,29 @@ export class ProviderController {
         }
     };
 
+    doesExistProvider = async (req: Request, res: Response) => {
+        try {
+            const providerId = req.params.providerId;
+            const response = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${providerId}`);
+            res.status(200).send({
+                message: 'Provider checked successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Error Checking Provider',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from Provider',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
     updateDefaultProvider = async (req: Request, res: Response) => {
         try {
             const dao_id = req.body.daoId;

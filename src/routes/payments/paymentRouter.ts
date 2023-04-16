@@ -40,6 +40,7 @@ export class PaymentRouter {
             requireVerifyAuth,
             this.providerController.getDAODefaultProvider
         );
+        this.router.get('/provider/exists/:providerId', requireVerifyAuth, this.providerController.doesExistProvider);
         this.router.post('/provider/update/default', manageDAOAccess, this.providerController.updateDefaultProvider);
 
         this.router.get('/chain/list', requireVerifyAuth, this.providerController.getChainList);

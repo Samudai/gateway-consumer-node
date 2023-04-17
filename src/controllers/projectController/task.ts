@@ -14,8 +14,8 @@ import { MemberEventContext, MemberEventType } from '../discoveryController/util
 import { MemberEvent } from '../discoveryController/utils/types';
 import { ClanView } from '../memberController/utils/types';
 import { IMember, Task, TaskAssign, TaskResponse, Payout } from './utils/types';
-import { exists } from 'fs';
-import { log } from 'console';
+import { updatePayouts } from '../../lib/project';
+
 
 export class TaskController {
     createTask = async (req: Request, res: Response, next: NextFunction) => {
@@ -52,15 +52,10 @@ export class TaskController {
             task.payoutids = [];
 
             if (task.payout) {
-                // task.payout.forEach(async (payouts) => {
-                //     const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                //     if (resp.data.exists) {
                 const resp = await axios.post(`${process.env.SERVICE_PROJECT}/payout/create`, {
                     payout: task.payout,
                 });
                 task.payoutids.push(resp.data.payout_id);
-                //     }
-                // });
             }
 
             task.payout = [];
@@ -334,16 +329,13 @@ export class TaskController {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/personaltask/${req.params.memberId}`);
 
-            result.data?.task?.payout?.forEach(async (payouts: Payout) => {
-                if (payouts.provider_id) {
-                    const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                    if (resp.data.exists) {
-                        payouts.provider_exists = true;
-                    } else {
-                        payouts.provider_exists = false;
-                    }
-                }
-            });
+            if (result.data?.tasks?.length > 0) {
+                const updatedData = result.data?.tasks.map(async (data: any) => {
+                  const updatedPayout = await updatePayouts(data.payout);
+                  return { ...data, payout: updatedPayout };
+                });
+                result.data.tasks = await Promise.all(updatedData);
+              }
 
             new FetchSuccess(res, 'MEMBER PERSONAL TASKS', result);
         } catch (err: any) {
@@ -355,16 +347,13 @@ export class TaskController {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/assignedtask/${req.params.memberId}`);
 
-            result.data?.task?.payout?.forEach(async (payouts: Payout) => {
-                if (payouts.provider_id) {
-                    const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                    if (resp.data.exists) {
-                        payouts.provider_exists = true;
-                    } else {
-                        payouts.provider_exists = false;
-                    }
-                }
-            });
+            if (result.data?.tasks?.length > 0) {
+                const updatedData = result.data?.tasks.map(async (data: any) => {
+                  const updatedPayout = await updatePayouts(data.payout);
+                  return { ...data, payout: updatedPayout };
+                });
+                result.data.tasks = await Promise.all(updatedData);
+              }
 
             new FetchSuccess(res, 'MEMBER ASSIGNED TASKS', result);
         } catch (err: any) {

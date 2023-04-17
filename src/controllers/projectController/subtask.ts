@@ -3,6 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import { SubTask, Payout } from './utils/types';
 import { UpdateSuccess } from '../../lib/helper/Responsehandler';
 import ErrorException from '../../errors/exceptionHandlerHelper';
+import { updatePayouts , updatePayout} from '../../lib/project';
 
 export class SubTaskController {
     createSubtask = async (req: Request, res: Response, next: NextFunction) => {
@@ -70,16 +71,17 @@ export class SubTaskController {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/allsubtask/${req.params.projectId}`);
 
-            result.data?.subtasks?.payout?.forEach(async (payouts: Payout) => {
-                const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                if (resp.data.exists) {
-                    payouts.provider_exists = true;
-                } else {
-                    payouts.provider_exists = false;
-                }
-            });
+            if(result.data?.subtasks?.length > 0){
+                const updatedData = result.data?.subtasks.map(async (data: any) => {
+                    const updatedPayout = await updatePayouts(data.payout);
+                    return { ...data, payout: updatedPayout };
+                  });
+                  result.data.subtasks = await Promise.all(updatedData);
+            }
+            
             res.status(201).send({ message: 'Subtasks fetched successfully', data: result.data });
-        } catch (err: any) {
+            
+            } catch (err: any) {
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -93,14 +95,9 @@ export class SubTaskController {
     getSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/${req.params.subtaskId}`);
-            result.data?.payout?.forEach(async (payouts: Payout) => {
-                const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                if (resp.data.exists) {
-                    payouts.provider_exists = true;
-                } else {
-                    payouts.provider_exists = false;
-                }
-            });
+            
+            result.data = await updatePayout(result.data);
+              
             res.status(201).send({ message: 'Subtask fetched successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {
@@ -244,14 +241,13 @@ export class SubTaskController {
                 `${process.env.SERVICE_PROJECT}/subtask/getall/archived/${req.params.projectId}`
             );
 
-            result.data.subtask.payout?.forEach(async (payouts: Payout) => {
-                const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                if (resp.data.exists) {
-                    payouts.provider_exists = true;
-                } else {
-                    payouts.provider_exists = false;
-                }
-            });
+            if(result.data?.subtasks?.length > 0){
+                const updatedData = result.data?.subtasks.map(async (data: any) => {
+                    const updatedPayout = await updatePayouts(data.payout);
+                    return { ...data, payout: updatedPayout };
+                  });
+                  result.data.subtasks = await Promise.all(updatedData);
+            }
 
             res.status(201).send({ message: 'Archived Subtasks fetched successfully', data: result.data });
         } catch (err: any) {

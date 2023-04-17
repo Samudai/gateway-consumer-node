@@ -1,19 +1,8 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
-import { Discussion, DiscussionResponse, Message, MessageResponse, Participant } from './utils/types';
+import { Discussion, DiscussionResponse, Message, MessageResponse, Participant, UpdateBookmark, BulkParticipantRequest } from './utils/types';
 import { DiscordController } from '../discordController/discord';
-
-type UpdateBookmark = {
-    discussion_id: string;
-    pinned: boolean;
-    updated_by: string;
-};
-
-interface BulkParticipantRequest {
-    discussion_id: string;
-    participants: string[];
-}
 
 export class DiscussionController {
     create = async (req: Request, res: Response) => {

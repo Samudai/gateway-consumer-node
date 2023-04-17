@@ -33,6 +33,7 @@ export class DiscussionRouter {
         this.router.get('/message/:discussionId', requireVerifyAuth, this.discussionController.getMessages);
 
         this.router.post('/participant/add', requireVerifyAuth, this.discussionController.addParticipant);
+        this.router.post('/participant/addbulk', requireVerifyAuth, this.discussionController.addbulkParticipant);
         this.router.post('/participant/remove', requireVerifyAuth, this.discussionController.removeParticipant);
         this.router.get(
             '/isparticipant/:discussionId/:memberId',

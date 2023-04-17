@@ -71,8 +71,8 @@ export class SubTaskController {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/allsubtask/${req.params.projectId}`);
 
             result.data?.subtasks?.payout?.forEach(async (payouts: Payout) => {
-                const res = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                if (res.data.exists) {
+                const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                if (resp.data.exists) {
                     payouts.provider_exists = true;
                 } else {
                     payouts.provider_exists = false;
@@ -94,8 +94,8 @@ export class SubTaskController {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/${req.params.subtaskId}`);
             result.data?.payout?.forEach(async (payouts: Payout) => {
-                const res = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                if (res.data.exists) {
+                const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                if (resp.data.exists) {
                     payouts.provider_exists = true;
                 } else {
                     payouts.provider_exists = false;
@@ -245,8 +245,8 @@ export class SubTaskController {
             );
 
             result.data.subtask.payout?.forEach(async (payouts: Payout) => {
-                const res = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                if (res.data.exists) {
+                const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                if (resp.data.exists) {
                     payouts.provider_exists = true;
                 } else {
                     payouts.provider_exists = false;

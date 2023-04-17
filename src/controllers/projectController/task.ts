@@ -53,8 +53,8 @@ export class TaskController {
 
             if (task.payout) {
                 // task.payout.forEach(async (payouts) => {
-                //     const res = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                //     if (res.data.exists) {
+                //     const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                //     if (resp.data.exists) {
                 const resp = await axios.post(`${process.env.SERVICE_PROJECT}/payout/create`, {
                     payout: task.payout,
                 });
@@ -115,10 +115,10 @@ export class TaskController {
                 result.data.tasks = await Promise.all(
                     result.data.tasks.map(async (task: TaskResponse) => {
                         task.payout?.forEach(async (payouts) => {
-                            const res = await axios.get(
+                            const resp = await axios.get(
                                 `${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`
                             );
-                            if (res.data.exists) {
+                            if (resp.data.exists) {
                                 payouts.provider_exists = true;
                             } else {
                                 payouts.provider_exists = false;
@@ -163,8 +163,8 @@ export class TaskController {
 
             task?.payout?.forEach(async (payouts) => {
                 if (payouts.provider_id) {
-                    const res = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                    if (res.data.exists) {
+                    const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                    if (resp.data.exists) {
                         payouts.provider_exists = true;
                     } else {
                         payouts.provider_exists = false;
@@ -336,8 +336,8 @@ export class TaskController {
 
             result.data?.task?.payout?.forEach(async (payouts: Payout) => {
                 if (payouts.provider_id) {
-                    const res = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                    if (res.data.exists) {
+                    const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                    if (resp.data.exists) {
                         payouts.provider_exists = true;
                     } else {
                         payouts.provider_exists = false;
@@ -357,8 +357,8 @@ export class TaskController {
 
             result.data?.task?.payout?.forEach(async (payouts: Payout) => {
                 if (payouts.provider_id) {
-                    const res = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                    if (res.data.exists) {
+                    const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                    if (resp.data.exists) {
                         payouts.provider_exists = true;
                     } else {
                         payouts.provider_exists = false;
@@ -465,10 +465,10 @@ export class TaskController {
                     result.data.tasks.map(async (task: TaskResponse) => {
                         task.payout?.forEach(async (payouts) => {
                             if (payouts.provider_id) {
-                                const res = await axios.get(
+                                const resp = await axios.get(
                                     `${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`
                                 );
-                                if (res.data.exists) {
+                                if (resp.data.exists) {
                                     payouts.provider_exists = true;
                                 } else {
                                     payouts.provider_exists = false;

@@ -2,12 +2,18 @@ import axios from 'axios';
 import { Request, Response } from 'express';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { Discussion, DiscussionResponse, Message, MessageResponse, Participant } from './utils/types';
+import { DiscordController } from '../discordController/discord';
 
 type UpdateBookmark = {
     discussion_id: string;
     pinned: boolean;
     updated_by: string;
 };
+
+interface BulkParticipantRequest {
+    discussion_id: string;
+    participants: string[];
+}
 
 export class DiscussionController {
     create = async (req: Request, res: Response) => {
@@ -429,6 +435,38 @@ export class DiscussionController {
             if (err.response) {
                 return res.status(400).send({
                     message: 'Participant addition failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    addbulkParticipant = async (req: Request, res: Response) => {
+        try {
+            const participants: BulkParticipantRequest = req.body.participants;
+            const participantList: Participant[] = participants.participants.map((participant: string) => {
+                return {
+                    id: 0,
+                    discussion_id: participants.discussion_id,
+                    member_id: participant,
+                };
+            });
+            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/participant/addbulk`, {
+                participants: participantList,
+            });
+            return res.status(200).send({
+                message: 'Participants added successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Participants addition failed!',
                     error: err.response.data,
                 });
             } else if (err.request) {

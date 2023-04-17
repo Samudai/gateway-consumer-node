@@ -15,6 +15,7 @@ import { MemberEvent } from '../discoveryController/utils/types';
 import { ClanView } from '../memberController/utils/types';
 import { IMember, Task, TaskAssign, TaskResponse, Payout } from './utils/types';
 import { exists } from 'fs';
+import { log } from 'console';
 
 export class TaskController {
     createTask = async (req: Request, res: Response, next: NextFunction) => {
@@ -49,10 +50,7 @@ export class TaskController {
         try {
             const task: Task = req.body.task;
             task.payoutids = [];
-            // if(payout exists)
-            // loop
-            //     check for provider if exists
-            //         create payout -> uuid[] ->
+            
             if (task.payout) {
                 // task.payout.forEach(async (payouts) => {
                 //     const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
@@ -64,7 +62,8 @@ export class TaskController {
                 //     }
                 // });
             }
-
+            
+            task.payout = [];
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update`, {
                 task: task,
             });
@@ -112,7 +111,7 @@ export class TaskController {
 
             const contributors = await getTaskContributors(req.params.projectId);
 
-            if (result.data.tasks.length > 0) {
+            if (result.data?.tasks?.length > 0) {
                 result.data.tasks = await Promise.all(
                     result.data.tasks.map(async (task: TaskResponse) => {
                         task.payout?.forEach(async (payouts) => {
@@ -162,12 +161,15 @@ export class TaskController {
             let assigned_members: IMember[] = [];
             let poc_member: IMember;
 
-            task.payout?.forEach(async (payouts) => {
-                const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                if (result.data.exists) {
-                    payouts.provider_exists = true;
-                } else {
-                    payouts.provider_exists = false;
+            task?.payout?.forEach(async (payouts) => {
+                
+                if(payouts.provider_id){    
+                    const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                    if (result.data.exists) {
+                        payouts.provider_exists = true;
+                    } else {
+                        payouts.provider_exists = false;
+                    }
                 }
             });
 
@@ -333,12 +335,14 @@ export class TaskController {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/personaltask/${req.params.memberId}`);
 
-            result.data.task.payout?.forEach(async (payouts: Payout) => {
-                const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                if (result.data.exists) {
-                    payouts.provider_exists = true;
-                } else {
-                    payouts.provider_exists = false;
+            result.data?.task?.payout?.forEach(async (payouts: Payout) => {
+                if(payouts.provider_id){    
+                    const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                    if (result.data.exists) {
+                        payouts.provider_exists = true;
+                    } else {
+                        payouts.provider_exists = false;
+                    }
                 }
             });
 
@@ -352,12 +356,14 @@ export class TaskController {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/assignedtask/${req.params.memberId}`);
 
-            result.data.task.payout?.forEach(async (payouts: Payout) => {
-                const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                if (result.data.exists) {
-                    payouts.provider_exists = true;
-                } else {
-                    payouts.provider_exists = false;
+            result.data?.task?.payout?.forEach(async (payouts: Payout) => {
+                if(payouts.provider_id){    
+                    const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                    if (result.data.exists) {
+                        payouts.provider_exists = true;
+                    } else {
+                        payouts.provider_exists = false;
+                    }
                 }
             });
 
@@ -455,17 +461,17 @@ export class TaskController {
 
             const contributors = await getTaskContributors(req.params.projectId);
 
-            if (result.data.tasks.length > 0) {
+            if (result.data?.tasks?.length > 0) {
                 result.data.tasks = await Promise.all(
                     result.data.tasks.map(async (task: TaskResponse) => {
                         task.payout?.forEach(async (payouts) => {
-                            const result = await axios.get(
-                                `${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`
-                            );
-                            if (result.data.exists) {
-                                payouts.provider_exists = true;
-                            } else {
-                                payouts.provider_exists = false;
+                            if(payouts.provider_id){    
+                                const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                                if (result.data.exists) {
+                                    payouts.provider_exists = true;
+                                } else {
+                                    payouts.provider_exists = false;
+                                }
                             }
                         });
 

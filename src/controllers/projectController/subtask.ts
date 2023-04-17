@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import { SubTask } from './utils/types';
+import { SubTask, Payout } from './utils/types';
 import { UpdateSuccess } from '../../lib/helper/Responsehandler';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 
@@ -28,6 +28,23 @@ export class SubTaskController {
     updateSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const subtask: SubTask = req.body.subtask;
+
+            subtask.payoutids = [];
+            // if(payout exists)
+            // loop
+            //     check for provider if exists
+            //         create payout -> uuid[] ->
+            if (subtask.payout) {
+                // task.payout.forEach(async (payouts) => {
+                //     const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                //     if (result.data.exists) {
+                const resp = await axios.post(`${process.env.SERVICE_PROJECT}/payout/create`, {
+                    payout: subtask.payout,
+                });
+                subtask.payoutids.push(resp.data.payout_id);
+                //     }
+                // });
+            }
 
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update`, {
                 subtask: subtask,
@@ -61,7 +78,14 @@ export class SubTaskController {
     getAllSubtasks = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/allsubtask/${req.params.projectId}`);
-
+            result.data.subtasks.payout?.forEach(async (payouts: Payout) => {
+                const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                if (result.data.exists) {
+                    payouts.provider_exists = true;
+                } else {
+                    payouts.provider_exists = false;
+                }
+            });
             res.status(201).send({ message: 'Subtasks fetched successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {
@@ -77,7 +101,14 @@ export class SubTaskController {
     getSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/${req.params.subtaskId}`);
-
+            result.data.subtask.payout?.forEach(async (payouts: Payout) => {
+                const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                if (result.data.exists) {
+                    payouts.provider_exists = true;
+                } else {
+                    payouts.provider_exists = false;
+                }
+            });
             res.status(201).send({ message: 'Subtask fetched successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {
@@ -106,23 +137,24 @@ export class SubTaskController {
         }
     };
 
-    updatePayout = async (req: Request, res: Response, next: NextFunction) => {
-        try {
-            const subtask_id = req.body.subtask_id;
-            const payout = req.body.payout;
-            const updated_by = req.body.updated_by;
+    // REDUNDANT
+    // updatePayout = async (req: Request, res: Response, next: NextFunction) => {
+    //     try {
+    //         const subtask_id = req.body.subtask_id;
+    //         const payout = req.body.payout;
+    //         const updated_by = req.body.updated_by;
 
-            const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/payout`, {
-                subtask_id: subtask_id,
-                payout: payout,
-                updated_by: updated_by,
-            });
+    //         const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/payout`, {
+    //             subtask_id: subtask_id,
+    //             payout: payout,
+    //             updated_by: updated_by,
+    //         });
 
-            new UpdateSuccess(res, 'SUBTASK PAYOUT', result);
-        } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating subtask payout'));
-        }
-    };
+    //         new UpdateSuccess(res, 'SUBTASK PAYOUT', result);
+    //     } catch (err: any) {
+    //         next(new ErrorException(err, 'Error while updating subtask payout'));
+    //     }
+    // };
 
     updateSubTaskStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -219,6 +251,15 @@ export class SubTaskController {
             const result = await axios.get(
                 `${process.env.SERVICE_PROJECT}/subtask/getall/archived/${req.params.projectId}`
             );
+
+            result.data.subtask.payout?.forEach(async (payouts: Payout) => {
+                const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                if (result.data.exists) {
+                    payouts.provider_exists = true;
+                } else {
+                    payouts.provider_exists = false;
+                }
+            });
 
             res.status(201).send({ message: 'Archived Subtasks fetched successfully', data: result.data });
         } catch (err: any) {

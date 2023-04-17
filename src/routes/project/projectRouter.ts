@@ -17,14 +17,14 @@ export class ProjectManagementRouter {
     private subTaskRouter: Router;
     private commentRouter: Router;
     private taskFormResponseRouter: Router;
-    private payoutRouter : Router;
+    private payoutRouter: Router;
 
     private projectController: ProjectController;
     private taskController: TaskController;
     private subtaskController: SubTaskController;
     private commentController: CommentsController;
     private taskFormResponseController: TaskFormResponseController;
-    private payoutController : PayoutController;
+    private payoutController: PayoutController;
 
     constructor(app: Express) {
         this.app = app;
@@ -124,7 +124,7 @@ export class ProjectManagementRouter {
         );
         this.taskRouter.post('/update/vcstatus', requireVerifyAuth, this.taskController.updateVCClaimStatus);
         this.taskRouter.post('/update/payment', manageProjectAccess, this.taskController.updateTaskPaymentStatus);
-        this.taskRouter.post('/update/payout', manageProjectAccess, this.taskController.updatePayout);
+        // REDUNDANT // this.taskRouter.post('/update/payout', manageProjectAccess, this.taskController.updatePayout);
         this.taskRouter.post('/archivetask', manageProjectAccess, this.taskController.archiveTask);
         this.taskRouter.get(
             '/allarchivedtask/:projectId',
@@ -138,7 +138,7 @@ export class ProjectManagementRouter {
         this.subTaskRouter.get('/allsubtask/:projectId', requireVerifyAuth, this.subtaskController.getAllSubtasks);
         this.subTaskRouter.get('/:subtaskId', requireVerifyAuth, this.subtaskController.getSubtask);
         this.subTaskRouter.delete('/:subtaskId', requireVerifyAuth, this.subtaskController.deleteSubtask);
-        this.subTaskRouter.post('/update/payout', manageProjectAccess, this.subtaskController.updatePayout);
+        // REDUNDANT // this.subTaskRouter.post('/update/payout', manageProjectAccess, this.subtaskController.updatePayout);
         this.subTaskRouter.post('/update/status', requireVerifyAuth, this.subtaskController.updateSubTaskStatus);
         this.subTaskRouter.post('/update/column', requireVerifyAuth, this.subtaskController.updateSubTaskColumn);
         this.subTaskRouter.post(
@@ -154,7 +154,7 @@ export class ProjectManagementRouter {
             this.subtaskController.getAllArchivedSubtask
         );
 
-        // Payout 
+        // Payout
         this.payoutRouter.post('/create', requireVerifyAuth, this.payoutController.createPayout);
         this.payoutRouter.post('/update', requireVerifyAuth, this.payoutController.updatePayout);
         this.payoutRouter.delete('/delete/:payoutId', requireVerifyAuth, this.payoutController.deletePayout);

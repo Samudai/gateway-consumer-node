@@ -50,11 +50,11 @@ export class TaskController {
         try {
             const task: Task = req.body.task;
             task.payoutids = [];
-            
+
             if (task.payout) {
                 // task.payout.forEach(async (payouts) => {
-                //     const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                //     if (result.data.exists) {
+                //     const res = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                //     if (res.data.exists) {
                 const resp = await axios.post(`${process.env.SERVICE_PROJECT}/payout/create`, {
                     payout: task.payout,
                 });
@@ -62,7 +62,7 @@ export class TaskController {
                 //     }
                 // });
             }
-            
+
             task.payout = [];
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update`, {
                 task: task,
@@ -115,10 +115,10 @@ export class TaskController {
                 result.data.tasks = await Promise.all(
                     result.data.tasks.map(async (task: TaskResponse) => {
                         task.payout?.forEach(async (payouts) => {
-                            const result = await axios.get(
+                            const res = await axios.get(
                                 `${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`
                             );
-                            if (result.data.exists) {
+                            if (res.data.exists) {
                                 payouts.provider_exists = true;
                             } else {
                                 payouts.provider_exists = false;
@@ -162,10 +162,9 @@ export class TaskController {
             let poc_member: IMember;
 
             task?.payout?.forEach(async (payouts) => {
-                
-                if(payouts.provider_id){    
-                    const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                    if (result.data.exists) {
+                if (payouts.provider_id) {
+                    const res = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                    if (res.data.exists) {
                         payouts.provider_exists = true;
                     } else {
                         payouts.provider_exists = false;
@@ -336,9 +335,9 @@ export class TaskController {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/personaltask/${req.params.memberId}`);
 
             result.data?.task?.payout?.forEach(async (payouts: Payout) => {
-                if(payouts.provider_id){    
-                    const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                    if (result.data.exists) {
+                if (payouts.provider_id) {
+                    const res = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                    if (res.data.exists) {
                         payouts.provider_exists = true;
                     } else {
                         payouts.provider_exists = false;
@@ -357,9 +356,9 @@ export class TaskController {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/assignedtask/${req.params.memberId}`);
 
             result.data?.task?.payout?.forEach(async (payouts: Payout) => {
-                if(payouts.provider_id){    
-                    const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                    if (result.data.exists) {
+                if (payouts.provider_id) {
+                    const res = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+                    if (res.data.exists) {
                         payouts.provider_exists = true;
                     } else {
                         payouts.provider_exists = false;
@@ -465,9 +464,11 @@ export class TaskController {
                 result.data.tasks = await Promise.all(
                     result.data.tasks.map(async (task: TaskResponse) => {
                         task.payout?.forEach(async (payouts) => {
-                            if(payouts.provider_id){    
-                                const result = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                                if (result.data.exists) {
+                            if (payouts.provider_id) {
+                                const res = await axios.get(
+                                    `${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`
+                                );
+                                if (res.data.exists) {
                                     payouts.provider_exists = true;
                                 } else {
                                     payouts.provider_exists = false;

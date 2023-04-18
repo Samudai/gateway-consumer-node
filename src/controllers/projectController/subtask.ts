@@ -29,12 +29,10 @@ export class SubTaskController {
     updateSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const subtask: SubTask = req.body.subtask;
-            subtask.payoutids = [];
             if (subtask.payout) {
                 const resp = await axios.post(`${process.env.SERVICE_PROJECT}/payout/create`, {
                     payout: subtask.payout,
                 });
-                subtask.payoutids.push(resp.data.payout_id);
             }
 
             subtask.payout = [];

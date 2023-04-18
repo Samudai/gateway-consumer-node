@@ -14,7 +14,7 @@ import { MemberEventContext, MemberEventType } from '../discoveryController/util
 import { MemberEvent } from '../discoveryController/utils/types';
 import { ClanView } from '../memberController/utils/types';
 import { IMember, Task, TaskAssign, TaskResponse, Payout } from './utils/types';
-import { updatePayouts } from '../../lib/project';
+import { updatePayouts, updatePayout } from '../../lib/project';
 
 
 export class TaskController {
@@ -49,13 +49,11 @@ export class TaskController {
     updateTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task: Task = req.body.task;
-            task.payoutids = [];
 
             if (task.payout) {
                 const resp = await axios.post(`${process.env.SERVICE_PROJECT}/payout/create`, {
                     payout: task.payout,
                 });
-                task.payoutids.push(resp.data.payout_id);
             }
 
             task.payout = [];
@@ -107,18 +105,10 @@ export class TaskController {
             const contributors = await getTaskContributors(req.params.projectId);
 
             if (result.data?.tasks?.length > 0) {
-                result.data.tasks = await Promise.all(
+                result.data.tasks = await Promise.all(   
                     result.data.tasks.map(async (task: TaskResponse) => {
-                        task.payout?.forEach(async (payouts) => {
-                            const resp = await axios.get(
-                                `${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`
-                            );
-                            if (resp.data.exists) {
-                                payouts.provider_exists = true;
-                            } else {
-                                payouts.provider_exists = false;
-                            }
-                        });
+
+                        const updatedPayout = await updatePayouts(task?.payout!);
 
                         const det = await mapMemberToUsername(task.created_by);
                         if (det) {
@@ -130,7 +120,7 @@ export class TaskController {
                             };
                             return { ...task, created_by_member: created_by_member };
                         }
-                        return task;
+                        return {...task, payout : updatedPayout};
                     })
                 );
             }
@@ -150,22 +140,26 @@ export class TaskController {
 
     getTaskById = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);
-            const task: Task = result.data;
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);  
+            
+            let task: Task = result.data;
+            task = await updatePayout(task);
+            
             let taskResponse: TaskResponse = { ...task };
             let assigned_members: IMember[] = [];
             let poc_member: IMember;
 
-            task?.payout?.forEach(async (payouts) => {
-                if (payouts.provider_id) {
-                    const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
-                    if (resp.data.exists) {
-                        payouts.provider_exists = true;
-                    } else {
-                        payouts.provider_exists = false;
-                    }
-                }
-            });
+            // task?.payout?.forEach(async (payouts) => {
+            //     if (payouts.provider_id) {
+            //         const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+            //         if (resp.data.provider) {
+            //             payouts.provider_exists = true;
+            //         } else {
+            //             payouts.provider_exists = false;
+            //         }
+            //     }
+            // });
+
 
             if (task.assignee_member || task.assignee_clan) {
                 if (task.assignee_member && task.assignee_member.length > 0) {
@@ -452,18 +446,7 @@ export class TaskController {
             if (result.data?.tasks?.length > 0) {
                 result.data.tasks = await Promise.all(
                     result.data.tasks.map(async (task: TaskResponse) => {
-                        task.payout?.forEach(async (payouts) => {
-                            if (payouts.provider_id) {
-                                const resp = await axios.get(
-                                    `${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`
-                                );
-                                if (resp.data.exists) {
-                                    payouts.provider_exists = true;
-                                } else {
-                                    payouts.provider_exists = false;
-                                }
-                            }
-                        });
+                        const updatedPayout = await updatePayouts(task?.payout!);
 
                         const det = await mapMemberToUsername(task.created_by);
                         if (det) {
@@ -475,7 +458,7 @@ export class TaskController {
                             };
                             return { ...task, created_by_member: created_by_member };
                         }
-                        return task;
+                        return {...task, payout : updatedPayout};
                     })
                 );
             }

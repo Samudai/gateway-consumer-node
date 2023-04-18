@@ -91,8 +91,6 @@ export type Task = {
     response_type?: ResponseType;
     mongo_object?: string;
     discussion_id?: string;
-    // extra field
-    payoutids?: string[];
 };
 
 export type GithubPR = {
@@ -151,8 +149,6 @@ export type SubTask = {
     archived?: boolean;
     associated_job_type?: string;
     associated_job_id?: string;
-    // extra field
-    payoutids?: string[];
 
     created_at?: string;
     updated_at?: string;

@@ -133,10 +133,10 @@ export class ProjectManagementRouter {
         );
 
         //Subtask
-        this.subTaskRouter.post('/create', requireVerifyAuth, this.subtaskController.createSubtask);
-        this.subTaskRouter.post('/update', requireVerifyAuth, this.subtaskController.updateSubtask);
+        this.subTaskRouter.post('/create', taskCreateAccess, this.subtaskController.createSubtask);
+        this.subTaskRouter.post('/update', projectManageAccess, this.subtaskController.updateSubtask);
         this.subTaskRouter.get('/allsubtask/:projectId', requireVerifyAuth, this.subtaskController.getAllSubtasks);
-        this.subTaskRouter.get('/:subtaskId', requireVerifyAuth, this.subtaskController.getSubtask);
+        this.subTaskRouter.get('/:subtaskId', projectViewAccess, this.subtaskController.getSubtask);
         this.subTaskRouter.delete('/:subtaskId', requireVerifyAuth, this.subtaskController.deleteSubtask);
         // REDUNDANT // this.subTaskRouter.post('/update/payout', manageProjectAccess, this.subtaskController.updatePayout);
         this.subTaskRouter.post('/update/status', requireVerifyAuth, this.subtaskController.updateSubTaskStatus);

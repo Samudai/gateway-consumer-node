@@ -614,4 +614,88 @@ export class ProjectController {
             }
         }
     };
-}
+
+    archiveProject = async (req: Request, res: Response) => {
+        try{
+            const project_id : string = req.body.projectId;
+            const is_archived : boolean = req.body.archived;
+            const updated_by : string = req.body.updatedBy;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/archive`, {
+                project_id,
+                is_archived,
+                updated_by
+            });
+            res.status(201).send({ message: 'Project archive updated successfully', data: result.data });
+        }
+        catch(err : any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Error while archiving project', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
+
+    getArchivedProjectByMemberDAO = async (req: Request, res: Response) => {
+        try {
+            const memberId: string = req.body.member_id;
+            const daos: DAODetail[] = req.body.daos;
+            //let daoAccess = res.locals.access;
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymemberdao/archive`, {
+                member_id: memberId,
+                daos: daos,
+            });
+
+            const projects = result.data.projects;
+            let projectResponses: ProjectResponse[] = [];
+            let memberList: IMember[] = [];
+            if (projects) {
+                const depMap = await getDepartments(projects);
+                for (const project of projects) {
+                    const daoAccess = await getMemberAccessForDAO(memberId, project.link_id);
+                    let highestAccess = getVisibilityAccessLevel(
+                        daoAccess,
+                        project.access,
+                        project.visibility,
+                        project.project_type
+                    );
+                    highestAccess =
+                        highestAccess === 'manage_dao' || highestAccess === 'manage_project'
+                            ? 'manage_project'
+                            : highestAccess;
+
+                    if (project.contributors.length > 0) {
+                        memberList = await bulkMemberMap(project.contributors!);
+                    }
+                    if (highestAccess !== 'hidden') {
+                        projectResponses.push({
+                            ...project,
+                            access: highestAccess,
+                            tasks: [],
+                            contributor_list: memberList,
+                        });
+                    }
+                }
+                projectResponses = projectResponses.map((project: any) => {
+                    project.department = depMap.get(project.department) || '';
+                    return project;
+                });
+                return res.status(200).send({ message: 'Projects fetched successfully', data: projectResponses });
+            } else {
+                return res.status(200).send({ message: 'Projects fetched successfully', data: [] });
+            }
+        } catch (err: any) {
+            console.log(err);
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching projects', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
+ }

@@ -13,7 +13,9 @@ import { getTaskContributors } from '../../lib/project';
 import { MemberEventContext, MemberEventType } from '../discoveryController/utils/enums';
 import { MemberEvent } from '../discoveryController/utils/types';
 import { ClanView } from '../memberController/utils/types';
-import { IMember, Task, TaskAssign, TaskResponse } from './utils/types';
+import { IMember, Task, TaskAssign, TaskResponse, Payout } from './utils/types';
+import { updatePayouts, updatePayout } from '../../lib/project';
+
 
 export class TaskController {
     createTask = async (req: Request, res: Response, next: NextFunction) => {
@@ -48,6 +50,13 @@ export class TaskController {
         try {
             const task: Task = req.body.task;
 
+            if (task.payout) {
+                const resp = await axios.post(`${process.env.SERVICE_PROJECT}/payout/create`, {
+                    payout: task.payout,
+                });
+            }
+
+            task.payout = [];
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update`, {
                 task: task,
             });
@@ -95,9 +104,12 @@ export class TaskController {
 
             const contributors = await getTaskContributors(req.params.projectId);
 
-            if (result.data.tasks.length > 0) {
-                result.data.tasks = await Promise.all(
+            if (result.data?.tasks?.length > 0) {
+                result.data.tasks = await Promise.all(   
                     result.data.tasks.map(async (task: TaskResponse) => {
+
+                        const updatedPayout = await updatePayouts(task?.payout!);
+
                         const det = await mapMemberToUsername(task.created_by);
                         if (det) {
                             const created_by_member: IMember = {
@@ -108,7 +120,7 @@ export class TaskController {
                             };
                             return { ...task, created_by_member: created_by_member };
                         }
-                        return task;
+                        return {...task, payout : updatedPayout};
                     })
                 );
             }
@@ -128,11 +140,26 @@ export class TaskController {
 
     getTaskById = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);
-            const task: Task = result.data;
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);  
+            
+            let task: Task = result.data;
+            task = await updatePayout(task);
+            
             let taskResponse: TaskResponse = { ...task };
             let assigned_members: IMember[] = [];
             let poc_member: IMember;
+
+            // task?.payout?.forEach(async (payouts) => {
+            //     if (payouts.provider_id) {
+            //         const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payouts.provider_id}`);
+            //         if (resp.data.provider) {
+            //             payouts.provider_exists = true;
+            //         } else {
+            //             payouts.provider_exists = false;
+            //         }
+            //     }
+            // });
+
 
             if (task.assignee_member || task.assignee_clan) {
                 if (task.assignee_member && task.assignee_member.length > 0) {
@@ -295,6 +322,15 @@ export class TaskController {
     getMemberPersonalTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/personaltask/${req.params.memberId}`);
+
+            if (result.data?.tasks?.length > 0) {
+                const updatedData = result.data?.tasks.map(async (data: any) => {
+                  const updatedPayout = await updatePayouts(data.payout);
+                  return { ...data, payout: updatedPayout };
+                });
+                result.data.tasks = await Promise.all(updatedData);
+              }
+
             new FetchSuccess(res, 'MEMBER PERSONAL TASKS', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching member personal tasks'));
@@ -304,6 +340,15 @@ export class TaskController {
     getMemberAssignedTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/assignedtask/${req.params.memberId}`);
+
+            if (result.data?.tasks?.length > 0) {
+                const updatedData = result.data?.tasks.map(async (data: any) => {
+                  const updatedPayout = await updatePayouts(data.payout);
+                  return { ...data, payout: updatedPayout };
+                });
+                result.data.tasks = await Promise.all(updatedData);
+              }
+
             new FetchSuccess(res, 'MEMBER ASSIGNED TASKS', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching member assigned tasks'));
@@ -355,50 +400,54 @@ export class TaskController {
         }
     };
 
-    updatePayout = async (req: Request, res: Response, next: NextFunction) => {
+    // REDUNDANT
+    // updatePayout = async (req: Request, res: Response, next: NextFunction) => {
+    //     try {
+    //         const task_id = req.body.task_id;
+    //         const payout = req.body.payout;
+    //         const updated_by = req.body.updated_by;
+
+    //         const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/payout`, {
+    //             task_id: task_id,
+    //             payout: payout,
+    //             updated_by: updated_by,
+    //         });
+
+    //         new UpdateSuccess(res, 'TASK PAYOUT', result);
+    //     } catch (err: any) {
+    //         next(new ErrorException(err, 'Error while updating task payout'));
+    //     }
+    // };
+
+    archiveTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const task_id = req.body.task_id;
-            const payout = req.body.payout;
-            const updated_by = req.body.updated_by;
-
-            const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/payout`, {
-                task_id: task_id,
-                payout: payout,
-                updated_by: updated_by,
-            });
-
-            new UpdateSuccess(res, 'TASK PAYOUT', result);
-        } catch (err: any) {
-            next(new ErrorException(err, 'Error while updating task payout'));
-        }
-    };
-
-    archiveTask = async (req : Request, res : Response, next : NextFunction) => {
-        try{
             const task_id = req.body.task_id;
             const archive = req.body.archive;
 
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/archivetask`, {
                 task_id: task_id,
-                archive: archive
+                archive: archive,
             });
 
             new UpdateSuccess(res, 'ARCHIVE TASK', result);
-        }
-        catch (err: any) {
+        } catch (err: any) {
             next(new ErrorException(err, 'Error while archiving Task'));
         }
-    }
+    };
 
-    getArchivedTaskForProject = async (req : Request, res : Response, next : NextFunction) => {
-        try{
-            const result: any = await axios.get(`${process.env.SERVICE_PROJECT}/task/allarchivetask/${req.params.projectId}`);
+    getArchivedTaskForProject = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result: any = await axios.get(
+                `${process.env.SERVICE_PROJECT}/task/allarchivetask/${req.params.projectId}`
+            );
 
             const contributors = await getTaskContributors(req.params.projectId);
 
-            if (result.data.tasks.length > 0) {
+            if (result.data?.tasks?.length > 0) {
                 result.data.tasks = await Promise.all(
                     result.data.tasks.map(async (task: TaskResponse) => {
+                        const updatedPayout = await updatePayouts(task?.payout!);
+
                         const det = await mapMemberToUsername(task.created_by);
                         if (det) {
                             const created_by_member: IMember = {
@@ -409,7 +458,7 @@ export class TaskController {
                             };
                             return { ...task, created_by_member: created_by_member };
                         }
-                        return task;
+                        return {...task, payout : updatedPayout};
                     })
                 );
             }
@@ -422,9 +471,8 @@ export class TaskController {
             } else {
                 res.status(400).send({ message: 'Task Not Found', data: [], contributors: contributors });
             }
-        }
-        catch (err: any) {
+        } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching archived task for project'));
         }
-    }
+    };
 }

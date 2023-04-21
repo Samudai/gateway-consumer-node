@@ -27,21 +27,21 @@ export class DiscoveryController {
                 });
             }
 
-            const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/dao`, {});
-            let discoveryList: DiscoverDAOResponse[] = [];
-            if (daoSearchResult.data.daos) {
-                daoSearchResult.data?.daos.forEach((dao: any) => {
-                    const discoveryDao = discovery.data?.find((d: DiscoverDAOResponse) => d.dao_id === dao.dao_id);
-                    discoveryList.push({
-                        dao_id: dao.dao_id,
-                        name: dao.name,
-                        profile_picture: dao.profile_picture,
-                        projects_ongoing: discoveryDao?.projects_ongoing ? discoveryDao.projects_ongoing : 0,
-                        projects_completed: discoveryDao?.projects_completed ? discoveryDao.projects_completed : 0,
-                    });
-                });
-            }
-            new FetchSuccess(res, 'Discovery DAO', discoveryList);
+            // const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/dao`, {});
+            // let discoveryList: DiscoverDAOResponse[] = [];
+            // if (daoSearchResult.data.daos) {
+            //     daoSearchResult.data?.daos.forEach((dao: any) => {
+            //         const discoveryDao = discovery.data?.find((d: DiscoverDAOResponse) => d.dao_id === dao.dao_id);
+            //         discoveryList.push({
+            //             dao_id: dao.dao_id,
+            //             name: dao.name,
+            //             profile_picture: dao.profile_picture,
+            //             projects_ongoing: discoveryDao?.projects_ongoing ? discoveryDao.projects_ongoing : 0,
+            //             projects_completed: discoveryDao?.projects_completed ? discoveryDao.projects_completed : 0,
+            //         });
+            //     });
+            // }
+            new FetchSuccess(res, 'Discovery DAO', daoSearchResult);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch discovery'));
         }

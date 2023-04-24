@@ -19,7 +19,7 @@ export type DAO = {
     created_at?: string;
     updated_at?: string;
     open_to_collaboration?: boolean; 
-	tags : string[];
+	tags?: string[];
 };
 
 export type DAOMember = {

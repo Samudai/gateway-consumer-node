@@ -10,20 +10,30 @@ export class DiscoveryController {
             // todo: optimize this
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
             let queryTags: string = req.query.tags as string;
-            // let queryTypes: string = req.query.types as string;
-            // const open_to_collaboration = req.query.open_to_collaboration? (req.query.open_to_collaboration ==='true')? true : false : null;
+            let queryTypes: string = req.query.types as string;
+            const open_to_collaboration = req.query.open_to_collaboration? (req.query.open_to_collaboration ==='true')? true : false : null;
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
             const tags = queryTags ? queryTags.split(',') : [];
-            // const types = queryTypes ? queryTypes.split(',') : [];
+            const types = queryTypes ? queryTypes.split(',') : [];
             let daoSearchResult;
+
+            let otcFiler = false;
+
+            if(open_to_collaboration != null){
+                otcFiler = true;
+            }
+
             if (query === '') {
                 daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
                     query,
                     limit,
                     offset,
                     tags,
+                    types,
+                    open_to_collaboration,
+                    otcFiler
                 });
             } else {
                 daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
@@ -31,6 +41,9 @@ export class DiscoveryController {
                     limit,
                     offset,
                     tags,
+                    types,
+                    open_to_collaboration,
+                    otcFiler
                 });
             }
 

@@ -40,8 +40,8 @@ export class ActivityRouter {
         this.router.post('/onboarding/add', this.onboardingController.addStep);
 
         // Most Active
-        this.router.get('/mostactive/dao', this.mostActiveController.mostActiveDao)
-        this.router.get('/mostactive/contributor', this.mostActiveController.mostActiveContributor)
+        this.router.get('/engagement/mostactive/dao', this.mostActiveController.mostActiveDao)
+        this.router.get('/engagement/mostactive/contributor', this.mostActiveController.mostActiveContributor)
 
         this.app.use('/api', this.router);
     };

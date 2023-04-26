@@ -21,6 +21,7 @@ import { ProjectManagementRouter } from './project/projectRouter';
 import { SearchRouter } from './search/searchRouter';
 import { TwitterRouter } from './twitter/twitterRouter';
 import { Web3Router } from './web3/web3Router';
+import { CronRouter } from './cron/cronRouter';
 
 export class Routes {
     app: Express;
@@ -44,6 +45,7 @@ export class Routes {
     searchRouter: SearchRouter;
     notificationRouter: NotificationRouter;
     discoveryRouter: DiscoveryRouter;
+    cronRouter: CronRouter;
 
     constructor(app: Express) {
         this.app = app;
@@ -67,6 +69,7 @@ export class Routes {
         this.searchRouter = new SearchRouter(this.app);
         this.notificationRouter = new NotificationRouter(this.app);
         this.discoveryRouter = new DiscoveryRouter(this.app);
+        this.cronRouter = new CronRouter();
     }
 
     routesConfig = () => {
@@ -90,6 +93,7 @@ export class Routes {
         this.searchRouter.searchRouter();
         this.notificationRouter.notificationRouter();
         this.discoveryRouter.discoveryRouter();
+        this.cronRouter.cronRouter();
 
         this.app.get('/health', (req, res) => {
             res.send('Gateway Consumer is running!');

@@ -6,7 +6,7 @@ import { FetchSuccess } from '../../lib/helper/Responsehandler';
 export class MostActiveController {
     mostActiveDao = async (req: Request, res: Response, next: NextFunction) => {
         try{
-            const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/mostactive/dao`)
+            const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/engagement/mostactive/dao`)
             new FetchSuccess(res, 'Most Active DAO', result);
         }
         catch(err: any) {
@@ -16,7 +16,7 @@ export class MostActiveController {
 
     mostActiveContributor = async (req: Request, res: Response, next: NextFunction) => {
         try{
-            const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/mostactive/contributor`)
+            const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/engagement/mostactive/contributor`)
             new FetchSuccess(res, 'Most Active Contributor', result);
         }
         catch(err: any) {

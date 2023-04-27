@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { LinkType } from './utils/enum';
 
 export class MostActiveController {
     mostActiveDAOCron = async () => {
@@ -10,7 +11,7 @@ export class MostActiveController {
             if(result.data){
                 const res = await axios.post(`${process.env.SERVICE_ACTIVITY}/engagement/mostactive/add`, {
                     most_active : {
-                        type: "dao",
+                        type: LinkType.DAO,
                         link_id : mostActive.dao_id,
                         count : mostActive.count
                     }
@@ -35,7 +36,7 @@ export class MostActiveController {
             if(result.data){
                 const res = await axios.post(`${process.env.SERVICE_ACTIVITY}/engagement/mostactive/add`, {
                     most_active : {
-                        type: "contributor",
+                        type: LinkType.CONTRIBUTOR,
                         link_id : mostActive.member_id,
                         count : mostActive.count
                     }

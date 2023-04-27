@@ -8,6 +8,7 @@ import { MemberRewardController } from '../../controllers/memberController/rewar
 import { SignupController } from '../../controllers/memberController/signup';
 import { MemberSocialsController } from '../../controllers/memberController/socials';
 import { MemberWalletController } from '../../controllers/memberController/wallet';
+import { WaitlistController } from '../../controllers/memberController/waitlist';
 import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 // import { requireAuth } from '../../middlewares/requireA } from '../../middlewares/verifyAuth';
 
@@ -17,6 +18,7 @@ export class MemberRouter {
     private loginController: LoginController;
     private signupController: SignupController;
     private memberController: MemberController;
+    private waitlistController: WaitlistController;
     private memberWalletController: MemberWalletController;
     private memberDiscoveryController: MemberDiscoveryController;
     private memberConnectionController: MemberConnectionController;
@@ -31,6 +33,7 @@ export class MemberRouter {
         this.loginController = new LoginController();
         this.signupController = new SignupController();
         this.memberController = new MemberController();
+        this.waitlistController = new WaitlistController();
         this.memberWalletController = new MemberWalletController();
         this.memberDiscoveryController = new MemberDiscoveryController();
         this.memberConnectionController = new MemberConnectionController();
@@ -164,6 +167,9 @@ export class MemberRouter {
         //Reward
         this.router.post('/reward/create', requireVerifyAuth, this.memberRewardController.createReward);
         this.router.get('/reward/get/:memberId', requireVerifyAuth, this.memberRewardController.getRewardsForMember);
+
+        //Waitlist
+        this.router.post('/waitlist/create', this.waitlistController.createEntry);
 
         this.app.use('/api/member', this.router);
     };

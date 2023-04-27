@@ -2,7 +2,6 @@ import express, { Express, Router } from 'express';
 
 import { ActivityController } from '../../controllers/activityController/activity';
 import { OnboardingController } from '../../controllers/activityController/onboarding';
-import { MostActiveController } from '../../controllers/activityController/mostActive';
 
 export class ActivityRouter {
     app: Express;
@@ -10,7 +9,6 @@ export class ActivityRouter {
 
     private ActivityController: ActivityController;
     private onboardingController: OnboardingController;
-    private mostActiveController: MostActiveController;
 
 
     constructor(app: Express) {
@@ -18,7 +16,6 @@ export class ActivityRouter {
         this.router = express.Router();
         this.ActivityController = new ActivityController();
         this.onboardingController = new OnboardingController();
-        this.mostActiveController = new MostActiveController();
     }
 
     activityRouter = () => {
@@ -38,10 +35,6 @@ export class ActivityRouter {
 
         //Onboarding
         this.router.post('/onboarding/add', this.onboardingController.addStep);
-
-        // Most Active
-        this.router.get('/engagement/mostactive/dao', this.mostActiveController.mostActiveDao)
-        this.router.get('/engagement/mostactive/contributor', this.mostActiveController.mostActiveContributor)
 
         this.app.use('/api', this.router);
     };

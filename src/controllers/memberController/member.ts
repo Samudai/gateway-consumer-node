@@ -246,6 +246,20 @@ export class MemberController {
         }
     };
 
+    updateTagsForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.body.memberId;
+            const tags: string[] = req.body.tags;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/tags`, {
+                member_id: memberId,
+                tags: tags,
+            });
+            new UpdateSuccess(res, 'MEMBER Tags', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating member tags'));
+        }
+    };
+
     updateOnBoarding = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const onBoarding: Onboarding = req.body.onBoarding;

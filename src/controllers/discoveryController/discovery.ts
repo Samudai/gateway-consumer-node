@@ -62,25 +62,25 @@ export class DiscoveryController {
                 limit,
                 offset,
             });
-            const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/member`, {});
-            let discoveryList: DiscoverMemberResponse[] = [];
-            memberSearchResult.data?.forEach((member: any) => {
-                const discoveryMember = discovery.data?.find(
-                    (d: DiscoverMemberResponse) => d.member_id === member.member_id
-                );
-                discoveryList.push({
-                    member_id: member.member_id,
-                    name: member.name,
-                    profile_picture: member.profile_picture,
-                    username: member.username,
-                    skills: member.skills,
-                    tasks_ongoing: discoveryMember?.tasks_ongoing ? discoveryMember.tasks_ongoing : 0,
-                    tasks_completed: discoveryMember?.tasks_completed ? discoveryMember.tasks_completed : 0,
-                    badges_earned: discoveryMember?.badges_earned ? discoveryMember.badges_earned : 0,
-                });
-            });
+            // const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/member`, {});
+            // let discoveryList: DiscoverMemberResponse[] = [];
+            // memberSearchResult.data?.forEach((member: any) => {
+            //     const discoveryMember = discovery.data?.find(
+            //         (d: DiscoverMemberResponse) => d.member_id === member.member_id
+            //     );
+            //     discoveryList.push({
+            //         member_id: member.member_id,
+            //         name: member.name,
+            //         profile_picture: member.profile_picture,
+            //         username: member.username,
+            //         skills: member.skills,
+            //         tasks_ongoing: discoveryMember?.tasks_ongoing ? discoveryMember.tasks_ongoing : 0,
+            //         tasks_completed: discoveryMember?.tasks_completed ? discoveryMember.tasks_completed : 0,
+            //         badges_earned: discoveryMember?.badges_earned ? discoveryMember.badges_earned : 0,
+            //     });
+            // });
 
-            new FetchSuccess(res, 'Discovery Member', discoveryList);
+            new FetchSuccess(res, 'Discovery Member', memberSearchResult);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch discovery'));
         }

@@ -51,16 +51,29 @@ export class DiscoveryController {
         try {
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
             let querySkills: string = req.query.skills as string;
+            let queryTags: string = req.query.tags as string;
+            const open_for_opportunity = req.query.open_for_opportunity? (req.query.open_for_opportunity ==='true')? true : false : null;
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
             const skills = querySkills ? querySkills.split(',') : [];
+            const tags = queryTags ? queryTags.split(',') : [];
+
+            let ofoFilter = false;
+
+            if(open_for_opportunity != null){
+                ofoFilter = true;
+            }
+
             const memberSearchResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/search`, {
                 query,
                 skills: skills,
                 team: [],
                 limit,
                 offset,
+                tags,
+                open_for_opportunity,
+                ofoFilter
             });
             // const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/member`, {});
             // let discoveryList: DiscoverMemberResponse[] = [];

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
+import { CreateSuccess, FetchSuccess, AddSuccess } from '../../lib/helper/Responsehandler';
 import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent } from './utils/types';
 
 export class DiscoveryController {
@@ -109,4 +109,18 @@ export class DiscoveryController {
             next(new ErrorException(err, 'Could not create discovery event'));
         }
     };
+
+    addDiscoveryViews = async (req: Request, res: Response, next: NextFunction) => {
+        try{
+            const newView = req.body.newView;
+            const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/viewcount/discovery/add`, {
+                type : newView.type,
+                link_id : newView.link_id
+            });
+            new AddSuccess(res, 'Discovery View', result);
+        }
+        catch(err: any){
+            next(new ErrorException(err, 'Could not add discovery views'));
+        }
+    }
 }

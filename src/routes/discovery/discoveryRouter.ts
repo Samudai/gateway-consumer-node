@@ -25,6 +25,8 @@ export class DiscoveryRouter {
         this.router.post('/dao/event/create', this.discoveryController.createDAOEvent);
         this.router.post('/member/event/create', this.discoveryController.createMemberEvent);
 
+        this.router.post('/views/add', this.discoveryController.addDiscoveryViews);
+
         // Most Active
         this.router.get('/mostactive/dao', this.mostActiveController.mostActiveDao)
         this.router.get('/mostactive/contributor', this.mostActiveController.mostActiveContributor)

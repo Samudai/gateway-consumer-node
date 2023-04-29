@@ -38,3 +38,8 @@ export enum JobFormat {
   REMOTE = 'Remote',
   FREELANCE = 'Freelance'
 }
+
+export enum JobPayoutLinkType {
+  JOB = 'job',
+  BOUNTY = 'bounty'
+}

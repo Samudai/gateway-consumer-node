@@ -2,17 +2,83 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { Bounty, BountyFile, BountyFilter } from './utils/types';
+import { Bounty, BountyFile, BountyFilter, JobPayout } from './utils/types';
 import { getAttachmentBounties, getAttachmentBounty } from '../../lib/job';
+import { JobPayoutLinkType } from './utils/enums';
+
 
 export class BountyController {
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
+            var payoutids : string[] = [];
+            var createdTaskId;
+
             const bounty: Bounty = req.body.bounty;
-            const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/create`, {
+            const result : any = await axios.post(`${process.env.SERVICE_JOB}/bounty/create`, {
                 bounty: bounty,
             });
-            new CreateSuccess(res, 'BOUNTY', result);
+
+            if(result && bounty.payout){
+                bounty.payout.map( async (payout : JobPayout) => {
+                    
+                    payout.link_type = JobPayoutLinkType.BOUNTY;
+                    payout.link_id = result.data.bounty_id;
+
+                    const res = await axios.post(`${process.env.SERVICE_JOB}/payout/create`,{ 
+                        payout : payout
+                    });
+
+                    payoutids.push(res.data.payout_id);
+                })
+            }
+
+            if(!bounty.task_id && !bounty.subtask_id){
+
+                const task = {
+                    title : bounty.title,
+                    project_id : bounty.project_id,
+                    created_by : bounty?.created_by,
+                    col : 1
+                }
+
+                const taskres : any = await axios.post(`${process.env.SERVICE_PROJECT}/task/create`, {
+                    task : task
+                })
+
+                createdTaskId = taskres.data.task_id;
+                console.log("this", createdTaskId);
+
+                const updatedTask = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/associatejob`,{
+                    task_id: taskres.data.task_id,
+                    associated_job_type : JobPayoutLinkType.BOUNTY,
+                    associated_job_id: result.data.bounty_id
+                })
+            }else{
+                if(bounty.task_id){
+                    const updatedTask = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/associatejob`,{
+                        task_id: bounty.task_id,
+                        associated_job_type : JobPayoutLinkType.BOUNTY,
+                        associated_job_id: result.data.bounty_id
+                    })
+                }
+
+                if(bounty.subtask_id){
+                    const updatedSubTask = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/associatejob`,{
+                        subtask_id: bounty.subtask_id,
+                        associated_job_type : JobPayoutLinkType.BOUNTY,
+                        associated_job_id: result.data.bounty_id
+                    })
+                }
+            }
+
+            var response = {
+                bounty_id : result.data.bounty_id,
+                payout : payoutids,
+                task_id : bounty.task_id? bounty.task_id : createdTaskId,
+                subtask_id : bounty.subtask_id
+            }
+
+            new CreateSuccess(res, 'BOUNTY', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating a bounty'));
         }

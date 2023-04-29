@@ -125,6 +125,7 @@ export class ProjectManagementRouter {
         this.taskRouter.post('/update/vcstatus', requireVerifyAuth, this.taskController.updateVCClaimStatus);
         this.taskRouter.post('/update/payment', manageProjectAccess, this.taskController.updateTaskPaymentStatus);
         // REDUNDANT // this.taskRouter.post('/update/payout', manageProjectAccess, this.taskController.updatePayout);
+        this.taskRouter.post('/update/associatejob', this.taskController.updateTaskAssociateJob);
         this.taskRouter.post('/archivetask', manageProjectAccess, this.taskController.archiveTask);
         this.taskRouter.get(
             '/allarchivedtask/:projectId',
@@ -139,6 +140,7 @@ export class ProjectManagementRouter {
         this.subTaskRouter.get('/:subtaskId', projectViewAccess, this.subtaskController.getSubtask);
         this.subTaskRouter.delete('/:subtaskId', requireVerifyAuth, this.subtaskController.deleteSubtask);
         // REDUNDANT // this.subTaskRouter.post('/update/payout', manageProjectAccess, this.subtaskController.updatePayout);
+        this.subTaskRouter.post('/update/associatejob', requireVerifyAuth, this.subtaskController.updateSubTaskAssociateJob);
         this.subTaskRouter.post('/update/status', requireVerifyAuth, this.subtaskController.updateSubTaskStatus);
         this.subTaskRouter.post('/update/column', requireVerifyAuth, this.subtaskController.updateSubTaskColumn);
         this.subTaskRouter.post(

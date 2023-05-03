@@ -185,6 +185,23 @@ export class SubTaskController {
     //     }
     // };
 
+    updateSubTaskAssociateJob = async (req: Request, res: Response, next: NextFunction) => {
+        try{
+            const subtask_id = req.body.subtask_id;
+            const associated_job_type = req.body.associated_job_type;
+            const associated_job_id = req.body.associated_job_id;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/associatejob`, {
+                subtask_id: subtask_id,
+                associated_job_type: associated_job_type,
+                associated_job_id: associated_job_id,
+            });
+
+            new UpdateSuccess(res, 'TASK PAYMENT STATUS', result);
+        }catch (err: any) {
+            next(new ErrorException(err, 'Error while updating task associate job'));
+        }
+    }
     updateSubTaskStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const subtask_id: string = req.body.subtaskId;

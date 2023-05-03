@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { ApplicantType } from './utils/enums';
+import { ApplicantType , ApplicantStatusType, JobPayoutStatus } from './utils/enums';
 import { Applicant } from './utils/types';
 
 export class ApplicantController {
@@ -69,6 +69,61 @@ export class ApplicantController {
             next(new ErrorException(err, 'Error while updating an applicant'));
         }
     };
+
+    updateApplicantStatus = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const task_id = req.body.jobAssociatedTaskId;
+            const subtask_id = req.body.jobAssociatedSubTaskId;
+            const applicant: Applicant = req.body.applicant;
+            const type: ApplicantType = req.body.type;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/applicant/update/status`, {
+                applicant: applicant,
+                type: type,
+            });
+
+            if(applicant.status === ApplicantStatusType.ACCEPTED){
+                const address = await axios.get(`${process.env.SERVICE_MEMBER}/wallet/default/${applicant.member_id}`)
+
+                if(address.data.wallet){
+                    const res = await axios.post(`${process.env.SERVICE_JOB}/payout/update/bylinkid`,{ 
+                        link_id : applicant.job_id,
+                        receiver_address : address.data.wallet.wallet_address,
+                        status : JobPayoutStatus.MPT,
+                        member_id : applicant.member_id
+                    });
+                }
+
+                if(task_id){
+                    await axios.post(`${process.env.SERVICE_PROJECT}/task/add/assignee`, {
+                        type : "member",
+                        task_id: task_id,
+                        assignee_member: [
+                            applicant.member_id
+                        ],
+                        updated_by : applicant.updated_by
+                    })
+                }
+
+                if(subtask_id){
+                    await axios.post(`${process.env.SERVICE_PROJECT}/subtask/add/assignee`, {
+                        subtask_id: subtask_id,
+                        assignee_member: [
+                            applicant.member_id
+                        ],
+                        updated_by : applicant.updated_by
+                    })
+                }
+                
+                // checking for closing the job 
+                await axios.post(`${process.env.SERVICE_JOB}/job/update/remaining_req/${applicant.job_id}`);
+            }
+
+            new UpdateSuccess(res, 'APPLICANT', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating an applicant'));
+        }
+    };
+
     deleteApplicant = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/applicant/delete/${req.params.applicantId}`);

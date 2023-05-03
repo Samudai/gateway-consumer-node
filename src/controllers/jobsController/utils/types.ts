@@ -1,4 +1,4 @@
-import { ApplicantStatusType, JobFormat, JobStatus, JobType, OpportunityOpenTo, Visibility } from './enums';
+import { ApplicantStatusType, JobFormat, JobStatus, JobType, OpportunityOpenTo, Visibility, JobPayoutStatus } from './enums';
 
 interface Questions {
     [key: number]: string;
@@ -18,6 +18,7 @@ export type Opportunity = {
     type: JobType;
     title: string;
     description: string;
+    description_raw: string;
     created_by: string;
     visibility: Visibility;
     status: JobStatus;
@@ -25,9 +26,10 @@ export type Opportunity = {
 
     start_date?: string;
     end_date?: string;
-
-    project_id?: string;
+    payout?: JobPayout[];
+    project_id: string;
     task_id?: string;
+    subtask_id?: string;
     github?: string;
     poc_member_id?: string;
     questions?: Questions;
@@ -42,9 +44,6 @@ export type Opportunity = {
 
     created_at?: string;
     updated_at?: string;
-
-    payout_amount: number;
-    payout_currency: string;
 };
 
 export type Applicant = {
@@ -54,7 +53,8 @@ export type Applicant = {
     clan_id: string;
     answers: Answers;
     status: ApplicantStatusType;
-    applicant: string;
+    application: string;
+    updated_by?: string;
 
     created_at?: string;
     updated_at?: string;
@@ -90,22 +90,26 @@ export type Bounty = {
     project_id?: string;
     title: string;
     description?: string;
-    payout_amount: number;
-    payout_currency: string;
+    description_raw: string;
     winner_count: number;
     created_by: string;
     visibility: Visibility;
     status: JobStatus;
 
+    task_id: string;
+    subtask_id: string;
+
     start_date?: string;
     end_date?: string;
-
+    payout?: JobPayout[];
     req_people_count?: number;
     poc_member_id?: string;
 
     department?: string;
     tags?: string[];
     skills?: string[];
+
+    updated_by?: string;
 
     created_at?: string;
     updated_at?: string;
@@ -154,3 +158,19 @@ export type FavouriteJob = {
 
     created_at?: string;
 };
+
+export type JobPayout = {
+    payout_id: string;
+    name: string;
+    link_type: string;
+    link_id: string;
+    provider_id: string;
+    receiver_address?: string;
+    payout_amount: number;
+    payout_currency: string;
+    token_address?: string;
+    completed: boolean;
+    provider_exists?: boolean;
+    status: JobPayoutStatus;
+};
+

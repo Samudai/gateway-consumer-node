@@ -14,31 +14,11 @@ export class JobsController {
     createJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
 
-            var payoutids : string[] = [];
             var createdTaskId;
 
             const opportunity: Opportunity = req.body.opportunity;
-            const result : any = await axios.post(`${process.env.SERVICE_JOB}/job/create`, {
-                opportunity: opportunity,
-            });
-            
-            
-            if(result && opportunity.payout){
-                opportunity.payout.map( async (payout : JobPayout) => {
-                    
-                    payout.link_type = JobPayoutLinkType.JOB;
-                    payout.link_id = result.data.job_id;
-                    
-                    const res : any = await axios.post(`${process.env.SERVICE_JOB}/payout/create`,{ 
-                        payout : payout
-                    });
-                    
-                    payoutids.push(res.data.payout_id);
-                })
-            }
 
             if(!opportunity.task_id && !opportunity.subtask_id){
-                
                 const task = {
                     title : opportunity.title,
                     project_id : opportunity.project_id,
@@ -51,30 +31,45 @@ export class JobsController {
                 })
                 
                 createdTaskId = taskres.data.task_id;
-                console.log("this", createdTaskId);
-                
-                await axios.post(`${process.env.SERVICE_PROJECT}/task/update/associatejob`,{
-                    task_id: taskres.data.task_id,
-                    associated_job_type : JobPayoutLinkType.JOB,
+
+                opportunity.task_id = createdTaskId;
+            }
+
+            const result : any = await axios.post(`${process.env.SERVICE_JOB}/job/create`, {
+                opportunity: opportunity,
+            });
+            
+            var payoutids : string[] = [];
+            
+            if(result && opportunity.payout){
+                await Promise.all(opportunity.payout.map( async (payout : JobPayout) => {
+                    
+                    payout.link_type = JobPayoutLinkType.TASK;
+                    payout.link_id = result.data.job_id;
+                    
+                    const res : any = await axios.post(`${process.env.SERVICE_JOB}/payout/create`,{ 
+                        payout : payout
+                    });
+                    
+                    payoutids.push(res.data.payout_id);
+                })
+                )
+            }
+
+            if(opportunity.task_id){
+                const updatedTask = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/associatejob`,{
+                    task_id: opportunity.task_id,
+                    associated_job_type : JobPayoutLinkType.TASK,
                     associated_job_id: result.data.job_id
                 })
             }
-            else{
-                if(opportunity.task_id){
-                    const updatedTask = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/associatejob`,{
-                        task_id: opportunity.task_id,
-                        associated_job_type : JobPayoutLinkType.JOB,
-                        associated_job_id: result.data.job_id
-                    })
-                }
 
-                if(opportunity.subtask_id){
-                    const updatedSubTask = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/associatejob`,{
-                        subtask_id: opportunity.subtask_id,
-                        associated_job_type : JobPayoutLinkType.JOB,
-                        associated_job_id: result.data.job_id
-                    })
-                }
+            if(opportunity.subtask_id){
+                const updatedSubTask = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/associatejob`,{
+                    subtask_id: opportunity.subtask_id,
+                    associated_job_type : JobPayoutLinkType.TASK,
+                    associated_job_id: result.data.job_id
+                })
             }
 
             var response = {
@@ -105,9 +100,9 @@ export class JobsController {
     getJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/job/${req.params.jobId}`);
-            if(result.data.opportunity){
-                result.data.opportunity = await getAttachmentJob(result.data.opportunity);
-            }
+            // if(result.data.opportunity){
+            //     result.data.opportunity = await getAttachmentJob(result.data.opportunity);
+            // }
 
             new FetchSuccess(res, 'OPPORTUNITY', result);
         } catch (err: any) {
@@ -125,9 +120,9 @@ export class JobsController {
                 offset: offset,
             });
 
-            if(result.data.opportunities){
-                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
-            }
+            // if(result.data.opportunities){
+            //     result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
+            // }
 
             new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
@@ -145,9 +140,9 @@ export class JobsController {
                 offset: offset,
             });
 
-            if(result.data.opportunities){
-                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
-            }
+            // if(result.data.opportunities){
+            //     result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
+            // }
 
             new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
@@ -165,9 +160,9 @@ export class JobsController {
                 offset: offset,
             });
 
-            if(result.data.opportunities){
-                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
-            }
+            // if(result.data.opportunities){
+            //     result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
+            // }
 
             new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
@@ -184,6 +179,22 @@ export class JobsController {
         }
     };
 
+    updateJobStatus = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const job_id: string = req.body.jobId;
+            const status: string = req.body.status;
+            const updated_by = req.body.updatedBy;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/job/update/status`, {
+                job_id,
+                status,
+                updated_by
+            });
+            new UpdateSuccess(res, 'JOB', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating a job status'));
+        }
+    };
+
     listProjectJobsForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const user_dao_ids: string[] = req.body.userDAOIds;
@@ -193,9 +204,9 @@ export class JobsController {
                 filter: filter,
             });
 
-            if(result.data.opportunities){
-                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
-            }
+            // if(result.data.opportunities){
+            //     result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
+            // }
 
             new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {
@@ -212,9 +223,9 @@ export class JobsController {
                 filter: filter,
             });
 
-            if(result.data.opportunities){
-                result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
-            }
+            // if(result.data.opportunities){
+            //     result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
+            // }
 
             new FetchSuccess(res, 'OPPORTUNITIES', result);
         } catch (err: any) {

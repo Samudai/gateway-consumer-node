@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UniversalSuccess } from '../../lib/helper/Responsehandler';
-import { ApplicantType } from './utils/enums';
+import { ApplicantStatusType, ApplicantType, JobPayoutStatus } from './utils/enums';
 import { Submission } from './utils/types';
 
 export class SubmissionController {
@@ -62,6 +62,22 @@ export class SubmissionController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/submission/review`, {
                 submission,
             });
+
+            if(submission.status == ApplicantStatusType.ACCEPTED){
+                const address = await axios.get(`${process.env.SERVICE_MEMBER}/wallet/default/${submission.member_id}`)
+
+                if(address.data.wallet){
+                    const res = await axios.post(`${process.env.SERVICE_JOB}/payout/update/bylinkid`,{ 
+                        link_id : submission.bounty_id,
+                        receiver_address : address.data.wallet.wallet_address,
+                        member_id : submission.member_id,
+                        status : JobPayoutStatus.COMPLETED
+                    });
+                }
+            }
+
+            await axios.post(`${process.env.SERVICE_JOB}/bounty/update/remaining_req/${submission.bounty_id}`);
+
             new UniversalSuccess(res, 'SUBMISSION REVIEWED', result.data);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while reviewing a submission'));

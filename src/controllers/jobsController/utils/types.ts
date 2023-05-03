@@ -1,4 +1,4 @@
-import { ApplicantStatusType, JobFormat, JobStatus, JobType, OpportunityOpenTo, Visibility } from './enums';
+import { ApplicantStatusType, JobFormat, JobStatus, JobType, OpportunityOpenTo, Visibility, JobPayoutStatus } from './enums';
 
 interface Questions {
     [key: number]: string;
@@ -44,9 +44,6 @@ export type Opportunity = {
 
     created_at?: string;
     updated_at?: string;
-
-    payout_amount: number;
-    payout_currency: string;
 };
 
 export type Applicant = {
@@ -56,7 +53,8 @@ export type Applicant = {
     clan_id: string;
     answers: Answers;
     status: ApplicantStatusType;
-    applicant: string;
+    application: string;
+    updated_by?: string;
 
     created_at?: string;
     updated_at?: string;
@@ -93,8 +91,6 @@ export type Bounty = {
     title: string;
     description?: string;
     description_raw: string;
-    payout_amount: number;
-    payout_currency: string;
     winner_count: number;
     created_by: string;
     visibility: Visibility;
@@ -112,6 +108,8 @@ export type Bounty = {
     department?: string;
     tags?: string[];
     skills?: string[];
+
+    updated_by?: string;
 
     created_at?: string;
     updated_at?: string;
@@ -173,4 +171,6 @@ export type JobPayout = {
     token_address?: string;
     completed: boolean;
     provider_exists?: boolean;
+    status: JobPayoutStatus;
 };
+

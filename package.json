@@ -37,7 +37,7 @@
     "npm": "^8.13.1",
     "open-graph-scraper": "^5.0.5",
     "siwe": "^1.1.6",
-    "socket.io": "^4.5.3",
+    "socket.io": "^4.6.1",
     "ts-node": "^10.8.2",
     "ts-node-dev": "^2.0.0",
     "tweetnacl": "^1.0.3",

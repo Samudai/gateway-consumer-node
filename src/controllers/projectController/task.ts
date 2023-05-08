@@ -107,6 +107,27 @@ export class TaskController {
             if (result.data?.tasks?.length > 0) {
                 result.data.tasks = await Promise.all(
                     result.data.tasks.map(async (task: TaskResponse) => {
+                        let assigned_members: IMember[] = [];
+                        let poc_member: IMember;
+
+                        if (task.assignee_member && task.assignee_member.length > 0) {
+                            const members = await bulkMemberMap(task.assignee_member);
+                            assigned_members = members;
+                            task = { ...task, assignees: assigned_members };
+                        }
+
+                        if (task.poc_member_id) {
+                            const memberResult = await mapMemberToUsername(task.poc_member_id);
+                            if (memberResult) {
+                                poc_member = {
+                                    member_id: memberResult.member_id,
+                                    username: memberResult.username,
+                                    profile_picture: memberResult.profile_picture,
+                                    name: memberResult.name,
+                                };
+                                task = { ...task, poc_member: poc_member };
+                            }
+                        }
                         const updatedPayout = await updatePayouts(task?.payout!);
 
                         const det = await mapMemberToUsername(task.created_by);
@@ -418,7 +439,7 @@ export class TaskController {
     // };
 
     updateTaskAssociateJob = async (req: Request, res: Response, next: NextFunction) => {
-        try{
+        try {
             const task_id = req.body.task_id;
             const associated_job_type = req.body.associated_job_type;
             const associated_job_id = req.body.associated_job_id;
@@ -430,10 +451,10 @@ export class TaskController {
             });
 
             new UpdateSuccess(res, 'TASK PAYMENT STATUS', result);
-        }catch (err: any) {
+        } catch (err: any) {
             next(new ErrorException(err, 'Error while updating task associate job'));
         }
-    }
+    };
 
     archiveTask = async (req: Request, res: Response, next: NextFunction) => {
         try {

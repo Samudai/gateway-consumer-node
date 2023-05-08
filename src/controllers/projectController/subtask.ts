@@ -3,9 +3,8 @@ import { NextFunction, Request, Response } from 'express';
 import { SubTask, IMember, SubTaskResponse } from './utils/types';
 import { UpdateSuccess } from '../../lib/helper/Responsehandler';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { updatePayouts , updatePayout} from '../../lib/project';
+import { updatePayouts, updatePayout } from '../../lib/project';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
-
 
 export class SubTaskController {
     createSubtask = async (req: Request, res: Response, next: NextFunction) => {
@@ -74,6 +73,28 @@ export class SubTaskController {
             if (result.data?.subtasks?.length > 0) {
                 result.data.subtasks = await Promise.all(
                     result.data.subtasks.map(async (subtask: SubTaskResponse) => {
+                        let assigned_members: IMember[] = [];
+                        let poc_member: IMember;
+
+                        if (subtask.assignee_member && subtask.assignee_member.length > 0) {
+                            const members = await bulkMemberMap(subtask.assignee_member);
+                            assigned_members = members;
+                            subtask = { ...subtask, assignees: assigned_members };
+                        }
+
+                        if (subtask.poc_member_id) {
+                            const memberResult = await mapMemberToUsername(subtask.poc_member_id);
+                            if (memberResult) {
+                                poc_member = {
+                                    member_id: memberResult.member_id,
+                                    username: memberResult.username,
+                                    profile_picture: memberResult.profile_picture,
+                                    name: memberResult.name,
+                                };
+                                subtask = { ...subtask, poc_member: poc_member };
+                            }
+                        }
+
                         const updatedPayout = await updatePayouts(subtask?.payout!);
 
                         const det = await mapMemberToUsername(subtask.created_by);
@@ -90,10 +111,9 @@ export class SubTaskController {
                     })
                 );
             }
-            
+
             res.status(201).send({ message: 'Subtasks fetched successfully', data: result.data });
-            
-            } catch (err: any) {
+        } catch (err: any) {
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -107,10 +127,10 @@ export class SubTaskController {
     getSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/${req.params.subtaskId}`);
-            
-            let subtask : SubTask = result.data;
 
-            if(subtask){
+            let subtask: SubTask = result.data;
+
+            if (subtask) {
                 subtask = await updatePayout(subtask);
             }
 
@@ -137,7 +157,7 @@ export class SubTaskController {
                     subtaskResponse = { ...subtaskResponse, poc_member: poc_member };
                 }
             }
-              
+
             res.status(201).send({ message: 'Subtask fetched successfully', data: subtaskResponse });
         } catch (err: any) {
             if (err.response) {
@@ -186,7 +206,7 @@ export class SubTaskController {
     // };
 
     updateSubTaskAssociateJob = async (req: Request, res: Response, next: NextFunction) => {
-        try{
+        try {
             const subtask_id = req.body.subtask_id;
             const associated_job_type = req.body.associated_job_type;
             const associated_job_id = req.body.associated_job_id;
@@ -198,10 +218,10 @@ export class SubTaskController {
             });
 
             new UpdateSuccess(res, 'TASK PAYMENT STATUS', result);
-        }catch (err: any) {
+        } catch (err: any) {
             next(new ErrorException(err, 'Error while updating task associate job'));
         }
-    }
+    };
     updateSubTaskStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const subtask_id: string = req.body.subtaskId;

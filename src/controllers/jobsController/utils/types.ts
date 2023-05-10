@@ -1,5 +1,11 @@
 import { ApplicantStatusType, JobFormat, JobStatus, JobType, OpportunityOpenTo, Visibility, JobPayoutStatus } from './enums';
 
+export interface IMember {
+    member_id: string;
+    username: string;
+    profile_picture?: string;
+    name?: string;
+}
 interface Questions {
     [key: number]: string;
 }
@@ -20,6 +26,7 @@ export type Opportunity = {
     description: string;
     description_raw: string;
     created_by: string;
+    updated_by?: string;
     visibility: Visibility;
     status: JobStatus;
     req_people_count: number;
@@ -41,6 +48,43 @@ export type Opportunity = {
     experience: number;
     open_to: OpportunityOpenTo[];
     job_format: JobFormat;
+
+    created_at?: string;
+    updated_at?: string;
+};
+
+export type OpportunityResponse = {
+    job_id: string;
+    dao_id: string;
+    type: JobType;
+    title: string;
+    description: string;
+    description_raw: string;
+    created_by: IMember;
+    updated_by?: IMember;
+    visibility: Visibility;
+    status: JobStatus;
+    req_people_count: number;
+
+    start_date?: string;
+    end_date?: string;
+    payout?: JobPayout[];
+    project_id: string;
+    task_id?: string;
+    subtask_id?: string;
+    github?: string;
+    poc_member?: IMember;
+    questions?: Questions;
+    captain: boolean;
+    department?: string;
+
+    skills: string[];
+    tags: string[];
+    experience: number;
+    open_to: OpportunityOpenTo[];
+    job_format: JobFormat;
+
+    files: JobFileResponse[];
 
     created_at?: string;
     updated_at?: string;
@@ -82,6 +126,15 @@ export type JobFile = {
     updated_at?: string;
 };
 
+export type JobFileResponse = {
+    job_file_id: string;
+    name: string;
+    url: string;
+    metadata?: Metadata;
+
+    created_at?: string;
+};
+
 //Bounty
 
 export type Bounty = {
@@ -90,7 +143,7 @@ export type Bounty = {
     project_id?: string;
     title: string;
     description?: string;
-    description_raw: string;
+    description_raw?: string;
     winner_count: number;
     created_by: string;
     visibility: Visibility;
@@ -110,6 +163,38 @@ export type Bounty = {
     skills?: string[];
 
     updated_by?: string;
+
+    created_at?: string;
+    updated_at?: string;
+};
+
+export type BountyResponse = {
+    bounty_id: string;
+    dao_id: string;
+    project_id?: string;
+    title: string;
+    description?: string;
+    description_raw?: string;
+    winner_count: number;
+    created_by: IMember;
+    visibility: Visibility;
+    status: JobStatus;
+
+    task_id: string;
+    subtask_id: string;
+
+    start_date?: string;
+    end_date?: string;
+    payout?: JobPayout[];
+    req_people_count?: number;
+    poc_member?: IMember;
+
+    department?: string;
+    tags?: string[];
+    skills?: string[];
+
+    updated_by?: IMember;
+    files : BountyFileResponse[];
 
     created_at?: string;
     updated_at?: string;
@@ -151,6 +236,15 @@ export type BountyFile = {
     updated_at?: string;
 };
 
+export type BountyFileResponse = {
+    bounty_file_id: string;
+    name: string;
+    url: string;
+    metadata?: Metadata;
+
+    created_at?: string;
+};
+
 export type FavouriteJob = {
     favourite_id: string;
     job_id: string;
@@ -164,6 +258,7 @@ export type JobPayout = {
     name: string;
     link_type: string;
     link_id: string;
+    member_id?: string;
     provider_id: string;
     receiver_address?: string;
     payout_amount: number;

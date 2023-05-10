@@ -1,6 +1,11 @@
-import { IMember } from '../../paymentController/utils/types';
 import { ApplicantStatusType, JobFormat, JobStatus, JobType, OpportunityOpenTo, Visibility, JobPayoutStatus } from './enums';
 
+export interface IMember {
+    member_id: string;
+    username: string;
+    profile_picture?: string;
+    name?: string;
+}
 interface Questions {
     [key: number]: string;
 }

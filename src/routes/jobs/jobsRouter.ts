@@ -60,6 +60,7 @@ export class JobsRouter {
         this.jobRouter.post('/update', requireVerifyAuth, this.jobController.updateJob);
         this.jobRouter.get('/get/:jobId', requireVerifyAuth, this.jobController.getJob);
         this.jobRouter.get('/list/:daoId', requireVerifyAuth, this.jobController.getJobsForDAO);
+        this.jobRouter.post('/listbulkdao', requireVerifyAuth, this.jobController.getJobsForBulkDAO);
         this.jobRouter.get('/publiclist', requireVerifyAuth, this.jobController.getPublicJobs);
         this.jobRouter.get('/getjobsbymember/:memberId', requireVerifyAuth, this.jobController.getJobCreatedByMember);
         this.jobRouter.delete('/delete/:jobId', requireVerifyAuth, this.jobController.deleteJob);

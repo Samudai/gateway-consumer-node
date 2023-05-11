@@ -13,71 +13,70 @@ type OpportunityResponse = {
 export class JobsController {
     createJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
-
             var createdTaskId;
 
             const opportunity: Opportunity = req.body.opportunity;
 
-            if(!opportunity.task_id && !opportunity.subtask_id){
+            if (!opportunity.task_id && !opportunity.subtask_id) {
                 const task = {
-                    title : opportunity.title,
-                    project_id : opportunity.project_id,
-                    created_by : opportunity?.created_by,
-                    col : 1
-                }
+                    title: opportunity.title,
+                    project_id: opportunity.project_id,
+                    created_by: opportunity?.created_by,
+                    col: 1,
+                };
 
-                const taskres : any = await axios.post(`${process.env.SERVICE_PROJECT}/task/create`, {
-                    task : task
-                })
-                
+                const taskres: any = await axios.post(`${process.env.SERVICE_PROJECT}/task/create`, {
+                    task: task,
+                });
+
                 createdTaskId = taskres.data.task_id;
 
                 opportunity.task_id = createdTaskId;
             }
 
-            const result : any = await axios.post(`${process.env.SERVICE_JOB}/job/create`, {
+            const result: any = await axios.post(`${process.env.SERVICE_JOB}/job/create`, {
                 opportunity: opportunity,
             });
-            
-            var payoutids : string[] = [];
-            
-            if(result && opportunity.payout){
-                await Promise.all(opportunity.payout.map( async (payout : JobPayout) => {
-                    
-                    payout.link_type = JobPayoutLinkType.TASK;
-                    payout.link_id = result.data.job_id;
-                    
-                    const res : any = await axios.post(`${process.env.SERVICE_JOB}/payout/create`,{ 
-                        payout : payout
-                    });
-                    
-                    payoutids.push(res.data.payout_id);
-                })
-                )
+
+            var payoutids: string[] = [];
+
+            if (result && opportunity.payout) {
+                await Promise.all(
+                    opportunity.payout.map(async (payout: JobPayout) => {
+                        payout.link_type = JobPayoutLinkType.TASK;
+                        payout.link_id = result.data.job_id;
+
+                        const res: any = await axios.post(`${process.env.SERVICE_JOB}/payout/create`, {
+                            payout: payout,
+                        });
+
+                        payoutids.push(res.data.payout_id);
+                    })
+                );
             }
 
-            if(opportunity.task_id){
-                const updatedTask = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/associatejob`,{
+            if (opportunity.task_id) {
+                const updatedTask = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/associatejob`, {
                     task_id: opportunity.task_id,
-                    associated_job_type : JobPayoutLinkType.TASK,
-                    associated_job_id: result.data.job_id
-                })
+                    associated_job_type: JobPayoutLinkType.TASK,
+                    associated_job_id: result.data.job_id,
+                });
             }
 
-            if(opportunity.subtask_id){
-                const updatedSubTask = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/associatejob`,{
+            if (opportunity.subtask_id) {
+                const updatedSubTask = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/associatejob`, {
                     subtask_id: opportunity.subtask_id,
-                    associated_job_type : JobPayoutLinkType.TASK,
-                    associated_job_id: result.data.job_id
-                })
+                    associated_job_type: JobPayoutLinkType.TASK,
+                    associated_job_id: result.data.job_id,
+                });
             }
 
             var response = {
-                job_id : result.data.job_id,
-                payout : payoutids,
-                task_id : opportunity.task_id? opportunity.task_id : createdTaskId,
-                subtask_id : opportunity.subtask_id
-            }
+                job_id: result.data.job_id,
+                payout: payoutids,
+                task_id: opportunity.task_id ? opportunity.task_id : createdTaskId,
+                subtask_id: opportunity.subtask_id,
+            };
 
             new CreateSuccess(res, 'OPPORTUNITY', response);
         } catch (err: any) {
@@ -150,6 +149,31 @@ export class JobsController {
         }
     };
 
+    getJobsForBulkDAO = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 25;
+            const offset = (parseInt(page) - 1) * limit;
+            const dao_ids = req.body.dao_ids;
+            var results = [];
+            for (let i = 0; i < dao_ids.length; i++) {
+                const result = await axios.post(`${process.env.SERVICE_JOB}/job/list/${dao_ids[i]}`, {
+                    limit: limit,
+                    offset: offset,
+                });
+                results.push(result.data);
+            }
+
+            // if(result.data.opportunities){
+            //     result.data.opportunities = await getAttachmentJobs(result.data.opportunities);
+            // }
+
+            new FetchSuccess(res, 'Bulk OPPORTUNITIES', results);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while retrieving opportunities'));
+        }
+    };
+
     getPublicJobs = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
@@ -187,7 +211,7 @@ export class JobsController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/job/update/status`, {
                 job_id,
                 status,
-                updated_by
+                updated_by,
             });
             new UpdateSuccess(res, 'JOB', result);
         } catch (err: any) {

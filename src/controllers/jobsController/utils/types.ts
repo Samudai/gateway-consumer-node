@@ -1,4 +1,12 @@
-import { ApplicantStatusType, JobFormat, JobStatus, JobType, OpportunityOpenTo, Visibility, JobPayoutStatus } from './enums';
+import {
+    ApplicantStatusType,
+    JobFormat,
+    JobStatus,
+    JobType,
+    OpportunityOpenTo,
+    Visibility,
+    JobPayoutStatus,
+} from './enums';
 
 export interface IMember {
     member_id: string;
@@ -194,7 +202,7 @@ export type BountyResponse = {
     skills?: string[];
 
     updated_by?: IMember;
-    files : BountyFileResponse[];
+    files: BountyFileResponse[];
 
     created_at?: string;
     updated_at?: string;
@@ -249,7 +257,13 @@ export type FavouriteJob = {
     favourite_id: string;
     job_id: string;
     member_id: string;
+    created_at?: string;
+};
 
+export type FavouriteJobBounty = {
+    favourite_id: string;
+    member_id: string;
+    bounty_id: string;
     created_at?: string;
 };
 
@@ -268,4 +282,3 @@ export type JobPayout = {
     provider_exists?: boolean;
     status: JobPayoutStatus;
 };
-

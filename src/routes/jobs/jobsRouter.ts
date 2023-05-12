@@ -8,6 +8,7 @@ import { SkillConroller } from '../../controllers/jobsController/skill';
 import { SubmissionController } from '../../controllers/jobsController/submissions';
 import { TagController } from '../../controllers/jobsController/tag';
 import { requireVerifyAuth } from '../../middlewares/verifyAuth';
+import { FavouriteBountyController } from '../../controllers/jobsController/favouritebounty';
 
 export class JobsRouter {
     app: Express;
@@ -19,6 +20,7 @@ export class JobsRouter {
     private bountyRouter: Router;
     private submissionRouter: Router;
     private favouriteRouter: Router;
+    private favouriteBountyRouter: Router;
     private jobFileRouter: Router;
     private bountyFileRouter: Router;
 
@@ -29,6 +31,7 @@ export class JobsRouter {
     private bountyController: BountyController;
     private submissionController: SubmissionController;
     private favouriteController: JobsFavouriteController;
+    private favouriteBountyController: FavouriteBountyController;
     private jobFileController: JobFileController;
 
     constructor(app: Express) {
@@ -41,6 +44,7 @@ export class JobsRouter {
         this.bountyRouter = express.Router();
         this.submissionRouter = express.Router();
         this.favouriteRouter = express.Router();
+        this.favouriteBountyRouter = express.Router();
         this.jobFileRouter = express.Router();
         this.bountyFileRouter = express.Router();
 
@@ -51,6 +55,7 @@ export class JobsRouter {
         this.bountyController = new BountyController();
         this.submissionController = new SubmissionController();
         this.favouriteController = new JobsFavouriteController();
+        this.favouriteBountyController = new FavouriteBountyController();
         this.jobFileController = new JobFileController();
     }
 
@@ -179,6 +184,24 @@ export class JobsRouter {
             this.favouriteController.deleteFavourite
         );
 
+        //Favourtie
+        this.favouriteBountyRouter.post('/create', requireVerifyAuth, this.favouriteBountyController.create);
+        this.favouriteBountyRouter.get(
+            '/get/member/:memberId',
+            requireVerifyAuth,
+            this.favouriteBountyController.getFavouriteForMember
+        );
+        this.favouriteBountyRouter.get(
+            '/get/count/:bountyId',
+            requireVerifyAuth,
+            this.favouriteBountyController.getCountForBounty
+        );
+        this.favouriteBountyRouter.delete(
+            '/delete/:favouriteId',
+            requireVerifyAuth,
+            this.favouriteBountyController.deleteFavourite
+        );
+
         this.app.use('/api/jobs', this.jobRouter);
         this.app.use('/api/jobsFile', this.jobFileRouter);
         this.app.use('/api/skill', this.skillRouter);
@@ -188,5 +211,6 @@ export class JobsRouter {
         this.app.use('/api/bountyFile', this.bountyFileRouter);
         this.app.use('/api/submission', this.submissionRouter);
         this.app.use('/api/favourite', this.favouriteRouter);
+        this.app.use('/api/favourite/bounty', this.favouriteBountyRouter);
     };
 }

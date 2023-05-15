@@ -36,18 +36,16 @@ export class ApplicantController {
             let result = await axios.get(`${process.env.SERVICE_JOB}/applicant/list/${req.params.jobId}`);
             var i = 0;
             for (var member of result.data.applicants.members) {
-                const response = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                    type: FetchMemberType.MEMBER_ID,
-                    member_id: member.member_id,
-                });
-                result.data.applicants.members[i].member_details = response.data.member;
+                try {
+                    const response = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                        type: FetchMemberType.MEMBER_ID,
+                        member_id: member.member_id,
+                    });
+                    result.data.applicants.members[i].member_details = response.data.member;
+                } catch (err: any) {
+                    result.data.applicants.members[i].member_details = null;
+                }
                 i = i + 1;
-            }
-            var j = 0;
-            for (var job of result.data.applicants.members) {
-                const res = await axios.get(`${process.env.SERVICE_JOB}/job/${job.job_id}`);
-                result.data.applicants.members[j].job_details = res.data.opportunity;
-                j = j + 1;
             }
             new FetchSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
@@ -58,6 +56,16 @@ export class ApplicantController {
     getApplicantsListForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/bymember/${req.params.memberId}`);
+            var j = 0;
+            for (var job of result.data.applicants.members) {
+                try {
+                    const res = await axios.get(`${process.env.SERVICE_JOB}/job/${job.job_id}`);
+                    result.data.applicants.members[j].job_details = res.data.opportunity;
+                } catch (err: any) {
+                    result.data.applicants.members[j].job_details = null;
+                }
+                j = j + 1;
+            }
             new FetchSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving applicants'));

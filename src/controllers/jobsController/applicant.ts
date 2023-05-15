@@ -4,6 +4,8 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { ApplicantType, ApplicantStatusType, JobPayoutStatus } from './utils/enums';
 import { Applicant } from './utils/types';
+import { FetchMemberType } from '../memberController/utils/enums';
+import { Member } from '../memberController/utils/types';
 
 export class ApplicantController {
     createApplicant = async (req: Request, res: Response, next: NextFunction) => {
@@ -31,7 +33,16 @@ export class ApplicantController {
 
     getApplicantsList = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/list/${req.params.jobId}`);
+            let result = await axios.get(`${process.env.SERVICE_JOB}/applicant/list/${req.params.jobId}`);
+            var i = 0;
+            for (var member of result.data.applicants.members) {
+                const response = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                    type: FetchMemberType.MEMBER_ID,
+                    member_id: member.member_id,
+                });
+                result.data.applicants.members[i].member_details = response.data.member;
+                i = i + 1;
+            }
             new FetchSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving applicants'));

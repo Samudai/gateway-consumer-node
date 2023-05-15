@@ -179,7 +179,7 @@ export class JobsRouter {
         );
         this.favouriteRouter.get('/get/count/:jobId', requireVerifyAuth, this.favouriteController.getCountForJob);
         this.favouriteRouter.delete(
-            '/delete/:favouriteId',
+            '/delete/:jobId/:memberId',
             requireVerifyAuth,
             this.favouriteController.deleteFavourite
         );
@@ -197,7 +197,7 @@ export class JobsRouter {
             this.favouriteBountyController.getCountForBounty
         );
         this.favouriteBountyRouter.delete(
-            '/delete/:favouriteId',
+            '/delete/:bountyId/:memberId',
             requireVerifyAuth,
             this.favouriteBountyController.deleteFavourite
         );

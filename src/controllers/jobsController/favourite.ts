@@ -34,7 +34,7 @@ export class JobsFavouriteController {
 
     deleteFavourite = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.delete(`${process.env.SERVICE_JOB}/favourite/delete/${req.params.favouriteId}`);
+            const result = await axios.delete(`${process.env.SERVICE_JOB}/favourite/delete/${req.params.jobId}/${req.params.memberId}`);
             new DeleteSuccess(res, 'Favourite', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a favourite'));

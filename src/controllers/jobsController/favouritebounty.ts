@@ -38,7 +38,7 @@ export class FavouriteBountyController {
     deleteFavourite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(
-                `${process.env.SERVICE_JOB}/favouritebounty/delete/${req.params.favouriteId}`
+                `${process.env.SERVICE_JOB}/favouritebounty/delete/${req.params.bountyId}/${req.params.memberId}`
             );
             new DeleteSuccess(res, 'Favourite', result);
         } catch (err: any) {

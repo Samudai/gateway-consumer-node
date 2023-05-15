@@ -57,12 +57,12 @@ export class ApplicantController {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/bymember/${req.params.memberId}`);
             var j = 0;
-            for (var job of result.data.applicants.members) {
+            for (var job of result.data.applicants) {
                 try {
                     const res = await axios.get(`${process.env.SERVICE_JOB}/job/${job.job_id}`);
-                    result.data.applicants.members[j].job_details = res.data.opportunity;
+                    result.data.applicants[j].job_details = res.data.opportunity;
                 } catch (err: any) {
-                    result.data.applicants.members[j].job_details = null;
+                    result.data.applicants[j].job_details = null;
                 }
                 j = j + 1;
             }

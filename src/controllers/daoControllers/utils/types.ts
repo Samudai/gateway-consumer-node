@@ -18,6 +18,8 @@ export type DAO = {
     dao_type: DAOType;
     created_at?: string;
     updated_at?: string;
+    open_to_collaboration?: boolean;
+	tags?: string[];
 };
 
 export type DAOMember = {
@@ -63,7 +65,8 @@ export type DAOView = {
 
     dao_type: DAOType;
 
-    members: string[];
+    members_profile_pictures: string[];
+    members_count: number;
     roles: string[];
     socials: DAOSocial[]; //Socials
     tokens: string[]; //Tokens

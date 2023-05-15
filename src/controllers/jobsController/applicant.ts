@@ -43,6 +43,12 @@ export class ApplicantController {
                 result.data.applicants.members[i].member_details = response.data.member;
                 i = i + 1;
             }
+            var j = 0;
+            for (var job of result.data.applicants.members) {
+                const res = await axios.get(`${process.env.SERVICE_JOB}/job/${job.job_id}`);
+                result.data.applicants.members[j].job_details = res.data.opportunity;
+                j = j + 1;
+            }
             new FetchSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving applicants'));

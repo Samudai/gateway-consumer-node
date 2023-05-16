@@ -20,6 +20,7 @@ export type DAO = {
     updated_at?: string;
     open_to_collaboration?: boolean; 
 	tags?: string[];
+    poc_member_id?: string;
 };
 
 export type DAOMember = {
@@ -38,13 +39,6 @@ export type DAORole = {
     created_at?: string;
     updated_at?: string;
 };
-
-export type Members = {
-    dao_id: string;
-    member_id: string;
-    profile_picture?: string;
-    name?: string;
-}
 
 export type DAOMemberRole = {
     dao_id: string;
@@ -72,7 +66,9 @@ export type DAOView = {
 
     dao_type: DAOType;
 
-    members: Members[];
+    members?: IMember[];
+    members_profile_pictures?: string[];
+    members_count?: number;
     roles: DAORole[];
     socials: DAOSocial[]; //Socials
     tokens: string[]; //Tokens
@@ -81,6 +77,7 @@ export type DAOView = {
     updated_at?: string;
     open_to_collaboration?: boolean; 
 	tags : string[];
+    poc_member?: IMember;
 };
 
 export type DAOInvite = {

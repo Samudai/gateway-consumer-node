@@ -20,7 +20,7 @@ export type Member = {
     profile_picture?: string;
     ceramic_stream?: string;
     subdomain?: string;
-
+    tags?: string[];
     invite_code?: string;
 
     created_at?: string;
@@ -43,10 +43,13 @@ export type MemberResponse = {
     socials?: MemberSocial[];
     ceramic_stream?: string;
     subdomain?: string;
-
+    tags?: string[];
     discord: MemberDiscord;
     wallets: WalletView[];
     default_wallet_address: string;
+    dao_worked_profile_pictures: string[];
+    dao_worked_count: number;
+    dao_worked_with : DaoWorked[];
 
     invite_code?: string;
     invite_count: number;
@@ -80,6 +83,11 @@ export type Wallet = {
     chain_id: string;
     default: boolean;
 };
+
+export type DaoWorked = {
+    name: string;
+    profile_picture: string;
+}
 
 export type Chain = {
     id: string;

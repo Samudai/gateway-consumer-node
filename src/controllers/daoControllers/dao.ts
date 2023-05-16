@@ -310,4 +310,56 @@ export class DAOProfileController {
             }
         }
     };
+
+    updatePFPForDAO = async (req: Request, res: Response) => {
+        try {
+            const dao_id = req.body.daoId;
+            const profile_picture = req.body.profile_picture;
+
+            const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/profile_picture`, {
+                dao_id,
+                profile_picture,
+            });
+
+            return res.status(201).send({
+                message: 'Profile Picture updated successfully for DAO',
+                data: result.data,
+            });
+        }
+        catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating profile picture', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updateTagsForDAO = async (req: Request, res: Response) => {
+        try {
+            const dao_id = req.body.daoId;
+            const tags = req.body.tags;
+
+            const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/tags`, {
+                dao_id,
+                tags,
+            });
+
+            return res.status(201).send({
+                message: 'Tags updated successfully for DAO',
+                data: result.data,
+            });
+        }
+        catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating Tags', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

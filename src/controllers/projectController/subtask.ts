@@ -1,9 +1,10 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import { SubTask, Payout } from './utils/types';
+import { SubTask, IMember, SubTaskResponse } from './utils/types';
 import { UpdateSuccess } from '../../lib/helper/Responsehandler';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { updatePayouts , updatePayout} from '../../lib/project';
+import { updatePayouts, updatePayout } from '../../lib/project';
+import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 
 export class SubTaskController {
     createSubtask = async (req: Request, res: Response, next: NextFunction) => {
@@ -69,17 +70,50 @@ export class SubTaskController {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/allsubtask/${req.params.projectId}`);
 
-            if(result.data?.subtasks?.length > 0){
-                const updatedData = result.data?.subtasks.map(async (data: any) => {
-                    const updatedPayout = await updatePayouts(data.payout);
-                    return { ...data, payout: updatedPayout };
-                  });
-                  result.data.subtasks = await Promise.all(updatedData);
+            if (result.data?.subtasks?.length > 0) {
+                result.data.subtasks = await Promise.all(
+                    result.data.subtasks.map(async (subtask: SubTaskResponse) => {
+                        let assigned_members: IMember[] = [];
+                        let poc_member: IMember;
+
+                        if (subtask.assignee_member && subtask.assignee_member.length > 0) {
+                            const members = await bulkMemberMap(subtask.assignee_member);
+                            assigned_members = members;
+                            subtask = { ...subtask, assignees: assigned_members };
+                        }
+
+                        if (subtask.poc_member_id) {
+                            const memberResult = await mapMemberToUsername(subtask.poc_member_id);
+                            if (memberResult) {
+                                poc_member = {
+                                    member_id: memberResult.member_id,
+                                    username: memberResult.username,
+                                    profile_picture: memberResult.profile_picture,
+                                    name: memberResult.name,
+                                };
+                                subtask = { ...subtask, poc_member: poc_member };
+                            }
+                        }
+
+                        const updatedPayout = await updatePayouts(subtask?.payout!);
+
+                        const det = await mapMemberToUsername(subtask.created_by);
+                        if (det) {
+                            const created_by_member: IMember = {
+                                member_id: det.member_id,
+                                username: det.username,
+                                profile_picture: det.profile_picture,
+                                name: det.name,
+                            };
+                            return { ...subtask, created_by_member: created_by_member };
+                        }
+                        return { ...subtask, payout: updatedPayout };
+                    })
+                );
             }
-            
+
             res.status(201).send({ message: 'Subtasks fetched successfully', data: result.data });
-            
-            } catch (err: any) {
+        } catch (err: any) {
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -93,10 +127,38 @@ export class SubTaskController {
     getSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/${req.params.subtaskId}`);
-            
-            result.data = await updatePayout(result.data);
-              
-            res.status(201).send({ message: 'Subtask fetched successfully', data: result.data });
+
+            let subtask: SubTask = result.data;
+
+            if (subtask) {
+                subtask = await updatePayout(subtask);
+            }
+
+            let subtaskResponse: SubTaskResponse = { ...subtask };
+            let assigned_members: IMember[] = [];
+            let poc_member: IMember;
+
+            if (subtask.assignee_member) {
+                if (subtask.assignee_member && subtask.assignee_member.length > 0) {
+                    const members = await bulkMemberMap(subtask.assignee_member);
+                    assigned_members = members;
+                }
+                subtaskResponse = { ...subtask, assignees: assigned_members };
+            }
+            if (subtask.poc_member_id) {
+                const memberResult = await mapMemberToUsername(subtask.poc_member_id);
+                if (memberResult) {
+                    poc_member = {
+                        member_id: memberResult.member_id,
+                        username: memberResult.username,
+                        profile_picture: memberResult.profile_picture,
+                        name: memberResult.name,
+                    };
+                    subtaskResponse = { ...subtaskResponse, poc_member: poc_member };
+                }
+            }
+
+            res.status(201).send({ message: 'Subtask fetched successfully', data: subtaskResponse });
         } catch (err: any) {
             if (err.response) {
                 return res
@@ -143,6 +205,23 @@ export class SubTaskController {
     //     }
     // };
 
+    updateSubTaskAssociateJob = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const subtask_id = req.body.subtask_id;
+            const associated_job_type = req.body.associated_job_type;
+            const associated_job_id = req.body.associated_job_id;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/associatejob`, {
+                subtask_id: subtask_id,
+                associated_job_type: associated_job_type,
+                associated_job_id: associated_job_id,
+            });
+
+            new UpdateSuccess(res, 'TASK PAYMENT STATUS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating task associate job'));
+        }
+    };
     updateSubTaskStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const subtask_id: string = req.body.subtaskId;
@@ -239,12 +318,24 @@ export class SubTaskController {
                 `${process.env.SERVICE_PROJECT}/subtask/getall/archived/${req.params.projectId}`
             );
 
-            if(result.data?.subtasks?.length > 0){
-                const updatedData = result.data?.subtasks.map(async (data: any) => {
-                    const updatedPayout = await updatePayouts(data.payout);
-                    return { ...data, payout: updatedPayout };
-                  });
-                  result.data.subtasks = await Promise.all(updatedData);
+            if (result.data?.subtasks?.length > 0) {
+                result.data.subtasks = await Promise.all(
+                    result.data.subtasks.map(async (subtask: SubTaskResponse) => {
+                        const updatedPayout = await updatePayouts(subtask?.payout!);
+
+                        const det = await mapMemberToUsername(subtask.created_by);
+                        if (det) {
+                            const created_by_member: IMember = {
+                                member_id: det.member_id,
+                                username: det.username,
+                                profile_picture: det.profile_picture,
+                                name: det.name,
+                            };
+                            return { ...subtask, created_by_member: created_by_member };
+                        }
+                        return { ...subtask, payout: updatedPayout };
+                    })
+                );
             }
 
             res.status(201).send({ message: 'Archived Subtasks fetched successfully', data: result.data });

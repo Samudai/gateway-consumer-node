@@ -16,7 +16,6 @@ import { ClanView } from '../memberController/utils/types';
 import { IMember, Task, TaskAssign, TaskResponse, Payout } from './utils/types';
 import { updatePayouts, updatePayout } from '../../lib/project';
 
-
 export class TaskController {
     createTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -26,6 +25,7 @@ export class TaskController {
                 task: task,
             });
 
+            //col-> getall tasks -> total col for taht task ->  numb of task*magicNumber
             if (result.status === 200) {
                 const memberEvent: MemberEvent = {
                     member_id: '',
@@ -106,9 +106,29 @@ export class TaskController {
             const contributors = await getTaskContributors(req.params.projectId);
 
             if (result.data?.tasks?.length > 0) {
-                result.data.tasks = await Promise.all(   
+                result.data.tasks = await Promise.all(
                     result.data.tasks.map(async (task: TaskResponse) => {
+                        let assigned_members: IMember[] = [];
+                        let poc_member: IMember;
 
+                        if (task.assignee_member && task.assignee_member.length > 0) {
+                            const members = await bulkMemberMap(task.assignee_member);
+                            assigned_members = members;
+                            task = { ...task, assignees: assigned_members };
+                        }
+
+                        if (task.poc_member_id) {
+                            const memberResult = await mapMemberToUsername(task.poc_member_id);
+                            if (memberResult) {
+                                poc_member = {
+                                    member_id: memberResult.member_id,
+                                    username: memberResult.username,
+                                    profile_picture: memberResult.profile_picture,
+                                    name: memberResult.name,
+                                };
+                                task = { ...task, poc_member: poc_member };
+                            }
+                        }
                         const updatedPayout = await updatePayouts(task?.payout!);
 
                         const det = await mapMemberToUsername(task.created_by);
@@ -121,7 +141,7 @@ export class TaskController {
                             };
                             return { ...task, created_by_member: created_by_member };
                         }
-                        return {...task, payout : updatedPayout};
+                        return { ...task, payout: updatedPayout };
                     })
                 );
             }
@@ -141,11 +161,11 @@ export class TaskController {
 
     getTaskById = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);  
-            
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);
+
             let task: Task = result.data;
             task = await updatePayout(task);
-            
+
             let taskResponse: TaskResponse = { ...task };
             let assigned_members: IMember[] = [];
             let poc_member: IMember;
@@ -160,7 +180,6 @@ export class TaskController {
             //         }
             //     }
             // });
-
 
             if (task.assignee_member || task.assignee_clan) {
                 if (task.assignee_member && task.assignee_member.length > 0) {
@@ -327,11 +346,11 @@ export class TaskController {
 
             if (result.data?.tasks?.length > 0) {
                 const updatedData = result.data?.tasks.map(async (data: any) => {
-                  const updatedPayout = await updatePayouts(data.payout);
-                  return { ...data, payout: updatedPayout };
+                    const updatedPayout = await updatePayouts(data.payout);
+                    return { ...data, payout: updatedPayout };
                 });
                 result.data.tasks = await Promise.all(updatedData);
-              }
+            }
 
             new FetchSuccess(res, 'MEMBER PERSONAL TASKS', result);
         } catch (err: any) {
@@ -345,11 +364,11 @@ export class TaskController {
 
             if (result.data?.tasks?.length > 0) {
                 const updatedData = result.data?.tasks.map(async (data: any) => {
-                  const updatedPayout = await updatePayouts(data.payout);
-                  return { ...data, payout: updatedPayout };
+                    const updatedPayout = await updatePayouts(data.payout);
+                    return { ...data, payout: updatedPayout };
                 });
                 result.data.tasks = await Promise.all(updatedData);
-              }
+            }
 
             new FetchSuccess(res, 'MEMBER ASSIGNED TASKS', result);
         } catch (err: any) {
@@ -421,6 +440,24 @@ export class TaskController {
     //     }
     // };
 
+    updateTaskAssociateJob = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const task_id = req.body.task_id;
+            const associated_job_type = req.body.associated_job_type;
+            const associated_job_id = req.body.associated_job_id;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/associatejob`, {
+                task_id: task_id,
+                associated_job_type: associated_job_type,
+                associated_job_id: associated_job_id,
+            });
+
+            new UpdateSuccess(res, 'TASK PAYMENT STATUS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating task associate job'));
+        }
+    };
+
     archiveTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task_id = req.body.task_id;
@@ -460,7 +497,7 @@ export class TaskController {
                             };
                             return { ...task, created_by_member: created_by_member };
                         }
-                        return {...task, payout : updatedPayout};
+                        return { ...task, payout: updatedPayout };
                     })
                 );
             }

@@ -7,9 +7,9 @@ import { FavouriteJob } from './utils/types';
 export class JobsFavouriteController {
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const favourtie: FavouriteJob = req.body.favourtie;
+            const favourite: FavouriteJob = req.body.favourite;
             const result = await axios.post(`${process.env.SERVICE_JOB}/favourite/create`, {
-                favourtie,
+                favourite,
             });
             new CreateSuccess(res, 'FAVOURITE', result);
         } catch (err: any) {
@@ -22,7 +22,7 @@ export class JobsFavouriteController {
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;
             const offset = (parseInt(page) - 1) * limit;
-            const result = await axios.post(`${process.env.SERVICE_JOB}/favourite/bymember/${req.params.memberId}`,{
+            const result = await axios.post(`${process.env.SERVICE_JOB}/favourite/bymember/${req.params.memberId}`, {
                 limit: limit,
                 offset: offset,
             });
@@ -34,7 +34,7 @@ export class JobsFavouriteController {
 
     deleteFavourite = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.delete(`${process.env.SERVICE_JOB}/favourite/delete/${req.params.favouriteId}`);
+            const result = await axios.delete(`${process.env.SERVICE_JOB}/favourite/delete/${req.params.jobId}/${req.params.memberId}`);
             new DeleteSuccess(res, 'Favourite', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a favourite'));

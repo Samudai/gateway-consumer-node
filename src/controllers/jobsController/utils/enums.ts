@@ -13,6 +13,7 @@ export enum JobStatus {
   OPEN = 'open',
   CLOSED = 'closed',
   DRAFT = 'draft',
+  ARCHIVED = 'archived'
 }
 
 export enum ApplicantType {
@@ -37,4 +38,15 @@ export enum JobFormat {
   FULL_TIME = 'Full Time',
   REMOTE = 'Remote',
   FREELANCE = 'Freelance'
+}
+
+export enum JobPayoutLinkType {
+  TASK = 'task',
+  BOUNTY = 'bounty'
+}
+
+export enum JobPayoutStatus { 
+  UNASSIGNED = 'unassigned',
+  MPT = 'moved_to_project',
+  COMPLETED = 'completed'
 }

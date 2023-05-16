@@ -197,13 +197,17 @@ export class ProjectController {
                 member_id: memberId,
                 daos: daos,
             });
-
             const projects = result.data.projects;
+
             let projectResponses: ProjectResponse[] = [];
             let memberList: IMember[] = [];
             if (projects) {
                 const depMap = await getDepartments(projects);
                 for (const project of projects) {
+                    const res = await axios.post(`${process.env.SERVICE_JOB}/job/total_jobs_posted`, {
+                        dao_id: project.link_id,
+                        project_id: project.project_id,
+                    });
                     const daoAccess = await getMemberAccessForDAO(memberId, project.link_id);
                     let highestAccess = getVisibilityAccessLevel(
                         daoAccess,
@@ -222,6 +226,7 @@ export class ProjectController {
                     if (highestAccess !== 'hidden') {
                         projectResponses.push({
                             ...project,
+                            total_jobs_posted: res.data.total_jobs_posted,
                             access: highestAccess,
                             tasks: [],
                             contributor_list: memberList,
@@ -616,19 +621,18 @@ export class ProjectController {
     };
 
     archiveProject = async (req: Request, res: Response) => {
-        try{
-            const project_id : string = req.body.projectId;
-            const is_archived : boolean = req.body.archived;
-            const updated_by : string = req.body.updatedBy;
+        try {
+            const project_id: string = req.body.projectId;
+            const is_archived: boolean = req.body.archived;
+            const updated_by: string = req.body.updatedBy;
 
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/archive`, {
                 project_id,
                 is_archived,
-                updated_by
+                updated_by,
             });
             res.status(201).send({ message: 'Project archive updated successfully', data: result.data });
-        }
-        catch(err : any) {
+        } catch (err: any) {
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -637,7 +641,7 @@ export class ProjectController {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
+    };
 
     getArchivedProjectByMemberDAO = async (req: Request, res: Response) => {
         try {
@@ -697,5 +701,5 @@ export class ProjectController {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
- }
+    };
+}

@@ -9,39 +9,59 @@ export class DiscoveryController {
         try {
             // todo: optimize this
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
+            let queryTags: string = req.query.tags as string;
+            let queryTypes: string = req.query.types as string;
+            const open_to_collaboration = req.query.open_to_collaboration? (req.query.open_to_collaboration ==='true')? true : false : null;
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
+            const tags = queryTags ? queryTags.split(',') : [];
+            const types = queryTypes ? queryTypes.split(',') : [];
             let daoSearchResult;
+
+            let otcFiler = false;
+
+            if(open_to_collaboration != null){
+                otcFiler = true;
+            }
+
             if (query === '') {
                 daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
-                    query: query,
-                    limit: limit,
-                    offset: offset,
+                    query,
+                    limit,
+                    offset,
+                    tags,
+                    types,
+                    open_to_collaboration,
+                    otcFiler
                 });
             } else {
                 daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
-                    query: query,
-                    limit: limit,
-                    offset: offset,
+                    query,
+                    limit,
+                    offset,
+                    tags,
+                    types,
+                    open_to_collaboration,
+                    otcFiler
                 });
             }
 
-            const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/dao`, {});
-            let discoveryList: DiscoverDAOResponse[] = [];
-            if (daoSearchResult.data.daos) {
-                daoSearchResult.data?.daos.forEach((dao: any) => {
-                    const discoveryDao = discovery.data?.find((d: DiscoverDAOResponse) => d.dao_id === dao.dao_id);
-                    discoveryList.push({
-                        dao_id: dao.dao_id,
-                        name: dao.name,
-                        profile_picture: dao.profile_picture,
-                        projects_ongoing: discoveryDao?.projects_ongoing ? discoveryDao.projects_ongoing : 0,
-                        projects_completed: discoveryDao?.projects_completed ? discoveryDao.projects_completed : 0,
-                    });
-                });
-            }
-            new FetchSuccess(res, 'Discovery DAO', discoveryList);
+            // const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/dao`, {});
+            // let discoveryList: DiscoverDAOResponse[] = [];
+            // if (daoSearchResult.data.daos) {
+            //     daoSearchResult.data?.daos.forEach((dao: any) => {
+            //         const discoveryDao = discovery.data?.find((d: DiscoverDAOResponse) => d.dao_id === dao.dao_id);
+            //         discoveryList.push({
+            //             dao_id: dao.dao_id,
+            //             name: dao.name,
+            //             profile_picture: dao.profile_picture,
+            //             projects_ongoing: discoveryDao?.projects_ongoing ? discoveryDao.projects_ongoing : 0,
+            //             projects_completed: discoveryDao?.projects_completed ? discoveryDao.projects_completed : 0,
+            //         });
+            //     });
+            // }
+            new FetchSuccess(res, 'Discovery DAO', daoSearchResult);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch discovery'));
         }

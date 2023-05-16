@@ -29,6 +29,7 @@ export class TaskController {
             if (result.status === 200) {
                 const memberEvent: MemberEvent = {
                     member_id: '',
+                    dao_id: '',
                     event_type: MemberEventType.TASK_CREATED,
                     event_context: MemberEventContext.TASK,
                 };
@@ -259,6 +260,7 @@ export class TaskController {
             if (result.status === 200) {
                 const memberEvent: MemberEvent = {
                     member_id: member_id,
+                    dao_id: '',
                     event_type: MemberEventType.TASK_DELETED,
                     event_context: MemberEventContext.TASK,
                 };

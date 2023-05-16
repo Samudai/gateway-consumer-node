@@ -71,36 +71,49 @@ export class DiscoveryController {
         try {
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
             let querySkills: string = req.query.skills as string;
+            let queryTags: string = req.query.tags as string;
+            const open_for_opportunity = req.query.open_for_opportunity? (req.query.open_for_opportunity ==='true')? true : false : null;
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
             const skills = querySkills ? querySkills.split(',') : [];
+            const tags = queryTags ? queryTags.split(',') : [];
+
+            let ofoFilter = false;
+
+            if(open_for_opportunity != null){
+                ofoFilter = true;
+            }
+
             const memberSearchResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/search`, {
                 query,
                 skills: skills,
                 team: [],
                 limit,
                 offset,
+                tags,
+                open_for_opportunity,
+                ofoFilter
             });
-            const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/member`, {});
-            let discoveryList: DiscoverMemberResponse[] = [];
-            memberSearchResult.data?.forEach((member: any) => {
-                const discoveryMember = discovery.data?.find(
-                    (d: DiscoverMemberResponse) => d.member_id === member.member_id
-                );
-                discoveryList.push({
-                    member_id: member.member_id,
-                    name: member.name,
-                    profile_picture: member.profile_picture,
-                    username: member.username,
-                    skills: member.skills,
-                    tasks_ongoing: discoveryMember?.tasks_ongoing ? discoveryMember.tasks_ongoing : 0,
-                    tasks_completed: discoveryMember?.tasks_completed ? discoveryMember.tasks_completed : 0,
-                    badges_earned: discoveryMember?.badges_earned ? discoveryMember.badges_earned : 0,
-                });
-            });
+            // const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/member`, {});
+            // let discoveryList: DiscoverMemberResponse[] = [];
+            // memberSearchResult.data?.forEach((member: any) => {
+            //     const discoveryMember = discovery.data?.find(
+            //         (d: DiscoverMemberResponse) => d.member_id === member.member_id
+            //     );
+            //     discoveryList.push({
+            //         member_id: member.member_id,
+            //         name: member.name,
+            //         profile_picture: member.profile_picture,
+            //         username: member.username,
+            //         skills: member.skills,
+            //         tasks_ongoing: discoveryMember?.tasks_ongoing ? discoveryMember.tasks_ongoing : 0,
+            //         tasks_completed: discoveryMember?.tasks_completed ? discoveryMember.tasks_completed : 0,
+            //         badges_earned: discoveryMember?.badges_earned ? discoveryMember.badges_earned : 0,
+            //     });
+            // });
 
-            new FetchSuccess(res, 'Discovery Member', discoveryList);
+            new FetchSuccess(res, 'Discovery Member', memberSearchResult);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch discovery'));
         }

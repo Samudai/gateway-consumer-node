@@ -60,6 +60,7 @@ export class MemberRouter {
         this.router.post('/getmembers', requireVerifyAuth, this.memberController.getMembersBulk);
         this.router.post('/update', requireVerifyAuth, this.memberController.updateMember);
         this.router.post('/rate/update', requireVerifyAuth, this.memberController.updateMemberHourlyRate);
+        this.router.post('/update/domaintags', requireVerifyAuth, this.memberController.updateDomainTagsWorkForMember);
         this.router.delete('/delete/:memberId', requireVerifyAuth, this.memberController.deleteMember);
         this.router.get('/checkusername/:username', this.memberController.checkUserName);
         this.router.post('/update/ceramic', requireVerifyAuth, this.memberController.updateCeramicStream);

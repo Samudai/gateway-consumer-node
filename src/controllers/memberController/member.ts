@@ -81,6 +81,22 @@ export class MemberController {
         }
     };
 
+    updateMemberHourlyRate = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.body.member_id;
+            const currency = req.body.currency;
+            const hourly_rate = req.body.hourly_rate;
+            const memberUpdateResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/rate`, {
+                member_id: memberId,
+                currency: currency,
+                hourly_rate: hourly_rate,
+            });
+            new UpdateSuccess(res, 'MEMBER HOURLY RATE', memberUpdateResult);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating hourly rate for member'));
+        }
+    };
+
     deleteMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;

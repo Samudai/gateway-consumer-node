@@ -84,6 +84,7 @@ export type DAOView = {
     updated_at?: string;
     open_to_collaboration?: boolean; 
 	tags : string[];
+    ismember?: boolean;
 };
 
 export type DAOInvite = {

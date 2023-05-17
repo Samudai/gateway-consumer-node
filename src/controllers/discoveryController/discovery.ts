@@ -7,6 +7,9 @@ import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent } fr
 export class DiscoveryController {
     discoverDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
+            // to get ismember for Dao members
+            const member_id = req.params.memberId;
+
             // todo: optimize this
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
             let queryTags: string = req.query.tags as string;
@@ -33,7 +36,8 @@ export class DiscoveryController {
                     tags,
                     types,
                     open_to_collaboration,
-                    otcFiler
+                    otcFiler,
+                    member_id
                 });
             } else {
                 daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
@@ -43,7 +47,8 @@ export class DiscoveryController {
                     tags,
                     types,
                     open_to_collaboration,
-                    otcFiler
+                    otcFiler,
+                    member_id
                 });
             }
 
@@ -69,6 +74,10 @@ export class DiscoveryController {
 
     discoverMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
+            // to get isconnect for connections 
+            const member_id = req.params.memberId;
+
+            // filters
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
             let querySkills: string = req.query.skills as string;
             let queryTags: string = req.query.tags as string;
@@ -93,7 +102,8 @@ export class DiscoveryController {
                 offset,
                 tags,
                 open_for_opportunity,
-                ofoFilter
+                ofoFilter,
+                member_id
             });
             // const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/member`, {});
             // let discoveryList: DiscoverMemberResponse[] = [];

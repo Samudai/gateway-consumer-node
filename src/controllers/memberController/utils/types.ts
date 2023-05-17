@@ -51,6 +51,7 @@ export type MemberResponse = {
     dao_worked_count: number;
     dao_worked_with : DaoWorked[];
 
+    isconnection?: boolean;
     invite_code?: string;
     invite_count: number;
 

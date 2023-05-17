@@ -1,4 +1,4 @@
-import { DAOEventContext, DAOEventType, MemberEventContext, MemberEventType } from './enums';
+import { DAOEventContext, DAOEventType, MemberEventContext, MemberEventType, TagsType } from './enums';
 
 export type DiscoverDAOResponse = {
     dao_id: string;
@@ -40,3 +40,24 @@ export type MemberEvent = {
     event_type: MemberEventType;
     event_context: MemberEventContext;
 };
+
+export type NewView = { 
+    type : TagsType;
+    link_id : string;
+}
+
+export type MostActiveResponse = {
+    _id : string;
+    type : TagsType;
+    link_id : string;
+    count : number;
+    timestamp_property : string;
+}
+
+export type MostViewedResponse = {
+    _id : string;
+    type : TagsType;
+    link_id : string;
+    views : number;
+    date : string;
+}

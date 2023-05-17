@@ -8,9 +8,9 @@ export class MostViewedController {
     mostViewedDao = async (req: Request, res: Response, next: NextFunction) => {
         try{
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/engagement/mostviewed/dao`)
-            const mostViewedContributor : MostViewedResponse = result.data;
+            const mostViewedDAO : MostViewedResponse = result.data;
 
-            new FetchSuccess(res, 'Most Viewed DAO', mostViewedContributor);
+            new FetchSuccess(res, 'Most Viewed DAO', mostViewedDAO);
         }
         catch(err: any) {
             next(new ErrorException(err, 'Error while fetching Most Viewed DAO'));
@@ -20,9 +20,9 @@ export class MostViewedController {
     mostViewedContributor = async (req: Request, res: Response, next: NextFunction) => {
         try{
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/engagement/mostviewed/contributor`)
-            const mostViewedDao : MostViewedResponse = result.data;
+            const mostViewedContributor : MostViewedResponse = result.data;
 
-            new FetchSuccess(res, 'Most Viewed Contributor', mostViewedDao);
+            new FetchSuccess(res, 'Most Viewed Contributor', mostViewedContributor);
         }
         catch(err: any) {
             next(new ErrorException(err, 'Error while fetching Most Viewed Contributor'));

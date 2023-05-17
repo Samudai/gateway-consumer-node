@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, FetchSuccess, AddSuccess } from '../../lib/helper/Responsehandler';
-import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent } from './utils/types';
+import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent, NewView } from './utils/types';
 
 export class DiscoveryController {
     discoverDAO = async (req: Request, res: Response, next: NextFunction) => {
@@ -155,7 +155,7 @@ export class DiscoveryController {
 
     addDiscoveryViews = async (req: Request, res: Response, next: NextFunction) => {
         try{
-            const newView = req.body.newView;
+            const newView: NewView = req.body.newView;
             const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/viewcount/discovery/add`, {
                 type : newView.type,
                 link_id : newView.link_id

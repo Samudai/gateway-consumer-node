@@ -58,6 +58,10 @@ export type MemberResponse = {
     dao_worked_profile_pictures: string[];
     dao_worked_count: number;
     dao_worked_with: DaoWorked[];
+    overdue_tasks: number;
+    ongoing_tasks: number;
+    total_tasks_taken: number;
+    pending_admin_reviews: number;
 
     isconnection?: boolean;
     invite_code?: string;

@@ -129,6 +129,16 @@ export class MemberController {
         }
     };
 
+    getMemberWorkProgress = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const member_id = req.params.memberId;
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/workprogress/${member_id}`);
+            new FetchSuccess(res, 'MEMBER Work Progress', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching a member work progress'));
+        }
+    };
+
     filterMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const filter: MemberFilter = req.body.filter;

@@ -57,6 +57,7 @@ export class MemberRouter {
 
         //Member -
         this.router.post('/fetch', requireVerifyAuth, this.memberController.fetchMember);
+        this.router.get('/get/workprogress/:memberId', requireVerifyAuth, this.memberController.getMemberWorkProgress);
         this.router.post('/getmembers', requireVerifyAuth, this.memberController.getMembersBulk);
         this.router.post('/update', requireVerifyAuth, this.memberController.updateMember);
         this.router.post('/rate/update', requireVerifyAuth, this.memberController.updateMemberHourlyRate);

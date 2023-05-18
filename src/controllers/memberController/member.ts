@@ -267,6 +267,20 @@ export class MemberController {
         }
     };
 
+    updateFeaturedProjectsForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.body.member_id;
+            const featured_projects = req.body.featured_projects;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/featuredprojects`, {
+                member_id: memberId,
+                featured_projects: featured_projects,
+            });
+            new UpdateSuccess(res, 'MEMBER FEATURED PROJECTS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating member featured projects'));
+        }
+    };
+
     listSkills = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/skill/list`);

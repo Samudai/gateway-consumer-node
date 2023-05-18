@@ -304,6 +304,15 @@ export class MemberController {
         }
     };
 
+    listTags = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/tag/list`);
+            new FetchSuccess(res, 'MEMBER TAGS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching a member tags'));
+        }
+    };
+
     updateOnBoarding = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const onBoarding: Onboarding = req.body.onBoarding;

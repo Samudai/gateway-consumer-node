@@ -362,4 +362,23 @@ export class DAOProfileController {
             }
         }
     };
+
+    listTags = async (req: Request, res: Response) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_DAO}/tag/list`);
+            
+            return res.status(201).send({
+                message: 'DAO Tags fetched successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching DAO tags', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

@@ -74,6 +74,7 @@ export class MemberRouter {
 
         //Tags
         this.router.post('/update/tags', requireVerifyAuth, this.memberController.updateTagsForMember);
+        this.router.get('/tag/getall', requireVerifyAuth, this.memberController.listTags);
 
         //skill
         //this.router.post('/skill/create', this.memberController.createMemberSkill);

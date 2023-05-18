@@ -71,6 +71,13 @@ export type MemberResponse = {
     updated_at?: string;
 };
 
+export type MemberWorkProgress = {
+    overdue_tasks: number;
+    ongoing_tasks: number;
+    total_tasks_taken: number;
+    pending_admin_reviews: number;
+};
+
 // MemberDiscord
 export type MemberDiscord = {
     discord_user_id: string;

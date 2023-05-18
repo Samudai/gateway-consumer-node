@@ -66,6 +66,7 @@ export class MemberRouter {
         this.router.get('/get/invitecount/:memberId', requireVerifyAuth, this.memberController.getInviteCountForMember);
 
         //Tags
+        this.router.get('/tag/getall', requireVerifyAuth, this.memberController.listTags);
         this.router.post('/update/tags', requireVerifyAuth, this.memberController.updateTagsForMember)
 
         //skill

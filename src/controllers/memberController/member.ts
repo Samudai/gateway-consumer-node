@@ -81,6 +81,22 @@ export class MemberController {
         }
     };
 
+    updateMemberHourlyRate = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.body.member_id;
+            const currency = req.body.currency;
+            const hourly_rate = req.body.hourly_rate;
+            const memberUpdateResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/rate`, {
+                member_id: memberId,
+                currency: currency,
+                hourly_rate: hourly_rate,
+            });
+            new UpdateSuccess(res, 'MEMBER HOURLY RATE', memberUpdateResult);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating hourly rate for member'));
+        }
+    };
+
     deleteMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -234,6 +250,34 @@ export class MemberController {
             new UpdateSuccess(res, 'MEMBER SKILLS', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while updating member skills'));
+        }
+    };
+
+    updateDomainTagsWorkForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.body.member_id;
+            const domain_tags_for_work: string[] = req.body.domain_tags_for_work;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/domaintags`, {
+                member_id: memberId,
+                domain_tags_for_work: domain_tags_for_work,
+            });
+            new UpdateSuccess(res, 'MEMBER DOMAIN TAGS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating member domain tags'));
+        }
+    };
+
+    updateFeaturedProjectsForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.body.member_id;
+            const featured_projects = req.body.featured_projects;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/featuredprojects`, {
+                member_id: memberId,
+                featured_projects: featured_projects,
+            });
+            new UpdateSuccess(res, 'MEMBER FEATURED PROJECTS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating member featured projects'));
         }
     };
 

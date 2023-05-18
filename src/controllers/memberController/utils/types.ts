@@ -9,6 +9,7 @@ export type Member = {
     member_id: string;
     username: string;
     did: string;
+    present_role: string;
     open_for_opportunity: boolean;
     captain: boolean;
 
@@ -16,6 +17,9 @@ export type Member = {
     name?: string;
     email?: string;
     about?: string;
+    domain_tags_for_work: string[];
+    currency: string;
+    hourly_rate: string;
     skills: string[];
     profile_picture?: string;
     ceramic_stream?: string;
@@ -31,6 +35,7 @@ export type MemberResponse = {
     member_id: string;
     username: string;
     did: string;
+    present_role: string;
     open_for_opportunity: boolean;
     captain: boolean;
 
@@ -38,6 +43,9 @@ export type MemberResponse = {
     name?: string;
     email?: string;
     about?: string;
+    domain_tags_for_work: string[];
+    currency: string;
+    hourly_rate: number;
     skills: string[];
     profile_picture?: string;
     socials?: MemberSocial[];
@@ -49,7 +57,7 @@ export type MemberResponse = {
     default_wallet_address: string;
     dao_worked_profile_pictures: string[];
     dao_worked_count: number;
-    dao_worked_with : DaoWorked[];
+    dao_worked_with: DaoWorked[];
 
     isconnection?: boolean;
     invite_code?: string;
@@ -88,7 +96,7 @@ export type Wallet = {
 export type DaoWorked = {
     name: string;
     profile_picture: string;
-}
+};
 
 export type Chain = {
     id: string;

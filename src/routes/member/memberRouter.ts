@@ -59,6 +59,13 @@ export class MemberRouter {
         this.router.post('/fetch', requireVerifyAuth, this.memberController.fetchMember);
         this.router.post('/getmembers', requireVerifyAuth, this.memberController.getMembersBulk);
         this.router.post('/update', requireVerifyAuth, this.memberController.updateMember);
+        this.router.post('/rate/update', requireVerifyAuth, this.memberController.updateMemberHourlyRate);
+        this.router.post('/update/domaintags', requireVerifyAuth, this.memberController.updateDomainTagsWorkForMember);
+        this.router.post(
+            '/update/featuredprojects',
+            requireVerifyAuth,
+            this.memberController.updateFeaturedProjectsForMember
+        );
         this.router.delete('/delete/:memberId', requireVerifyAuth, this.memberController.deleteMember);
         this.router.get('/checkusername/:username', this.memberController.checkUserName);
         this.router.post('/update/ceramic', requireVerifyAuth, this.memberController.updateCeramicStream);
@@ -66,8 +73,8 @@ export class MemberRouter {
         this.router.get('/get/invitecount/:memberId', requireVerifyAuth, this.memberController.getInviteCountForMember);
 
         //Tags
+        this.router.post('/update/tags', requireVerifyAuth, this.memberController.updateTagsForMember);
         this.router.get('/tag/getall', requireVerifyAuth, this.memberController.listTags);
-        this.router.post('/update/tags', requireVerifyAuth, this.memberController.updateTagsForMember)
 
         //skill
         //this.router.post('/skill/create', this.memberController.createMemberSkill);

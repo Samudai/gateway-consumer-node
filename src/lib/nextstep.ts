@@ -1,12 +1,7 @@
 import axios from 'axios';
 import {
-    AdminIntegrations,
-    AdminOnboardingFlow,
-    AdminOnboardingFlowStep,
-    DAOIntegrations,
     DAOOnboardingFlow,
     DAOOnboardingFlowStep,
-    MemberIntegrations,
     MemberOnboardingFlow,
     MemberOnboardingFlowStep,
 } from '../utils/enums';
@@ -33,8 +28,7 @@ export const getNextStepForMember = async (member_id: string) => {
             console;
             if (
                 onboardingStep.data.data.steps[onboardingStepValue - 1].step_id ===
-                    MemberOnboardingFlowStep.INTEGRATIONS &&
-                onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== MemberIntegrations.length
+                    MemberOnboardingFlowStep.CONNECT_DISCORD
             ) {
                 onboardingStepValue = onboardingStepValue - 1;
 
@@ -54,19 +48,18 @@ export const getNextStepForMember = async (member_id: string) => {
         } else if (member_type && member_type === 'admin') {
             if (
                 onboardingStep.data.data.steps[onboardingStepValue - 1].step_id ===
-                    AdminOnboardingFlowStep.INTEGRATIONS &&
-                onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== AdminIntegrations.length
+                    DAOOnboardingFlowStep.CONNECT_DISCORD
             ) {
                 onboardingStepValue = onboardingStepValue - 1;
 
-                const integrations = getKeysFromArrayofObjects(
-                    onboardingStep.data.data.steps[onboardingStepValue].value
-                );
-                integrations.map((integration) => {
-                    memberOnboardingIntegration.push({
-                        [integration]: true,
-                    });
-                });
+                // const integrations = getKeysFromArrayofObjects(
+                //     onboardingStep.data.data.steps[onboardingStepValue].value
+                // );
+                // integrations.map((integration) => {
+                //     memberOnboardingIntegration.push({
+                //         [integration]: true,
+                //     });
+                // });
 
                 const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
                 guildInfoResponse = guildsInfo;
@@ -82,7 +75,7 @@ export const getNextStepForMember = async (member_id: string) => {
             } else {
                 onboardingStepValue = onboardingStep.data.data.steps.length;
             }
-            nextStep = AdminOnboardingFlow[onboardingStepValue];
+            nextStep = DAOOnboardingFlow[onboardingStepValue];
         } else {
             nextStep = MemberOnboardingFlow[onboardingStepValue];
         }
@@ -109,8 +102,7 @@ export const getNextStepForDAO = async (dao_id: string) => {
         let onboardingStepValue = onboardingStep.data.data.steps.length;
 
         if (
-            onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === DAOOnboardingFlowStep.INTEGRATIONS ||
-            onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== DAOIntegrations.length
+            onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === DAOOnboardingFlowStep.CONNECT_DISCORD
         ) {
             onboardingStepValue = onboardingStepValue - 1;
 

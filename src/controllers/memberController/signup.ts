@@ -86,7 +86,7 @@ export class SignupController {
 
                 const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
                     link_id: memberId,
-                    step_id: MemberOnboardingFlowStep.INTEGRATIONS,
+                    step_id: MemberOnboardingFlowStep.CONNECT_DISCORD,
                     value: {
                         discord: discord,
                     },

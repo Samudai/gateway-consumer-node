@@ -19,60 +19,60 @@ export class GcalController {
                 redirect_uri,
             });
 
-            //get value of redirect_uri after slash in the url
-            const type = redirect_uri.split('/').pop();
-            if (type === 'gcaluser') {
-                let onboardingStatus = false;
+            // //get value of redirect_uri after slash in the url
+            // const type = redirect_uri.split('/').pop();
+            // if (type === 'gcaluser') {
+            //     let onboardingStatus = false;
 
-                const onboardingResult = await axios.get(`${process.env.SERVICE_MEMBER}/onboarding/${link_id}`);
+            //     const onboardingResult = await axios.get(`${process.env.SERVICE_MEMBER}/onboarding/${link_id}`);
 
-                if (onboardingResult.data) {
-                    if (
-                        onboardingResult.data.onboarding.admin === false &&
-                        onboardingResult.data.onboarding.contributor === false
-                    ) {
-                        onboardingStatus = false;
-                    } else if (
-                        onboardingResult.data.onboarding.admin === true ||
-                        onboardingResult.data.onboarding.contributor === true
-                    ) {
-                        onboardingStatus = true;
-                    } else {
-                        onboardingStatus = false;
-                    }
-                } else {
-                    onboardingStatus = false;
-                }
+            //     if (onboardingResult.data) {
+            //         if (
+            //             onboardingResult.data.onboarding.admin === false &&
+            //             onboardingResult.data.onboarding.contributor === false
+            //         ) {
+            //             onboardingStatus = false;
+            //         } else if (
+            //             onboardingResult.data.onboarding.admin === true ||
+            //             onboardingResult.data.onboarding.contributor === true
+            //         ) {
+            //             onboardingStatus = true;
+            //         } else {
+            //             onboardingStatus = false;
+            //         }
+            //     } else {
+            //         onboardingStatus = false;
+            //     }
 
-                if (!onboardingStatus) {
-                    const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
-                        link_id: link_id,
-                        step_id: MemberOnboardingFlowStep.INTEGRATIONS,
-                        value: {
-                            'google calendar': {
-                                code: code,
-                                redirect_uri: redirect_uri,
-                            },
-                        },
-                    });
-                }
-            } else if (type === 'gcaldao') {
-                const daoResult = await axios.get(`${process.env.SERVICE_DAO}/dao/${link_id}`);
-                const dao = daoResult.data.dao;
+            //     if (!onboardingStatus) {
+            //         const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
+            //             link_id: link_id,
+            //             step_id: MemberOnboardingFlowStep.INTEGRATIONS,
+            //             value: {
+            //                 'google calendar': {
+            //                     code: code,
+            //                     redirect_uri: redirect_uri,
+            //                 },
+            //             },
+            //         });
+            //     }
+            // } else if (type === 'gcaldao') {
+            //     const daoResult = await axios.get(`${process.env.SERVICE_DAO}/dao/${link_id}`);
+            //     const dao = daoResult.data.dao;
 
-                if (!dao.onboarding) {
-                    const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
-                        link_id: link_id,
-                        step_id: DAOOnboardingFlowStep.INTEGRATIONS,
-                        value: {
-                            'google calendar': {
-                                code: code,
-                                redirect_uri: redirect_uri,
-                            },
-                        },
-                    });
-                }
-            }
+            //     if (!dao.onboarding) {
+            //         const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
+            //             link_id: link_id,
+            //             step_id: DAOOnboardingFlowStep.INTEGRATIONS,
+            //             value: {
+            //                 'google calendar': {
+            //                     code: code,
+            //                     redirect_uri: redirect_uri,
+            //                 },
+            //             },
+            //         });
+            //     }
+            // }
             return res.status(200).send({
                 message: 'Gcal Auth successful',
                 data: response.data,

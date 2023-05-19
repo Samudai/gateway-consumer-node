@@ -61,6 +61,11 @@ export class MemberRouter {
         this.router.post('/getmembers', requireVerifyAuth, this.memberController.getMembersBulk);
         this.router.post('/update', requireVerifyAuth, this.memberController.updateMember);
         this.router.post('/rate/update', requireVerifyAuth, this.memberController.updateMemberHourlyRate);
+        this.router.post(
+            '/update/opportunitystatus',
+            requireVerifyAuth,
+            this.memberController.UpdateMemberOpportunityStatus
+        );
         this.router.post('/update/domaintags', requireVerifyAuth, this.memberController.updateDomainTagsWorkForMember);
         this.router.post(
             '/update/featuredprojects',

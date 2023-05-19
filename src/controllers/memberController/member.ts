@@ -97,6 +97,23 @@ export class MemberController {
         }
     };
 
+    UpdateMemberOpportunityStatus = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.body.member_id;
+            const open_for_opportunity = req.body.open_for_opportunity;
+            const memberUpdateOpportunityResult = await axios.post(
+                `${process.env.SERVICE_MEMBER}/member/update/opportunitystatus`,
+                {
+                    member_id: memberId,
+                    open_for_opportunity: open_for_opportunity,
+                }
+            );
+            new UpdateSuccess(res, 'MEMBER OPPORTUNITY STATUS', memberUpdateOpportunityResult);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating opportunity status for member'));
+        }
+    };
+
     deleteMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;

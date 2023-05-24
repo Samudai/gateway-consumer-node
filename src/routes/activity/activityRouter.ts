@@ -2,6 +2,7 @@ import express, { Express, Router } from 'express';
 
 import { ActivityController } from '../../controllers/activityController/activity';
 import { OnboardingController } from '../../controllers/activityController/onboarding';
+import { ProgressBarController } from '../../controllers/activityController/pgbar'
 
 export class ActivityRouter {
     app: Express;
@@ -9,6 +10,7 @@ export class ActivityRouter {
 
     private ActivityController: ActivityController;
     private onboardingController: OnboardingController;
+    private ProgressBarController: ProgressBarController;
 
 
     constructor(app: Express) {
@@ -16,6 +18,7 @@ export class ActivityRouter {
         this.router = express.Router();
         this.ActivityController = new ActivityController();
         this.onboardingController = new OnboardingController();
+        this.ProgressBarController = new ProgressBarController();
     }
 
     activityRouter = () => {
@@ -35,6 +38,12 @@ export class ActivityRouter {
 
         //Onboarding
         this.router.post('/onboarding/add', this.onboardingController.addStep);
+
+        // Progress Bar
+        this.router.post('/progressbar/dao/update', this.ProgressBarController.updateProgressForDAO)
+        this.router.get('/progressbar/get/dao/:daoId', this.ProgressBarController.getProgressForDAO)
+        this.router.post('/progressbar/contributor/update', this.ProgressBarController.updateProgressForContributor)
+        this.router.get('/progressbar/get/contributor/:memberId', this.ProgressBarController.getProgressForContributor)
 
         this.app.use('/api', this.router);
     };

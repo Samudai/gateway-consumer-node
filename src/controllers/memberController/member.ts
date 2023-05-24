@@ -200,13 +200,14 @@ export class MemberController {
                 url: profilePictureUrl,
             });
 
-            const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
-                link_id: member_id,
-                step_id: MemberOnboardingFlowStep.PROFILE_PICTURE_USERNAME,
-                value: {
-                    profile_picture: profilePictureUrl,
-                },
-            });
+            // const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
+            //     link_id: member_id,
+            //     step_id: MemberOnboardingFlowStep.PROFILE_PICTURE_USERNAME,
+            //     value: {
+            //         profile_picture: profilePictureUrl,
+            //     },
+            // });
+            
             new CreateSuccess(res, 'MEMBER PROFILE PICTURE', profilePictureUrl);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating a member profile picture'));

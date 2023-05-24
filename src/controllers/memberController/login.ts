@@ -26,7 +26,7 @@ export class LoginController {
         const member: Member = req.body.member;
         const inviteCode: string = req.body.inviteCode;
         const existing : boolean = req.body.existing
-
+        
         let existingMember: any;
         let newMember: any;
         let dao_data: any;
@@ -55,10 +55,10 @@ export class LoginController {
                     wallet_address: walletAddress,
                 });
 
-                if(!existing){
+                if(existing === false){
                     return res
                     .status(500)
-                    .send({ message: 'Member does not exist.. Try Signing Up!' });
+                    .send({ message: 'Member already exists.. Try Signing IN!' });
                 }
 
                 const onboardingResult = await axios.get(
@@ -85,10 +85,10 @@ export class LoginController {
             } catch (err: any) {
                 if (err.response) {
 
-                    if(existing){
+                    if(existing === true){
                         return res
                         .status(500)
-                        .send({ message: 'Member already exists.. Try Signing IN!' }); 
+                        .send({ message: 'Member does not exist.. Try Signing Up!' }); 
                     }
                     
                     newMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {

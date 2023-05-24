@@ -32,15 +32,15 @@ export const getNextStepForMember = async (member_id: string) => {
             ) {
                 onboardingStepValue = onboardingStepValue - 1;
 
-                const integrations = getKeysFromArrayofObjects(
-                    onboardingStep.data.data.steps[onboardingStepValue].value
-                );
+                // const integrations = getKeysFromArrayofObjects(
+                //     onboardingStep.data.data.steps[onboardingStepValue].value
+                // );
 
-                integrations.map((integration) => {
-                    memberOnboardingIntegration.push({
-                        [integration]: true,
-                    });
-                });
+                // integrations.map((integration) => {
+                //     memberOnboardingIntegration.push({
+                //         [integration]: true,
+                //     });
+                // });
             } else {
                 onboardingStepValue = onboardingStep.data.data.steps.length;
             }

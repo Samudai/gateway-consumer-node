@@ -122,16 +122,17 @@ export const projectViewAccess = async (req: Request, res: Response, next: NextF
 
         if(projectData.type === 'member'){
             next();
-        }
-        const daoId = projectData.type === 'dao' ? projectData.link_id : '';
+        }else{
+            const daoId = projectData.type === 'dao' ? projectData.link_id : '';
 
-        const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
-        const result = await getProjectAccess(payload.member_id, projectid, daoId);
-        if (!result.access.view) {
-            throw new NotAuthorisedError('Member does not have access for this action');
-        } else {
-            res.locals.projectAccess = result.accessLevel;
-            next();
+            const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;
+            const result = await getProjectAccess(payload.member_id, projectid, daoId);
+            if (!result.access.view) {
+                throw new NotAuthorisedError('Member does not have access for this action');
+            } else {
+                res.locals.projectAccess = result.accessLevel;
+                next();
+            }
         }
     } catch (err) {
         return res.status(401).send({ message: 'Member does not have access for this action' });

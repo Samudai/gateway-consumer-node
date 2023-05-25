@@ -120,6 +120,9 @@ export const projectViewAccess = async (req: Request, res: Response, next: NextF
             throw new NotAuthorisedError('Project not found');
         }
 
+        if(projectData.type === 'member'){
+            next();
+        }
         const daoId = projectData.type === 'dao' ? projectData.link_id : '';
 
         const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;

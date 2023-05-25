@@ -365,7 +365,30 @@ export class TaskController {
             if (result.data?.tasks?.length > 0) {
                 const updatedData = result.data?.tasks.map(async (data: any) => {
                     const updatedPayout = await updatePayouts(data.payout);
-                    return { ...data, payout: updatedPayout };
+                    let assigned_members: IMember[] = [];
+                    if (data.assignee_member || data.assignee_clan) {
+                        if (data.assignee_member && data.assignee_member.length > 0) {
+                            const members = await bulkMemberMap(data.assignee_member);
+                            assigned_members = members;
+                        } else if (data.assignee_clan && data.assignee_clan.length > 0) {
+                            let clans: ClanView[] = [];
+
+                            for (let clanId of data.assignee_clan) {
+                                const clanResult = await axios.get(`${process.env.SERVICE_CLAN}/clan/${clanId}`);
+                                clans.push(clanResult.data.clan);
+                            }
+
+                            for (let clan of clans) {
+                                assigned_members.push({
+                                    member_id: clan.clan_id,
+                                    username: clan.name,
+                                    profile_picture: clan.avatar,
+                                });
+                            }
+                        }
+                    }
+
+                    return { ...data, payout: updatedPayout, assignees: assigned_members };
                 });
                 result.data.tasks = await Promise.all(updatedData);
             }

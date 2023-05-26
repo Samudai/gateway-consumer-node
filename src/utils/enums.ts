@@ -48,7 +48,7 @@ export const DAOOnboardingFlow = [
     {
         step: 1,
         name: 'discord_bot_added',
-    }
+    },
     {
         step: 2,
         name: 'onboarding_complete',

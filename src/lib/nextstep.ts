@@ -1,7 +1,6 @@
 import axios from 'axios';
 import {
     DAOOnboardingFlow,
-    DAOOnboardingFlowStep,
     MemberOnboardingFlow,
     MemberOnboardingFlowStep,
 } from '../utils/enums';
@@ -48,7 +47,7 @@ export const getNextStepForMember = async (member_id: string) => {
         } else if (member_type && member_type === 'admin') {
             if (
                 onboardingStep.data.data.steps[onboardingStepValue - 1].step_id ===
-                    DAOOnboardingFlowStep.CONNECT_DISCORD
+                    MemberOnboardingFlowStep.CONNECT_DISCORD
             ) {
                 onboardingStepValue = onboardingStepValue - 1;
 
@@ -102,7 +101,7 @@ export const getNextStepForDAO = async (dao_id: string) => {
         let onboardingStepValue = onboardingStep.data.data.steps.length;
 
         if (
-            onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === DAOOnboardingFlowStep.CONNECT_DISCORD
+            onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === MemberOnboardingFlowStep.CONNECT_DISCORD
         ) {
             onboardingStepValue = onboardingStepValue - 1;
 

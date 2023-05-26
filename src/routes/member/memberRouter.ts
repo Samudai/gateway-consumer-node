@@ -74,7 +74,6 @@ export class MemberRouter {
         );
         this.router.delete('/delete/:memberId', requireVerifyAuth, this.memberController.deleteMember);
         this.router.get('/checkusername/:username', this.memberController.checkUserName);
-        this.router.post('/update/name', requireVerifyAuth, this.memberController.updateNameForMember);
         this.router.post('/update/ceramic', requireVerifyAuth, this.memberController.updateCeramicStream);
         this.router.post('/update/subdomain', requireVerifyAuth, this.memberController.updateSubdomainForMember);
         this.router.get('/get/invitecount/:memberId', requireVerifyAuth, this.memberController.getInviteCountForMember);

@@ -12,13 +12,15 @@ export enum MemberOnboardingFlowStep {
     'LOGIN' = 'LOGIN',
     'TYPE_OF_MEMBER' = 'TYPE_OF_MEMBER',
     'TRIAL_DASHBOARD' = 'TRIAL_DASHBOARD',
-    'CONNECT_DISCORD' = 'CONNECT_DISCORD',
-    'ONBOARDING_COMPLETE' = 'ONBOARDING_COMPLETE',
+    'CONNECT_DISCORD' = 'CONNECT_DISCORD'
 }
 
 export enum DAOOnboardingFlowStep {
-    'BOT_ADDED' = 'BOT_ADDED',
-    'ONBOARDING_COMPLETE' = 'ONBOARDING_COMPLETE',
+    'LOGIN' = 'LOGIN',
+    'TYPE_OF_MEMBER' = 'TYPE_OF_MEMBER',
+    'TRIAL_DASHBOARD' = 'TRIAL_DASHBOARD',
+    'CONNECT_DISCORD' = 'CONNECT_DISCORD',
+    'BOT_ADDED' = 'BOT_ADDED'
 }
 
 export const MemberOnboardingFlow = [
@@ -37,22 +39,30 @@ export const MemberOnboardingFlow = [
     {
         step: 4,
         name: 'connect_discord',
-    },
-    {
-        step: 5,
-        name: 'onboarding_complete',
-    },
+    }
 ];
 
 export const DAOOnboardingFlow = [
     {
-        step: 1,
-        name: 'discord_bot_added',
-    }
+    step: 1,
+    name: 'login',
+},
     {
-        step: 2,
-        name: 'onboarding_complete',
-    },
+    step: 2,
+    name: 'type_of_member',
+},
+    {
+    step: 3,
+    name: 'trial_dashboard',
+},
+    {
+    step: 4,
+    name: 'connect_discord',
+},
+{
+    step: 5,
+    name: 'discord_bot_added',
+}
 ];
 
 

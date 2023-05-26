@@ -13,7 +13,7 @@ export class CronRouter{
     }
 
     cronRouter = () => {
-        cron.schedule('0 23 * * *', () => {
+        cron.schedule('0 0 23 * * *', () => {
             this.mostActiveController.mostActiveDAOCron();
             this.mostActiveController.mostActiveContributorCron();
             this.mostViewedController.mostViewedDAOCron();

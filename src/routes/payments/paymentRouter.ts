@@ -32,6 +32,7 @@ export class PaymentRouter {
 
         //Provider
         this.router.post('/provider/create', this.providerController.create);
+        this.router.get('/provider/get/:providerId', requireVerifyAuth, this.providerController.getProviderById);
         this.router.get('/provider/get/dao/:daoId', requireVerifyAuth, this.providerController.getProviderForDAO);
         this.router.post('/provider/update', manageDAOAccess, this.providerController.updateProvider);
         this.router.delete('/provider/delete/:providerId', manageDAOAccess, this.providerController.deleteProvider);

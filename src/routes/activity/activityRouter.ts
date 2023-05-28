@@ -29,12 +29,15 @@ export class ActivityRouter {
         this.router.get('/activity/action/:daoId/:action', this.ActivityController.getActivitybyActionForDAO);
         this.router.get('/activity/member/:daoId/:memberId', this.ActivityController.getActivitybyMemberForDAO);
         this.router.get('/activity/visibility/:daoId/:visibility', this.ActivityController.getActivityByVisibility);
-
+        
         this.router.get('/activity/project/:projectId', this.ActivityController.getActivityByProject);
         this.router.get('/activity/task/:taskId', this.ActivityController.getActivityByTask);
         this.router.get('/activity/discussion/:discussionId', this.ActivityController.getDiscussionActivity);
-
+        
         this.router.get('/activity/get/member/:memberId', this.ActivityController.getActivityForMember);
+        
+        // Survey Feedback
+        this.router.post('/feedback/survey', this.ActivityController.addFeedbackForSamudai)
 
         //Onboarding
         this.router.post('/onboarding/add', this.onboardingController.addStep);
@@ -44,6 +47,7 @@ export class ActivityRouter {
         this.router.get('/progressbar/get/dao/:daoId', this.ProgressBarController.getProgressForDAO)
         this.router.post('/progressbar/contributor/update', this.ProgressBarController.updateProgressForContributor)
         this.router.get('/progressbar/get/contributor/:memberId', this.ProgressBarController.getProgressForContributor)
+
 
         this.app.use('/api', this.router);
     };

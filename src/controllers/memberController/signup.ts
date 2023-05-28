@@ -6,6 +6,7 @@ import { MemberOnboardingFlowStep } from '../../utils/enums';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
 import { GuildForMember, GuildInfo, MapDiscordParams, Member, MemberDiscord, Onboarding, Social } from './utils/types';
+import { completeOnboarding } from '../../lib/onboarding';
 
 export class SignupController {
     linkDiscord = async (req: Request, res: Response, next: NextFunction) => {
@@ -13,6 +14,7 @@ export class SignupController {
             const memberId = req.body.memberId;
             const code = req.body.code;
             const redirectUri = req.body.redirectUri;
+            const type_of_member = req.body.type_of_member;
 
             const discordResult = await axios.post(`${process.env.SERVICE_DISCORD}/discord/authuser`, {
                 member_id: memberId,
@@ -22,6 +24,8 @@ export class SignupController {
 
             let discord_data;
             let dao_data;
+            let admin = false;
+            let contributor = false;
             const discord: MemberDiscord = discordResult.data.user_data;
 
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/creatediscord`, {
@@ -92,11 +96,25 @@ export class SignupController {
                     },
                 });
 
+                if(type_of_member === 'admin'){
+                    admin = true
+                }else {
+                    contributor = true
+                }
+
+                const result = await completeOnboarding({
+                    member_id : memberId,
+                    admin,
+                    contributor,
+                    invite_code : ''
+                })
+
                 return res.status(201).send({
-                    message: 'Discord linked successfully',
+                    message: 'Discord linked & Member Onboarding completed successfully ',
                     data: {
                         discord: discord,
                         daoData: dao_data?.data.dao,
+                        onboarding : result
                     },
                 });
             }

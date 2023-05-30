@@ -6,6 +6,7 @@ import { Dashboard } from '../dashboardController/utils/types';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
 import { DAO, MemberDAOView } from './utils/types';
+import { completeOnboarding } from '../../lib/onboarding';
 
 export class DAOProfileController {
     createDAOProfile = async (req: Request, res: Response) => {
@@ -219,6 +220,13 @@ export class DAOProfileController {
             const onboarding = req.body.onboarding;
             const member_id = req.body.member_id;
 
+            const adminOnboardingComplete = await completeOnboarding({
+                member_id,
+                admin : true,
+                contributor : false,
+                invite_code : ''
+            })
+            
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/onboarding`, {
                 dao_id,
                 onboarding,
@@ -291,8 +299,9 @@ export class DAOProfileController {
                 );
 
                 return res.status(201).send({
-                    message: 'Onboarding updated successfully',
+                    message: 'Dao And Member Onboarding Complete',
                     data: result.data,
+                    adminOnboarding: adminOnboardingComplete
                 });
             } else {
                 return res.status(400).send({

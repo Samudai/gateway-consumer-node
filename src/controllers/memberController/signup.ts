@@ -24,8 +24,6 @@ export class SignupController {
 
             let discord_data;
             let dao_data;
-            let admin = false;
-            let contributor = false;
             const discord: MemberDiscord = discordResult.data.user_data;
 
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/creatediscord`, {
@@ -96,26 +94,30 @@ export class SignupController {
                     },
                 });
 
-                if(type_of_member === 'admin'){
-                    admin = true
-                }else {
-                    contributor = true
+                if(type_of_member === 'contributor'){
+                    const result = await completeOnboarding({
+                        member_id : memberId,
+                        admin : false,
+                        contributor : true,
+                        invite_code : ''
+                    })
+
+                    return res.status(201).send({
+                        message: 'Discord linked & Member Onboarding completed successfully ',
+                        data: {
+                            discord: discord,
+                            daoData: dao_data?.data.dao,
+                            onboarding : result
+                        },
+                    });
                 }
-
-                const result = await completeOnboarding({
-                    member_id : memberId,
-                    admin,
-                    contributor,
-                    invite_code : ''
-                })
-
+                
                 return res.status(201).send({
-                    message: 'Discord linked & Member Onboarding completed successfully ',
-                    data: {
-                        discord: discord,
-                        daoData: dao_data?.data.dao,
-                        onboarding : result
-                    },
+                        message: 'Discord linked successfully ',
+                        data: {
+                            discord: discord,
+                            daoData: dao_data?.data.dao
+                        },
                 });
             }
         } catch (err: any) {

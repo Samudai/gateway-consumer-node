@@ -49,7 +49,6 @@ export const getNextStepForMember = async (member_id: string) => {
                 onboardingStep.data.data.steps[onboardingStepValue - 1].step_id ===
                     MemberOnboardingFlowStep.CONNECT_DISCORD
             ) {
-                onboardingStepValue = onboardingStepValue - 1;
 
                 // const integrations = getKeysFromArrayofObjects(
                 //     onboardingStep.data.data.steps[onboardingStepValue].value
@@ -60,18 +59,18 @@ export const getNextStepForMember = async (member_id: string) => {
                 //     });
                 // });
 
-                const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
-                guildInfoResponse = guildsInfo;
-                memberGuildsResponse = memberGuilds;
+                // const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
+                // guildInfoResponse = guildsInfo;
+                // memberGuildsResponse = memberGuilds;
 
-                Object.keys(memberGuildsResponse).map((guild) => {
-                    if (memberGuildsResponse[guild].onboardingIntegration) {
-                        memberGuildsResponse[guild].onboardingIntegration.push(...memberOnboardingIntegration);
-                    } else {
-                        memberGuildsResponse[guild].onboardingIntegration = memberOnboardingIntegration;
-                    }
-                });
-                nextStep = DAOOnboardingFlow[onboardingStepValue];
+                // Object.keys(memberGuildsResponse).map((guild) => {
+                //     if (memberGuildsResponse[guild].onboardingIntegration) {
+                //         memberGuildsResponse[guild].onboardingIntegration.push(...memberOnboardingIntegration);
+                //     } else {
+                //         memberGuildsResponse[guild].onboardingIntegration = memberOnboardingIntegration;
+                //     }
+                // });
+                nextStep = DAOOnboardingFlow[0];
             } else {
                 onboardingStepValue = onboardingStep.data.data.steps.length;
                 nextStep = MemberOnboardingFlow[onboardingStepValue];
@@ -109,15 +108,15 @@ export const getNextStepForDAO = async (dao_id: string) => {
         ) {
             onboardingStepValue = onboardingStepValue - 1;
 
-            const integrations = getKeysFromArrayofObjects(onboardingStep.data.data.steps[onboardingStepValue].value);
-            integrations.map((integration) => {
-                onboardingIntegration.push({
-                    [integration]: true,
-                });
-            });
-            onboardingIntegration.push({
-                'discord bot': true,
-            });
+            // const integrations = getKeysFromArrayofObjects(onboardingStep.data.data.steps[onboardingStepValue].value);
+            // integrations.map((integration) => {
+            //     onboardingIntegration.push({
+            //         [integration]: true,
+            //     });
+            // });
+            // onboardingIntegration.push({
+            //     'discord bot': true,
+            // });
         } else {
             onboardingStepValue = onboardingStep.data.data.steps.length;
         }

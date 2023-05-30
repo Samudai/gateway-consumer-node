@@ -71,10 +71,14 @@ export const getNextStepForMember = async (member_id: string) => {
                         memberGuildsResponse[guild].onboardingIntegration = memberOnboardingIntegration;
                     }
                 });
+                nextStep = DAOOnboardingFlow[onboardingStepValue];
             } else {
                 onboardingStepValue = onboardingStep.data.data.steps.length;
+                nextStep = MemberOnboardingFlow[onboardingStepValue];
+            
             }
-            nextStep = DAOOnboardingFlow[onboardingStepValue];
+            console.log(onboardingStepValue);
+            
         } else {
             nextStep = MemberOnboardingFlow[onboardingStepValue];
         }

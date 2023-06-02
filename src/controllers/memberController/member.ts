@@ -389,4 +389,13 @@ export class MemberController {
             next(new ErrorException(err, 'Error while fetching all contributors'));
         }
     }
+
+    getAllOpenToWorkContributor = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/get/all/contributors/open_to_work`);
+            new FetchSuccess(res, 'CONTRIBUTORS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching all contributors'));
+        }
+    }
 }

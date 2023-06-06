@@ -7,6 +7,9 @@ import { LinkType, ProjectType, Visibility } from '../projectController/utils/en
 import { Project } from '../projectController/utils/types';
 import { DAO, MemberDAOView } from './utils/types';
 import { completeOnboarding } from '../../lib/onboarding';
+import { ProfilePicture } from '../../utils/enums';
+import { upload } from '../../lib/profilePhotoUpload';
+import { DAOSocial } from './utils/types';
 
 export class DAOProfileController {
     createDAOProfile = async (req: Request, res: Response) => {
@@ -98,8 +101,13 @@ export class DAOProfileController {
     updateDAOProfile = async (req: Request, res: Response) => {
         try {
             const daoProfile: DAO = req.body.daoProfile;
+            const socials: DAOSocial[] = req.body.socials;
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update`, {
                 dao: daoProfile,
+            });
+
+            const socialUpdateResult = await axios.post(`${process.env.SERVICE_DAO}/social/update`, {
+                social: socials,
             });
             return res.status(201).send({
                 message: 'DAO updated successfully',
@@ -323,19 +331,32 @@ export class DAOProfileController {
     updatePFPForDAO = async (req: Request, res: Response) => {
         try {
             const dao_id = req.body.daoId;
-            const profile_picture = req.body.profile_picture;
+            const nftProfileLink = req.body.nftProfileLink;
+            const typeOfProfilePicture: string = req.body.typeOfProfilePicture;
+            let profilePicture;
+            if (req.files) {
+                profilePicture = req.files.file;
+            }
+
+            let profilePictureUrl: string = '';
+            if (parseInt(typeOfProfilePicture) === ProfilePicture.Photo && profilePicture) {
+                const result = await upload(profilePicture);
+                profilePictureUrl = result!;
+            } else {
+                profilePictureUrl = nftProfileLink;
+            }
 
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/profile_picture`, {
                 dao_id,
-                profile_picture,
+                profile_picture : profilePictureUrl,
             });
 
             return res.status(201).send({
                 message: 'Profile Picture updated successfully for DAO',
                 data: result.data,
+                profilePicture : profilePictureUrl
             });
-        }
-        catch (err: any) {
+        } catch (err: any) {
             if (err.response) {
                 return res
                     .status(err.response.status)

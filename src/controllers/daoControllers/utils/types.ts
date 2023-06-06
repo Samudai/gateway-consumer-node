@@ -21,6 +21,7 @@ export type DAO = {
     open_to_collaboration?: boolean;
 	tags?: string[];
     poc_member_id?: string;
+    join_dao_link?: string;
 };
 
 export type DAOMember = {
@@ -80,6 +81,7 @@ export type DAOView = {
 	tags : string[];
     ismember?: boolean;
     poc_member?: IMember;
+    join_dao_link?: string;
 };
 
 export type DAOInvite = {

@@ -13,7 +13,14 @@ export class DAOFavouriteController {
             });
             new CreateSuccess(res, 'Favourite', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a favourite'));
+            if (
+                err.response.data.error.includes('duplicate key value violates unique constraint') ||
+                err.response.data.error.includes('no rows in result set')
+            ) {
+                return res.status(409).json({ message: 'Favourite already present' });
+            } else {
+                next(new ErrorException(err, 'Error while creating a favourite'));
+            }
         }
     };
 

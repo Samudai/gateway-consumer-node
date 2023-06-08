@@ -13,7 +13,14 @@ export class JobsFavouriteController {
             });
             new CreateSuccess(res, 'FAVOURITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a favourite'));
+            if (
+                err.response.data.error.includes('duplicate key value violates unique constraint') ||
+                err.response.data.error.includes('no rows in result set')
+            ) {
+                return res.status(409).json({ message: 'Favourite already present' });
+            } else {
+                next(new ErrorException(err, 'Error while creating a favourite'));
+            }
         }
     };
 
@@ -34,7 +41,9 @@ export class JobsFavouriteController {
 
     deleteFavourite = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.delete(`${process.env.SERVICE_JOB}/favourite/delete/${req.params.jobId}/${req.params.memberId}`);
+            const result = await axios.delete(
+                `${process.env.SERVICE_JOB}/favourite/delete/${req.params.jobId}/${req.params.memberId}`
+            );
             new DeleteSuccess(res, 'Favourite', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a favourite'));

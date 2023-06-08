@@ -13,7 +13,14 @@ export class FavouriteBountyController {
             });
             new CreateSuccess(res, 'FAVOURITE', result);
         } catch (err: any) {
-            next(new ErrorException(err, 'Error while creating a favourite'));
+            if (
+                err.response.data.error.includes('duplicate key value violates unique constraint') ||
+                err.response.data.error.includes('no rows in result set')
+            ) {
+                next(new ErrorException(err, 'Favourite already present'));
+            } else {
+                next(new ErrorException(err, 'Error while creating a favourite'));
+            }
         }
     };
 

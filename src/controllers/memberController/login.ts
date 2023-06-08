@@ -29,6 +29,7 @@ export class LoginController {
         let existingMember: any;
         let newMember: any;
         let dao_data: any;
+        let onboardingResult: any;
         let onboardingStatus: boolean = false;
         //let onboardingStepValue = 0;
         let member_type = '';
@@ -54,7 +55,7 @@ export class LoginController {
                     wallet_address: walletAddress,
                 });
 
-                const onboardingResult = await axios.get(
+                onboardingResult = await axios.get(
                     `${process.env.SERVICE_MEMBER}/onboarding/${existingMember.data.member.member_id}`
                 );
 
@@ -107,6 +108,16 @@ export class LoginController {
             //console.log('existingMember', existingMember);
 
             if (existingMember && onboardingStatus) {
+
+                let member_type;
+
+                if(onboardingResult.data.onboarding.admin === true){
+                    member_type = 'admin';
+                }
+                else if(onboardingResult.data.onboarding.contributor === true){
+                    member_type = 'contributor'
+                }
+
                 try {
                     dao_data = await axios.get(
                         `${process.env.SERVICE_DAO}/dao/getbymemberid/${existingMember!.data.member.member_id}`
@@ -128,6 +139,7 @@ export class LoginController {
                     data: {
                         isOnboarded: true,
                         member: existingMember.data.member,
+                        member_type : member_type,
                         daoData: dao_data?.data.dao,
                         jwt: memberJWT,
                     },

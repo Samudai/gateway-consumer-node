@@ -17,7 +17,7 @@ export class FavouriteBountyController {
                 err.response.data.error.includes('duplicate key value violates unique constraint') ||
                 err.response.data.error.includes('no rows in result set')
             ) {
-                next(new ErrorException(err, 'Favourite already present'));
+                return res.status(409).json({ message: 'Favourite already present' });
             } else {
                 next(new ErrorException(err, 'Error while creating a favourite'));
             }

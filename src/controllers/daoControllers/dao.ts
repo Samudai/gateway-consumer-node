@@ -227,10 +227,10 @@ export class DAOProfileController {
             const dao_id = req.body.daoId;
             const onboarding = req.body.onboarding;
             const member_id = req.body.member_id;
-            const member_type = req.body.member_type;
+            const memberOnboarded  = req.body.memberOnboarded;
             let adminOnboardingComplete : any;
 
-            if(member_type === 'admin'){
+            if(!memberOnboarded){
                 try{
                     adminOnboardingComplete = await completeOnboarding({
                         member_id,

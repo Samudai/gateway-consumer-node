@@ -227,13 +227,23 @@ export class DAOProfileController {
             const dao_id = req.body.daoId;
             const onboarding = req.body.onboarding;
             const member_id = req.body.member_id;
+            const member_type = req.body.member_type;
+            let adminOnboardingComplete : any;
 
-            const adminOnboardingComplete = await completeOnboarding({
-                member_id,
-                admin : true,
-                contributor : false,
-                invite_code : ''
-            })
+            if(member_type === 'admin'){
+                try{
+                    adminOnboardingComplete = await completeOnboarding({
+                        member_id,
+                        admin : true,
+                        contributor : false,
+                        invite_code : ''
+                    })
+                }
+                catch(err){
+                    return res.status(500).send({ message: 'Error completing admin onboarding', error: JSON.stringify(err) })
+                }
+            }
+            
             
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/onboarding`, {
                 dao_id,

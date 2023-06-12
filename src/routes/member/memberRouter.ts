@@ -18,6 +18,7 @@ export class MemberRouter {
     private loginController: LoginController;
     private signupController: SignupController;
     private memberController: MemberController;
+    private waitlistController: WaitlistController;
     private memberWalletController: MemberWalletController;
     private memberDiscoveryController: MemberDiscoveryController;
     private memberConnectionController: MemberConnectionController;

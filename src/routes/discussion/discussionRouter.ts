@@ -26,13 +26,14 @@ export class DiscussionRouter {
             requireVerifyAuth,
             this.discussionController.getDiscussionByProposal
         );
-        this.router.get('/getfor/:memberId', requireVerifyAuth, this.discussionController.getDiscussionForMember);
+        this.router.get('/getfor/:memberId/:daoId', requireVerifyAuth, this.discussionController.getDiscussionForMember);
         this.router.get('/gettags/:daoId', requireVerifyAuth, this.discussionController.getTagsForDAO);
 
         this.router.post('/message/create', requireVerifyAuth, this.discussionController.createMessage);
         this.router.get('/message/:discussionId', requireVerifyAuth, this.discussionController.getMessages);
 
         this.router.post('/participant/add', requireVerifyAuth, this.discussionController.addParticipant);
+        this.router.post('/participant/addbulk', requireVerifyAuth, this.discussionController.addbulkParticipant);
         this.router.post('/participant/remove', requireVerifyAuth, this.discussionController.removeParticipant);
         this.router.get(
             '/isparticipant/:discussionId/:memberId',

@@ -81,6 +81,39 @@ export class MemberController {
         }
     };
 
+    updateMemberHourlyRate = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.body.member_id;
+            const currency = req.body.currency;
+            const hourly_rate = req.body.hourly_rate;
+            const memberUpdateResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/rate`, {
+                member_id: memberId,
+                currency: currency,
+                hourly_rate: hourly_rate,
+            });
+            new UpdateSuccess(res, 'MEMBER HOURLY RATE', memberUpdateResult);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating hourly rate for member'));
+        }
+    };
+
+    UpdateMemberOpportunityStatus = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.body.member_id;
+            const open_for_opportunity = req.body.open_for_opportunity;
+            const memberUpdateOpportunityResult = await axios.post(
+                `${process.env.SERVICE_MEMBER}/member/update/opportunitystatus`,
+                {
+                    member_id: memberId,
+                    open_for_opportunity: open_for_opportunity,
+                }
+            );
+            new UpdateSuccess(res, 'MEMBER OPPORTUNITY STATUS', memberUpdateOpportunityResult);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating opportunity status for member'));
+        }
+    };
+
     deleteMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -110,6 +143,16 @@ export class MemberController {
             new FetchSuccess(res, 'MEMBER', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a member'));
+        }
+    };
+
+    getMemberWorkProgress = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const member_id = req.params.memberId;
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/workprogress/${member_id}`);
+            new FetchSuccess(res, 'MEMBER Work Progress', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching a member work progress'));
         }
     };
 
@@ -157,13 +200,14 @@ export class MemberController {
                 url: profilePictureUrl,
             });
 
-            const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
-                link_id: member_id,
-                step_id: MemberOnboardingFlowStep.PROFILE_PICTURE_USERNAME,
-                value: {
-                    profile_picture: profilePictureUrl,
-                },
-            });
+            // const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
+            //     link_id: member_id,
+            //     step_id: MemberOnboardingFlowStep.PROFILE_PICTURE_USERNAME,
+            //     value: {
+            //         profile_picture: profilePictureUrl,
+            //     },
+            // });
+            
             new CreateSuccess(res, 'MEMBER PROFILE PICTURE', profilePictureUrl);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating a member profile picture'));
@@ -237,12 +281,77 @@ export class MemberController {
         }
     };
 
+    updateDomainTagsWorkForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.body.member_id;
+            const domain_tags_for_work: string[] = req.body.domain_tags_for_work;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/domaintags`, {
+                member_id: memberId,
+                domain_tags_for_work: domain_tags_for_work,
+            });
+            new UpdateSuccess(res, 'MEMBER DOMAIN TAGS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating member domain tags'));
+        }
+    };
+
+    updateFeaturedProjectsForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.body.member_id;
+            const featured_projects = req.body.featured_projects;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/featuredprojects`, {
+                member_id: memberId,
+                featured_projects: featured_projects,
+            });
+            new UpdateSuccess(res, 'MEMBER FEATURED PROJECTS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating member featured projects'));
+        }
+    };
+
     listSkills = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/skill/list`);
             new FetchSuccess(res, 'MEMBER SKILLS', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a member skills'));
+        }
+    };
+
+    updateTagsForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.body.memberId;
+            const tags: string[] = req.body.tags;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/tags`, {
+                member_id: memberId,
+                tags: tags,
+            });
+            new UpdateSuccess(res, 'MEMBER Tags', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating member tags'));
+        }
+    };
+
+    listTags = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/tag/list`);
+            new FetchSuccess(res, 'MEMBER TAGS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching a member tags'));
+        }
+    };
+
+    updateNameForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.body.memberId;
+            const name: string = req.body.name;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/name`, {
+                member_id: memberId,
+                name: name,
+            });
+            new UpdateSuccess(res, 'MEMBER Name', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating member tags'));
         }
     };
 
@@ -271,4 +380,22 @@ export class MemberController {
             next(new ErrorException(err, 'Error while updating a ceramic stream'));
         }
     };
+
+    getAllContributor = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/get/all/contributors`);
+            new FetchSuccess(res, 'CONTRIBUTORS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching all contributors'));
+        }
+    }
+
+    getAllOpenToWorkContributor = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/get/all/contributors/open_to_work`);
+            new FetchSuccess(res, 'CONTRIBUTORS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching all contributors'));
+        }
+    }
 }

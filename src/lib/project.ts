@@ -5,7 +5,7 @@ import { IMember, Project, Task, TaskFormResponse } from '../controllers/project
 import { NotionTaskResponse } from '../utils/types';
 import { bulkMemberMap } from './memberUtils';
 import { getMemberIDs } from './notion';
-import { ProjectResponse } from '../controllers/projectController/utils/types';
+import { ProjectResponse, Payout } from '../controllers/projectController/utils/types';
 
 const projectService = process.env.SERVICE_PROJECT;
 
@@ -241,3 +241,41 @@ export const getDepartments = async (projects : ProjectResponse[]) : Promise<any
         return err;
     }
 }
+
+export const updatePayouts = async (payouts: Payout[]) => {
+    try{
+        const updatedPayouts = await Promise.all(
+            payouts?.map(async (payout: Payout) => {
+              const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payout.provider_id}`);
+              if (resp.data.provider) {
+                return { ...payout, provider_exists: true, provider : resp.data.provider };
+              } else {
+                return { ...payout, provider_exists: false };
+              }
+            })
+          );
+          return updatedPayouts;
+    }
+    catch(err){
+        return err;
+    }
+   
+  }
+
+  export const updatePayout = async (data: any) => {
+    try{
+        const updatedPayouts = await Promise.all(data?.payout?.map(async (payout: Payout) => {
+            const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payout.provider_id}`);
+            if (resp.data.provider) {
+              return { ...payout, provider_exists: true, provider : resp.data.provider };
+            } else {
+              return { ...payout, provider_exists: false };
+            }
+          }));
+        
+          return { ...data, payout: updatedPayouts };
+    }
+    catch(err){
+        return err;
+    }
+  }

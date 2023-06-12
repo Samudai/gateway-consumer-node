@@ -19,6 +19,10 @@ export enum ActionType {
     TASK_UPDATED = 'taskUpdated',
     TASK_IN_REVIEW = 'taskInReview',
     TASK_COMPLETED = 'taskCompleted',
+    SUBTASK_CREATED = 'subtaskCreated',
+    SUBTASK_UPDATED = 'subtaskUpdated',
+    SUBTASK_IN_REVIEW = 'subtaskInReview',
+    SUBTASK_COMPLETED = 'subtaskCompleted',
     CONTRIBUTOR_ADDED_TO_TASK = 'contributorAddedToTask',
     CONTRIBUTOR_ADDED_TO_PROJECT = 'contributorAddedToProject',
     REVIEW_ADDED = 'reviewAdded',
@@ -48,3 +52,18 @@ export enum ActionType {
     VIEW_RENAMED = 'viewRenamed',
     VIEW_DELETED = 'viewDeleted',
 }
+
+  export enum DAOItems { 
+    COMPLETE_PROFILE = 'complete_profile',
+    EXPLORE_DASHBOARD = 'explore_dashboard',
+    INVITE_MEMBERS = 'invite_members',
+    START_NEW_PROJECT = 'start_new_project',
+    POST_A_JOB = 'post_a_job'
+  }
+  
+  export enum ContributorItems { 
+    COMPLETE_PROFILE = 'complete_profile',
+    INVITE_MEMBERS = 'invite_members',
+    CONNECT_WITH_CONTRIBUTORS = 'connect_with_contributors',
+    APPLY_FOR_JOB = 'apply_for_job'
+  }

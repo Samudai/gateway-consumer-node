@@ -83,6 +83,18 @@ export type DiscussionResponse = {
 
     participants: IMember[];
     messages: MessageResponse[];
+    message_count: number;
 
     opted_in?: boolean;
+};
+
+export type UpdateBookmark = {
+    discussion_id: string;
+    pinned: boolean;
+    updated_by: string;
+};
+
+export type BulkParticipantRequest = {
+    discussion_id: string;
+    participants: string[];
 };

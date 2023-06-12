@@ -2,7 +2,6 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { DAOOnboardingFlowStep } from '../../utils/enums';
 
 export class DAODepartmentController {
     createDepartmentOnboarding = async (req: Request, res: Response, next: NextFunction) => {
@@ -14,13 +13,13 @@ export class DAODepartmentController {
                 departments,
             });
 
-            const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
-                link_id: daoId,
-                step_id: DAOOnboardingFlowStep.DEPARTMENTS,
-                value: {
-                    departments,
-                },
-            });
+            // const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
+            //     link_id: daoId,
+            //     step_id: DAOOnboardingFlowStep.DEPARTMENTS,
+            //     value: {
+            //         departments,
+            //     },
+            // });
 
             new CreateSuccess(res, 'DEPARTMENT ONBOARDING', result);
         } catch (err: any) {

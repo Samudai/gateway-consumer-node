@@ -68,6 +68,11 @@ export class DAORouter {
         this.router.get('/members/:daoId/:access', requireVerifyAuth, this.daoProfileController.getMembersByAccess);
         this.router.get('/getlastestdao/:memberId', this.daoProfileController.getLatestDAOForMember);
         this.router.post('/update/onboarding', this.daoProfileController.updateOnBoardingForDAO);
+        this.router.post('/update/profile_picture', this.daoProfileController.updatePFPForDAO);
+
+        // Tags
+        this.router.get('/tag/getall', requireVerifyAuth, this.daoProfileController.listTags);
+        this.router.post('/update/tags', this.daoProfileController.updateTagsForDAO);
 
         //DAO member
         this.router.post('/member/create', requireVerifyAuth, this.daoMemberController.createDAOMember);

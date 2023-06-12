@@ -8,7 +8,7 @@ export const getAttachmentJob = async (job: any) => {
         const depMap = new Map();
         const departmentResponse = await axios.get(`${process.env.SERVICE_DAO}/department/list/${job.dao_id}`);
 
-        departmentResponse.data.forEach((dep: any) => {
+        departmentResponse.data?.forEach((dep: any) => {
             if (dep.department_id === job.department) {
                 depMap.set(dep.department_id, dep.name);
             }
@@ -20,7 +20,7 @@ export const getAttachmentJob = async (job: any) => {
         const poc_list = job.poc_member_id;
         const memberList = await bulkMemberMap([...[created_by], ...[poc_list]]);
         const memberMap = new Map();
-        memberList.forEach((member: any) => {
+        memberList?.forEach((member: any) => {
             memberMap.set(member.member_id, member);
         });
 
@@ -51,7 +51,7 @@ export const getAttachmentJobs = async (jobs: Opportunity[]) => {
             const departmentResponse = await axios.get(
                 `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
             );
-            departmentResponse.data.forEach((dep: any) => {
+            departmentResponse.data?.forEach((dep: any) => {
                 if (dep.department_id === department.department_id) {
                     depMap.set(dep.department_id, dep.name);
                 }
@@ -69,7 +69,7 @@ export const getAttachmentJobs = async (jobs: Opportunity[]) => {
         const poc_list = jobs.map((job: any) => job.poc_member_id);
         const memberList = await bulkMemberMap([...created_by, ...poc_list]);
         const memberMap = new Map();
-        memberList.forEach((member: any) => {
+        memberList?.forEach((member: any) => {
             memberMap.set(member.member_id, member);
         });
         jobs = jobs.map((job: any) => {
@@ -91,7 +91,7 @@ export const getAttachmentBounty = async (bounty: any) => {
         const depMap = new Map();
         const departmentResponse = await axios.get(`${process.env.SERVICE_DAO}/department/list/${bounty.dao_id}`);
 
-        departmentResponse.data.forEach((dep: any) => {
+        departmentResponse.data?.forEach((dep: any) => {
             if (dep.department_id === bounty.department) {
                 depMap.set(dep.department_id, dep.name);
             }
@@ -101,7 +101,7 @@ export const getAttachmentBounty = async (bounty: any) => {
         const poc_list = bounty.poc_member_id;
         const memberList = await bulkMemberMap([...[created_by!], ...[poc_list!]]);
         const memberMap = new Map();
-        memberList.forEach((member: any) => {
+        memberList?.forEach((member: any) => {
             memberMap.set(member.member_id, member);
         });
 
@@ -133,7 +133,7 @@ export const getAttachmentBounties = async (bounties: Bounty[]) => {
             const departmentResponse = await axios.get(
                 `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
             );
-            departmentResponse.data.forEach((dep: any) => {
+            departmentResponse.data?.forEach((dep: any) => {
                 if (dep.department_id === department.department_id) {
                     depMap.set(dep.department_id, dep.name);
                 }
@@ -150,7 +150,7 @@ export const getAttachmentBounties = async (bounties: Bounty[]) => {
         const poc_list = bounties.map((bounty: any) => bounty.poc_member_id);
         const memberList = await bulkMemberMap([...created_by, ...poc_list]);
         const memberMap = new Map();
-        memberList.forEach((member: any) => {
+        memberList?.forEach((member: any) => {
             memberMap.set(member.member_id, member);
         });
 

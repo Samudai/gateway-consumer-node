@@ -6,6 +6,7 @@ import { MemberOnboardingFlowStep } from '../../utils/enums';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
 import { GuildForMember, GuildInfo, MapDiscordParams, Member, MemberDiscord, Onboarding, Social } from './utils/types';
+import { completeOnboarding } from '../../lib/onboarding';
 
 export class SignupController {
     linkDiscord = async (req: Request, res: Response, next: NextFunction) => {
@@ -13,6 +14,7 @@ export class SignupController {
             const memberId = req.body.memberId;
             const code = req.body.code;
             const redirectUri = req.body.redirectUri;
+            const type_of_member = req.body.type_of_member;
 
             const discordResult = await axios.post(`${process.env.SERVICE_DISCORD}/discord/authuser`, {
                 member_id: memberId,
@@ -86,18 +88,36 @@ export class SignupController {
 
                 const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
                     link_id: memberId,
-                    step_id: MemberOnboardingFlowStep.INTEGRATIONS,
+                    step_id: MemberOnboardingFlowStep.CONNECT_DISCORD,
                     value: {
                         discord: discord,
                     },
                 });
 
+                if(type_of_member === 'contributor'){
+                    const result = await completeOnboarding({
+                        member_id : memberId,
+                        admin : false,
+                        contributor : true,
+                        invite_code : ''
+                    })
+
+                    return res.status(201).send({
+                        message: 'Discord linked & Member Onboarding completed successfully ',
+                        data: {
+                            discord: discord,
+                            daoData: dao_data?.data.dao,
+                            onboarding : result
+                        },
+                    });
+                }
+                
                 return res.status(201).send({
-                    message: 'Discord linked successfully',
-                    data: {
-                        discord: discord,
-                        daoData: dao_data?.data.dao,
-                    },
+                        message: 'Discord linked successfully ',
+                        data: {
+                            discord: discord,
+                            daoData: dao_data?.data.dao
+                        },
                 });
             }
         } catch (err: any) {

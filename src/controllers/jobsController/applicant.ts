@@ -2,8 +2,10 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { ApplicantType } from './utils/enums';
+import { ApplicantType, ApplicantStatusType, JobPayoutStatus } from './utils/enums';
 import { Applicant } from './utils/types';
+import { FetchMemberType } from '../memberController/utils/enums';
+import { Member } from '../memberController/utils/types';
 
 export class ApplicantController {
     createApplicant = async (req: Request, res: Response, next: NextFunction) => {
@@ -31,7 +33,20 @@ export class ApplicantController {
 
     getApplicantsList = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/list/${req.params.jobId}`);
+            let result = await axios.get(`${process.env.SERVICE_JOB}/applicant/list/${req.params.jobId}`);
+            var i = 0;
+            for (var member of result.data.applicants.members) {
+                try {
+                    const response = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                        type: FetchMemberType.MEMBER_ID,
+                        member_id: member.member_id,
+                    });
+                    result.data.applicants.members[i].member_details = response.data.member;
+                } catch (err: any) {
+                    result.data.applicants.members[i].member_details = null;
+                }
+                i = i + 1;
+            }
             new FetchSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving applicants'));
@@ -41,6 +56,16 @@ export class ApplicantController {
     getApplicantsListForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/bymember/${req.params.memberId}`);
+            var j = 0;
+            for (var job of result.data.applicants) {
+                try {
+                    const res = await axios.get(`${process.env.SERVICE_JOB}/job/${job.job_id}`);
+                    result.data.applicants[j].job_details = res.data.opportunity;
+                } catch (err: any) {
+                    result.data.applicants[j].job_details = null;
+                }
+                j = j + 1;
+            }
             new FetchSuccess(res, 'APPLICANT', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving applicants'));
@@ -69,6 +94,57 @@ export class ApplicantController {
             next(new ErrorException(err, 'Error while updating an applicant'));
         }
     };
+
+    updateApplicantStatus = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const task_id = req.body.jobAssociatedTaskId;
+            const subtask_id = req.body.jobAssociatedSubTaskId;
+            const applicant: Applicant = req.body.applicant;
+            const type: ApplicantType = req.body.type;
+            const result = await axios.post(`${process.env.SERVICE_JOB}/applicant/update/status`, {
+                applicant: applicant,
+                type: type,
+            });
+
+            if (applicant.status === ApplicantStatusType.ACCEPTED) {
+                const address = await axios.get(`${process.env.SERVICE_MEMBER}/wallet/default/${applicant.member_id}`);
+
+                if (address.data.wallet) {
+                    const res = await axios.post(`${process.env.SERVICE_JOB}/payout/update/bylinkid`, {
+                        link_id: applicant.job_id,
+                        receiver_address: address.data.wallet.wallet_address,
+                        status: JobPayoutStatus.MPT,
+                        member_id: applicant.member_id,
+                    });
+                }
+
+                if (task_id) {
+                    await axios.post(`${process.env.SERVICE_PROJECT}/task/add/assignee`, {
+                        type: 'member',
+                        task_id: task_id,
+                        assignee_member: [applicant.member_id],
+                        updated_by: applicant.updated_by,
+                    });
+                }
+
+                if (subtask_id) {
+                    await axios.post(`${process.env.SERVICE_PROJECT}/subtask/add/assignee`, {
+                        subtask_id: subtask_id,
+                        assignee_member: [applicant.member_id],
+                        updated_by: applicant.updated_by,
+                    });
+                }
+
+                // checking for closing the job
+                await axios.post(`${process.env.SERVICE_JOB}/job/update/remaining_req/${applicant.job_id}`);
+            }
+
+            new UpdateSuccess(res, 'APPLICANT', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating an applicant'));
+        }
+    };
+
     deleteApplicant = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/applicant/delete/${req.params.applicantId}`);

@@ -176,7 +176,7 @@ export class DAORouter {
 
         // Blogs
         this.router.post('/blog/create', manageDAOAccess, this.daoBlogController.createBlog);
-        this.router.get('/blog/get/:daoId', viewAccess, this.daoBlogController.listBlogForDAO);
+        this.router.get('/blog/get/:daoId', requireVerifyAuth, this.daoBlogController.listBlogForDAO);
         this.router.delete('/blog/delete/:blogId', manageDAOAccess, this.daoBlogController.deleteBlog);
 
         // Reviews

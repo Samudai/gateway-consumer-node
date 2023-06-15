@@ -193,7 +193,7 @@ export class MemberRouter {
         this.router.get('/reward/get/:memberId', requireVerifyAuth, this.memberRewardController.getRewardsForMember);
 
         //Waitlist
-        this.router.post('/waitlist/create', this.waitlistController.createEntry);
+        this.router.get('/waitlist/create/:email', this.waitlistController.createEntry);
 
         this.app.use('/api/member', this.router);
     };

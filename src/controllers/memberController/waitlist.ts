@@ -12,7 +12,7 @@ import {
 export class WaitlistController {
     createEntry = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const email = req.body.email;
+            const email = req.params.email;
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/waitlist/create`, {
                 email: email,
             });

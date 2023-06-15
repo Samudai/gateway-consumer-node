@@ -1,7 +1,8 @@
 import axios from 'axios';
-import { Onboarding } from '../controllers/memberController/utils/types';
+import { ConnectionRequest, Onboarding } from '../controllers/memberController/utils/types';
 import { Project } from '../controllers/projectController/utils/types';
 import { LinkType, Visibility, ProjectType } from '../controllers/projectController/utils/enums';
+import { InviteStatus } from '../controllers/memberController/utils/enums';
 
 
 export const completeOnboarding = async (onboarding : Onboarding) => {
@@ -28,6 +29,26 @@ export const completeOnboarding = async (onboarding : Onboarding) => {
 
         const project_id = projectResult.data.project_id;
 
+        const senderIds = process.env.DEFAULT_CONNECTION_MEMBERS?.split(',');
+
+        if (senderIds) {
+            await Promise.all(senderIds.map(async (senderId) => {
+              const connection: ConnectionRequest = {
+                "sender_id": senderId,
+                "receiver_id": onboarding.member_id,
+                "message": "Let's Connect and Embark on an Exciting Journey!",
+                "status": InviteStatus.PENDING
+              };
+          
+              const result = await axios.post(`${process.env.SERVICE_MEMBER}/connection/create`, {
+                connection: connection,
+              });
+          
+              return result.data;
+            }));
+        }
+
+       
         const deleteOnboarding = await axios.delete(
             `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${onboarding.member_id}`
         );

@@ -97,6 +97,8 @@ spec:
                         value: http://service-web3
                       - name: SERVICE_DISCOVERY
                         value: http://service-discovery
+                      - name: TRIAL_DASHBOARD
+                        value: dd304ed6-f758-4dec-8413-3d972eb08a39
                       - name: REDIS_URL
                         valueFrom:
                             configMapKeyRef:
@@ -151,3 +153,5 @@ spec:
                             configMapKeyRef:
                                 name: elastic
                                 key: elastic-apm-env
+                      - name: DEFAULT_CONNECTION_MEMBERS
+                        value : 9f8a3efb-fac2-476a-bce2-053d321d83a1,d8f95adb-a6c7-461e-a702-ce5569581a9f

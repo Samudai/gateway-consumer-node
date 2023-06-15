@@ -153,3 +153,5 @@ spec:
                             configMapKeyRef:
                                 name: elastic
                                 key: elastic-apm-env
+                      - name: DEFAULT_CONNECTION_MEMBERS
+                        value : 9f8a3efb-fac2-476a-bce2-053d321d83a1,d8f95adb-a6c7-461e-a702-ce5569581a9f

@@ -159,7 +159,7 @@ export type MemberFilter = {
 
 //Connections
 export type ConnectionRequest = {
-    id: string;
+    id?: string;
     sender_id: string;
     receiver_id: string;
     status: InviteStatus;

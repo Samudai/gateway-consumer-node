@@ -57,6 +57,7 @@ export class AppConfig {
                     'https://app.samudai.xyz', //prod
                     'https://samudai.xyz', //prod, dev, stage
                     'http://samudai.xyz', //prod, dev, stage
+                    'https://dev-parcel.samudai.xyz', //stage, dev, prod
                 ];
                 break;
             default:

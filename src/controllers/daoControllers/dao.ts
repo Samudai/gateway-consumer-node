@@ -106,9 +106,23 @@ export class DAOProfileController {
                 dao: daoProfile,
             });
 
-            const socialUpdateResult = await axios.post(`${process.env.SERVICE_DAO}/social/update`, {
-                social: socials,
-            });
+            if(socials){
+                try{
+                    const socialUpdateResult = await axios.post(`${process.env.SERVICE_DAO}/social/update`, {
+                        social: socials,
+                    });
+                }
+                catch (err: any) {
+                    if (err.response) {
+                        return res
+                            .status(err.response.status)
+                            .send({ message: 'Something went wrong while updating socials of the dao', error: err.response.data });
+                    } else {
+                        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+                    }
+                }
+            }
+            
             return res.status(201).send({
                 message: 'DAO updated successfully',
                 data: result.data,

@@ -10,6 +10,7 @@ import { completeOnboarding } from '../../lib/onboarding';
 import { ProfilePicture } from '../../utils/enums';
 import { upload } from '../../lib/profilePhotoUpload';
 import { DAOSocial } from './utils/types';
+import { encryptAndSignData } from '../../lib/resEncryption';
 
 export class DAOProfileController {
     createDAOProfile = async (req: Request, res: Response) => {
@@ -38,10 +39,12 @@ export class DAOProfileController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/${daoId}`);
-            return res.status(200).send({
+            
+            const sendData = await encryptAndSignData({
                 message: 'DAO fetched successfully',
                 data: result.data,
-            });
+            })
+            return res.status(200).send(sendData);
         } catch (err: any) {
             if (err.response) {
                 return res

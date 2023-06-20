@@ -49,6 +49,8 @@ export class AppConfig {
                     'http://samudai.xyz', //prod, dev, stage
                     'https://dev-parcel.samudai.xyz', //stage, dev, prod
                     'https://samudai-app-view.web.app/', //stage, dev
+                    'http://localhost:3001', //dev
+                    'http://localhost:3000', //dev
                 ];
                 break;
             case 'prod':

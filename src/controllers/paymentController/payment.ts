@@ -99,4 +99,21 @@ export class PaymentController {
             next(new ErrorException(err, 'Payment could not be Updated!'));
         }
     };
+
+    getUninitiatedByDAOId = async (req: Request, res: Response, next: NextFunction) => {
+        try{
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/payout/getfordao/${req.params.daoId}`);
+
+            res.status(201).send({ message: 'Payout fetched successfully', data: result.data });
+        }
+        catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Error while fetching payout', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
 }

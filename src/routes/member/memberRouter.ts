@@ -99,6 +99,7 @@ export class MemberRouter {
         this.router.post('/update/pfp', requireVerifyAuth, this.memberController.updateProfilePicture);
 
         this.router.post('/onboarding', this.memberController.updateOnBoarding);
+        this.router.post('/uploadfiles', this.memberController.uploadFiles)
         //Adding the router to the app
 
         //socials
@@ -196,5 +197,7 @@ export class MemberRouter {
         this.router.get('/waitlist/create/:email', this.waitlistController.createEntry);
 
         this.app.use('/api/member', this.router);
+
+
     };
 }

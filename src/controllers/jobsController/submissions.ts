@@ -91,11 +91,12 @@ export class SubmissionController {
                 const address = await axios.get(`${process.env.SERVICE_MEMBER}/wallet/default/${submission.member_id}`);
 
                 if (address.data.wallet) {
-                    const res = await axios.post(`${process.env.SERVICE_JOB}/payout/update/bylinkid`, {
+                    const res = await axios.post(`${process.env.SERVICE_JOB}/payout/update/bylinkid/rank`, {
                         link_id: submission.bounty_id,
+                        rank: submission.rank,
                         receiver_address: address.data.wallet.wallet_address,
                         member_id: submission.member_id,
-                        status: JobPayoutStatus.COMPLETED,
+                        status: JobPayoutStatus.UNASSIGNED,
                     });
                 }
             }

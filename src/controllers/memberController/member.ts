@@ -398,4 +398,24 @@ export class MemberController {
             next(new ErrorException(err, 'Error while fetching all contributors'));
         }
     }
+
+    uploadFiles = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            let file;
+
+            if (req.files) {
+                file = req.files.file;
+            }
+
+            let fileUrl: string = '';
+            if (file) {
+                const result = await upload(file);
+                fileUrl = result!;
+            }
+
+            new CreateSuccess(res, 'File Uploaded Successfully', fileUrl);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching all contributors'));
+        }
+    }
 }

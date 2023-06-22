@@ -18,7 +18,7 @@ const init = async (): Promise<any> => {
 };
 
 const checkFileType = (file: any) => {
-    const fileTypes = /jpeg|jpg|png/;
+    const fileTypes = /jpeg|jpg|png|pdf/;
 
     const extensionName = fileTypes.test(file.name.toLowerCase());
     const mimetype = fileTypes.test(file.mimetype);

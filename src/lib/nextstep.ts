@@ -1,12 +1,6 @@
 import axios from 'axios';
 import {
-    AdminIntegrations,
-    AdminOnboardingFlow,
-    AdminOnboardingFlowStep,
-    DAOIntegrations,
     DAOOnboardingFlow,
-    DAOOnboardingFlowStep,
-    MemberIntegrations,
     MemberOnboardingFlow,
     MemberOnboardingFlowStep,
 } from '../utils/enums';
@@ -33,20 +27,19 @@ export const getNextStepForMember = async (member_id: string) => {
             console;
             if (
                 onboardingStep.data.data.steps[onboardingStepValue - 1].step_id ===
-                    MemberOnboardingFlowStep.INTEGRATIONS &&
-                onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== MemberIntegrations.length
+                    MemberOnboardingFlowStep.CONNECT_DISCORD
             ) {
                 onboardingStepValue = onboardingStepValue - 1;
 
-                const integrations = getKeysFromArrayofObjects(
-                    onboardingStep.data.data.steps[onboardingStepValue].value
-                );
+                // const integrations = getKeysFromArrayofObjects(
+                //     onboardingStep.data.data.steps[onboardingStepValue].value
+                // );
 
-                integrations.map((integration) => {
-                    memberOnboardingIntegration.push({
-                        [integration]: true,
-                    });
-                });
+                // integrations.map((integration) => {
+                //     memberOnboardingIntegration.push({
+                //         [integration]: true,
+                //     });
+                // });
             } else {
                 onboardingStepValue = onboardingStep.data.data.steps.length;
             }
@@ -54,35 +47,37 @@ export const getNextStepForMember = async (member_id: string) => {
         } else if (member_type && member_type === 'admin') {
             if (
                 onboardingStep.data.data.steps[onboardingStepValue - 1].step_id ===
-                    AdminOnboardingFlowStep.INTEGRATIONS &&
-                onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== AdminIntegrations.length
+                    MemberOnboardingFlowStep.CONNECT_DISCORD
             ) {
-                onboardingStepValue = onboardingStepValue - 1;
 
-                const integrations = getKeysFromArrayofObjects(
-                    onboardingStep.data.data.steps[onboardingStepValue].value
-                );
-                integrations.map((integration) => {
-                    memberOnboardingIntegration.push({
-                        [integration]: true,
-                    });
-                });
+                // const integrations = getKeysFromArrayofObjects(
+                //     onboardingStep.data.data.steps[onboardingStepValue].value
+                // );
+                // integrations.map((integration) => {
+                //     memberOnboardingIntegration.push({
+                //         [integration]: true,
+                //     });
+                // });
 
-                const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
-                guildInfoResponse = guildsInfo;
-                memberGuildsResponse = memberGuilds;
+                // const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
+                // guildInfoResponse = guildsInfo;
+                // memberGuildsResponse = memberGuilds;
 
-                Object.keys(memberGuildsResponse).map((guild) => {
-                    if (memberGuildsResponse[guild].onboardingIntegration) {
-                        memberGuildsResponse[guild].onboardingIntegration.push(...memberOnboardingIntegration);
-                    } else {
-                        memberGuildsResponse[guild].onboardingIntegration = memberOnboardingIntegration;
-                    }
-                });
+                // Object.keys(memberGuildsResponse).map((guild) => {
+                //     if (memberGuildsResponse[guild].onboardingIntegration) {
+                //         memberGuildsResponse[guild].onboardingIntegration.push(...memberOnboardingIntegration);
+                //     } else {
+                //         memberGuildsResponse[guild].onboardingIntegration = memberOnboardingIntegration;
+                //     }
+                // });
+                nextStep = DAOOnboardingFlow[0];
             } else {
                 onboardingStepValue = onboardingStep.data.data.steps.length;
+                nextStep = MemberOnboardingFlow[onboardingStepValue];
+            
             }
-            nextStep = AdminOnboardingFlow[onboardingStepValue];
+            console.log(onboardingStepValue);
+            
         } else {
             nextStep = MemberOnboardingFlow[onboardingStepValue];
         }
@@ -109,20 +104,19 @@ export const getNextStepForDAO = async (dao_id: string) => {
         let onboardingStepValue = onboardingStep.data.data.steps.length;
 
         if (
-            onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === DAOOnboardingFlowStep.INTEGRATIONS ||
-            onboardingStep.data.data.steps[onboardingStepValue - 1].value.length !== DAOIntegrations.length
+            onboardingStep.data.data.steps[onboardingStepValue - 1].step_id === MemberOnboardingFlowStep.CONNECT_DISCORD
         ) {
             onboardingStepValue = onboardingStepValue - 1;
 
-            const integrations = getKeysFromArrayofObjects(onboardingStep.data.data.steps[onboardingStepValue].value);
-            integrations.map((integration) => {
-                onboardingIntegration.push({
-                    [integration]: true,
-                });
-            });
-            onboardingIntegration.push({
-                'discord bot': true,
-            });
+            // const integrations = getKeysFromArrayofObjects(onboardingStep.data.data.steps[onboardingStepValue].value);
+            // integrations.map((integration) => {
+            //     onboardingIntegration.push({
+            //         [integration]: true,
+            //     });
+            // });
+            // onboardingIntegration.push({
+            //     'discord bot': true,
+            // });
         } else {
             onboardingStepValue = onboardingStep.data.data.steps.length;
         }

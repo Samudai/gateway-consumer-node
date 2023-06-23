@@ -6,6 +6,10 @@ import { Dashboard } from '../dashboardController/utils/types';
 import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
 import { Project } from '../projectController/utils/types';
 import { DAO, MemberDAOView } from './utils/types';
+import { completeOnboarding } from '../../lib/onboarding';
+import { ProfilePicture } from '../../utils/enums';
+import { upload } from '../../lib/profilePhotoUpload';
+import { DAOSocial } from './utils/types';
 
 export class DAOProfileController {
     createDAOProfile = async (req: Request, res: Response) => {
@@ -97,9 +101,28 @@ export class DAOProfileController {
     updateDAOProfile = async (req: Request, res: Response) => {
         try {
             const daoProfile: DAO = req.body.daoProfile;
+            const socials: DAOSocial[] = req.body.socials;
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update`, {
                 dao: daoProfile,
             });
+
+            if(socials){
+                try{
+                    const socialUpdateResult = await axios.post(`${process.env.SERVICE_DAO}/social/update`, {
+                        social: socials,
+                    });
+                }
+                catch (err: any) {
+                    if (err.response) {
+                        return res
+                            .status(err.response.status)
+                            .send({ message: 'Something went wrong while updating socials of the dao', error: err.response.data });
+                    } else {
+                        return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+                    }
+                }
+            }
+            
             return res.status(201).send({
                 message: 'DAO updated successfully',
                 data: result.data,
@@ -218,7 +241,24 @@ export class DAOProfileController {
             const dao_id = req.body.daoId;
             const onboarding = req.body.onboarding;
             const member_id = req.body.member_id;
+            const memberOnboarded  = req.body.memberOnboarded;
+            let adminOnboardingComplete : any;
 
+            if(!memberOnboarded){
+                try{
+                    adminOnboardingComplete = await completeOnboarding({
+                        member_id,
+                        admin : true,
+                        contributor : false,
+                        invite_code : ''
+                    })
+                }
+                catch(err){
+                    return res.status(500).send({ message: 'Error completing admin onboarding', error: JSON.stringify(err) })
+                }
+            }
+            
+            
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/onboarding`, {
                 dao_id,
                 onboarding,
@@ -291,8 +331,9 @@ export class DAOProfileController {
                 );
 
                 return res.status(201).send({
-                    message: 'Onboarding updated successfully',
+                    message: 'Dao And Member Onboarding Complete',
                     data: result.data,
+                    adminOnboarding: adminOnboardingComplete
                 });
             } else {
                 return res.status(400).send({
@@ -305,6 +346,90 @@ export class DAOProfileController {
                 return res
                     .status(err.response.status)
                     .send({ message: 'Something went wrong while updating onboarding', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updatePFPForDAO = async (req: Request, res: Response) => {
+        try {
+            const dao_id = req.body.daoId;
+            const nftProfileLink = req.body.nftProfileLink;
+            const typeOfProfilePicture: string = req.body.typeOfProfilePicture;
+            let profilePicture;
+            if (req.files) {
+                profilePicture = req.files.file;
+            }
+
+            let profilePictureUrl: string = '';
+            if (parseInt(typeOfProfilePicture) === ProfilePicture.Photo && profilePicture) {
+                const result = await upload(profilePicture);
+                profilePictureUrl = result!;
+            } else {
+                profilePictureUrl = nftProfileLink;
+            }
+
+            const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/profile_picture`, {
+                dao_id,
+                profile_picture : profilePictureUrl,
+            });
+
+            return res.status(201).send({
+                message: 'Profile Picture updated successfully for DAO',
+                data: result.data,
+                profilePicture : profilePictureUrl
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating profile picture', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    updateTagsForDAO = async (req: Request, res: Response) => {
+        try {
+            const dao_id = req.body.daoId;
+            const tags = req.body.tags;
+
+            const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/tags`, {
+                dao_id,
+                tags,
+            });
+
+            return res.status(201).send({
+                message: 'Tags updated successfully for DAO',
+                data: result.data,
+            });
+        }
+        catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while updating Tags', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    listTags = async (req: Request, res: Response) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_DAO}/tag/list`);
+            
+            return res.status(201).send({
+                message: 'DAO Tags fetched successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching DAO tags', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

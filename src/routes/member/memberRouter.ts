@@ -57,13 +57,37 @@ export class MemberRouter {
 
         //Member -
         this.router.post('/fetch', requireVerifyAuth, this.memberController.fetchMember);
+        this.router.get('/get/workprogress/:memberId', requireVerifyAuth, this.memberController.getMemberWorkProgress);
         this.router.post('/getmembers', requireVerifyAuth, this.memberController.getMembersBulk);
         this.router.post('/update', requireVerifyAuth, this.memberController.updateMember);
+        this.router.post('/rate/update', requireVerifyAuth, this.memberController.updateMemberHourlyRate);
+        this.router.post(
+            '/update/opportunitystatus',
+            requireVerifyAuth,
+            this.memberController.UpdateMemberOpportunityStatus
+        );
+        this.router.post('/update/domaintags', requireVerifyAuth, this.memberController.updateDomainTagsWorkForMember);
+        this.router.post(
+            '/update/featuredprojects',
+            requireVerifyAuth,
+            this.memberController.updateFeaturedProjectsForMember
+        );
         this.router.delete('/delete/:memberId', requireVerifyAuth, this.memberController.deleteMember);
         this.router.get('/checkusername/:username', this.memberController.checkUserName);
+        this.router.post('/update/name', requireVerifyAuth, this.memberController.updateNameForMember);
         this.router.post('/update/ceramic', requireVerifyAuth, this.memberController.updateCeramicStream);
         this.router.post('/update/subdomain', requireVerifyAuth, this.memberController.updateSubdomainForMember);
         this.router.get('/get/invitecount/:memberId', requireVerifyAuth, this.memberController.getInviteCountForMember);
+        this.router.get('/get/all/contributors', requireVerifyAuth, this.memberController.getAllContributor);
+        this.router.get(
+            '/get/all/contributors/open_to_work',
+            requireVerifyAuth,
+            this.memberController.getAllOpenToWorkContributor
+        );
+
+        //Tags
+        this.router.post('/update/tags', requireVerifyAuth, this.memberController.updateTagsForMember);
+        this.router.get('/tag/getall', requireVerifyAuth, this.memberController.listTags);
 
         //skill
         //this.router.post('/skill/create', this.memberController.createMemberSkill);
@@ -75,6 +99,7 @@ export class MemberRouter {
         this.router.post('/update/pfp', requireVerifyAuth, this.memberController.updateProfilePicture);
 
         this.router.post('/onboarding', this.memberController.updateOnBoarding);
+        this.router.post('/uploadfiles', this.memberController.uploadFiles)
         //Adding the router to the app
 
         //socials
@@ -172,5 +197,7 @@ export class MemberRouter {
         this.router.get('/waitlist/create/:email', this.waitlistController.createEntry);
 
         this.app.use('/api/member', this.router);
+
+
     };
 }

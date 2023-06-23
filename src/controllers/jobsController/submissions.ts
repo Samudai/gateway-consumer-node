@@ -2,8 +2,9 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UniversalSuccess } from '../../lib/helper/Responsehandler';
-import { ApplicantType } from './utils/enums';
+import { ApplicantStatusType, ApplicantType, JobPayoutStatus } from './utils/enums';
 import { Submission } from './utils/types';
+import { FetchMemberType } from '../memberController/utils/enums';
 
 export class SubmissionController {
     create = async (req: Request, res: Response, next: NextFunction) => {
@@ -32,6 +33,19 @@ export class SubmissionController {
     getSubmissionsByBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/submission/list/${req.params.bountyId}`);
+            var i = 0;
+            for (var member of result.data.submissions.clans) {
+                try {
+                    const response = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
+                        type: FetchMemberType.MEMBER_ID,
+                        member_id: member.member_id,
+                    });
+                    result.data.submissions.clans[i].member_details = response.data.member;
+                } catch (err: any) {
+                    result.data.submissions.clans[i].member_details = null;
+                }
+                i = i + 1;
+            }
             new FetchSuccess(res, 'SUBMISSIONS', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving submissions'));
@@ -41,6 +55,16 @@ export class SubmissionController {
     getSubmissionsByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/submission/bymember/${req.params.memberId}`);
+            var j = 0;
+            for (var bounty of result.data.submissions) {
+                try {
+                    const res = await axios.get(`${process.env.SERVICE_JOB}/bounty/${bounty.bounty_id}`);
+                    result.data.submissions[j].bounty_details = res.data.bounty;
+                } catch (err: any) {
+                    result.data.submissions[j].bounty_details = null;
+                }
+                j = j + 1;
+            }
             new FetchSuccess(res, 'SUBMISSIONS', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving submissions'));
@@ -62,6 +86,23 @@ export class SubmissionController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/submission/review`, {
                 submission,
             });
+
+            if (submission.status == ApplicantStatusType.ACCEPTED) {
+                const address = await axios.get(`${process.env.SERVICE_MEMBER}/wallet/default/${submission.member_id}`);
+
+                if (address.data.wallet) {
+                    const res = await axios.post(`${process.env.SERVICE_JOB}/payout/update/bylinkid/rank`, {
+                        link_id: submission.bounty_id,
+                        rank: submission.rank,
+                        receiver_address: address.data.wallet.wallet_address,
+                        member_id: submission.member_id,
+                        status: JobPayoutStatus.UNASSIGNED,
+                    });
+                }
+            }
+
+            await axios.post(`${process.env.SERVICE_JOB}/bounty/update/remaining_req/${submission.bounty_id}`);
+
             new UniversalSuccess(res, 'SUBMISSION REVIEWED', result.data);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while reviewing a submission'));

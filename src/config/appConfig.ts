@@ -27,23 +27,61 @@ export class AppConfig {
                 maxAge: 24 * 60 * 60 * 1000, // 24 hours
             })
         );
+        var origin;
+        switch (process.env.ENVIRONMENT) {
+            case 'dev':
+                origin = [
+                    'http://dev.samudai.xyz', //dev
+                    'https://dev.samudai.xyz', //dev
+                    'http://localhost:3001', //dev
+                    'http://localhost:3000', //dev
+                    'https://samudai.xyz', //prod, dev, stage
+                    'http://samudai.xyz', //prod, dev, stage
+                    'https://dev-parcel.samudai.xyz', //stage, dev, prod
+                    'https://samudai-app-view.web.app/', //stage, dev
+                ];
+                break;
+            case 'stage':
+                origin = [
+                    'http://stage.samudai.xyz', //stage
+                    'https://stage.samudai.xyz', //stage
+                    'https://samudai.xyz', //prod, dev, stage
+                    'http://samudai.xyz', //prod, dev, stage
+                    'https://dev-parcel.samudai.xyz', //stage, dev, prod
+                    'https://samudai-app-view.web.app/', //stage, dev
+                    'http://localhost:3001', //dev
+                    'http://localhost:3000', //dev
+                ];
+                break;
+            case 'prod':
+                origin = [
+                    'http://app.samudai.xyz', //prod
+                    'https://app.samudai.xyz', //prod
+                    'https://samudai.xyz', //prod, dev, stage
+                    'http://samudai.xyz', //prod, dev, stage
+                    'https://dev-parcel.samudai.xyz', //stage, dev, prod
+                ];
+                break;
+            default:
+                origin = [
+                    'http://dev.samudai.xyz', //dev
+                    'https://dev.samudai.xyz', //dev
+                    'http://localhost:3001', //dev
+                    'http://localhost:3000', //dev
+                    'http://stage.samudai.xyz', //stage
+                    'https://stage.samudai.xyz', //stage
+                    'http://app.samudai.xyz', //prod
+                    'https://app.samudai.xyz', //prod
+                    'https://samudai.xyz', //prod, dev, stage
+                    'http://samudai.xyz', //prod, dev, stage
+                    'https://dev-parcel.samudai.xyz', //stage, dev, prod
+                    'https://samudai-app-view.web.app/', //stage, dev
+                ];
+                break;
+        }
         this.app.use(
             cors({
-                origin: [
-                    'http://dev.samudai.xyz',
-                    'https://dev.samudai.xyz',
-                    'http://localhost:3001',
-                    'http://localhost:3000',
-                    'http://stage.samudai.xyz',
-                    'https://stage.samudai.xyz',
-                    'http://app.samudai.xyz',
-                    'https://app.samudai.xyz',
-                    'https://replit.com',
-                    'https://replco.util.repl.co',
-                    'https://repl.co',
-                    'https://dev-parcel.samudai.xyz',
-                    'https://samudai-app-view.web.app/',
-                ],
+                origin: origin,
                 methods: ['GET', 'POST', 'DELETE'],
                 credentials: true,
                 allowedHeaders: [

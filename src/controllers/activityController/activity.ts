@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Activity } from './utils/types';
+import { Activity , Feedback} from './utils/types';
 
 export class ActivityController {
     createActivity = async (req: Request, res: Response) => {
@@ -155,6 +155,25 @@ export class ActivityController {
             if (err.response) {
                 return res.status(err.response.status).send({
                     message: 'Something went wrong while fetching Member Activity',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    addFeedbackForSamudai = async (req: Request, res: Response) => {
+        try {
+            const feedback : Feedback = req.body.feedback;
+            const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/feedback/samudai/add`, {
+                feedback
+            });
+            res.status(200).send({ message: 'Feedback added successfully', data: result.data.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching Adding Feedback',
                     error: err.response.data,
                 });
             } else {

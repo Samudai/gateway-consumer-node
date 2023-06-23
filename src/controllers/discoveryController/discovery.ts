@@ -1,47 +1,72 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent } from './utils/types';
+import { CreateSuccess, FetchSuccess, AddSuccess } from '../../lib/helper/Responsehandler';
+import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent, NewView } from './utils/types';
 
 export class DiscoveryController {
     discoverDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
+            // to get ismember for Dao members
+            const member_id = req.params.memberId;
+
             // todo: optimize this
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
+            let queryTags: string = req.query.tags as string;
+            let queryTypes: string = req.query.types as string;
+            const open_to_collaboration = req.query.open_to_collaboration? (req.query.open_to_collaboration ==='true')? true : false : null;
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
+            const tags = queryTags ? queryTags.split(',') : [];
+            const types = queryTypes ? queryTypes.split(',') : [];
             let daoSearchResult;
+
+            let otcFiler = false;
+
+            if(open_to_collaboration != null){
+                otcFiler = true;
+            }
+
             if (query === '') {
                 daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
-                    query: query,
-                    limit: limit,
-                    offset: offset,
+                    query,
+                    limit,
+                    offset,
+                    tags,
+                    types,
+                    open_to_collaboration,
+                    otcFiler,
+                    member_id
                 });
             } else {
                 daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
-                    query: query,
-                    limit: limit,
-                    offset: offset,
+                    query,
+                    limit,
+                    offset,
+                    tags,
+                    types,
+                    open_to_collaboration,
+                    otcFiler,
+                    member_id
                 });
             }
 
-            const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/dao`, {});
-            let discoveryList: DiscoverDAOResponse[] = [];
-            if (daoSearchResult.data.daos) {
-                daoSearchResult.data?.daos.forEach((dao: any) => {
-                    const discoveryDao = discovery.data?.find((d: DiscoverDAOResponse) => d.dao_id === dao.dao_id);
-                    discoveryList.push({
-                        dao_id: dao.dao_id,
-                        name: dao.name,
-                        profile_picture: dao.profile_picture,
-                        projects_ongoing: discoveryDao?.projects_ongoing ? discoveryDao.projects_ongoing : 0,
-                        projects_completed: discoveryDao?.projects_completed ? discoveryDao.projects_completed : 0,
-                    });
-                });
-            }
-            new FetchSuccess(res, 'Discovery DAO', discoveryList);
+            // const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/dao`, {});
+            // let discoveryList: DiscoverDAOResponse[] = [];
+            // if (daoSearchResult.data.daos) {
+            //     daoSearchResult.data?.daos.forEach((dao: any) => {
+            //         const discoveryDao = discovery.data?.find((d: DiscoverDAOResponse) => d.dao_id === dao.dao_id);
+            //         discoveryList.push({
+            //             dao_id: dao.dao_id,
+            //             name: dao.name,
+            //             profile_picture: dao.profile_picture,
+            //             projects_ongoing: discoveryDao?.projects_ongoing ? discoveryDao.projects_ongoing : 0,
+            //             projects_completed: discoveryDao?.projects_completed ? discoveryDao.projects_completed : 0,
+            //         });
+            //     });
+            // }
+            new FetchSuccess(res, 'Discovery DAO', daoSearchResult);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch discovery'));
         }
@@ -49,38 +74,56 @@ export class DiscoveryController {
 
     discoverMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
+            // to get isconnect for connections 
+            const member_id = req.params.memberId;
+
+            // filters
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
             let querySkills: string = req.query.skills as string;
+            let queryTags: string = req.query.tags as string;
+            const open_for_opportunity = req.query.open_for_opportunity? (req.query.open_for_opportunity ==='true')? true : false : null;
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
             const skills = querySkills ? querySkills.split(',') : [];
+            const tags = queryTags ? queryTags.split(',') : [];
+
+            let ofoFilter = false;
+
+            if(open_for_opportunity != null){
+                ofoFilter = true;
+            }
+
             const memberSearchResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/search`, {
                 query,
                 skills: skills,
                 team: [],
                 limit,
                 offset,
+                tags,
+                open_for_opportunity,
+                ofoFilter,
+                member_id
             });
-            const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/member`, {});
-            let discoveryList: DiscoverMemberResponse[] = [];
-            memberSearchResult.data?.forEach((member: any) => {
-                const discoveryMember = discovery.data?.find(
-                    (d: DiscoverMemberResponse) => d.member_id === member.member_id
-                );
-                discoveryList.push({
-                    member_id: member.member_id,
-                    name: member.name,
-                    profile_picture: member.profile_picture,
-                    username: member.username,
-                    skills: member.skills,
-                    tasks_ongoing: discoveryMember?.tasks_ongoing ? discoveryMember.tasks_ongoing : 0,
-                    tasks_completed: discoveryMember?.tasks_completed ? discoveryMember.tasks_completed : 0,
-                    badges_earned: discoveryMember?.badges_earned ? discoveryMember.badges_earned : 0,
-                });
-            });
+            // const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/member`, {});
+            // let discoveryList: DiscoverMemberResponse[] = [];
+            // memberSearchResult.data?.forEach((member: any) => {
+            //     const discoveryMember = discovery.data?.find(
+            //         (d: DiscoverMemberResponse) => d.member_id === member.member_id
+            //     );
+            //     discoveryList.push({
+            //         member_id: member.member_id,
+            //         name: member.name,
+            //         profile_picture: member.profile_picture,
+            //         username: member.username,
+            //         skills: member.skills,
+            //         tasks_ongoing: discoveryMember?.tasks_ongoing ? discoveryMember.tasks_ongoing : 0,
+            //         tasks_completed: discoveryMember?.tasks_completed ? discoveryMember.tasks_completed : 0,
+            //         badges_earned: discoveryMember?.badges_earned ? discoveryMember.badges_earned : 0,
+            //     });
+            // });
 
-            new FetchSuccess(res, 'Discovery Member', discoveryList);
+            new FetchSuccess(res, 'Discovery Member', memberSearchResult);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not fetch discovery'));
         }
@@ -109,4 +152,18 @@ export class DiscoveryController {
             next(new ErrorException(err, 'Could not create discovery event'));
         }
     };
+
+    addDiscoveryViews = async (req: Request, res: Response, next: NextFunction) => {
+        try{
+            const newView: NewView = req.body.newView;
+            const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/viewcount/discovery/add`, {
+                type : newView.type,
+                link_id : newView.link_id
+            });
+            new AddSuccess(res, 'Discovery View', result);
+        }
+        catch(err: any){
+            next(new ErrorException(err, 'Could not add discovery views'));
+        }
+    }
 }

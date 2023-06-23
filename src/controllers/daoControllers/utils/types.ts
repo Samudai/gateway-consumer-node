@@ -18,6 +18,10 @@ export type DAO = {
     dao_type: DAOType;
     created_at?: string;
     updated_at?: string;
+    open_to_collaboration?: boolean;
+	tags?: string[];
+    poc_member_id?: string;
+    join_dao_link?: string;
 };
 
 export type DAOMember = {
@@ -63,13 +67,21 @@ export type DAOView = {
 
     dao_type: DAOType;
 
-    members: string[];
-    roles: string[];
+    members?: IMember[];
+    members_profile_pictures?: string[];
+    members_count?: number;
+    roles: DAORole[];
+  
     socials: DAOSocial[]; //Socials
     tokens: string[]; //Tokens
 
     created_at?: string;
     updated_at?: string;
+    open_to_collaboration?: boolean; 
+	tags : string[];
+    ismember?: boolean;
+    poc_member?: IMember;
+    join_dao_link?: string;
 };
 
 export type DAOInvite = {
@@ -104,6 +116,8 @@ export type MemberDAOView = {
     dao_created?: string;
     dao_updated?: string;
     member_joined?: string;
+    open_to_collaboration?: boolean; 
+	tags : string[];
 };
 
 export type DAOSocial = {

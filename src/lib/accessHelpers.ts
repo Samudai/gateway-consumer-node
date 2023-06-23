@@ -100,6 +100,15 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
             data.accessLevel = 'create_task';
             return data;
         } else {
+            if(daoId === process.env.TRIAL_DASHBOARD){
+                data.access = {
+                    manage_dao: false,
+                    view: true,
+                    create_task: false,
+                    manage_project: false,
+                };
+                data.accessLevel = 'view';
+            }
             return data;
         }
     } catch (err: any) {

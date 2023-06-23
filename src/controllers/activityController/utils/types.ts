@@ -5,6 +5,7 @@ export type Activity = {
     member_id: string;
     project_id?: string;
     task_id?: string;
+    subtask_id?: string;
     discussion_id?: string;
     job_id?: string;
     payment_id?: string;
@@ -25,6 +26,9 @@ export type Activity = {
     task?: {
         task_name: string;
     };
+    subtask?: {
+        subtask_name: string;
+    };
     action: {
         message: string;
     };
@@ -33,3 +37,9 @@ export type Activity = {
     };
     timestamp_property: any;
 };
+
+export type Feedback = {
+    member_id: string;
+    type_of_member: string;
+    feedback: string;
+}

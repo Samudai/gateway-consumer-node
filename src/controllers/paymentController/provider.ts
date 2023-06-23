@@ -28,6 +28,32 @@ export class ProviderController {
         }
     };
 
+    getProviderById = async (req: Request, res: Response) => {
+        try{
+            const providerId = req.params.providerId;
+
+            const result = await axios.get(`${process.env.SERVICE_DAO}/provider/get/${providerId}`)
+            
+            return res.status(200).send({
+                message: 'Provider Fetched Successfully',
+                data: result.data,
+            });
+
+        }catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Provider could not be retrieved!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from Provider',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    }
+
     getProviderForDAO = async (req: Request, res: Response) => {
         try {
             const daoId = req.params.daoId;
@@ -145,6 +171,29 @@ export class ProviderController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from Default provider',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    doesExistProvider = async (req: Request, res: Response) => {
+        try {
+            const providerId = req.params.providerId;
+            const response = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${providerId}`);
+            res.status(200).send({
+                message: 'Provider checked successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Error Checking Provider',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while requesting data from Provider',
                     error: JSON.stringify(err),
                 });
             }

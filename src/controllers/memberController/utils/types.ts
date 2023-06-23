@@ -9,6 +9,7 @@ export type Member = {
     member_id: string;
     username: string;
     did: string;
+    present_role: string;
     open_for_opportunity: boolean;
     captain: boolean;
 
@@ -16,11 +17,14 @@ export type Member = {
     name?: string;
     email?: string;
     about?: string;
+    domain_tags_for_work: string[];
+    currency: string;
+    hourly_rate: string;
     skills: string[];
     profile_picture?: string;
     ceramic_stream?: string;
     subdomain?: string;
-
+    tags?: string[];
     invite_code?: string;
 
     created_at?: string;
@@ -31,6 +35,7 @@ export type MemberResponse = {
     member_id: string;
     username: string;
     did: string;
+    present_role: string;
     open_for_opportunity: boolean;
     captain: boolean;
 
@@ -38,21 +43,48 @@ export type MemberResponse = {
     name?: string;
     email?: string;
     about?: string;
+    domain_tags_for_work: string[];
+    currency: string;
+    hourly_rate: string;
     skills: string[];
+    featured_projects?: FeaturedProjects[];
     profile_picture?: string;
     socials?: MemberSocial[];
+    invite?: InviteStatus;
+    message?: string;
     ceramic_stream?: string;
     subdomain?: string;
-
+    tags?: string[];
     discord: MemberDiscord;
     wallets: WalletView[];
     default_wallet_address: string;
+    dao_worked_profile_pictures: string[];
+    dao_worked_count: number;
+    dao_worked_with: DaoWorked[];
+    overdue_tasks: number;
+    ongoing_tasks: number;
+    total_tasks_taken: number;
+    pending_admin_reviews: number;
 
+    isconnection?: boolean;
     invite_code?: string;
     invite_count: number;
 
     created_at?: string;
     updated_at?: string;
+};
+
+export type FeaturedProjects = {
+    url: string;
+    about?: string;
+};
+
+export type MemberWorkProgress = {
+    overdue_tasks_count: number;
+    ongoing_tasks_count: number;
+    total_tasks_taken: number;
+    pending_admin_reviews: number;
+    dao_worked_with: DaoWorked[];
 };
 
 // MemberDiscord
@@ -79,6 +111,11 @@ export type Wallet = {
     wallet_address: string;
     chain_id: string;
     default: boolean;
+};
+
+export type DaoWorked = {
+    name: string;
+    profile_picture: string;
 };
 
 export type Chain = {
@@ -122,10 +159,11 @@ export type MemberFilter = {
 
 //Connections
 export type ConnectionRequest = {
-    id: string;
+    id?: string;
     sender_id: string;
     receiver_id: string;
     status: InviteStatus;
+    message?: string;
 
     created_at?: string;
     updated_at?: string;
@@ -137,6 +175,7 @@ export type Connection = {
     sender_id?: string;
     receiver_id?: string;
     status: InviteStatus;
+    message?: string;
 };
 
 //Clans

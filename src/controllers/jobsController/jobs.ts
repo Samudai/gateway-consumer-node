@@ -23,6 +23,9 @@ export class JobsController {
                     project_id: opportunity.project_id,
                     created_by: opportunity?.created_by,
                     col: 1,
+                    description: opportunity.description,
+                    description_raw: opportunity.description_raw,
+                    poc_member_id: opportunity.created_by
                 };
 
                 const taskres: any = await axios.post(`${process.env.SERVICE_PROJECT}/task/create`, {

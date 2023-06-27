@@ -259,7 +259,7 @@ export type TeamMember = {
     access?: string;
 
     task_count: number;
-
+    skills: string[];
     member_joined?: string;
 };
 

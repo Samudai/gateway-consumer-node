@@ -137,7 +137,7 @@ export class DAOMemberController {
                         present_role : memberInfo.present_role,
                         created_at : memberInfo.created_at
                     },
-                    open_task: memberInfo.total_tasks_taken - memberInfo.closed_task,
+                    open_task: memberInfo.total_tasks_taken - memberInfo.closed_task >= 0 ? memberInfo.total_tasks_taken - memberInfo.closed_task : memberInfo.total_tasks_taken ,
                     closed_task: memberInfo.closed_task,
                     projects: memberProjectsResult.data.projects,
                     last_activity: activity,

@@ -30,7 +30,7 @@ export class PaymentRouter {
         this.router.get('/payment/get/payment/:paymentId', requireVerifyAuth, this.paymentController.getPayment);
         this.router.post('/payment/update/status', requireVerifyAuth, this.paymentController.updateStatus);
         this.router.get(
-            '/payment/getuninitiatedfordao/:daoId',
+            '/payment/get/uninitiatedfordao/:daoId',
             requireVerifyAuth,
             this.paymentController.getUninitiatedByDAOId
         );

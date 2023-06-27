@@ -134,7 +134,11 @@ export class DAOMemberController {
                         username: memberInfo.username,
                         profile_picture: memberInfo.profile_picture,
                         name: memberInfo.name,
+                        present_role : memberInfo.present_role,
+                        created_at : memberInfo.created_at
                     },
+                    open_task: memberInfo.total_tasks_taken - memberInfo.closed_task,
+                    closed_task: memberInfo.closed_task,
                     projects: memberProjectsResult.data.projects,
                     last_activity: activity,
                     role: rolesResult.data.roles,
@@ -148,7 +152,11 @@ export class DAOMemberController {
                         username: 'Unknown',
                         profile_picture: '',
                         name: 'Unknown',
+                        present_role : '',
+                        created_at: ''
                     },
+                    open_task: 0,
+                    closed_task : 0,
                     projects: memberProjectsResult.data.projects,
                     last_activity: activity,
                     role: rolesResult.data.roles,

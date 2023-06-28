@@ -11,13 +11,22 @@ export class PaymentController {
     addPayment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const payment: Payment = req.body.payment;
+            const payout_id : string = req.body.payout_id;
             let reward: MemberReward = req.body.reward ? req.body.reward : null;
+            let resp : any;
 
             const response = await axios.post(`${process.env.SERVICE_WEB3}/web3/payment/add`, {
                 payment,
             });
 
-            if (response.status === 201) {
+            if(payout_id) {
+                resp = await axios.post(`${process.env.SERVICE_PROJECT}/payout/update/status`, {
+                    payout_id,
+                    completed : true
+                });
+            }
+
+            if (resp.status === 201) {
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
                     type: FetchMemberType.MEMBER_ID,
                     member_id: payment.created_by,

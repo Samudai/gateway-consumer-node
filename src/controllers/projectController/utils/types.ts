@@ -1,3 +1,4 @@
+import { PayoutCurrency } from '../../jobsController/utils/types';
 import { Provider } from '../../paymentController/utils/types';
 import { ApplicantType, CommentType, LinkType, ProjectType, ResponseType, Visibility } from './enums';
 
@@ -111,7 +112,7 @@ export type Payout = {
     provider_id: string;
     receiver_address?: string;
     payout_amount: number;
-    payout_currency: string;
+    payout_currency: PayoutCurrency;
     token_address?: string;
     completed: boolean;
     provider_exists?: boolean;

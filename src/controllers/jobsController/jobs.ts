@@ -16,6 +16,7 @@ export class JobsController {
             var createdTaskId;
 
             const opportunity: Opportunity = req.body.opportunity;
+            opportunity.transaction_count = opportunity.payout?.length!
 
             if (!opportunity.task_id && !opportunity.subtask_id) {
                 const task = {
@@ -42,18 +43,24 @@ export class JobsController {
             });
 
             var payoutids: string[] = [];
+            const contributor_count = opportunity.req_people_count;
 
             if (result && opportunity.payout) {
                 await Promise.all(
-                    opportunity.payout.map(async (payout: JobPayout) => {
+                    opportunity.payout.map(async (payout: JobPayout, index) => {
+                        const indi_amount = payout.payout_amount / contributor_count;
                         payout.link_type = JobPayoutLinkType.TASK;
                         payout.link_id = result.data.job_id;
-
-                        const res: any = await axios.post(`${process.env.SERVICE_JOB}/payout/create`, {
-                            payout: payout,
-                        });
-
-                        payoutids.push(res.data.payout_id);
+                        payout.payout_amount = indi_amount;
+                        payout.rank = index+1;
+                        
+                        for(var i=0; i < contributor_count; i++){
+                            const res: any = await axios.post(`${process.env.SERVICE_JOB}/payout/create`, {
+                                payout: payout,
+                            });
+                            payoutids.push(res.data.payout_id);
+                        }
+    
                     })
                 );
             }

@@ -54,13 +54,12 @@ export class JobsController {
                         payout.payout_amount = indi_amount;
                         payout.rank = index+1;
                         
-                        for(var i=0; i < contributor_count; i++){
-                            const res: any = await axios.post(`${process.env.SERVICE_JOB}/payout/create`, {
-                                payout: payout,
-                            });
-                            payoutids.push(res.data.payout_id);
-                        }
-    
+                        const res: any = await axios.post(`${process.env.SERVICE_JOB}/payout/create/multiple`, {
+                            payout: payout,
+                            count : contributor_count
+                        });
+
+                        payoutids = [...payoutids, res.data.payout_ids]
                     })
                 );
             }

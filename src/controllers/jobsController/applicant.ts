@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { ApplicantType, ApplicantStatusType, JobPayoutStatus } from './utils/enums';
+import { ApplicantType, ApplicantStatusType, JobPayoutStatus, JobStatus } from './utils/enums';
 import { Applicant } from './utils/types';
 import { FetchMemberType } from '../memberController/utils/enums';
 import { Member } from '../memberController/utils/types';
@@ -107,36 +107,50 @@ export class ApplicantController {
             });
 
             if (applicant.status === ApplicantStatusType.ACCEPTED) {
-                const address = await axios.get(`${process.env.SERVICE_MEMBER}/wallet/default/${applicant.member_id}`);
+                try{
+                    const res = await axios.get(`${process.env.SERVICE_JOB}/job/${applicant.job_id}`);
+                    const job = res.data.opportunity;
 
-                if (address.data.wallet) {
-                    const res = await axios.post(`${process.env.SERVICE_JOB}/payout/update/bylinkid`, {
-                        link_id: applicant.job_id,
-                        receiver_address: address.data.wallet.wallet_address,
-                        status: JobPayoutStatus.MPT,
-                        member_id: applicant.member_id,
-                    });
+                    const address = await axios.get(`${process.env.SERVICE_MEMBER}/wallet/default/${applicant.member_id}`);
+
+                    if (address.data.wallet && job.transaction_count) {
+                        const res = await axios.post(`${process.env.SERVICE_JOB}/payout/update/bylinkid/transactions`, {
+                            link_id: applicant.job_id,
+                            receiver_address: address.data.wallet.wallet_address,
+                            status: JobPayoutStatus.MPT,
+                            member_id: applicant.member_id,
+                            rank : job.transaction_count
+                        });
+                    }
+    
+                    if (task_id) {
+                        await axios.post(`${process.env.SERVICE_PROJECT}/task/add/assignee`, {
+                            type: 'member',
+                            task_id: task_id,
+                            assignee_member: [applicant.member_id],
+                            updated_by: applicant.updated_by,
+                        });
+                    }
+    
+                    if (subtask_id) {
+                        await axios.post(`${process.env.SERVICE_PROJECT}/subtask/add/assignee`, {
+                            subtask_id: subtask_id,
+                            assignee_member: [applicant.member_id],
+                            updated_by: applicant.updated_by,
+                        });
+                    }
+    
+                    if(job.accepted_applicants == job.req_people_count){
+                        await axios.post(`${process.env.SERVICE_JOB}/job/update/status`, {
+                            job_id : applicant.job_id,
+                            status : JobStatus.CLOSED,
+                            updated_by : applicant.updated_by
+                        });
+                    }
                 }
-
-                if (task_id) {
-                    await axios.post(`${process.env.SERVICE_PROJECT}/task/add/assignee`, {
-                        type: 'member',
-                        task_id: task_id,
-                        assignee_member: [applicant.member_id],
-                        updated_by: applicant.updated_by,
-                    });
+                catch(err){
+                    console.log(err);
                 }
-
-                if (subtask_id) {
-                    await axios.post(`${process.env.SERVICE_PROJECT}/subtask/add/assignee`, {
-                        subtask_id: subtask_id,
-                        assignee_member: [applicant.member_id],
-                        updated_by: applicant.updated_by,
-                    });
-                }
-
-                // checking for closing the job
-                await axios.post(`${process.env.SERVICE_JOB}/job/update/remaining_req/${applicant.job_id}`);
             }
 
             new UpdateSuccess(res, 'APPLICANT', result);

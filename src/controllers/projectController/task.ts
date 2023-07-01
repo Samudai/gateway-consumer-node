@@ -254,21 +254,21 @@ export class TaskController {
     deleteTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const taskId: string = req.params.taskId;
-            const member_id = res.locals.member_id;
+            // const member_id = res.locals.member_id;
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/task/${taskId}`);
 
-            if (result.status === 200) {
-                const memberEvent: MemberEvent = {
-                    member_id: member_id,
-                    dao_id: '',
-                    event_type: MemberEventType.TASK_DELETED,
-                    event_context: MemberEventContext.TASK,
-                };
-                await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
-                    event: memberEvent,
-                });
-                new DeleteSuccess(res, 'TASK', result);
-            }
+            // if (result.status === 200) {
+            //     const memberEvent: MemberEvent = {
+            //         member_id: member_id,
+            //         dao_id: '',
+            //         event_type: MemberEventType.TASK_DELETED,
+            //         event_context: MemberEventContext.TASK,
+            //     };
+            //     await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
+            //         event: memberEvent,
+            //     });
+            // }
+            new DeleteSuccess(res, 'TASK', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting task'));
         }

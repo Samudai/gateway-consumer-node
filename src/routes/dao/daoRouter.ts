@@ -69,6 +69,8 @@ export class DAORouter {
         this.router.get('/getlastestdao/:memberId', this.daoProfileController.getLatestDAOForMember);
         this.router.post('/update/onboarding', this.daoProfileController.updateOnBoardingForDAO);
         this.router.post('/update/profile_picture', this.daoProfileController.updatePFPForDAO);
+        this.router.post('/claimsubdomain', this.daoProfileController.claimSubdomainForDAO);
+        this.router.get('/checksubdomain/:subdomain', this.daoProfileController.checkSubdomainForDAO);
 
         // Tags
         this.router.get('/tag/getall', requireVerifyAuth, this.daoProfileController.listTags);

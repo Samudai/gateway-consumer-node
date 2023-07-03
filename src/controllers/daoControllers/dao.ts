@@ -439,10 +439,12 @@ export class DAOProfileController {
         try {
             const dao_id = req.body.daoId;
             const subdomain = req.body.subdomain;
+            const provider_address = req.body.providerAddress;
 
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/claimsubdomain`, {
                 dao_id,
                 subdomain,
+                provider_address,
             });
 
             return res.status(201).send({
@@ -475,6 +477,27 @@ export class DAOProfileController {
                 return res
                     .status(err.response.status)
                     .send({ message: 'Something went wrong while checking subdomain', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    fetchSubdomainByDAOId = async (req: Request, res: Response) => {
+        try {
+            const dao_id = req.params.daoId;
+
+            const result = await axios.get(`${process.env.SERVICE_DAO}/dao/fetchsubdomainfordao/${dao_id}`);
+
+            return res.status(201).send({
+                message: 'Subdomain successfully fetched for DAO',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching subdomain', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

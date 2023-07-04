@@ -11,20 +11,27 @@ export class PaymentController {
     addPayment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const payment: Payment = req.body.payment;
-            // const payout_id : string = req.body.payout_id;
             let reward: MemberReward = req.body.reward ? req.body.reward : null;
-            // let resp : any;
+            let resp : any;
 
             const response = await axios.post(`${process.env.SERVICE_WEB3}/web3/payment/add`, {
                 payment,
             });
 
-            // if(payout_id) {
-            //     resp = await axios.post(`${process.env.SERVICE_PROJECT}/payout/update/status`, {
-            //         payout_id,
-            //         completed : true
-            //     });
-            // }
+            if(payment.payout_id) {
+                if(payment.type === 'Project') {
+                    resp = await axios.post(`${process.env.SERVICE_PROJECT}/payout/update/paymentstatus`, {
+                        payout_id: payment.payout_id,
+                        payment_status : 'initiated'
+                    });
+                }
+                else {
+                    resp = await axios.post(`${process.env.SERVICE_JOB}/payout/update/status`, {
+                        payout_id: payment.payout_id,
+                        status : 'payment_initiated'
+                    });
+                }
+            }
 
             if (response.status === 201) {
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
@@ -111,9 +118,21 @@ export class PaymentController {
 
     getUninitiatedByDAOId = async (req: Request, res: Response, next: NextFunction) => {
         try{
-            const result = await axios.get(`${process.env.SERVICE_PROJECT}/payout/getfordao/${req.params.daoId}`);
+            const resultProject = await axios.get(`${process.env.SERVICE_PROJECT}/payout/getfordao/${req.params.daoId}`);
+            let updatedResultProject = resultProject.data.map((payout : any) => ({
+                ...payout,
+                type : 'Project'
+            }));
 
-            res.status(201).send({ message: 'Payout fetched successfully', data: result.data });
+            const resultJob = await axios.get(`${process.env.SERVICE_JOB}/payout/get/uninitiated/${req.params.daoId}`);
+            let updatedResultJob = resultJob.data.map((payout : any) => ({
+                ...payout,
+                type : 'Job'
+            }));
+
+            const result = [...updatedResultProject, ...updatedResultJob];
+
+            res.status(201).send({ message: 'Payout fetched successfully', data: result });
         }
         catch (err: any) {
             if (err.response) {

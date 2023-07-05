@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UniversalSuccess } from '../../lib/helper/Responsehandler';
-import { ApplicantStatusType, ApplicantType, JobPayoutStatus } from './utils/enums';
+import { ApplicantStatusType, ApplicantType, JobPayoutStatus, JobStatus } from './utils/enums';
 import { Submission } from './utils/types';
 import { FetchMemberType } from '../memberController/utils/enums';
 
@@ -86,8 +86,11 @@ export class SubmissionController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/submission/review`, {
                 submission,
             });
-
+           
             if (submission.status == ApplicantStatusType.ACCEPTED) {
+                const res = await axios.get(`${process.env.SERVICE_JOB}/bounty/${submission.bounty_id}`);
+                const bounty = res.data.bounty;
+
                 const address = await axios.get(`${process.env.SERVICE_MEMBER}/wallet/default/${submission.member_id}`);
 
                 if (address.data.wallet) {
@@ -99,9 +102,15 @@ export class SubmissionController {
                         status: JobPayoutStatus.UNASSIGNED,
                     });
                 }
-            }
 
-            await axios.post(`${process.env.SERVICE_JOB}/bounty/update/remaining_req/${submission.bounty_id}`);
+                if(bounty.accepted_submissions == bounty.winner_count){
+                    await axios.post(`${process.env.SERVICE_JOB}/bounty/update/status`, {
+                        bounty_id : submission.bounty_id,
+                        status : JobStatus.CLOSED,
+                        updated_by : ''
+                    });
+                }
+            }
 
             new UniversalSuccess(res, 'SUBMISSION REVIEWED', result.data);
         } catch (err: any) {

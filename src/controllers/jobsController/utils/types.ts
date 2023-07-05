@@ -221,6 +221,7 @@ export type Submission = {
     status: ApplicantStatusType;
     rank: number;
     feedback: string;
+    accepted_submissions : number;
 
     created_at?: string;
     updated_at?: string;

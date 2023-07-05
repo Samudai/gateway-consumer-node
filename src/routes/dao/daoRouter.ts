@@ -72,6 +72,9 @@ export class DAORouter {
         this.router.post('/claimsubdomain', this.daoProfileController.claimSubdomainForDAO);
         this.router.get('/checksubdomain/:subdomain', this.daoProfileController.checkSubdomainForDAO);
 
+        this.router.get('/fetchsubdomainbydaoid/:daoId', this.daoProfileController.fetchSubdomainByDAOId);
+
+
         // Tags
         this.router.get('/tag/getall', requireVerifyAuth, this.daoProfileController.listTags);
         this.router.post('/update/tags', this.daoProfileController.updateTagsForDAO);

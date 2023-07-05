@@ -9,6 +9,7 @@ import { SubmissionController } from '../../controllers/jobsController/submissio
 import { TagController } from '../../controllers/jobsController/tag';
 import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 import { FavouriteBountyController } from '../../controllers/jobsController/favouritebounty';
+import { JobPayoutController } from '../../controllers/jobsController/payout';
 
 export class JobsRouter {
     app: Express;
@@ -23,6 +24,7 @@ export class JobsRouter {
     private favouriteBountyRouter: Router;
     private jobFileRouter: Router;
     private bountyFileRouter: Router;
+    private payoutRouter: Router;
 
     private jobController: JobsController;
     private skillController: SkillConroller;
@@ -33,6 +35,7 @@ export class JobsRouter {
     private favouriteController: JobsFavouriteController;
     private favouriteBountyController: FavouriteBountyController;
     private jobFileController: JobFileController;
+    private payoutController: JobPayoutController;
 
     constructor(app: Express) {
         this.app = app;
@@ -47,6 +50,7 @@ export class JobsRouter {
         this.favouriteBountyRouter = express.Router();
         this.jobFileRouter = express.Router();
         this.bountyFileRouter = express.Router();
+        this.payoutRouter = express.Router();
 
         this.jobController = new JobsController();
         this.skillController = new SkillConroller();
@@ -57,6 +61,7 @@ export class JobsRouter {
         this.favouriteController = new JobsFavouriteController();
         this.favouriteBountyController = new FavouriteBountyController();
         this.jobFileController = new JobFileController();
+        this.payoutController = new JobPayoutController();
     }
 
     jobsRouter = () => {
@@ -202,6 +207,14 @@ export class JobsRouter {
             this.favouriteBountyController.deleteFavourite
         );
 
+        // Payout
+        this.payoutRouter.post('/create', requireVerifyAuth, this.payoutController.createPayout);
+        this.payoutRouter.post('/update', requireVerifyAuth, this.payoutController.updatePayout);
+        this.payoutRouter.post('/update/status', requireVerifyAuth, this.payoutController.updatePayoutStatus);
+        this.payoutRouter.post('/complete/:payoutId', requireVerifyAuth, this.payoutController.completePayout);
+        this.payoutRouter.delete('/delete/:payoutId', requireVerifyAuth, this.payoutController.deletePayout);
+        this.payoutRouter.get('/get/:payoutId', requireVerifyAuth, this.payoutController.getPayoutById);
+
         this.app.use('/api/jobs', this.jobRouter);
         this.app.use('/api/jobsFile', this.jobFileRouter);
         this.app.use('/api/skill', this.skillRouter);
@@ -212,5 +225,6 @@ export class JobsRouter {
         this.app.use('/api/submission', this.submissionRouter);
         this.app.use('/api/favourite', this.favouriteRouter);
         this.app.use('/api/favourite/bounty', this.favouriteBountyRouter);
+        this.app.use('/api/jobs/payout', this.payoutRouter);
     };
 }

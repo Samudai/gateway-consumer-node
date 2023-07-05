@@ -159,6 +159,8 @@ export class ProjectManagementRouter {
         // Payout
         this.payoutRouter.post('/create', requireVerifyAuth, this.payoutController.createPayout);
         this.payoutRouter.post('/update', requireVerifyAuth, this.payoutController.updatePayout);
+        this.payoutRouter.post('/update/paymentstatus', requireVerifyAuth, this.payoutController.updatePayoutPaymentStatus);
+        this.payoutRouter.post('/complete/:payoutId', requireVerifyAuth, this.payoutController.completePayout);
         this.payoutRouter.delete('/delete/:payoutId', requireVerifyAuth, this.payoutController.deletePayout);
         this.payoutRouter.get('/get/:payoutId', requireVerifyAuth, this.payoutController.getPayoutById);
 

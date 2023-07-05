@@ -444,7 +444,9 @@ export class DAOProfileController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/claimsubdomain`, {
                 dao_id,
                 subdomain,
+
                 provider_address,
+
             });
 
             return res.status(201).send({

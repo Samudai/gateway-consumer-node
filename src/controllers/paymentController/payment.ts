@@ -22,7 +22,7 @@ export class PaymentController {
                 if(payment.type === 'Project') {
                     resp = await axios.post(`${process.env.SERVICE_PROJECT}/payout/update/paymentstatus`, {
                         payout_id: payment.payout_id,
-                        payment_status : 'initiated'
+                        payment_status : 'payment-initiated'
                     });
                 }
                 else {
@@ -119,20 +119,30 @@ export class PaymentController {
     getUninitiatedByDAOId = async (req: Request, res: Response, next: NextFunction) => {
         try{
             const resultProject = await axios.get(`${process.env.SERVICE_PROJECT}/payout/getfordao/${req.params.daoId}`);
-            let updatedResultProject = resultProject.data.map((payout : any) => ({
+            let updatedResultProject = resultProject.data?.map((payout : any) => ({
                 ...payout,
                 type : 'Project'
             }));
 
             const resultJob = await axios.get(`${process.env.SERVICE_JOB}/payout/get/uninitiated/${req.params.daoId}`);
-            let updatedResultJob = resultJob.data.map((payout : any) => ({
+            let updatedResultJob = resultJob.data?.map((payout : any) => ({
                 ...payout,
                 type : 'Job'
             }));
 
-            const result = [...updatedResultProject, ...updatedResultJob];
-
-            res.status(201).send({ message: 'Payout fetched successfully', data: result });
+            if(updatedResultJob && updatedResultProject){
+                const result = [...updatedResultProject, ...updatedResultJob];
+                res.status(200).send({ message: 'Payout fetched successfully', data: result });
+            }
+            else if(updatedResultJob && !updatedResultProject){
+                res.status(200).send({ message: 'Payout fetched successfully', data: updatedResultJob });
+            }
+            else if (!updatedResultJob && updatedResultProject){
+                res.status(200).send({ message: 'Payout fetched successfully', data: updatedResultProject });
+            }
+            else{
+                res.status(200).send({ message: 'Payout fetched successfully', data: [] });
+            }
         }
         catch (err: any) {
             if (err.response) {

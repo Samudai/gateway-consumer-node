@@ -9,24 +9,24 @@ import { JobPayoutLinkType } from './utils/enums';
 export class BountyController {
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            var createdTaskId;
+            // var createdTaskId;
             const bounty: Bounty = req.body.bounty;
 
-            if (!bounty.task_id && !bounty.subtask_id) {
-                const task = {
-                    title: bounty.title,
-                    project_id: bounty.project_id,
-                    created_by: bounty?.created_by,
-                    col: 1,
-                };
+            // if (!bounty.task_id && !bounty.subtask_id) {
+            //     const task = {
+            //         title: bounty.title,
+            //         project_id: bounty.project_id,
+            //         created_by: bounty?.created_by,
+            //         col: 1,
+            //     };
 
-                const taskres: any = await axios.post(`${process.env.SERVICE_PROJECT}/task/create`, {
-                    task: task,
-                });
+            //     const taskres: any = await axios.post(`${process.env.SERVICE_PROJECT}/task/create`, {
+            //         task: task,
+            //     });
 
-                createdTaskId = taskres.data.task_id;
-                bounty.task_id = createdTaskId;
-            }
+            //     createdTaskId = taskres.data.task_id;
+            //     bounty.task_id = createdTaskId;
+            // }
 
             const result: any = await axios.post(`${process.env.SERVICE_JOB}/bounty/create`, {
                 bounty: bounty,
@@ -67,8 +67,8 @@ export class BountyController {
             var response = {
                 bounty_id: result.data.bounty_id,
                 payout: payoutids,
-                task_id: bounty.task_id ? bounty.task_id : createdTaskId,
-                subtask_id: bounty.subtask_id,
+                // task_id: bounty.task_id ? bounty.task_id : createdTaskId,
+                // subtask_id: bounty.subtask_id,
             };
 
             new CreateSuccess(res, 'BOUNTY', response);

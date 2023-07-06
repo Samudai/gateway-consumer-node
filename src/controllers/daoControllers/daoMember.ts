@@ -4,7 +4,7 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { mapMemberToUsername } from '../../lib/memberUtils';
 import { Activity } from '../activityController/utils/types';
-import { Member } from '../memberController/utils/types';
+import { Member, MemberResponse } from '../memberController/utils/types';
 import { DAOMember, DAORole, MemberDAOView, TeamMember, TeamMemberResponse } from './utils/types';
 
 export class DAOMemberController {
@@ -38,12 +38,9 @@ export class DAOMemberController {
                 query: query,
             });
 
-            const teamTaskCount = await axios.get(`${process.env.SERVICE_PROJECT}/task/team/assigned/${daoId}`);
-
-            const team: TeamMember[] = memberList.data.members.map((member: Member) => {
+            const team: TeamMember[] = memberList.data.members.map((member: MemberResponse) => {
                 const daoStats = result.data.members.find((m: MemberDAOView) => m.member_id === member.member_id);
                 if (daoStats) {
-                    const taskCount = teamTaskCount.data?.find((t: any) => t.member_id === member.member_id);
                     return {
                         member_id: member.member_id,
                         dao_id: daoStats.dao_id,
@@ -52,7 +49,8 @@ export class DAOMemberController {
                         profile_picture: member?.profile_picture,
                         roles: daoStats.roles,
                         access: daoStats.access,
-                        task_count: taskCount ? taskCount.value : 0,
+                        task_count: member.total_tasks_taken,
+                        skills : member.skills,
                         member_joined: daoStats.member_joined,
                     };
                 }
@@ -134,7 +132,11 @@ export class DAOMemberController {
                         username: memberInfo.username,
                         profile_picture: memberInfo.profile_picture,
                         name: memberInfo.name,
+                        present_role : memberInfo.present_role,
+                        created_at : memberInfo.created_at
                     },
+                    open_task: memberInfo.total_tasks_taken - memberInfo.closed_task >= 0 ? memberInfo.total_tasks_taken - memberInfo.closed_task : memberInfo.total_tasks_taken ,
+                    closed_task: memberInfo.closed_task,
                     projects: memberProjectsResult.data.projects,
                     last_activity: activity,
                     role: rolesResult.data.roles,
@@ -148,7 +150,11 @@ export class DAOMemberController {
                         username: 'Unknown',
                         profile_picture: '',
                         name: 'Unknown',
+                        present_role : '',
+                        created_at: ''
                     },
+                    open_task: 0,
+                    closed_task : 0,
                     projects: memberProjectsResult.data.projects,
                     last_activity: activity,
                     role: rolesResult.data.roles,

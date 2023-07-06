@@ -56,6 +56,7 @@ export type Opportunity = {
     experience: number;
     open_to: OpportunityOpenTo[];
     job_format: JobFormat;
+    transaction_count : number;
 
     created_at?: string;
     updated_at?: string;
@@ -91,6 +92,8 @@ export type OpportunityResponse = {
     experience: number;
     open_to: OpportunityOpenTo[];
     job_format: JobFormat;
+    transaction_count : number;
+    accepted_applicants : number;
 
     files: JobFileResponse[];
 
@@ -218,6 +221,7 @@ export type Submission = {
     status: ApplicantStatusType;
     rank: number;
     feedback: string;
+    accepted_submissions : number;
 
     created_at?: string;
     updated_at?: string;
@@ -276,11 +280,22 @@ export type JobPayout = {
     provider_id: string;
     receiver_address?: string;
     payout_amount: number;
-    payout_currency: string;
+    payout_currency: PayoutCurrency;
     token_address?: string;
     completed: boolean;
     provider_exists?: boolean;
     status: JobPayoutStatus;
     created_at?: string;
     updated_at?: string;
+    rank? : number;
 };
+
+export type PayoutCurrency = {
+    currency: string;
+    symbol?: string;
+    balance: string;
+    token_address: string;
+    name: string;
+    decimal: number;
+    logo_uri: string;
+}

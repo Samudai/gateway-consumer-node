@@ -106,23 +106,23 @@ export class DAOProfileController {
                 dao: daoProfile,
             });
 
-            if(socials){
-                try{
+            if (socials) {
+                try {
                     const socialUpdateResult = await axios.post(`${process.env.SERVICE_DAO}/social/update`, {
                         social: socials,
                     });
-                }
-                catch (err: any) {
+                } catch (err: any) {
                     if (err.response) {
-                        return res
-                            .status(err.response.status)
-                            .send({ message: 'Something went wrong while updating socials of the dao', error: err.response.data });
+                        return res.status(err.response.status).send({
+                            message: 'Something went wrong while updating socials of the dao',
+                            error: err.response.data,
+                        });
                     } else {
                         return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
                     }
                 }
             }
-            
+
             return res.status(201).send({
                 message: 'DAO updated successfully',
                 data: result.data,
@@ -241,24 +241,24 @@ export class DAOProfileController {
             const dao_id = req.body.daoId;
             const onboarding = req.body.onboarding;
             const member_id = req.body.member_id;
-            const memberOnboarded  = req.body.memberOnboarded;
-            let adminOnboardingComplete : any;
+            const memberOnboarded = req.body.memberOnboarded;
+            let adminOnboardingComplete: any;
 
-            if(!memberOnboarded){
-                try{
+            if (!memberOnboarded) {
+                try {
                     adminOnboardingComplete = await completeOnboarding({
                         member_id,
-                        admin : true,
-                        contributor : false,
-                        invite_code : ''
-                    })
-                }
-                catch(err){
-                    return res.status(500).send({ message: 'Error completing admin onboarding', error: JSON.stringify(err) })
+                        admin: true,
+                        contributor: false,
+                        invite_code: '',
+                    });
+                } catch (err) {
+                    return res
+                        .status(500)
+                        .send({ message: 'Error completing admin onboarding', error: JSON.stringify(err) });
                 }
             }
-            
-            
+
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/onboarding`, {
                 dao_id,
                 onboarding,
@@ -333,7 +333,7 @@ export class DAOProfileController {
                 return res.status(201).send({
                     message: 'Dao And Member Onboarding Complete',
                     data: result.data,
-                    adminOnboarding: adminOnboardingComplete
+                    adminOnboarding: adminOnboardingComplete,
                 });
             } else {
                 return res.status(400).send({
@@ -372,13 +372,13 @@ export class DAOProfileController {
 
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/profile_picture`, {
                 dao_id,
-                profile_picture : profilePictureUrl,
+                profile_picture: profilePictureUrl,
             });
 
             return res.status(201).send({
                 message: 'Profile Picture updated successfully for DAO',
                 data: result.data,
-                profilePicture : profilePictureUrl
+                profilePicture: profilePictureUrl,
             });
         } catch (err: any) {
             if (err.response) {
@@ -405,8 +405,7 @@ export class DAOProfileController {
                 message: 'Tags updated successfully for DAO',
                 data: result.data,
             });
-        }
-        catch (err: any) {
+        } catch (err: any) {
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -420,7 +419,7 @@ export class DAOProfileController {
     listTags = async (req: Request, res: Response) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_DAO}/tag/list`);
-            
+
             return res.status(201).send({
                 message: 'DAO Tags fetched successfully',
                 data: result.data,
@@ -430,6 +429,77 @@ export class DAOProfileController {
                 return res
                     .status(err.response.status)
                     .send({ message: 'Something went wrong while fetching DAO tags', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    claimSubdomainForDAO = async (req: Request, res: Response) => {
+        try {
+            const dao_id = req.body.daoId;
+            const subdomain = req.body.subdomain;
+            const provider_address = req.body.providerAddress;
+
+            const result = await axios.post(`${process.env.SERVICE_DAO}/dao/claimsubdomain`, {
+                dao_id,
+                subdomain,
+
+                provider_address,
+
+            });
+
+            return res.status(201).send({
+                message: 'Subdomain successfully requested for DAO',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while requesting subdomain', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    checkSubdomainForDAO = async (req: Request, res: Response) => {
+        try {
+            const subdomain = req.params.subdomain;
+
+            const result = await axios.get(`${process.env.SERVICE_DAO}/dao/checksubdomain/${subdomain}`);
+
+            return res.status(201).send({
+                message: 'Subdomain successfully checked for DAO',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while checking subdomain', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    fetchSubdomainByDAOId = async (req: Request, res: Response) => {
+        try {
+            const dao_id = req.params.daoId;
+
+            const result = await axios.get(`${process.env.SERVICE_DAO}/dao/fetchsubdomainfordao/${dao_id}`);
+
+            return res.status(201).send({
+                message: 'Subdomain successfully fetched for DAO',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching subdomain', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }

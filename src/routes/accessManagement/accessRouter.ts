@@ -24,6 +24,7 @@ export class AccessRouter {
         this.accessRouter.post('/create', manageDAOAccess, this.accessController.createAccess);
         this.accessRouter.get('/get/:daoId', viewAccess, this.accessController.getAccessForDAO);
         this.accessRouter.post('/update', manageDAOAccess, this.accessController.updateAccessRole);
+        this.accessRouter.post('/update/allaccess', manageDAOAccess, this.accessController.updateAllAccessRole);
         this.accessRouter.delete('/delete/:daoId', manageDAOAccess, this.accessController.deleteAccess);
         this.accessRouter.get('/:daoId/:memberId', requireVerifyAuth, this.accessController.getAccessForMember);
 

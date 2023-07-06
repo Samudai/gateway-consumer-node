@@ -29,6 +29,11 @@ export class PaymentRouter {
         this.router.get('/payment/get/task/:taskId', requireVerifyAuth, this.paymentController.getPaymentForTask);
         this.router.get('/payment/get/payment/:paymentId', requireVerifyAuth, this.paymentController.getPayment);
         this.router.post('/payment/update/status', requireVerifyAuth, this.paymentController.updateStatus);
+        this.router.get(
+            '/payment/get/uninitiatedfordao/:daoId',
+            requireVerifyAuth,
+            this.paymentController.getUninitiatedByDAOId
+        );
 
         //Provider
         this.router.post('/provider/create', this.providerController.create);

@@ -76,6 +76,18 @@ export class AccessController {
         }
     };
 
+    updateAllAccessRole = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const accesses: DAOAccess[] = req.body.accesses;
+            const result = await axios.post(`${process.env.SERVICE_DAO}/access/update/allaccess`, {
+                accesses,
+            });
+            new UpdateSuccess(res, 'Access Role', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating all Access Roles'));
+        }
+    };
+
     deleteAccess = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_DAO}/access/delete/${req.params.daoId}`);

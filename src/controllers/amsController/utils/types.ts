@@ -6,12 +6,23 @@ export enum AccessType {
     CREATE_TASK = 'create_task',
     MANAGE_PROJECT = 'manage_project',
     MANAGE_DAO = 'manage_dao',
+    MANAGE_PAYMENT = 'manage_payment',
+    MANAGE_JOB = 'manage_job',
+    MANAGE_BOUNTY = 'manage_bounty',
+}
+
+export enum ProjectAccessType {
+    HIDDEN = 'hidden',
+    VIEW = 'view',
+    CREATE_TASK = 'create_task',
+    MANAGE_PROJECT = 'manage_project',
+    MANAGE_DAO = 'manage_dao',
 }
 
 export type ProjectAccess = {
     id?: string;
     project_id: string;
-    access: AccessType;
+    access: ProjectAccessType;
     members: string[];
     roles: string[];
     invite_link: string;
@@ -22,7 +33,7 @@ export type ProjectAccess = {
 export type ProjectAccessResponse = {
     id?: string;
     project_id: string;
-    access: AccessType;
+    access: ProjectAccessType;
     members: IMember[];
     roles: string[];
     invite_link: string;
@@ -53,6 +64,19 @@ export type DAOAccessResponse = {
 };
 
 export type AccessResponse = {
+    access: {
+        manage_dao: boolean;
+        view: boolean;
+        create_task: boolean;
+        manage_project: boolean;
+        manage_payment: boolean;
+        manage_job: boolean;
+        manage_bounty: boolean;
+    };
+    accessLevel: string;
+};
+
+export type ProjAccessResponse = {
     access: {
         manage_dao: boolean;
         view: boolean;

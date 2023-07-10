@@ -92,6 +92,45 @@ export const manageProjectAccess = async (req: Request, res: Response, next: Nex
     }
 };
 
+export const managePaymentAccess = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        var result: AccessResponse = await managerDAOWorker(req, res);
+        if (!result.access.manage_payment) {
+            throw new NotAuthorisedError('Member does not have access for this action');
+        } else {
+            next();
+        }
+    } catch (err) {
+        return res.status(401).send({ message: 'Member does not have access for this action' });
+    }
+};
+
+export const manageJobAccess = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        var result: AccessResponse = await managerDAOWorker(req, res);
+        if (!result.access.manage_job) {
+            throw new NotAuthorisedError('Member does not have access for this action');
+        } else {
+            next();
+        }
+    } catch (err) {
+        return res.status(401).send({ message: 'Member does not have access for this action' });
+    }
+};
+
+export const manageBountyAccess = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        var result: AccessResponse = await managerDAOWorker(req, res);
+        if (!result.access.manage_bounty) {
+            throw new NotAuthorisedError('Member does not have access for this action');
+        } else {
+            next();
+        }
+    } catch (err) {
+        return res.status(401).send({ message: 'Member does not have access for this action' });
+    }
+};
+
 export const createTaskAccess = async (req: Request, res: Response, next: NextFunction) => {
     try {
         var result: AccessResponse = await managerDAOWorker(req, res);

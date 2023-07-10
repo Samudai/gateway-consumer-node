@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { AccessResponse, AccessType } from '../controllers/amsController/utils/types';
+import { ProjAccessResponse ,AccessResponse, ProjectAccessType, AccessType } from '../controllers/amsController/utils/types';
 
 // export const mapRolesToUsers = async (discordGuilds: any) => {
 //   //const roles: Roles[]
@@ -43,6 +43,9 @@ enum AccessLevels {
     hidden = 0,
     view = 1,
     create_task = 2,
+    manage_payment = 3,
+    manage_job = 3,
+    manage_bounty = 3,
     manage_project = 3,
     manage_dao = 4,
 }
@@ -60,6 +63,9 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
                 view: false,
                 create_task: false,
                 manage_project: false,
+                manage_payment: false,
+                manage_job: false,
+                manage_bounty: false,
             },
             accessLevel: 'view',
         };
@@ -69,6 +75,9 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
                 view: true,
                 create_task: true,
                 manage_project: true,
+                manage_payment: true,
+                manage_job: true,
+                manage_bounty: true,
             };
             data.accessLevel = 'manage_dao';
             return data;
@@ -78,6 +87,9 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
                 view: true,
                 create_task: true,
                 manage_project: true,
+                manage_payment: false,
+                manage_job: false,
+                manage_bounty: false,
             };
             data.accessLevel = 'manage_project';
             return data;
@@ -87,6 +99,9 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
                 view: true,
                 create_task: false,
                 manage_project: false,
+                manage_payment: false,
+                manage_job: false,
+                manage_bounty: false,
             };
             data.accessLevel = 'view';
             return data;
@@ -96,6 +111,9 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
                 view: true,
                 create_task: true,
                 manage_project: false,
+                manage_payment: false,
+                manage_job: false,
+                manage_bounty: false,
             };
             data.accessLevel = 'create_task';
             return data;
@@ -106,6 +124,9 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
                     view: true,
                     create_task: false,
                     manage_project: false,
+                    manage_payment: false,
+                    manage_job: false,
+                    manage_bounty: false,
                 };
                 data.accessLevel = 'view';
             }
@@ -118,6 +139,9 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
                 view: false,
                 create_task: false,
                 manage_project: false,
+                manage_payment: false,
+                manage_job: false,
+                manage_bounty: false,
             },
             accessLevel: 'view',
         };
@@ -125,7 +149,7 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
     }
 };
 
-export const getProjectAccess = async (memberId: string, projectId: string, daoId: string): Promise<AccessResponse> => {
+export const getProjectAccess = async (memberId: string, projectId: string, daoId: string): Promise<ProjAccessResponse> => {
     try {
         const roles = await getRolesForMember(memberId, daoId);
         let memberAccessLevel = '';
@@ -141,10 +165,10 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
             dao_id: daoId,
         });
 
-        let projectAccessLevel: AccessType = AccessType.HIDDEN;
+        let projectAccessLevel: ProjectAccessType = ProjectAccessType.HIDDEN;
 
         if (projectAccessForMember.data === '') {
-            projectAccessLevel = daoAccessForMember.data ? AccessType.VIEW : AccessType.HIDDEN;
+            projectAccessLevel = daoAccessForMember.data ? ProjectAccessType.VIEW : ProjectAccessType.HIDDEN;
             const highestAccessLevel = getAccessLevel(daoAccessForMember.data, projectAccessLevel);
             memberAccessLevel = highestAccessLevel;
         } else {
@@ -153,7 +177,7 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
             memberAccessLevel = highestAccessLevel;
         }
 
-        let data: AccessResponse = {
+        let data: ProjAccessResponse = {
             access: {
                 manage_dao: false,
                 view: false,
@@ -163,7 +187,7 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
             accessLevel: 'hidden',
         };
 
-        if (memberAccessLevel === AccessType.MANAGE_PROJECT || memberAccessLevel === AccessType.MANAGE_DAO) {
+        if (memberAccessLevel === ProjectAccessType.MANAGE_PROJECT || memberAccessLevel === ProjectAccessType.MANAGE_DAO) {
             data.access = {
                 manage_dao: true,
                 view: true,
@@ -172,7 +196,7 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
             };
             data.accessLevel = 'manage_project';
             return data;
-        } else if (memberAccessLevel === AccessType.CREATE_TASK) {
+        } else if (memberAccessLevel === ProjectAccessType.CREATE_TASK) {
             data.access = {
                 manage_dao: false,
                 view: true,
@@ -181,7 +205,7 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
             };
             data.accessLevel = 'create_task';
             return data;
-        } else if (memberAccessLevel === AccessType.VIEW) {
+        } else if (memberAccessLevel === ProjectAccessType.VIEW) {
             data.access = {
                 manage_dao: false,
                 view: true,
@@ -194,7 +218,7 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
             return data;
         }
     } catch (err: any) {
-        const data: AccessResponse = {
+        const data: ProjAccessResponse = {
             access: {
                 manage_dao: false,
                 view: false,

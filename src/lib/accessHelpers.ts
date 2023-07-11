@@ -42,12 +42,11 @@ import { ProjAccessResponse ,AccessResponse, ProjectAccessType, AccessType } fro
 enum AccessLevels {
     hidden = 0,
     view = 1,
-    create_task = 2,
-    manage_payment = 3,
-    manage_job = 3,
-    manage_bounty = 3,
-    manage_project = 3,
-    manage_dao = 4,
+    manage_payment = 2,
+    manage_job = 2,
+    manage_bounty = 2,
+    manage_project = 2,
+    manage_dao = 3,
 }
 
 export const getDAOAccessForRole = async (memberId: string, daoId: string): Promise<AccessResponse> => {
@@ -61,7 +60,6 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
             access: {
                 manage_dao: false,
                 view: false,
-                create_task: false,
                 manage_project: false,
                 manage_payment: false,
                 manage_job: false,
@@ -73,7 +71,6 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
             data.access = {
                 manage_dao: true,
                 view: true,
-                create_task: true,
                 manage_project: true,
                 manage_payment: true,
                 manage_job: true,
@@ -85,7 +82,6 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
             data.access = {
                 manage_dao: false,
                 view: true,
-                create_task: true,
                 manage_project: true,
                 manage_payment: false,
                 manage_job: false,
@@ -97,7 +93,6 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
             data.access = {
                 manage_dao: false,
                 view: true,
-                create_task: false,
                 manage_project: false,
                 manage_payment: false,
                 manage_job: false,
@@ -105,24 +100,12 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
             };
             data.accessLevel = 'view';
             return data;
-        } else if (accessForMember.data === AccessType.CREATE_TASK) {
-            data.access = {
-                manage_dao: false,
-                view: true,
-                create_task: true,
-                manage_project: false,
-                manage_payment: false,
-                manage_job: false,
-                manage_bounty: false,
-            };
-            data.accessLevel = 'create_task';
-            return data;
-        } else {
+        } 
+        else {
             if(daoId === process.env.TRIAL_DASHBOARD){
                 data.access = {
                     manage_dao: false,
                     view: true,
-                    create_task: false,
                     manage_project: false,
                     manage_payment: false,
                     manage_job: false,
@@ -137,7 +120,6 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
             access: {
                 manage_dao: false,
                 view: false,
-                create_task: false,
                 manage_project: false,
                 manage_payment: false,
                 manage_job: false,

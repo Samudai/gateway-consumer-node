@@ -131,19 +131,6 @@ export const manageBountyAccess = async (req: Request, res: Response, next: Next
     }
 };
 
-export const createTaskAccess = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-        var result: AccessResponse = await managerDAOWorker(req, res);
-        if (!result.access.create_task) {
-            throw new NotAuthorisedError('Member does not have access for this action');
-        } else {
-            next();
-        }
-    } catch (err) {
-        return res.status(401).send({ message: 'Member does not have access for this action' });
-    }
-};
-
 export const viewAccess = async (req: Request, res: Response, next: NextFunction) => {
     try {
         var result: AccessResponse = await managerDAOWorker(req, res);

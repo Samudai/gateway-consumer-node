@@ -3,7 +3,6 @@ import { IMember } from '../../projectController/utils/types';
 export enum AccessType {
     HIDDEN = 'hidden',
     VIEW = 'view',
-    CREATE_TASK = 'create_task',
     MANAGE_PROJECT = 'manage_project',
     MANAGE_DAO = 'manage_dao',
     MANAGE_PAYMENT = 'manage_payment',
@@ -67,7 +66,6 @@ export type AccessResponse = {
     access: {
         manage_dao: boolean;
         view: boolean;
-        create_task: boolean;
         manage_project: boolean;
         manage_payment: boolean;
         manage_job: boolean;

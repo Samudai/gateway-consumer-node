@@ -55,6 +55,16 @@ export class MemberConnectionController {
         }
     };
 
+    getAllConnectionsByMemberId = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.params.memberId;
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/connection/listall/${memberId}`);
+            new FetchSuccess(res, 'connection', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching a connection'));
+        }
+    };
+
     updateConnection = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const connection: ConnectionRequest = req.body.connection;

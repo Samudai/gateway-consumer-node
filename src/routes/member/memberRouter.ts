@@ -154,6 +154,12 @@ export class MemberRouter {
             requireVerifyAuth,
             this.memberConnectionController.getConnectionsByMemberId
         );
+        this.router.get(
+            '/connection/listall/:memberId',
+
+            requireVerifyAuth,
+            this.memberConnectionController.getAllConnectionsByMemberId
+        );
         this.router.post(
             '/connection/update',
 

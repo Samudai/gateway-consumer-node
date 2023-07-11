@@ -22,6 +22,25 @@ export class PayoutController {
         }
     };
 
+    createBulkPayout = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const payouts: Payout[] = req.body.payouts;
+
+            const result = await axios.post(`${process.env.SERVICE_PROJECT}/payout/createbulk`, {
+                payouts,
+            });
+            res.status(201).send({ message: 'Payouts Created Successfully', data: result.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Error while creating payouts', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
     updatePayout = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const payout: Payout = req.body.payout;

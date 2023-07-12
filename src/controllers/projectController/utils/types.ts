@@ -1,6 +1,7 @@
 import { PayoutCurrency } from '../../jobsController/utils/types';
 import { Provider } from '../../paymentController/utils/types';
-import { ApplicantType, CommentType, LinkType, ProjectType, ResponseType, Visibility } from './enums';
+import { ApplicantType, CommentType, LinkType, ProjectType, ResponseType, 
+    Visibility, TaskCreatedSource } from './enums';
 
 interface Metadata {
     [key: string]: string;
@@ -89,6 +90,7 @@ export type Task = {
     archived?: boolean;
     associated_job_type?: string;
     associated_job_id?: string;
+    source? : TaskCreatedSource;
     //Formresponse optional fields
     response_id?: string;
     response_type?: ResponseType;
@@ -271,6 +273,7 @@ export type TaskResponse = {
     archived?: boolean;
     associated_job_type?: string;
     associated_job_id?: string;
+    source? : TaskCreatedSource;
     completed_subtask_count?: number;
 
     vc_claim?: string[];

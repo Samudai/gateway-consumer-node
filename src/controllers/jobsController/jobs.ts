@@ -5,6 +5,7 @@ import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../..
 import { JobFilter, JobPayout, Opportunity } from './utils/types';
 import { getAttachmentJobs, getAttachmentJob } from '../../lib/job';
 import { JobPayoutLinkType } from './utils/enums';
+import { TaskCreatedSource } from '../projectController/utils/enums';
 
 type OpportunityResponse = {
     opportunity: Opportunity[];
@@ -26,7 +27,8 @@ export class JobsController {
                     col: 1,
                     description: opportunity.description,
                     description_raw: opportunity.description_raw,
-                    poc_member_id: opportunity.created_by
+                    poc_member_id: opportunity.created_by,
+                    source : TaskCreatedSource.JOB
                 };
 
                 const taskres: any = await axios.post(`${process.env.SERVICE_PROJECT}/task/create`, {

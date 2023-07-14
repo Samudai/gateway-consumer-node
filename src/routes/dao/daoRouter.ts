@@ -6,6 +6,7 @@ import { DAORoleController } from '../../controllers/daoControllers/daoRole';
 // import { DAOPartnerSocialController } from '../../controllers/daoControllers/daoPartnerSocial';
 import { DAOBlogController } from '../../controllers/daoControllers/blogs';
 import { DAOCollaborationController } from '../../controllers/daoControllers/collaboration';
+import { DAOCollaborationPassController } from '../../controllers/daoControllers/collaborationPass';
 import { DAOInviteController } from '../../controllers/daoControllers/daoInvite';
 import { DAOSocialController } from '../../controllers/daoControllers/daoSocial';
 import { DAODepartmentController } from '../../controllers/daoControllers/departments';
@@ -32,6 +33,7 @@ export class DAORouter {
     private daoMemberRoleController: MemberRoleController;
     private daoInviteController: DAOInviteController;
     private daoCollaborationController: DAOCollaborationController;
+    private daoCollaborationPassController: DAOCollaborationPassController;
     private daoDepartmentController: DAODepartmentController;
     private daoBlogController: DAOBlogController;
     private daoReviewController: DAOReviewController;
@@ -51,6 +53,7 @@ export class DAORouter {
         this.daoMemberRoleController = new MemberRoleController();
         this.daoInviteController = new DAOInviteController();
         this.daoCollaborationController = new DAOCollaborationController();
+        this.daoCollaborationPassController = new DAOCollaborationPassController();
         this.daoDepartmentController = new DAODepartmentController();
         this.daoBlogController = new DAOBlogController();
         this.daoReviewController = new DAOReviewController();
@@ -167,6 +170,15 @@ export class DAORouter {
             '/collaboration/delete/:collaborationId',
             manageDAOAccess,
             this.daoCollaborationController.deleteCollaboration
+        );
+
+        // DAO Collaboration Pass
+        this.router.post('/collaborationpass/create', this.daoCollaborationPassController.create)
+        this.router.get('/collaborationpass/get/:daoId', requireVerifyAuth, this.daoCollaborationPassController.getForDAO);
+        this.router.post('/collaborationpass/update', this.daoCollaborationPassController.update)
+        this.router.delete(
+            '/collaborationpass/delete/:collaborationPassId',
+            this.daoCollaborationPassController.deleteCollaborationPass
         );
 
         //Department

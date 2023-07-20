@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { Collaboration } from './utils/types';
 
 export class DAOCollaborationController {
@@ -24,6 +24,23 @@ export class DAOCollaborationController {
             new FetchSuccess(res, 'DAO Collaboration List', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a dao collaboration'));
+        }
+    };
+
+    updateCollaborationStatus = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const collaboration_id = req.body.collaborationId;
+            const replying_member_id = req.body.replyingMemberId;
+            const status = req.body.status;
+
+            const result = await axios.post(`${process.env.SERVICE_DAO}/collaboration/update/status`, {
+                collaboration_id,
+                replying_member_id,
+                status
+            });
+            new UpdateSuccess(res, 'DAO Collaboration', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while creating a dao collaboration'));
         }
     };
 

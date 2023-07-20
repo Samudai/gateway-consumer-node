@@ -121,7 +121,7 @@ export const manageJobAccess = async (req: Request, res: Response, next: NextFun
 export const manageBountyAccess = async (req: Request, res: Response, next: NextFunction) => {
     try {
         var result: AccessResponse = await managerDAOWorker(req, res);
-        if (!result.access.manage_bounty) {
+        if (!result.access.manage_forum) {
             throw new NotAuthorisedError('Member does not have access for this action');
         } else {
             next();

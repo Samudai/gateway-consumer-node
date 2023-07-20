@@ -42,11 +42,12 @@ import { ProjAccessResponse ,AccessResponse, ProjectAccessType, AccessType } fro
 enum AccessLevels {
     hidden = 0,
     view = 1,
-    manage_payment = 2,
-    manage_job = 2,
-    manage_bounty = 2,
-    manage_project = 2,
-    manage_dao = 3,
+    create_task = 2,
+    manage_payment = 3,
+    manage_job = 3,
+    manage_forum = 3,
+    manage_project = 3,
+    manage_dao = 4
 }
 
 export const getDAOAccessForRole = async (memberId: string, daoId: string): Promise<AccessResponse> => {
@@ -63,40 +64,52 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
                 manage_project: false,
                 manage_payment: false,
                 manage_job: false,
-                manage_bounty: false,
+                manage_forum: false,
             },
             accessLevel: 'view',
         };
-        if (accessForMember.data === AccessType.MANAGE_DAO) {
+        if (accessForMember.data.includes(AccessType.MANAGE_DAO)) {
             data.access = {
                 manage_dao: true,
                 view: true,
                 manage_project: true,
                 manage_payment: true,
                 manage_job: true,
-                manage_bounty: true,
+                manage_forum: true,
             };
             data.accessLevel = 'manage_dao';
             return data;
-        } else if (accessForMember.data === AccessType.MANAGE_PROJECT) {
-            data.access = {
-                manage_dao: false,
-                view: true,
-                manage_project: true,
-                manage_payment: false,
-                manage_job: false,
-                manage_bounty: false,
-            };
-            data.accessLevel = 'manage_project';
+        } else if (
+        accessForMember.data.includes(AccessType.MANAGE_PROJECT) ||
+        accessForMember.data.includes(AccessType.MANAGE_PAYMENT) ||
+        accessForMember.data.includes(AccessType.MANAGE_JOB) || 
+        accessForMember.data.includes(AccessType.MANAGE_FORUM)) {
+            data.access.view = true;
+            if (accessForMember.data.includes(AccessType.MANAGE_PROJECT)){
+                data.access.manage_project = true;
+                data.accessLevel = 'manage_project';
+            }
+            if (accessForMember.data.includes(AccessType.MANAGE_PAYMENT)){
+                data.access.manage_payment = true;
+                data.accessLevel = 'manage_payment';
+            }
+            if (accessForMember.data.includes(AccessType.MANAGE_JOB)){
+                data.access.manage_job = true;
+                data.accessLevel = 'manage_job';
+            }
+            if (accessForMember.data.includes(AccessType.MANAGE_FORUM)){
+                data.access.manage_forum = true;
+                data.accessLevel = 'manage_forum';
+            }
             return data;
-        } else if (accessForMember.data === AccessType.VIEW) {
+        } else if (accessForMember.data.includes(AccessType.VIEW)) {
             data.access = {
                 manage_dao: false,
                 view: true,
                 manage_project: false,
                 manage_payment: false,
                 manage_job: false,
-                manage_bounty: false,
+                manage_forum: false,
             };
             data.accessLevel = 'view';
             return data;
@@ -109,7 +122,7 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
                     manage_project: false,
                     manage_payment: false,
                     manage_job: false,
-                    manage_bounty: false,
+                    manage_forum: false,
                 };
                 data.accessLevel = 'view';
             }
@@ -123,7 +136,7 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
                 manage_project: false,
                 manage_payment: false,
                 manage_job: false,
-                manage_bounty: false,
+                manage_forum: false,
             },
             accessLevel: 'view',
         };

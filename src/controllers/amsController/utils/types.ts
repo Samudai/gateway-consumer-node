@@ -7,7 +7,7 @@ export enum AccessType {
     MANAGE_DAO = 'manage_dao',
     MANAGE_PAYMENT = 'manage_payment',
     MANAGE_JOB = 'manage_job',
-    MANAGE_BOUNTY = 'manage_bounty',
+    MANAGE_FORUM = 'manage_forum',
 }
 
 export enum ProjectAccessType {
@@ -69,7 +69,7 @@ export type AccessResponse = {
         manage_project: boolean;
         manage_payment: boolean;
         manage_job: boolean;
-        manage_bounty: boolean;
+        manage_forum: boolean;
     };
     accessLevel: string;
 };

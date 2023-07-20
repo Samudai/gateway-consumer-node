@@ -82,7 +82,13 @@ export type DAOView = {
     ismember?: boolean;
     poc_member?: IMember;
     join_dao_link?: string;
+    collaboration_pass : DaoCollaborationPass
 };
+
+export type DaoCollaborationPass = {
+    collaboration_pass_id : string;
+ 	claimed : boolean;
+}
 
 export type DAOInvite = {
     id: number;

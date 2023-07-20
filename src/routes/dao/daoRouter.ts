@@ -165,6 +165,7 @@ export class DAORouter {
 
         //DAO Collaboration
         this.router.post('/collaboration/create', manageDAOAccess, this.daoCollaborationController.create);
+        this.router.post('/collaboration/update/status', requireVerifyAuth, this.daoCollaborationController.updateCollaborationStatus);
         this.router.get('/collaboration/get/:daoId', requireVerifyAuth, this.daoCollaborationController.listForDAO);
         this.router.delete(
             '/collaboration/delete/:collaborationId',

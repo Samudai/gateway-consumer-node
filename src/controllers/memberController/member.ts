@@ -207,7 +207,7 @@ export class MemberController {
             //         profile_picture: profilePictureUrl,
             //     },
             // });
-            
+
             new CreateSuccess(res, 'MEMBER PROFILE PICTURE', profilePictureUrl);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating a member profile picture'));
@@ -266,6 +266,22 @@ export class MemberController {
             new UpdateSuccess(res, 'MEMBER NFT', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while requesting nft'));
+        }
+    };
+
+    requestSubdomain = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.body.memberId;
+            const walletAddress = req.body.walletAddress;
+            const subdomain = req.body.subdomain;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/onboarding/requestsubdomain`, {
+                member_id: memberId,
+                wallet_address: walletAddress,
+                subdomain: subdomain,
+            });
+            new UpdateSuccess(res, 'MEMBER Subdomain', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while requesting subdomain'));
         }
     };
 
@@ -400,7 +416,7 @@ export class MemberController {
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching all contributors'));
         }
-    }
+    };
 
     getAllOpenToWorkContributor = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -409,7 +425,7 @@ export class MemberController {
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching all contributors'));
         }
-    }
+    };
 
     uploadFiles = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -429,5 +445,5 @@ export class MemberController {
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching all contributors'));
         }
-    }
+    };
 }

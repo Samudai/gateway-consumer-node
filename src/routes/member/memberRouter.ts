@@ -77,6 +77,7 @@ export class MemberRouter {
         this.router.post('/update/name', requireVerifyAuth, this.memberController.updateNameForMember);
         this.router.post('/update/ceramic', requireVerifyAuth, this.memberController.updateCeramicStream);
         this.router.post('/update/subdomain', requireVerifyAuth, this.memberController.updateSubdomainForMember);
+        this.router.post('/update/claimnft', requireVerifyAuth, this.memberController.updateClaimNFT);
         this.router.get('/get/invitecount/:memberId', requireVerifyAuth, this.memberController.getInviteCountForMember);
         this.router.get('/get/all/contributors', requireVerifyAuth, this.memberController.getAllContributor);
         this.router.get(
@@ -108,7 +109,6 @@ export class MemberRouter {
         this.router.post('/social/update', requireVerifyAuth, this.memberSocialsController.updateMemberSocial);
         this.router.delete(
             '/social/delete/:socialId',
-
             requireVerifyAuth,
             this.memberSocialsController.deleteMemberSocial
         );

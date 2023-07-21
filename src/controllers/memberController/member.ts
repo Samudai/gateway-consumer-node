@@ -257,6 +257,18 @@ export class MemberController {
         }
     };
 
+    updateClaimNFT = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.body.memberId;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/onboarding/requestnft`, {
+                member_id: memberId,
+            });
+            new UpdateSuccess(res, 'MEMBER NFT', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while requesting nft'));
+        }
+    };
+
     getInviteCountForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;

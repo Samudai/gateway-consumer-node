@@ -1,9 +1,9 @@
 import { IMember, ProjectResponse } from '../../projectController/utils/types';
 import { DAOType, InviteStatus } from './enums';
 
-interface Requirements {
-    [key: string]: string;
-}
+// interface Requirements {
+//     [key: string]: string;
+// }
 
 export type DAO = {
     dao_id: string;
@@ -162,7 +162,7 @@ export type Collaboration = {
     title: string;
     department: string;
     description: string;
-    requirements?: Requirements;
+    requirements?: string[];
     benefits: string;
     attachment: string;
 

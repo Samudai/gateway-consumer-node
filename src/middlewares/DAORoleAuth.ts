@@ -118,7 +118,7 @@ export const manageJobAccess = async (req: Request, res: Response, next: NextFun
     }
 };
 
-export const manageBountyAccess = async (req: Request, res: Response, next: NextFunction) => {
+export const manageForumAccess = async (req: Request, res: Response, next: NextFunction) => {
     try {
         var result: AccessResponse = await managerDAOWorker(req, res);
         if (!result.access.manage_forum) {

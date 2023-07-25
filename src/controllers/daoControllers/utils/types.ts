@@ -1,9 +1,9 @@
 import { IMember, ProjectResponse } from '../../projectController/utils/types';
 import { DAOType, InviteStatus } from './enums';
 
-interface Requirements {
-    [key: string]: string;
-}
+// interface Requirements {
+//     [key: string]: string;
+// }
 
 export type DAO = {
     dao_id: string;
@@ -82,7 +82,13 @@ export type DAOView = {
     ismember?: boolean;
     poc_member?: IMember;
     join_dao_link?: string;
+    collaboration_pass : DaoCollaborationPass
 };
+
+export type DaoCollaborationPass = {
+    collaboration_pass_id : string;
+ 	claimed : boolean;
+}
 
 export type DAOInvite = {
     id: number;
@@ -154,17 +160,46 @@ export type Collaboration = {
     to_dao_id: string;
     status: string;
     title: string;
-    department: string;
+    department?: string;
     description: string;
-    requirements?: Requirements;
+    requirements?: string[];
     benefits: string;
     attachment: string;
+    scope : string;
 
     replying_member_id: string;
 
     created_at?: string;
     updated_at?: string;
 };
+
+export type CollaborationResponse = {
+    collaboration_id: string;
+    applying_member: IMember;
+    from_dao_id: string;
+    to_dao_id: string;
+    status: string;
+    title: string;
+    department?: string;
+    description: string;
+    requirements?: string[];
+    benefits: string;
+    attachment: string;
+    scope : string;
+
+    replying_member: IMember;
+
+    created_at?: string;
+    updated_at?: string;
+};
+
+export type CollaborationPass = {
+    collaboration_pass_id : string;
+    dao_id : string;
+ 	claimed : boolean;
+ 	created_at : string;
+	updated_at : string;
+}
 
 export type Token = {
     id: number;

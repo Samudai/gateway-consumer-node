@@ -77,6 +77,7 @@ export class MemberRouter {
         this.router.post('/update/name', requireVerifyAuth, this.memberController.updateNameForMember);
         this.router.post('/update/ceramic', requireVerifyAuth, this.memberController.updateCeramicStream);
         this.router.post('/update/subdomain', requireVerifyAuth, this.memberController.updateSubdomainForMember);
+        this.router.post('/update/claimnft', requireVerifyAuth, this.memberController.updateClaimNFT);
         this.router.get('/get/invitecount/:memberId', requireVerifyAuth, this.memberController.getInviteCountForMember);
         this.router.get('/get/all/contributors', requireVerifyAuth, this.memberController.getAllContributor);
         this.router.get(
@@ -84,6 +85,9 @@ export class MemberRouter {
             requireVerifyAuth,
             this.memberController.getAllOpenToWorkContributor
         );
+        this.router.post('/update/subdomainrequest', requireVerifyAuth, this.memberController.requestSubdomain);
+        this.router.get('/checksubdomain/:subdomain', this.memberController.checkSubdomainForMember);
+        this.router.get('/fetchsubdomainbymemberid/:memberId', this.memberController.fetchSubdomainByMemberId);
 
         //Tags
         this.router.post('/update/tags', requireVerifyAuth, this.memberController.updateTagsForMember);
@@ -99,7 +103,7 @@ export class MemberRouter {
         this.router.post('/update/pfp', requireVerifyAuth, this.memberController.updateProfilePicture);
 
         this.router.post('/onboarding', this.memberController.updateOnBoarding);
-        this.router.post('/uploadfiles', this.memberController.uploadFiles)
+        this.router.post('/uploadfiles', this.memberController.uploadFiles);
         //Adding the router to the app
 
         //socials
@@ -108,7 +112,6 @@ export class MemberRouter {
         this.router.post('/social/update', requireVerifyAuth, this.memberSocialsController.updateMemberSocial);
         this.router.delete(
             '/social/delete/:socialId',
-
             requireVerifyAuth,
             this.memberSocialsController.deleteMemberSocial
         );
@@ -203,7 +206,5 @@ export class MemberRouter {
         this.router.get('/waitlist/create/:email', this.waitlistController.createEntry);
 
         this.app.use('/api/member', this.router);
-
-
     };
 }

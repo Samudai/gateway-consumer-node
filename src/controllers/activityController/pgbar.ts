@@ -14,6 +14,16 @@ export class ProgressBarController {
                 dao_id,
                 item_id
             });
+
+            if(item_id === DAOItems.COLLABORATION_PASS_CLAIM){
+                await axios.post(`${process.env.SERVICE_DAO}/collaborationpass/create`, {
+                    collaboration_pass  : {
+                        dao_id,
+                        claimed : true
+                    }
+                });
+            }
+
             new UpdateSuccess(res, 'Updated Progress bar for DAO', result.data);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while adding Onboarding Step'));

@@ -285,6 +285,50 @@ export class MemberController {
         }
     };
 
+    checkSubdomainForMember = async (req: Request, res: Response) => {
+        try {
+            const subdomain = req.params.subdomain;
+
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/onboarding/checksubdomain/${subdomain}`);
+
+            return res.status(201).send({
+                message: 'Subdomain successfully checked for Member',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while checking subdomain', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    fetchSubdomainByMemberId = async (req: Request, res: Response) => {
+        try {
+            const member_id = req.params.memberId;
+
+            const result = await axios.get(
+                `${process.env.SERVICE_MEMBER}/onboarding/fetchsubdomainformember/${member_id}`
+            );
+
+            return res.status(201).send({
+                message: 'Subdomain successfully fetched for Member',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching subdomain', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
     getInviteCountForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;

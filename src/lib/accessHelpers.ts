@@ -269,21 +269,26 @@ export const getAccessLevel = (
 };
 
 export const getVisibilityAccessLevel = (
-    daoAccessLevel: keyof typeof AccessLevels,
+    daoAccessLevel: AccessType[],
     projectAccessLevel: keyof typeof AccessLevels,
     projectVisibility: string,
     projectType: string
 ) => {
     if (projectVisibility === 'public' || projectType === 'internal') {
-        if (AccessLevels[daoAccessLevel] > AccessLevels[projectAccessLevel]) {
-            return daoAccessLevel;
-        } else {
-            return projectAccessLevel;
+        if (daoAccessLevel.includes(AccessType.MANAGE_DAO) || AccessLevels[projectAccessLevel] === 4) {
+            return AccessType.MANAGE_DAO;
+        } else if (daoAccessLevel.includes(AccessType.MANAGE_PROJECT) || AccessLevels[projectAccessLevel] === 3){
+            return AccessType.MANAGE_PROJECT;
+        }else {
+            return AccessType.HIDDEN;
         }
     } else {
-        if (daoAccessLevel === 'manage_dao' || daoAccessLevel === 'manage_project') {
-            return daoAccessLevel;
-        } else {
+        if (daoAccessLevel.includes(AccessType.MANAGE_DAO)) {
+            return AccessType.MANAGE_DAO;
+        } else if (daoAccessLevel.includes(AccessType.MANAGE_PROJECT)) {
+            return AccessType.MANAGE_PROJECT;
+        } 
+        else {
             return projectAccessLevel;
         }
     }

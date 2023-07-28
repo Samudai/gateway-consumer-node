@@ -3,6 +3,16 @@ import { IMember } from '../../projectController/utils/types';
 export enum AccessType {
     HIDDEN = 'hidden',
     VIEW = 'view',
+    MANAGE_PROJECT = 'manage_project',
+    MANAGE_DAO = 'manage_dao',
+    MANAGE_PAYMENT = 'manage_payment',
+    MANAGE_JOB = 'manage_job',
+    MANAGE_FORUM = 'manage_forum',
+}
+
+export enum ProjectAccessType {
+    HIDDEN = 'hidden',
+    VIEW = 'view',
     CREATE_TASK = 'create_task',
     MANAGE_PROJECT = 'manage_project',
     MANAGE_DAO = 'manage_dao',
@@ -11,7 +21,7 @@ export enum AccessType {
 export type ProjectAccess = {
     id?: string;
     project_id: string;
-    access: AccessType;
+    access: ProjectAccessType;
     members: string[];
     roles: string[];
     invite_link: string;
@@ -22,7 +32,7 @@ export type ProjectAccess = {
 export type ProjectAccessResponse = {
     id?: string;
     project_id: string;
-    access: AccessType;
+    access: ProjectAccessType;
     members: IMember[];
     roles: string[];
     invite_link: string;
@@ -53,6 +63,18 @@ export type DAOAccessResponse = {
 };
 
 export type AccessResponse = {
+    access: {
+        manage_dao: boolean;
+        view: boolean;
+        manage_project: boolean;
+        manage_payment: boolean;
+        manage_job: boolean;
+        manage_forum: boolean;
+    };
+    accessLevel: string;
+};
+
+export type ProjAccessResponse = {
     access: {
         manage_dao: boolean;
         view: boolean;

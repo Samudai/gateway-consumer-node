@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import { AccessResponse } from '../controllers/amsController/utils/types';
+import { ProjAccessResponse } from '../controllers/amsController/utils/types';
 import { NotAuthorisedError } from '../errors/authError';
 import { getProjectAccess } from '../lib/accessHelpers';
 import { getProject } from '../lib/project';
@@ -46,7 +46,7 @@ export const projectManageAccess = async (req: Request, res: Response, next: Nex
         if (memberId && memberId === payload.member_id) {
             next();
         } else {
-            const result: AccessResponse = await getProjectAccess(payload.member_id, projectId, daoId);
+            const result: ProjAccessResponse = await getProjectAccess(payload.member_id, projectId, daoId);
             if (!result.access.manage_project) {
                 throw new NotAuthorisedError('Member does not have access for this action');
             } else {

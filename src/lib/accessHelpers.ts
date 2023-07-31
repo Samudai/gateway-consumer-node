@@ -164,11 +164,13 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
 
         if (projectAccessForMember.data === '') {
             projectAccessLevel = daoAccessForMember.data ? ProjectAccessType.VIEW : ProjectAccessType.HIDDEN;
-            const highestAccessLevel = getAccessLevel(daoAccessForMember.data, projectAccessLevel);
+            const daoAccess = getHighestAccess(daoAccessForMember.data);
+            const highestAccessLevel = getAccessLevel(daoAccess, projectAccessLevel);
             memberAccessLevel = highestAccessLevel;
         } else {
-            projectAccessLevel = projectAccessForMember.data;
-            const highestAccessLevel = getAccessLevel(daoAccessForMember.data, projectAccessForMember.data);
+            const projectAccess = getHighestAccess(projectAccessForMember.data);
+            const daoAccess = getHighestAccess(daoAccessForMember.data);
+            const highestAccessLevel = getAccessLevel(daoAccess, projectAccess);
             memberAccessLevel = highestAccessLevel;
         }
 
@@ -254,6 +256,23 @@ export const getMemberAccessForDAO = async (memberId: string, daoId: string) => 
         return accessForMember.data;
     } catch (err) {
         return null;
+    }
+};
+
+export const getHighestAccess = (
+    AccessLevel: AccessType[]
+) => {
+    if(AccessLevel.includes(AccessType.MANAGE_DAO)){
+        return AccessType.MANAGE_DAO
+    }
+    else if(AccessLevel.includes(AccessType.MANAGE_PROJECT)){
+        return AccessType.MANAGE_PROJECT
+    }
+    else if(AccessLevel.includes(AccessType.VIEW)){
+        return AccessType.VIEW
+    }
+    else {
+        return AccessType.HIDDEN
     }
 };
 

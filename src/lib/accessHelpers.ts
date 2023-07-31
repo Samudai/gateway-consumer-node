@@ -168,9 +168,8 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
             const highestAccessLevel = getAccessLevel(daoAccess, projectAccessLevel);
             memberAccessLevel = highestAccessLevel;
         } else {
-            const projectAccess = getHighestAccess(projectAccessForMember.data);
             const daoAccess = getHighestAccess(daoAccessForMember.data);
-            const highestAccessLevel = getAccessLevel(daoAccess, projectAccess);
+            const highestAccessLevel = getAccessLevel(daoAccess, projectAccessForMember.data);
             memberAccessLevel = highestAccessLevel;
         }
 
@@ -308,7 +307,7 @@ export const getVisibilityAccessLevel = (
             return AccessType.MANAGE_PROJECT;
         } 
         else {
-            return projectAccessLevel;
+            return AccessType.VIEW;
         }
     }
 };

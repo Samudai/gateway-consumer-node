@@ -15,6 +15,7 @@ import { MemberEvent } from '../discoveryController/utils/types';
 import { ClanView } from '../memberController/utils/types';
 import { IMember, Task, TaskAssign, TaskResponse, Payout } from './utils/types';
 import { updatePayouts, updatePayout } from '../../lib/project';
+import { ProjectAccessType } from '../amsController/utils/types';
 
 export class TaskController {
     createTask = async (req: Request, res: Response, next: NextFunction) => {
@@ -61,6 +62,17 @@ export class TaskController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update`, {
                 task: task,
             });
+
+            if(task.assignee_member && task.assignee_member?.length > 0) {
+                await Promise.all(task.assignee_member.map(async assignee => {
+                    const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/add/formember`, {
+                        member_id : assignee,
+                        project_id: task.project_id,
+                        access : ProjectAccessType.MANAGE_PROJECT
+                    }); 
+                }))
+            }
+
             new UpdateSuccess(res, 'TASK', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while updating task'));
@@ -93,6 +105,17 @@ export class TaskController {
                 assignee_clan: taskAssign.assignee_clan,
                 updated_by: taskAssign.updated_by,
             });
+
+            if(taskAssign.assignee_member && taskAssign.assignee_member?.length > 0) {
+                await Promise.all(taskAssign.assignee_member.map(async assignee => {
+                    const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/add/formember`, {
+                        member_id : assignee,
+                        project_id: taskAssign.project_id,
+                        access : ProjectAccessType.MANAGE_PROJECT
+                    }); 
+                }))
+            }
+
             new CreateSuccess(res, 'TASK ASSIGNED', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while assigning task'));

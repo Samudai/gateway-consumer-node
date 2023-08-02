@@ -3,7 +3,7 @@ import { Request, Response } from 'express';
 import { getAccessLevel, getMemberAccessForDAO, getVisibilityAccessLevel } from '../../lib/accessHelpers';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { getDepartments } from '../../lib/project';
-import { AccessType } from '../amsController/utils/types';
+import { AccessType, ProjectAccessType } from '../amsController/utils/types';
 import { DAOEventContext, DAOEventType } from '../discoveryController/utils/enums';
 import { DAOEvent } from '../discoveryController/utils/types';
 import { DAODetail, IMember, Project, ProjectColumn, ProjectResponse } from './utils/types';
@@ -88,6 +88,15 @@ export class ProjectController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/update`, {
                 project: project,
             });
+
+            if(project.poc_member_id){
+                await axios.post(`${process.env.SERVICE_PROJECT}/access/add/formember`, {
+                    member_id : project.poc_member_id,
+                    project_id: project.project_id,
+                    access : ProjectAccessType.MANAGE_PROJECT
+                }); 
+            }
+
             res.status(201).send({ message: 'Project updated successfully', data: result.data });
         } catch (err: any) {
             if (err.response) {

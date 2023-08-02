@@ -177,7 +177,7 @@ export const getProjectAccess = async (
             const highestAccessLevel = getAccessLevel(daoAccess, projectAccessLevel);
             memberAccessLevel = highestAccessLevel;
         } else {
-            const projectAccess = getHighestAccess(projectAccessForMember.data);
+            const projectAccess = projectAccessForMember.data;
             const daoAccess = getHighestAccess(daoAccessForMember.data);
             const highestAccessLevel = getAccessLevel(daoAccess, projectAccess);
             memberAccessLevel = highestAccessLevel;

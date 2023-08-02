@@ -217,7 +217,7 @@ export class ProjectController {
                     );
                     highestAccess =
                         highestAccess === 'manage_dao' || highestAccess === 'manage_project'
-                            ? 'manage_project'
+                            ? AccessType.MANAGE_PROJECT
                             : highestAccess;
 
                     if (project.contributors.length > 0) {
@@ -281,7 +281,7 @@ export class ProjectController {
                     );
                     highestAccess =
                         highestAccess === 'manage_dao' || highestAccess === 'manage_project'
-                            ? 'manage_project'
+                            ? AccessType.MANAGE_PROJECT
                             : highestAccess;
                     if (project.contributors.length > 0) {
                         memberList = await bulkMemberMap(project.contributors!);
@@ -668,7 +668,7 @@ export class ProjectController {
                     );
                     highestAccess =
                         highestAccess === 'manage_dao' || highestAccess === 'manage_project'
-                            ? 'manage_project'
+                            ? AccessType.MANAGE_PROJECT
                             : highestAccess;
 
                     if (project.contributors.length > 0) {

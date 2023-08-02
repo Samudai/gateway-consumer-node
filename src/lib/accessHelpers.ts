@@ -1,5 +1,10 @@
 import axios from 'axios';
-import { ProjAccessResponse ,AccessResponse, ProjectAccessType, AccessType } from '../controllers/amsController/utils/types';
+import {
+    ProjAccessResponse,
+    AccessResponse,
+    ProjectAccessType,
+    AccessType,
+} from '../controllers/amsController/utils/types';
 
 // export const mapRolesToUsers = async (discordGuilds: any) => {
 //   //const roles: Roles[]
@@ -47,7 +52,7 @@ enum AccessLevels {
     manage_job = 3,
     manage_forum = 3,
     manage_project = 3,
-    manage_dao = 4
+    manage_dao = 4,
 }
 
 export const getDAOAccessForRole = async (memberId: string, daoId: string): Promise<AccessResponse> => {
@@ -80,24 +85,25 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
             data.accessLevel = 'manage_dao';
             return data;
         } else if (
-        accessForMember.data.includes(AccessType.MANAGE_PROJECT) ||
-        accessForMember.data.includes(AccessType.MANAGE_PAYMENT) ||
-        accessForMember.data.includes(AccessType.MANAGE_JOB) || 
-        accessForMember.data.includes(AccessType.MANAGE_FORUM)) {
+            accessForMember.data.includes(AccessType.MANAGE_PROJECT) ||
+            accessForMember.data.includes(AccessType.MANAGE_PAYMENT) ||
+            accessForMember.data.includes(AccessType.MANAGE_JOB) ||
+            accessForMember.data.includes(AccessType.MANAGE_FORUM)
+        ) {
             data.access.view = true;
-            if (accessForMember.data.includes(AccessType.MANAGE_PROJECT)){
+            if (accessForMember.data.includes(AccessType.MANAGE_PROJECT)) {
                 data.access.manage_project = true;
                 data.accessLevel = 'manage_project';
             }
-            if (accessForMember.data.includes(AccessType.MANAGE_PAYMENT)){
+            if (accessForMember.data.includes(AccessType.MANAGE_PAYMENT)) {
                 data.access.manage_payment = true;
                 data.accessLevel = 'manage_payment';
             }
-            if (accessForMember.data.includes(AccessType.MANAGE_JOB)){
+            if (accessForMember.data.includes(AccessType.MANAGE_JOB)) {
                 data.access.manage_job = true;
                 data.accessLevel = 'manage_job';
             }
-            if (accessForMember.data.includes(AccessType.MANAGE_FORUM)){
+            if (accessForMember.data.includes(AccessType.MANAGE_FORUM)) {
                 data.access.manage_forum = true;
                 data.accessLevel = 'manage_forum';
             }
@@ -113,9 +119,8 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
             };
             data.accessLevel = 'view';
             return data;
-        } 
-        else {
-            if(daoId === process.env.TRIAL_DASHBOARD){
+        } else {
+            if (daoId === process.env.TRIAL_DASHBOARD) {
                 data.access = {
                     manage_dao: false,
                     view: true,
@@ -144,7 +149,11 @@ export const getDAOAccessForRole = async (memberId: string, daoId: string): Prom
     }
 };
 
-export const getProjectAccess = async (memberId: string, projectId: string, daoId: string): Promise<ProjAccessResponse> => {
+export const getProjectAccess = async (
+    memberId: string,
+    projectId: string,
+    daoId: string
+): Promise<ProjAccessResponse> => {
     try {
         const roles = await getRolesForMember(memberId, daoId);
         let memberAccessLevel = '';
@@ -164,11 +173,13 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
 
         if (projectAccessForMember.data === '') {
             projectAccessLevel = daoAccessForMember.data ? ProjectAccessType.VIEW : ProjectAccessType.HIDDEN;
-            const highestAccessLevel = getAccessLevel(daoAccessForMember.data, projectAccessLevel);
+            const daoAccess = getHighestAccess(daoAccessForMember.data);
+            const highestAccessLevel = getAccessLevel(daoAccess, projectAccessLevel);
             memberAccessLevel = highestAccessLevel;
         } else {
-            projectAccessLevel = projectAccessForMember.data;
-            const highestAccessLevel = getAccessLevel(daoAccessForMember.data, projectAccessForMember.data);
+            const projectAccess = projectAccessForMember.data;
+            const daoAccess = getHighestAccess(daoAccessForMember.data);
+            const highestAccessLevel = getAccessLevel(daoAccess, projectAccess);
             memberAccessLevel = highestAccessLevel;
         }
 
@@ -182,7 +193,10 @@ export const getProjectAccess = async (memberId: string, projectId: string, daoI
             accessLevel: 'hidden',
         };
 
-        if (memberAccessLevel === ProjectAccessType.MANAGE_PROJECT || memberAccessLevel === ProjectAccessType.MANAGE_DAO) {
+        if (
+            memberAccessLevel === ProjectAccessType.MANAGE_PROJECT ||
+            memberAccessLevel === ProjectAccessType.MANAGE_DAO
+        ) {
             data.access = {
                 manage_dao: true,
                 view: true,
@@ -257,6 +271,18 @@ export const getMemberAccessForDAO = async (memberId: string, daoId: string) => 
     }
 };
 
+export const getHighestAccess = (AccessLevel: AccessType[]) => {
+    if (AccessLevel.includes(AccessType.MANAGE_DAO)) {
+        return AccessType.MANAGE_DAO;
+    } else if (AccessLevel.includes(AccessType.MANAGE_PROJECT)) {
+        return AccessType.MANAGE_PROJECT;
+    } else if (AccessLevel.includes(AccessType.VIEW)) {
+        return AccessType.VIEW;
+    } else {
+        return AccessType.HIDDEN;
+    }
+};
+
 export const getAccessLevel = (
     daoAccessLevel: keyof typeof AccessLevels,
     projectAccessLevel: keyof typeof AccessLevels
@@ -277,9 +303,9 @@ export const getVisibilityAccessLevel = (
     if (projectVisibility === 'public' || projectType === 'internal') {
         if (daoAccessLevel.includes(AccessType.MANAGE_DAO) || AccessLevels[projectAccessLevel] === 4) {
             return AccessType.MANAGE_DAO;
-        } else if (daoAccessLevel.includes(AccessType.MANAGE_PROJECT) || AccessLevels[projectAccessLevel] === 3){
+        } else if (daoAccessLevel.includes(AccessType.MANAGE_PROJECT) || AccessLevels[projectAccessLevel] === 3) {
             return AccessType.MANAGE_PROJECT;
-        }else {
+        } else {
             return AccessType.HIDDEN;
         }
     } else {
@@ -287,8 +313,7 @@ export const getVisibilityAccessLevel = (
             return AccessType.MANAGE_DAO;
         } else if (daoAccessLevel.includes(AccessType.MANAGE_PROJECT)) {
             return AccessType.MANAGE_PROJECT;
-        } 
-        else {
+        } else {
             return projectAccessLevel;
         }
     }

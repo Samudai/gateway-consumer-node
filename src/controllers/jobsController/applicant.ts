@@ -6,6 +6,7 @@ import { ApplicantType, ApplicantStatusType, JobPayoutStatus, JobStatus } from '
 import { Applicant } from './utils/types';
 import { FetchMemberType } from '../memberController/utils/enums';
 import { Member } from '../memberController/utils/types';
+import { ProjectAccessType } from '../amsController/utils/types';
 
 export class ApplicantController {
     createApplicant = async (req: Request, res: Response, next: NextFunction) => {
@@ -99,6 +100,7 @@ export class ApplicantController {
         try {
             const task_id = req.body.jobAssociatedTaskId;
             const subtask_id = req.body.jobAssociatedSubTaskId;
+            const project_id = req.body.jobAssociatedProjectId;
             const applicant: Applicant = req.body.applicant;
             const type: ApplicantType = req.body.type;
             const result = await axios.post(`${process.env.SERVICE_JOB}/applicant/update/status`, {
@@ -130,6 +132,12 @@ export class ApplicantController {
                             assignee_member: [applicant.member_id],
                             updated_by: applicant.updated_by,
                         });
+
+                        const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/add/formember`, {
+                            member_id : applicant.member_id,
+                            project_id: project_id,
+                            access : ProjectAccessType.MANAGE_PROJECT
+                        }); 
                     }
     
                     if (subtask_id) {
@@ -138,6 +146,12 @@ export class ApplicantController {
                             assignee_member: [applicant.member_id],
                             updated_by: applicant.updated_by,
                         });
+
+                        const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/add/formember`, {
+                            member_id : applicant.member_id,
+                            project_id: project_id,
+                            access : ProjectAccessType.MANAGE_PROJECT
+                        }); 
                     }
     
                     if(job.accepted_applicants == job.req_people_count){

@@ -62,6 +62,17 @@ export class TaskController {
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update`, {
                 task: task,
             });
+
+            if(task.assignee_member && task.assignee_member?.length > 0) {
+                await Promise.all(task.assignee_member.map(async assignee => {
+                    const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/add/formember`, {
+                        member_id : assignee,
+                        project_id: task.project_id,
+                        access : ProjectAccessType.MANAGE_PROJECT
+                    }); 
+                }))
+            }
+
             new UpdateSuccess(res, 'TASK', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while updating task'));

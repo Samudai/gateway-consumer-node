@@ -7,6 +7,8 @@ import cookieSession from 'cookie-session';
 import fileUpload from 'express-fileupload';
 import timeout from 'connect-timeout';
 import { timeoutHandler } from '../middlewares/timeoutHandler';
+import { hmacsha256 } from '../middlewares/hmacsha256';
+
 export class AppConfig {
     app: Express;
 
@@ -18,6 +20,7 @@ export class AppConfig {
         // this.app.use(timeout('5s'));
         // this.app.use(timeoutHandler);
         this.app.use(json());
+        this.app.use(hmacsha256);
         this.app.set('trust proxy', true);
         //this.app.use(cookieParser());
         this.app.use(

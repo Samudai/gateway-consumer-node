@@ -40,17 +40,14 @@ export class AddSuccess extends CustomResponse {
 
 export class FetchSuccess extends CustomResponse {
     constructor(res: Response, name: string, result: any) {
-        if (result.hasOwnProperty('data').hasOwnProperty('data')) {
+        if (result.hasOwnProperty('data') && result.data.hasOwnProperty('data')) {
             super(200, `${name} Fetched Successfully`, res, result.data.data);
         } else if (result.hasOwnProperty('data')) {
             super(200, `${name} Fetched Successfully`, res, result.data);
         } else {
             super(200, `${name} Fetched Successfully`, res, result);
         }
-        res.send({
-            message: this.message,
-            data: this.data,
-        });
+        res.locals.data = this.data; // Update res.locals with the data
     }
 }
 

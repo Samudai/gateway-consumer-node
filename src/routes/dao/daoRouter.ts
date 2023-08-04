@@ -66,7 +66,6 @@ export class DAORouter {
         //DAOProfile
         this.router.post(
             '/create',
-            aesDecryptRequest,
             requireVerifyAuth,
             this.daoProfileController.createDAOProfile,
             aesEncryptResponse,
@@ -94,7 +93,6 @@ export class DAORouter {
         );
         this.router.post(
             '/update',
-            aesDecryptRequest,
             manageDAOAccess,
             this.daoProfileController.updateDAOProfile,
             aesEncryptResponse,
@@ -122,21 +120,18 @@ export class DAORouter {
         );
         this.router.post(
             '/update/onboarding',
-            aesDecryptRequest,
             this.daoProfileController.updateOnBoardingForDAO,
             aesEncryptResponse,
             sendResponse
         );
         this.router.post(
             '/update/profile_picture',
-            aesDecryptRequest,
             this.daoProfileController.updatePFPForDAO,
             aesEncryptResponse,
             sendResponse
         );
         this.router.post(
             '/claimsubdomain',
-            aesDecryptRequest,
             this.daoProfileController.claimSubdomainForDAO,
             aesEncryptResponse,
             sendResponse
@@ -163,18 +158,11 @@ export class DAORouter {
             aesEncryptResponse,
             sendResponse
         );
-        this.router.post(
-            '/update/tags',
-            aesDecryptRequest,
-            this.daoProfileController.updateTagsForDAO,
-            aesEncryptResponse,
-            sendResponse
-        );
+        this.router.post('/update/tags', this.daoProfileController.updateTagsForDAO, aesEncryptResponse, sendResponse);
 
         //DAO member
         this.router.post(
             '/member/create',
-            aesDecryptRequest,
             requireVerifyAuth,
             this.daoMemberController.createDAOMember,
             aesEncryptResponse,
@@ -196,7 +184,6 @@ export class DAORouter {
         );
         this.router.post(
             '/member/createbulk',
-            aesDecryptRequest,
             requireVerifyAuth,
             this.daoMemberController.createBulkDAOMember,
             aesEncryptResponse,
@@ -211,7 +198,6 @@ export class DAORouter {
         //snapshot
         this.router.post(
             '/add/snapshot',
-            aesDecryptRequest,
             manageDAOAccess,
             this.daoProfileController.addSnapshot,
             aesEncryptResponse,
@@ -226,7 +212,6 @@ export class DAORouter {
 
         this.router.post(
             '/add/onboarding/snapshot',
-            aesDecryptRequest,
             this.daoProfileController.addSnapshot,
             aesEncryptResponse,
             sendResponse
@@ -246,7 +231,6 @@ export class DAORouter {
         //DAO role
         this.router.post(
             '/role/create',
-            aesDecryptRequest,
             manageDAOAccess,
             this.daoRoleController.createDAORole,
             aesEncryptResponse,
@@ -269,7 +253,6 @@ export class DAORouter {
         );
         this.router.post(
             '/role/createbulk',
-            aesDecryptRequest,
             requireVerifyAuth,
             this.daoRoleController.createBulkRole,
             aesEncryptResponse,
@@ -277,7 +260,6 @@ export class DAORouter {
         );
         this.router.post(
             '/role/update',
-            aesDecryptRequest,
             manageDAOAccess,
             this.daoRoleController.updateDAORole,
             aesEncryptResponse,
@@ -285,7 +267,6 @@ export class DAORouter {
         );
         this.router.post(
             '/role/updatediscord',
-            aesDecryptRequest,
             requireVerifyAuth,
             this.daoRoleController.updateDiscordRole,
             aesEncryptResponse,
@@ -303,7 +284,6 @@ export class DAORouter {
 
         this.router.post(
             '/memberrole/create',
-            aesDecryptRequest,
             manageDAOAccess,
             this.daoMemberRoleController.create,
             aesEncryptResponse,
@@ -320,7 +300,6 @@ export class DAORouter {
         //DAO social
         this.router.post(
             '/social/create',
-            aesDecryptRequest,
             requireVerifyAuth,
             this.daoSocialController.createSocial,
             aesEncryptResponse,
@@ -335,7 +314,6 @@ export class DAORouter {
         );
         this.router.post(
             '/social/update',
-            aesDecryptRequest,
             manageDAOAccess,
             this.daoSocialController.updateSocial,
             aesEncryptResponse,
@@ -361,7 +339,6 @@ export class DAORouter {
         //Favourties
         this.router.post(
             '/favourites/create',
-            aesDecryptRequest,
             requireVerifyAuth,
             this.daoFavouriteController.createFavourite,
             aesEncryptResponse,
@@ -392,7 +369,6 @@ export class DAORouter {
         //Token
         this.router.post(
             '/token/create',
-            aesDecryptRequest,
             requireVerifyAuth,
             this.daoTokenController.create,
             aesEncryptResponse,
@@ -414,7 +390,6 @@ export class DAORouter {
         );
         this.router.post(
             '/token/update',
-            aesDecryptRequest,
             requireVerifyAuth,
             this.daoTokenController.update,
             aesEncryptResponse,
@@ -424,7 +399,6 @@ export class DAORouter {
         //DAO Invite
         this.router.post(
             '/invite/create',
-            aesDecryptRequest,
             requireVerifyAuth,
             this.daoInviteController.create,
             aesEncryptResponse,
@@ -432,7 +406,6 @@ export class DAORouter {
         );
         this.router.post(
             '/invite/add/member',
-            aesDecryptRequest,
             requireVerifyAuth,
             this.daoInviteController.addMemberByInvite,
             aesEncryptResponse,
@@ -449,7 +422,6 @@ export class DAORouter {
         //DAO Collaboration
         this.router.post(
             '/collaboration/create',
-            aesDecryptRequest,
             manageDAOAccess,
             this.daoCollaborationController.create,
             aesEncryptResponse,
@@ -457,7 +429,6 @@ export class DAORouter {
         );
         this.router.post(
             '/collaboration/update/status',
-            aesDecryptRequest,
             requireVerifyAuth,
             this.daoCollaborationController.updateCollaborationStatus,
             aesEncryptResponse,
@@ -481,7 +452,6 @@ export class DAORouter {
         // DAO Collaboration Pass
         this.router.post(
             '/collaborationpass/create',
-            aesDecryptRequest,
             this.daoCollaborationPassController.create,
             aesEncryptResponse,
             sendResponse
@@ -495,7 +465,6 @@ export class DAORouter {
         );
         this.router.post(
             '/collaborationpass/update',
-            aesDecryptRequest,
             this.daoCollaborationPassController.update,
             aesEncryptResponse,
             sendResponse
@@ -510,14 +479,12 @@ export class DAORouter {
         //Department
         this.router.post(
             '/department/onboarding/createbulk',
-            aesDecryptRequest,
             this.daoDepartmentController.createDepartmentOnboarding,
             aesEncryptResponse,
             sendResponse
         );
         this.router.post(
             '/department/create',
-            aesDecryptRequest,
             manageDAOAccess,
             this.daoDepartmentController.createDepartment,
             aesEncryptResponse,
@@ -541,7 +508,6 @@ export class DAORouter {
         // Blogs
         this.router.post(
             '/blog/create',
-            aesDecryptRequest,
             manageDAOAccess,
             this.daoBlogController.createBlog,
             aesEncryptResponse,
@@ -565,7 +531,6 @@ export class DAORouter {
         // Reviews
         this.router.post(
             '/review/create',
-            aesDecryptRequest,
             requireVerifyAuth,
             this.daoReviewController.createReview,
             aesEncryptResponse,
@@ -593,13 +558,7 @@ export class DAORouter {
             aesEncryptResponse,
             sendResponse
         );
-        this.router.post(
-            '/analytics/dao/add',
-            aesDecryptRequest,
-            this.analyticsController.addAnalytics,
-            aesEncryptResponse,
-            sendResponse
-        );
+        this.router.post('/analytics/dao/add', this.analyticsController.addAnalytics, aesEncryptResponse, sendResponse);
         //Adding the router to the app
         this.app.use('/api/dao', this.router);
     };

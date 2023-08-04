@@ -60,10 +60,7 @@ export class DeleteSuccess extends CustomResponse {
         } else {
             super(200, `${name} Deleted Successfully`, res, result);
         }
-        res.send({
-            message: this.message,
-            data: this.data,
-        });
+        res.locals.data = this.data; // Update res.locals with the data
     }
 }
 
@@ -76,10 +73,7 @@ export class CreateSuccess extends CustomResponse {
         } else {
             super(201, `${name} Created Successfully`, res, result);
         }
-        res.send({
-            message: this.message,
-            data: this.data,
-        });
+        res.locals.data = this.data; // Update res.locals with the data
     }
 }
 

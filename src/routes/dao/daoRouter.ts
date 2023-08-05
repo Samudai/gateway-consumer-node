@@ -205,6 +205,7 @@ export class DAORouter {
         //alaytics
         this.router.get('/analytics/dao/:daoId', this.analyticsController.getAnalyticsForDAO);
         this.router.post('/analytics/dao/add', this.analyticsController.addAnalytics);
+        this.router.get('/analytics/Applicantcount/:daoId', this.analyticsController.getApplicantCountforday)
         //Adding the router to the app
         this.app.use('/api/dao', this.router);
     };

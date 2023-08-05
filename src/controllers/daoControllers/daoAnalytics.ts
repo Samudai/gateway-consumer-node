@@ -32,4 +32,14 @@ export class DAOAnalyticsController {
             next(new ErrorException(err, 'Error while fetching analytics'));
         }
     };
+
+    getApplicantCountforday = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const daoId = req.params.daoId;
+            const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/get/applicantcount/${daoId}`);
+            new FetchSuccess(res, 'Applicant Count Analytics', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching analytics'));
+        }
+    };
 }

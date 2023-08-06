@@ -42,4 +42,24 @@ export class DAOAnalyticsController {
             next(new ErrorException(err, 'Error while fetching analytics'));
         }
     };
+
+    getActiveTaskCountforday = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const daoId = req.params.daoId;
+            const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/getopentasks/${daoId}`);
+            new FetchSuccess(res, 'Task Count Analytics', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching analytics'));
+        }
+    };
+
+    getActiveForumCountforday = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const daoId = req.params.daoId;
+            const result = await axios.get(`${process.env.SERVICE_DISCUSSION}/discussion/getactiveforum/${daoId}`);
+            new FetchSuccess(res, 'Forum Count Analytics', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching analytics'));
+        }
+    };
 }

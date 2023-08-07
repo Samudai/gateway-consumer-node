@@ -16,7 +16,7 @@ export class DiscoveryController {
             let queryTypes: string = req.query.types as string;
             const open_to_collaboration = req.query.open_to_collaboration? (req.query.open_to_collaboration ==='true')? true : false : null;
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 200;
+            const limit = 100;
             const offset = (parseInt(page) - 1) * limit;
             const tags = queryTags ? queryTags.split(',') : [];
             const types = queryTypes ? queryTypes.split(',') : [];
@@ -83,7 +83,7 @@ export class DiscoveryController {
             let queryTags: string = req.query.tags as string;
             const open_for_opportunity = req.query.open_for_opportunity? (req.query.open_for_opportunity ==='true')? true : false : null;
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 200;
+            const limit = 100;
             const offset = (parseInt(page) - 1) * limit;
             const skills = querySkills ? querySkills.split(',') : [];
             const tags = queryTags ? queryTags.split(',') : [];

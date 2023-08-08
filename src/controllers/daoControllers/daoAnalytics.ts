@@ -67,7 +67,7 @@ export class DAOAnalyticsController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/proposal/get/activeproposal/${daoId}`);
-            new FetchSuccess(res, 'Forum Count Analytics', result);
+            new FetchSuccess(res, 'Pending Proposal Count Analytics', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching analytics'));
         }

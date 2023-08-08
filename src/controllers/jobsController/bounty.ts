@@ -94,7 +94,7 @@ export class BountyController {
     listBountyForDao = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 25;
+            const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
             const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/list/${req.params.daoId}`, {
                 limit: limit,
@@ -114,7 +114,7 @@ export class BountyController {
     listBountyForBulkDao = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 25;
+            const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
             const dao_ids = req.body.dao_ids;
             var results = [];
@@ -154,7 +154,7 @@ export class BountyController {
     listCreatedBountyByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 25;
+            const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
             const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/createdby/${req.params.memberId}`, {
                 limit: limit,

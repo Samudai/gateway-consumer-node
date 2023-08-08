@@ -205,9 +205,10 @@ export class DAORouter {
         //alaytics
         this.router.get('/analytics/dao/:daoId', this.analyticsController.getAnalyticsForDAO);
         this.router.post('/analytics/dao/add', this.analyticsController.addAnalytics);
-        this.router.get('/analytics/applicantcount/:daoId', this.analyticsController.getApplicantCountforday)
+        this.router.get('/analytics/applicantcount/:daoId', this.analyticsController.getApplicantCountforday);
         this.router.get('/analytics/get/activetask/:daoId', this.analyticsController.getActiveTaskCountforday);
-        this.router.get('/analytics/get/activeforum/:daoId', this.analyticsController.getActiveForumCountforday)
+        this.router.get('/analytics/get/activeforum/:daoId', this.analyticsController.getActiveForumCountforday);
+        this.router.get('/analytics/get/pendingproposal/:daoId', this.analyticsController.getActiveProposalCountforday);
         //Adding the router to the app
         this.app.use('/api/dao', this.router);
     };

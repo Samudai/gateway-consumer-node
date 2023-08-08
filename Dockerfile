@@ -3,11 +3,15 @@ RUN apk update && apk add bash git && rm -rf /var/cache/apk/*
 
 WORKDIR /app
 
+ARG NPM_TOKEN
+
 COPY . .
 
 # install dependencies
 RUN npm install
 RUN npm run build
+
+RUN rm -f .npmrc
 
 FROM node:16-alpine
 

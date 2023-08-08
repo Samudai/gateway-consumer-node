@@ -123,7 +123,7 @@ export class JobsController {
     getJobCreatedByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 25;
+            const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
             const result = await axios.post(`${process.env.SERVICE_JOB}/job/createdby/${req.params.memberId}`, {
                 limit: limit,
@@ -143,7 +143,7 @@ export class JobsController {
     getJobsForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 25;
+            const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
             const result = await axios.post(`${process.env.SERVICE_JOB}/job/list/${req.params.daoId}`, {
                 limit: limit,
@@ -163,7 +163,7 @@ export class JobsController {
     getJobsForBulkDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 25;
+            const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
             const dao_ids = req.body.dao_ids;
             var results = [];
@@ -188,7 +188,7 @@ export class JobsController {
     getPublicJobs = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 25;
+            const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
             const result: any = await axios.post(`${process.env.SERVICE_JOB}/job/publiclist`, {
                 limit: limit,

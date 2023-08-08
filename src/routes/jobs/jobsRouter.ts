@@ -10,6 +10,7 @@ import { TagController } from '../../controllers/jobsController/tag';
 import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 import { FavouriteBountyController } from '../../controllers/jobsController/favouritebounty';
 import { JobPayoutController } from '../../controllers/jobsController/payout';
+import { AnalyticsController } from '../../controllers/jobsController/analytics';
 
 export class JobsRouter {
     app: Express;
@@ -25,6 +26,7 @@ export class JobsRouter {
     private jobFileRouter: Router;
     private bountyFileRouter: Router;
     private payoutRouter: Router;
+    private analyticsRouter: Router;
 
     private jobController: JobsController;
     private skillController: SkillConroller;
@@ -36,6 +38,7 @@ export class JobsRouter {
     private favouriteBountyController: FavouriteBountyController;
     private jobFileController: JobFileController;
     private payoutController: JobPayoutController;
+    private analyticsController: AnalyticsController;
 
     constructor(app: Express) {
         this.app = app;
@@ -51,6 +54,7 @@ export class JobsRouter {
         this.jobFileRouter = express.Router();
         this.bountyFileRouter = express.Router();
         this.payoutRouter = express.Router();
+        this.analyticsRouter = express.Router();
 
         this.jobController = new JobsController();
         this.skillController = new SkillConroller();
@@ -62,6 +66,7 @@ export class JobsRouter {
         this.favouriteBountyController = new FavouriteBountyController();
         this.jobFileController = new JobFileController();
         this.payoutController = new JobPayoutController();
+        this.analyticsController = new AnalyticsController();
     }
 
     jobsRouter = () => {
@@ -215,6 +220,9 @@ export class JobsRouter {
         this.payoutRouter.delete('/delete/:payoutId', requireVerifyAuth, this.payoutController.deletePayout);
         this.payoutRouter.get('/get/:payoutId', requireVerifyAuth, this.payoutController.getPayoutById);
 
+        // Analytics 
+        this.analyticsRouter.post('/jobstats', this.analyticsController.getJobAppliedCountForMember)
+
         this.app.use('/api/jobs', this.jobRouter);
         this.app.use('/api/jobsFile', this.jobFileRouter);
         this.app.use('/api/skill', this.skillRouter);
@@ -226,5 +234,6 @@ export class JobsRouter {
         this.app.use('/api/favourite', this.favouriteRouter);
         this.app.use('/api/favourite/bounty', this.favouriteBountyRouter);
         this.app.use('/api/jobs/payout', this.payoutRouter);
+        this.app.use('/api/jobs/analytics', this.analyticsRouter);
     };
 }

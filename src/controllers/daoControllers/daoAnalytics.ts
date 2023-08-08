@@ -62,4 +62,14 @@ export class DAOAnalyticsController {
             next(new ErrorException(err, 'Error while fetching analytics'));
         }
     };
+
+    getActiveProposalCountforday = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const daoId = req.params.daoId;
+            const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/proposal/get/activeproposal/${daoId}`);
+            new FetchSuccess(res, 'Pending Proposal Count Analytics', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching analytics'));
+        }
+    };
 }

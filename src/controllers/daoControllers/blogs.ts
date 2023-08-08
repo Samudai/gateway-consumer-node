@@ -21,6 +21,7 @@ export class DAOBlogController {
                 blog,
             });
             new CreateSuccess(res, 'Blog', result);
+            next();
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating a blog'));
         }
@@ -31,6 +32,7 @@ export class DAOBlogController {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/blog/list/${daoId}`);
             new FetchSuccess(res, 'Blog list', result);
+            next();
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a blog'));
         }
@@ -41,6 +43,7 @@ export class DAOBlogController {
             const blogId = req.params.blogId;
             const result = await axios.delete(`${process.env.SERVICE_DAO}/blog/delete/${blogId}`);
             new DeleteSuccess(res, 'Blog', result);
+            next();
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a blog'));
         }

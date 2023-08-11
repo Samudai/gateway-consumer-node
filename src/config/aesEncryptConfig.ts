@@ -7,7 +7,7 @@ export function aesEncryptResponse(req: Request, res: Response, next: NextFuncti
     if (res.locals && res.locals.data) {
         const jsonData = JSON.stringify(res.locals.data);
         const encryptedText = CryptoJS.AES.encrypt(jsonData, secretKey, {}).toString();
-        res.locals.dataToSend = JSON.stringify({ encryptedData: encryptedText });
+        res.locals.dataToSend = { encryptedData: encryptedText };
     }
     next();
 }

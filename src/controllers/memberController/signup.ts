@@ -31,6 +31,11 @@ export class SignupController {
                 discord,
             });
 
+            const memberUsername = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/username`, {
+                member_id: memberId,
+                username: discord.username,
+            });
+
             if (result.status === 200) {
                 try {
                     discord_data = await axios.get(

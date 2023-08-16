@@ -8,7 +8,10 @@ export class DiscoveryController {
     discoverDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             // to get ismember for Dao members
-            const member_id = req.params.memberId;
+            var member_id = req.params.memberId;
+            if (member_id === ":memberId") { 
+                member_id = null!;
+            } 
 
             // todo: optimize this
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
@@ -78,7 +81,10 @@ export class DiscoveryController {
     discoverMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             // to get isconnect for connections 
-            const member_id = req.params.memberId;
+            var member_id = req.params.memberId;
+            if (member_id === ":memberId") { 
+                member_id = null!;
+            }
 
             // filters
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';

@@ -15,6 +15,7 @@ export class DiscoveryController {
             let queryTags: string = req.query.tags as string;
             let queryTypes: string = req.query.types as string;
             const open_to_collaboration = req.query.open_to_collaboration? (req.query.open_to_collaboration ==='true')? true : false : null;
+            const sort = req.query.sort? req.query.sort : "";
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 100;
             const offset = (parseInt(page) - 1) * limit;
@@ -37,7 +38,8 @@ export class DiscoveryController {
                     types,
                     open_to_collaboration,
                     otcFiler,
-                    member_id
+                    member_id,
+                    sort
                 });
             } else {
                 daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
@@ -48,7 +50,8 @@ export class DiscoveryController {
                     types,
                     open_to_collaboration,
                     otcFiler,
-                    member_id
+                    member_id,
+                    sort
                 });
             }
 
@@ -82,6 +85,7 @@ export class DiscoveryController {
             let querySkills: string = req.query.skills as string;
             let queryTags: string = req.query.tags as string;
             const open_for_opportunity = req.query.open_for_opportunity? (req.query.open_for_opportunity ==='true')? true : false : null;
+            const sort = req.query.sort? req.query.sort : "";
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 100;
             const offset = (parseInt(page) - 1) * limit;
@@ -103,7 +107,8 @@ export class DiscoveryController {
                 tags,
                 open_for_opportunity,
                 ofoFilter,
-                member_id
+                member_id,
+                sort
             });
             // const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/member`, {});
             // let discoveryList: DiscoverMemberResponse[] = [];

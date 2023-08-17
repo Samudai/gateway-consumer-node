@@ -88,6 +88,7 @@ export class MemberRouter {
         this.router.post('/update/subdomainrequest', requireVerifyAuth, this.memberController.requestSubdomain);
         this.router.get('/checksubdomain/:subdomain', this.memberController.checkSubdomainForMember);
         this.router.get('/fetchsubdomainbymemberid/:memberId', this.memberController.fetchSubdomainByMemberId);
+        this.router.post('/getbulkmember/discovery', this.memberController.getBulkMembersForDiscovery);
 
         //Tags
         this.router.post('/update/tags', requireVerifyAuth, this.memberController.updateTagsForMember);

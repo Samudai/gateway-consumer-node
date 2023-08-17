@@ -485,6 +485,29 @@ export class DAOProfileController {
         }
     };
 
+    getBulkDaoForDiscovery = async (req: Request, res: Response) => {
+        try{
+            const dao_ids: string[] = req.body.daoIds;
+            const member_id : string = req.body.memberId;
+            const result = await axios.post(`${process.env.SERVICE_DAO}/dao/getbulkdaofordiscovery`, {
+                dao_ids,
+                member_id
+            });
+            return res.status(201).send({
+                message: 'Dao Info successfully fetched',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching daos', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
     fetchSubdomainByDAOId = async (req: Request, res: Response) => {
         try {
             const dao_id = req.params.daoId;

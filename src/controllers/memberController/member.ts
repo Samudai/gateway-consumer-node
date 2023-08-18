@@ -436,13 +436,15 @@ export class MemberController {
         }
     };
 
-    updateNameForMember = async (req: Request, res: Response, next: NextFunction) => {
+    updateNameAndPfpForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.body.memberId;
             const name: string = req.body.name;
-            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/name`, {
+            const profile_picture : string = req.body.profilePicture;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/name&pfp`, {
                 member_id: memberId,
-                name: name,
+                name,
+                profile_picture
             });
             new UpdateSuccess(res, 'MEMBER Name', result);
         } catch (err: any) {

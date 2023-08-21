@@ -187,6 +187,7 @@ export class JobsController {
 
     getPublicJobs = async (req: Request, res: Response, next: NextFunction) => {
         try {
+            const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
             const page: string = req.query.page ? (req.query.page as string) : '1';
             let querySkills: string = req.query.skills as string;
             let queryDaoNames: string = req.query.daoNames as string;
@@ -195,6 +196,7 @@ export class JobsController {
             const skills = querySkills ? querySkills.split(',') : [];
             const dao_names = queryDaoNames? queryDaoNames.split(',') : [];
             const result: any = await axios.post(`${process.env.SERVICE_JOB}/job/publiclist`, {
+                query,
                 skills,
                 dao_names,
                 limit: limit,

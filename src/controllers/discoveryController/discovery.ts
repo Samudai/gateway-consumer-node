@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, FetchSuccess, AddSuccess } from '../../lib/helper/Responsehandler';
-import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent, NewView } from './utils/types';
+import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent, MostActiveResponse, MostViewedResponse, NewView } from './utils/types';
 
 export class DiscoveryController {
     discoverDAO = async (req: Request, res: Response, next: NextFunction) => {
@@ -158,6 +158,74 @@ export class DiscoveryController {
             const result = await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
                 event: event,
             });
+            new CreateSuccess(res, 'Discovery Member Event', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Could not create discovery event'));
+        }
+    };
+
+    fetchTags = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const member_id = req.params.memberId;
+
+            const daoResult1 = await axios.get(`${process.env.SERVICE_ACTIVITY}/engagement/mostactive/dao`)
+            const mostActiveDAO : MostActiveResponse = daoResult1.data.data;
+
+            const daoResult2 = await axios.get(`${process.env.SERVICE_ACTIVITY}/engagement/mostviewed/dao`)
+            const mostViewedDAO : MostViewedResponse = daoResult2.data.data;
+
+            const contributorResult1 = await axios.get(`${process.env.SERVICE_ACTIVITY}/engagement/mostactive/contributor`)
+            const mostActiveContributor : MostActiveResponse = contributorResult1.data.data;
+
+            const contributorResult2 = await axios.get(`${process.env.SERVICE_ACTIVITY}/engagement/mostviewed/contributor`)
+            const mostViewedContributor : MostViewedResponse = contributorResult2.data.data;
+
+            const dao_ids = [mostActiveDAO.link_id, mostViewedDAO.link_id];
+            
+            const member_ids = [mostActiveContributor.link_id, mostViewedContributor.link_id];
+
+            const daoInfoResult = await axios.post(`${process.env.SERVICE_DAO}/dao/getbulkdaofordiscovery`, {
+                dao_ids,
+                member_id
+            });
+            
+            const memberInfoResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkmembersfordiscovery`, {
+                member_ids,
+                member_id
+            });
+            
+            var mostActiveDAOData = {}
+            var mostViewedDAOData = {}
+            var mostActiveContributorData = {} 
+            var mostViewedContributorData = {}
+
+
+            daoInfoResult.data?.data?.forEach((daoInfo: any) => {
+                if( daoInfo.dao_id === mostActiveDAO.link_id){
+                    mostActiveDAOData = daoInfo
+                }
+                if( daoInfo.dao_id === mostViewedDAO.link_id){
+                    mostViewedDAOData = daoInfo
+                }
+            })
+
+            memberInfoResult.data?.data?.forEach((memberInfo : any) => {
+                if( memberInfo.member_id === mostActiveContributor.link_id){
+                    mostActiveContributorData = memberInfo
+                }
+                if( memberInfo.member_id === mostViewedContributor.link_id){
+                    mostViewedContributorData = memberInfo
+                }
+            })
+
+
+            const result = {
+                "mostActiveDAO" : mostActiveDAOData,
+                "mostViewedDAO" : mostViewedDAOData,
+                "mostActiveContributor" : mostActiveContributorData,
+                "mostViewedContributor" : mostViewedContributorData
+            }
+
             new CreateSuccess(res, 'Discovery Member Event', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not create discovery event'));

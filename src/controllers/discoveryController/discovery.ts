@@ -213,27 +213,27 @@ export class DiscoveryController {
                 member_id
             });
             
-            var mostActiveDAOData = {}
-            var mostViewedDAOData = {}
-            var mostActiveContributorData = {} 
-            var mostViewedContributorData = {}
+            const mostActiveDAOData : any = []
+            const mostViewedDAOData : any= []
+            const mostActiveContributorData : any = [] 
+            const mostViewedContributorData : any = []
 
 
             daoInfoResult.data?.data?.forEach((daoInfo: any) => {
                 if( daoInfo.dao_id === mostActiveDAO.link_id){
-                    mostActiveDAOData = daoInfo
+                    mostActiveDAOData.push(daoInfo)
                 }
                 if( daoInfo.dao_id === mostViewedDAO.link_id){
-                    mostViewedDAOData = daoInfo
+                    mostViewedDAOData.push(daoInfo)
                 }
             })
 
             memberInfoResult.data?.data?.forEach((memberInfo : any) => {
                 if( memberInfo.member_id === mostActiveContributor.link_id){
-                    mostActiveContributorData = memberInfo
+                    mostActiveContributorData.push(memberInfo)
                 }
                 if( memberInfo.member_id === mostViewedContributor.link_id){
-                    mostViewedContributorData = memberInfo
+                    mostViewedContributorData.push(memberInfo)
                 }
             })
 

@@ -180,9 +180,28 @@ export class DiscoveryController {
             const contributorResult2 = await axios.get(`${process.env.SERVICE_ACTIVITY}/engagement/mostviewed/contributor`)
             const mostViewedContributor : MostViewedResponse = contributorResult2.data.data;
 
-            const dao_ids = [mostActiveDAO.link_id, mostViewedDAO.link_id];
+            const dao_ids: string[] = [];
+            const member_ids : string[] = [];
+
+            if( mostActiveDAO || mostViewedDAO ){
+                if (mostActiveDAO && mostActiveDAO?.link_id) {
+                    dao_ids.push(mostActiveDAO.link_id);
+                }
+                  
+                if (mostViewedDAO && mostViewedDAO?.link_id) {
+                    dao_ids.push(mostViewedDAO.link_id);
+                }
+            }
             
-            const member_ids = [mostActiveContributor.link_id, mostViewedContributor.link_id];
+            if( mostActiveContributor || mostViewedContributor) {
+                if (mostActiveContributor && mostActiveContributor?.link_id) {
+                    member_ids.push(mostActiveContributor.link_id);
+                }
+                  
+                if (mostViewedContributor && mostViewedContributor?.link_id) {
+                    member_ids.push(mostViewedContributor.link_id);
+                }
+            }
 
             const daoInfoResult = await axios.post(`${process.env.SERVICE_DAO}/dao/getbulkdaofordiscovery`, {
                 dao_ids,

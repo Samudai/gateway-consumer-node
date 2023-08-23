@@ -133,10 +133,18 @@ export class BountyController {
 
     listOpenBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
+            const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
             const page: string = req.query.page ? (req.query.page as string) : '1';
+            let querySkills: string = req.query.skills as string;
+            let queryDaoNames: string = req.query.daoNames as string;
             const limit = 25;
             const offset = (parseInt(page) - 1) * limit;
+            const skills = querySkills ? querySkills.split(',') : [];
+            const dao_names = queryDaoNames? queryDaoNames.split(',') : [];
             const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/openlist`, {
+                query,
+                skills,
+                dao_names,
                 limit: limit,
                 offset: offset,
             });

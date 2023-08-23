@@ -74,7 +74,7 @@ export class MemberRouter {
         );
         this.router.delete('/delete/:memberId', requireVerifyAuth, this.memberController.deleteMember);
         this.router.get('/checkusername/:username', this.memberController.checkUserName);
-        this.router.post('/update/name', requireVerifyAuth, this.memberController.updateNameForMember);
+        this.router.post('/update/name&pfp', requireVerifyAuth, this.memberController.updateNameAndPfpForMember);
         this.router.post('/update/ceramic', requireVerifyAuth, this.memberController.updateCeramicStream);
         this.router.post('/update/subdomain', requireVerifyAuth, this.memberController.updateSubdomainForMember);
         this.router.post('/update/claimnft', requireVerifyAuth, this.memberController.updateClaimNFT);
@@ -88,6 +88,7 @@ export class MemberRouter {
         this.router.post('/update/subdomainrequest', requireVerifyAuth, this.memberController.requestSubdomain);
         this.router.get('/checksubdomain/:subdomain', this.memberController.checkSubdomainForMember);
         this.router.get('/fetchsubdomainbymemberid/:memberId', this.memberController.fetchSubdomainByMemberId);
+        this.router.post('/getbulkmember/discovery', this.memberController.getBulkMembersForDiscovery);
 
         //Tags
         this.router.post('/update/tags', requireVerifyAuth, this.memberController.updateTagsForMember);

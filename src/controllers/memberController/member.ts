@@ -329,6 +329,29 @@ export class MemberController {
         }
     };
 
+    getBulkMembersForDiscovery = async (req: Request, res: Response) => {
+        try{
+            const member_ids: string[] = req.body.memberIds;
+            const member_id : string = req.body.memberId;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkmembersfordiscovery`, {
+                member_ids,
+                member_id
+            });
+            return res.status(201).send({
+                message: 'Members Info successfully fetched',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching members', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
     getInviteCountForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -413,13 +436,15 @@ export class MemberController {
         }
     };
 
-    updateNameForMember = async (req: Request, res: Response, next: NextFunction) => {
+    updateNameAndPfpForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.body.memberId;
             const name: string = req.body.name;
-            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/name`, {
+            const profile_picture : string = req.body.profilePicture;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/name&pfp`, {
                 member_id: memberId,
-                name: name,
+                name,
+                profile_picture
             });
             new UpdateSuccess(res, 'MEMBER Name', result);
         } catch (err: any) {

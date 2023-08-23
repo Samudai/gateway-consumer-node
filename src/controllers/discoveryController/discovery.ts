@@ -2,21 +2,25 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, FetchSuccess, AddSuccess } from '../../lib/helper/Responsehandler';
-import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent, NewView } from './utils/types';
+import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent, MostActiveResponse, MostViewedResponse, NewView } from './utils/types';
 
 export class DiscoveryController {
     discoverDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             // to get ismember for Dao members
-            const member_id = req.params.memberId;
+            var member_id = req.params.memberId;
+            if (member_id === ":memberId") { 
+                member_id = null!;
+            } 
 
             // todo: optimize this
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
             let queryTags: string = req.query.tags as string;
             let queryTypes: string = req.query.types as string;
             const open_to_collaboration = req.query.open_to_collaboration? (req.query.open_to_collaboration ==='true')? true : false : null;
+            const sort = req.query.sort? req.query.sort : "";
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 100;
+            const limit = 30;
             const offset = (parseInt(page) - 1) * limit;
             const tags = queryTags ? queryTags.split(',') : [];
             const types = queryTypes ? queryTypes.split(',') : [];
@@ -37,7 +41,8 @@ export class DiscoveryController {
                     types,
                     open_to_collaboration,
                     otcFiler,
-                    member_id
+                    member_id,
+                    sort
                 });
             } else {
                 daoSearchResult = await axios.post(`${process.env.SERVICE_DAO}/dao/search`, {
@@ -48,7 +53,8 @@ export class DiscoveryController {
                     types,
                     open_to_collaboration,
                     otcFiler,
-                    member_id
+                    member_id,
+                    sort
                 });
             }
 
@@ -75,15 +81,19 @@ export class DiscoveryController {
     discoverMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             // to get isconnect for connections 
-            const member_id = req.params.memberId;
+            var member_id = req.params.memberId;
+            if (member_id === ":memberId") { 
+                member_id = null!;
+            }
 
             // filters
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
             let querySkills: string = req.query.skills as string;
             let queryTags: string = req.query.tags as string;
             const open_for_opportunity = req.query.open_for_opportunity? (req.query.open_for_opportunity ==='true')? true : false : null;
+            const sort = req.query.sort? req.query.sort : "";
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 100;
+            const limit = 30;
             const offset = (parseInt(page) - 1) * limit;
             const skills = querySkills ? querySkills.split(',') : [];
             const tags = queryTags ? queryTags.split(',') : [];
@@ -103,7 +113,8 @@ export class DiscoveryController {
                 tags,
                 open_for_opportunity,
                 ofoFilter,
-                member_id
+                member_id,
+                sort
             });
             // const discovery = await axios.post(`${process.env.SERVICE_DISCOVERY}/discovery/member`, {});
             // let discoveryList: DiscoverMemberResponse[] = [];
@@ -147,6 +158,93 @@ export class DiscoveryController {
             const result = await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
                 event: event,
             });
+            new CreateSuccess(res, 'Discovery Member Event', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Could not create discovery event'));
+        }
+    };
+
+    fetchTags = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const member_id = req.params.memberId;
+
+            const daoResult1 = await axios.get(`${process.env.SERVICE_ACTIVITY}/engagement/mostactive/dao`)
+            const mostActiveDAO : MostActiveResponse = daoResult1.data.data;
+
+            const daoResult2 = await axios.get(`${process.env.SERVICE_ACTIVITY}/engagement/mostviewed/dao`)
+            const mostViewedDAO : MostViewedResponse = daoResult2.data.data;
+
+            const contributorResult1 = await axios.get(`${process.env.SERVICE_ACTIVITY}/engagement/mostactive/contributor`)
+            const mostActiveContributor : MostActiveResponse = contributorResult1.data.data;
+
+            const contributorResult2 = await axios.get(`${process.env.SERVICE_ACTIVITY}/engagement/mostviewed/contributor`)
+            const mostViewedContributor : MostViewedResponse = contributorResult2.data.data;
+
+            const dao_ids: string[] = [];
+            const member_ids : string[] = [];
+
+            if( mostActiveDAO || mostViewedDAO ){
+                if (mostActiveDAO && mostActiveDAO?.link_id) {
+                    dao_ids.push(mostActiveDAO.link_id);
+                }
+                  
+                if (mostViewedDAO && mostViewedDAO?.link_id) {
+                    dao_ids.push(mostViewedDAO.link_id);
+                }
+            }
+            
+            if( mostActiveContributor || mostViewedContributor) {
+                if (mostActiveContributor && mostActiveContributor?.link_id) {
+                    member_ids.push(mostActiveContributor.link_id);
+                }
+                  
+                if (mostViewedContributor && mostViewedContributor?.link_id) {
+                    member_ids.push(mostViewedContributor.link_id);
+                }
+            }
+
+            const daoInfoResult = await axios.post(`${process.env.SERVICE_DAO}/dao/getbulkdaofordiscovery`, {
+                dao_ids,
+                member_id
+            });
+            
+            const memberInfoResult = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkmembersfordiscovery`, {
+                member_ids,
+                member_id
+            });
+            
+            const mostActiveDAOData : any = []
+            const mostViewedDAOData : any= []
+            const mostActiveContributorData : any = [] 
+            const mostViewedContributorData : any = []
+
+
+            daoInfoResult.data?.data?.forEach((daoInfo: any) => {
+                if( daoInfo.dao_id === mostActiveDAO.link_id){
+                    mostActiveDAOData.push(daoInfo)
+                }
+                if( daoInfo.dao_id === mostViewedDAO.link_id){
+                    mostViewedDAOData.push(daoInfo)
+                }
+            })
+
+            memberInfoResult.data?.data?.forEach((memberInfo : any) => {
+                if( memberInfo.member_id === mostActiveContributor.link_id){
+                    mostActiveContributorData.push(memberInfo)
+                }
+                if( memberInfo.member_id === mostViewedContributor.link_id){
+                    mostViewedContributorData.push(memberInfo)
+                }
+            })
+
+
+            const result = {
+                "mostActiveDAO" : mostActiveDAOData,
+                "mostViewedDAO" : mostViewedDAOData,
+                "mostActiveContributor" : mostActiveContributorData,
+                "mostViewedContributor" : mostViewedContributorData
+            }
+
             new CreateSuccess(res, 'Discovery Member Event', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Could not create discovery event'));

@@ -24,6 +24,7 @@ export class DiscoveryRouter {
         this.router.get('/member/:memberId', this.discoveryController.discoverMember);
         this.router.post('/dao/event/create', this.discoveryController.createDAOEvent);
         this.router.post('/member/event/create', this.discoveryController.createMemberEvent);
+        this.router.get('/fetch/tags/:memberId', this.discoveryController.fetchTags);
 
         this.router.post('/views/add', this.discoveryController.addDiscoveryViews);
 

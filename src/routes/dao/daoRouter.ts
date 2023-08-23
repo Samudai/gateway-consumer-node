@@ -74,6 +74,7 @@ export class DAORouter {
         this.router.post('/update/profile_picture', this.daoProfileController.updatePFPForDAO);
         this.router.post('/claimsubdomain', this.daoProfileController.claimSubdomainForDAO);
         this.router.get('/checksubdomain/:subdomain', this.daoProfileController.checkSubdomainForDAO);
+        this.router.post('/getbulkdao/discovery', this.daoProfileController.getBulkDaoForDiscovery);
 
         this.router.get('/fetchsubdomainbydaoid/:daoId', this.daoProfileController.fetchSubdomainByDAOId);
 

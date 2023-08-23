@@ -20,7 +20,7 @@ export class DiscoveryController {
             const open_to_collaboration = req.query.open_to_collaboration? (req.query.open_to_collaboration ==='true')? true : false : null;
             const sort = req.query.sort? req.query.sort : "";
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 10;
+            const limit = 30;
             const offset = (parseInt(page) - 1) * limit;
             const tags = queryTags ? queryTags.split(',') : [];
             const types = queryTypes ? queryTypes.split(',') : [];
@@ -93,7 +93,7 @@ export class DiscoveryController {
             const open_for_opportunity = req.query.open_for_opportunity? (req.query.open_for_opportunity ==='true')? true : false : null;
             const sort = req.query.sort? req.query.sort : "";
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 10;
+            const limit = 30;
             const offset = (parseInt(page) - 1) * limit;
             const skills = querySkills ? querySkills.split(',') : [];
             const tags = queryTags ? queryTags.split(',') : [];

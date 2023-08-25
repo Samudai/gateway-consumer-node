@@ -3,7 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { mapMemberToUsername } from '../../lib/memberUtils';
-import { Review, ReviewResponse } from './utils/types';
+import { Review, ReviewResponse } from '@samudai_xyz/gateway-consumer-types';
 
 export class DAOReviewController {
     createReview = async (req: Request, res: Response, next: NextFunction) => {

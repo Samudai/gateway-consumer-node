@@ -1,8 +1,15 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
-import { Discussion, DiscussionResponse, Message, MessageResponse, Participant, UpdateBookmark, BulkParticipantRequest } from './utils/types';
-import { DiscordController } from '../discordController/discord';
+import {
+    Discussion,
+    DiscussionResponse,
+    Message,
+    MessageResponse,
+    Participant,
+    UpdateBookmark,
+    BulkParticipantRequest,
+} from '@samudai_xyz/gateway-consumer-types';
 
 export class DiscussionController {
     create = async (req: Request, res: Response) => {

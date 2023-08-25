@@ -1,6 +1,5 @@
 import axios from 'axios';
 import { Request, Response, NextFunction } from 'express';
-import { MemberOnboardingFlowStep } from '../../utils/enums';
 
 export class GithubController {
     serviceGithub = `${process.env.SERVICE_PLUGIN}/plugins/github`;

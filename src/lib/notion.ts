@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { NotionDatabase } from '../controllers/pluginController/utils/types';
+import { NotionDatabase } from '@samudai_xyz/gateway-consumer-types';
 import { PageObjectResponse } from '../utils/notionApiEndpoint';
 import { AuthResponse } from '../utils/types';
 

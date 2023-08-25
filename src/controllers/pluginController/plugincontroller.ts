@@ -1,8 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import { mapMemberToUsername } from '../../lib/memberUtils';
-import { PluginType } from './utils/enums';
-import { Plugin } from './utils/types';
+import { Plugin, PluginsEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export class PluginController {
     getPluginListForDAO = async (req: Request, res: Response, next: NextFunction) => {
@@ -13,20 +12,20 @@ export class PluginController {
             //notion
             const notionResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/notion/exists/${link_id}`);
             pluginList.push({
-                pluginType: PluginType.NOTION,
+                pluginType: PluginsEnums.PluginType.NOTION,
                 connected: notionResult.data.exists,
             });
 
             const gcalResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/gcal/exists/${link_id}`);
             pluginList.push({
-                pluginType: PluginType.GCAL,
+                pluginType: PluginsEnums.PluginType.GCAL,
                 connected: gcalResult.data.exists,
                 value: gcalResult.data.email,
             });
 
             const githubResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/githubapp/exists/${link_id}`);
             pluginList.push({
-                pluginType: PluginType.GITHUBAPP,
+                pluginType: PluginsEnums.PluginType.GITHUBAPP,
                 connected: githubResult.data.exists,
                 value: githubResult.data.username,
             });
@@ -34,13 +33,13 @@ export class PluginController {
             const twitterResult = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/verified/${link_id}`);
             if (twitterResult.data.data) {
                 pluginList.push({
-                    pluginType: PluginType.TWITTER,
+                    pluginType: PluginsEnums.PluginType.TWITTER,
                     connected: true,
                     value: twitterResult.data.data.twitter.username,
                 });
             } else {
                 pluginList.push({
-                    pluginType: PluginType.TWITTER,
+                    pluginType: PluginsEnums.PluginType.TWITTER,
                     connected: false,
                 });
             }
@@ -48,22 +47,22 @@ export class PluginController {
             const daoResult = await axios.get(`${process.env.SERVICE_DAO}/dao/${link_id}`);
             daoResult.data.dao.guild_id !== ''
                 ? pluginList.push({
-                      pluginType: PluginType.DISCORD,
+                      pluginType: PluginsEnums.PluginType.DISCORD,
                       connected: true,
                       value: daoResult.data.dao.name,
                   })
                 : pluginList.push({
-                      pluginType: PluginType.DISCORD,
+                      pluginType: PluginsEnums.PluginType.DISCORD,
                       connected: false,
                   });
             daoResult.data.dao.snapshot
                 ? pluginList.push({
-                      pluginType: PluginType.SNAPSHOT,
+                      pluginType: PluginsEnums.PluginType.SNAPSHOT,
                       connected: true,
                       value: daoResult.data.dao.snapshot,
                   })
                 : pluginList.push({
-                      pluginType: PluginType.SNAPSHOT,
+                      pluginType: PluginsEnums.PluginType.SNAPSHOT,
                       connected: false,
                   });
 
@@ -74,19 +73,19 @@ export class PluginController {
                 );
                 if (gnosisProvider) {
                     pluginList.push({
-                        pluginType: PluginType.GNOSIS,
+                        pluginType: PluginsEnums.PluginType.GNOSIS,
                         connected: true,
                         value: gnosisProvider.address,
                     });
                 } else {
                     pluginList.push({
-                        pluginType: PluginType.GNOSIS,
+                        pluginType: PluginsEnums.PluginType.GNOSIS,
                         connected: false,
                     });
                 }
             } else {
                 pluginList.push({
-                    pluginType: PluginType.GNOSIS,
+                    pluginType: PluginsEnums.PluginType.GNOSIS,
                     connected: false,
                 });
             }
@@ -118,20 +117,20 @@ export class PluginController {
             //notion
             const notionResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/notion/exists/${member_id}`);
             pluginList.push({
-                pluginType: PluginType.NOTION,
+                pluginType: PluginsEnums.PluginType.NOTION,
                 connected: notionResult.data.exists,
             });
 
             const gcalResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/gcal/exists/${member_id}`);
             pluginList.push({
-                pluginType: PluginType.GCAL,
+                pluginType: PluginsEnums.PluginType.GCAL,
                 connected: gcalResult.data.exists,
                 value: gcalResult.data.email,
             });
 
             const githubResult = await axios.get(`${process.env.SERVICE_PLUGIN}/plugins/github/exists/${member_id}`);
             pluginList.push({
-                pluginType: PluginType.GITHUB,
+                pluginType: PluginsEnums.PluginType.GITHUB,
                 connected: githubResult.data.exists,
                 value: githubResult.data.username,
             });
@@ -147,7 +146,7 @@ export class PluginController {
 
             const discord = await axios.get(`${process.env.SERVICE_MEMBER}/member/discord/exist/${member_id}`);
             pluginList.push({
-                pluginType: PluginType.DISCORD,
+                pluginType: PluginsEnums.PluginType.DISCORD,
                 connected: discord.data.exist,
                 value: discord.data.username,
             });

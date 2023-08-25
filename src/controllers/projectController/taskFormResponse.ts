@@ -9,8 +9,8 @@ import {
     TaskFormResponse,
     TaskResponse,
     UpdateResponseColumn,
-    UpdateResponsePosition
-} from './utils/types';
+    UpdateResponsePosition,
+} from '@samudai_xyz/gateway-consumer-types';
 
 export class TaskFormResponseController {
     createTaskFormResponse = async (req: Request, res: Response, next: NextFunction) => {

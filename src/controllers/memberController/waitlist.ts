@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateWaitlistEntry } from '@samudai_xyz/gateway-consumer-types';
 import {
     AddSuccess,
     CreateSuccess,
@@ -12,7 +13,7 @@ import {
 export class WaitlistController {
     createEntry = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const email = req.params.email;
+            const email: CreateWaitlistEntry['email'] = req.params.email;
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/waitlist/create`, {
                 email: email,
             });

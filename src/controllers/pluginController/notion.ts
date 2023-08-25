@@ -2,12 +2,8 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import { getDAOForMember } from '../../lib/daoHelpers';
 import { auth, getAllDatabase, getDatabase, getDatabaseProperties, getPages } from '../../lib/notion';
-import {
-    createProjectFromNotion,
-    createTaskFromNotion
-} from '../../lib/project';
-import { MemberOnboardingFlowStep } from '../../utils/enums';
-import { CreateNotionTaskParam, PropertyValue } from './utils/types';
+import { createProjectFromNotion, createTaskFromNotion } from '../../lib/project';
+import { CreateNotionTaskParam, PropertyValue } from '@samudai_xyz/gateway-consumer-types';
 
 export class NotionController {
     serviceNotion = `${process.env.SERVICE_PLUGIN}/plugins/notion`;

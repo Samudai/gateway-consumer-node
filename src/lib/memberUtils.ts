@@ -1,8 +1,6 @@
 import axios from 'axios';
 import { redis } from '../config/redisConfig';
-import { FetchMemberType } from '../controllers/memberController/utils/enums';
-import { MemberResponse } from '../controllers/memberController/utils/types';
-import { IMember } from '../controllers/projectController/utils/types';
+import { IMember, MemberResponse, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export const mapMemberToUsername = async (memberId: string): Promise<MemberResponse | null> => {
     try {
@@ -13,7 +11,7 @@ export const mapMemberToUsername = async (memberId: string): Promise<MemberRespo
             return memberObj;
         } else {
             const memberResponse = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                type: FetchMemberType.MEMBER_ID,
+                type: MembersEnums.FetchMemberType.MEMBER_ID,
                 member_id: memberId,
             });
 
@@ -70,7 +68,7 @@ export const getMembersDefaultAddress = async (memberIds: string[]): Promise<str
 export const getMemberByWallet = async (walletAddress: string): Promise<MemberResponse | undefined> => {
     try {
         const memberResponse = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-            type: FetchMemberType.WALLET_ADDRESS,
+            type: MembersEnums.FetchMemberType.WALLET_ADDRESS,
             wallet_address: walletAddress,
         });
 

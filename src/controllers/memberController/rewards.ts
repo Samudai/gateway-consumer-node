@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { FetchSuccess, UniversalSuccess } from '../../lib/helper/Responsehandler';
-import { MemberReward } from './utils/types';
+import { MemberReward } from '@samudai_xyz/gateway-consumer-types';
 
 export class MemberRewardController {
     createReward = async (req: Request, res: Response, next: NextFunction) => {

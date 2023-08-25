@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import { ProjAccessResponse } from '../controllers/amsController/utils/types';
+import { ProjAccessResponse } from '@samudai_xyz/gateway-consumer-types';
 import { NotAuthorisedError } from '../errors/authError';
 import { getProjectAccess } from '../lib/accessHelpers';
 import { getProject } from '../lib/project';
@@ -120,9 +120,9 @@ export const projectViewAccess = async (req: Request, res: Response, next: NextF
             throw new NotAuthorisedError('Project not found');
         }
 
-        if(projectData.type === 'member'){
+        if (projectData.type === 'member') {
             next();
-        }else{
+        } else {
             const daoId = projectData.type === 'dao' ? projectData.link_id : '';
 
             const payload = jwt.verify(jwtToken, process.env.JWT_KEY!) as MemberPayload;

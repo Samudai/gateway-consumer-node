@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Activity , Feedback} from './utils/types';
+import { Activity, Feedback } from '@samudai_xyz/gateway-consumer-types';
 
 export class ActivityController {
     createActivity = async (req: Request, res: Response) => {
@@ -165,9 +165,9 @@ export class ActivityController {
 
     addFeedbackForSamudai = async (req: Request, res: Response) => {
         try {
-            const feedback : Feedback = req.body.feedback;
+            const feedback: Feedback = req.body.feedback;
             const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/feedback/samudai/add`, {
-                feedback
+                feedback,
             });
             res.status(200).send({ message: 'Feedback added successfully', data: result.data.data });
         } catch (err: any) {

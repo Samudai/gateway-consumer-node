@@ -1,11 +1,17 @@
 import axios from 'axios';
-import { CreateNotionTaskParam } from '../controllers/pluginController/utils/types';
-import { LinkType, ProjectType, TaskStatus, Visibility } from '../controllers/projectController/utils/enums';
-import { IMember, Project, Task, TaskFormResponse } from '../controllers/projectController/utils/types';
-import { NotionTaskResponse } from '../utils/types';
+import {
+    CreateNotionTaskParam,
+    ProjectEnums,
+    NotionTaskResponse,
+    ProjectResponse,
+    Payout,
+    IMember,
+    Project,
+    Task,
+    TaskFormResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import { bulkMemberMap } from './memberUtils';
 import { getMemberIDs } from './notion';
-import { ProjectResponse, Payout } from '../controllers/projectController/utils/types';
 
 const projectService = process.env.SERVICE_PROJECT;
 
@@ -25,11 +31,11 @@ export const createProjectFromNotion = async (
         const project: Project = {
             project_id: '',
             link_id: dao_id,
-            type: LinkType.DAO,
-            project_type: ProjectType.DEFAULT,
+            type: ProjectEnums.LinkType.DAO,
+            project_type: ProjectEnums.ProjectType.DEFAULT,
             title: database.title[0].plain_text,
             description: description,
-            visibility: Visibility.PRIVATE,
+            visibility: ProjectEnums.Visibility.PRIVATE,
             created_by: member_id,
             department: department,
             completed: false,
@@ -77,23 +83,23 @@ export const createTaskFromNotion = async (params: CreateNotionTaskParam, pages:
                 } else if (data.type == 'select' && property == params.notion_property) {
                     params.property.forEach((notionProperty) => {
                         if (data.select?.name == notionProperty.value) {
-                            if (notionProperty.field == TaskStatus.BACKLOG) {
+                            if (notionProperty.field == ProjectEnums.TaskStatus.BACKLOG) {
                                 task.col = 1;
                                 task.position = magicNumber * backlogCount;
                                 backlogCount += 1.0;
-                            } else if (notionProperty.field == TaskStatus.TODO) {
+                            } else if (notionProperty.field == ProjectEnums.TaskStatus.TODO) {
                                 task.col = 2;
                                 task.position = magicNumber * todoCount;
                                 todoCount += 1.0;
-                            } else if (notionProperty.field == TaskStatus.IN_PROGRESS) {
+                            } else if (notionProperty.field == ProjectEnums.TaskStatus.IN_PROGRESS) {
                                 task.col = 3;
                                 task.position = magicNumber * inProgressCount;
                                 inProgressCount += 1.0;
-                            } else if (notionProperty.field == TaskStatus.IN_REVIEW) {
+                            } else if (notionProperty.field == ProjectEnums.TaskStatus.IN_REVIEW) {
                                 task.col = 4;
                                 task.position = magicNumber * inReviewCount;
                                 inReviewCount += 1.0;
-                            } else if (notionProperty.field == TaskStatus.DONE) {
+                            } else if (notionProperty.field == ProjectEnums.TaskStatus.DONE) {
                                 task.col = 5;
                                 task.position = magicNumber * doneCount;
                                 doneCount += 1.0;
@@ -211,71 +217,69 @@ export const getProject = async (project_id: string): Promise<Project | null> =>
     }
 };
 
-export const getDepartments = async (projects : ProjectResponse[]) : Promise<any | null>  => {
+export const getDepartments = async (projects: ProjectResponse[]): Promise<any | null> => {
     try {
         const departments = projects
-                    .filter((project: any) => project.department)
-                    .map((project: any) => {
-                        return {
-                            dao_id: project.link_id,
-                            department_id: project.department,
-                        };
-                    });
+            .filter((project: any) => project.department)
+            .map((project: any) => {
+                return {
+                    dao_id: project.link_id,
+                    department_id: project.department,
+                };
+            });
 
-                const depMap = new Map();
-                await Promise.all(
-                    departments.map(async (department: any) => {
-                        const departmentResponse = await axios.get(
-                            `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
-                        );
-                        departmentResponse.data.forEach((dep: any) => {
-                            if (dep.department_id === department.department_id) {
-                                depMap.set(dep.department_id, dep.name);
-                            }
-                        });
-                    })
+        const depMap = new Map();
+        await Promise.all(
+            departments.map(async (department: any) => {
+                const departmentResponse = await axios.get(
+                    `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
                 );
-                return depMap;
-    }
-    catch(err){
+                departmentResponse.data.forEach((dep: any) => {
+                    if (dep.department_id === department.department_id) {
+                        depMap.set(dep.department_id, dep.name);
+                    }
+                });
+            })
+        );
+        return depMap;
+    } catch (err) {
         return err;
     }
-}
+};
 
 export const updatePayouts = async (payouts: Payout[]) => {
-    try{
+    try {
         const updatedPayouts = await Promise.all(
             payouts?.map(async (payout: Payout) => {
-              const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payout.provider_id}`);
-              if (resp.data.provider) {
-                return { ...payout, provider_exists: true, provider : resp.data.provider };
-              } else {
-                return { ...payout, provider_exists: false };
-              }
+                const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payout.provider_id}`);
+                if (resp.data.provider) {
+                    return { ...payout, provider_exists: true, provider: resp.data.provider };
+                } else {
+                    return { ...payout, provider_exists: false };
+                }
             })
-          );
-          return updatedPayouts;
-    }
-    catch(err){
+        );
+        return updatedPayouts;
+    } catch (err) {
         return err;
     }
-   
-  }
+};
 
-  export const updatePayout = async (data: any) => {
-    try{
-        const updatedPayouts = await Promise.all(data?.payout?.map(async (payout: Payout) => {
-            const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payout.provider_id}`);
-            if (resp.data.provider) {
-              return { ...payout, provider_exists: true, provider : resp.data.provider };
-            } else {
-              return { ...payout, provider_exists: false };
-            }
-          }));
-        
-          return { ...data, payout: updatedPayouts };
-    }
-    catch(err){
+export const updatePayout = async (data: any) => {
+    try {
+        const updatedPayouts = await Promise.all(
+            data?.payout?.map(async (payout: Payout) => {
+                const resp = await axios.get(`${process.env.SERVICE_DAO}/provider/exists/${payout.provider_id}`);
+                if (resp.data.provider) {
+                    return { ...payout, provider_exists: true, provider: resp.data.provider };
+                } else {
+                    return { ...payout, provider_exists: false };
+                }
+            })
+        );
+
+        return { ...data, payout: updatedPayouts };
+    } catch (err) {
         return err;
     }
-  }
+};

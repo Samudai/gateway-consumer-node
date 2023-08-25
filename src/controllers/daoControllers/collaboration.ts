@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { Collaboration } from './utils/types';
+import { Collaboration } from '@samudai_xyz/gateway-consumer-types';
 
 export class DAOCollaborationController {
     create = async (req: Request, res: Response, next: NextFunction) => {
@@ -36,7 +36,7 @@ export class DAOCollaborationController {
             const result = await axios.post(`${process.env.SERVICE_DAO}/collaboration/update/status`, {
                 collaboration_id,
                 replying_member_id,
-                status
+                status,
             });
             new UpdateSuccess(res, 'DAO Collaboration', result);
         } catch (err: any) {

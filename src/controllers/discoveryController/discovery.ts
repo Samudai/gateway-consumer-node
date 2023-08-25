@@ -32,7 +32,7 @@ export class DiscoveryController {
                 : null;
             const sort = req.query.sort ? req.query.sort : '';
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 10;
+            const limit = 30;
             const offset = (parseInt(page) - 1) * limit;
             const tags = queryTags ? queryTags.split(',') : [];
             const types = queryTypes ? queryTypes.split(',') : [];
@@ -109,7 +109,7 @@ export class DiscoveryController {
                 : null;
             const sort = req.query.sort ? req.query.sort : '';
             const page: string = req.query.page ? (req.query.page as string) : '1';
-            const limit = 10;
+            const limit = 30;
             const offset = (parseInt(page) - 1) * limit;
             const skills = querySkills ? querySkills.split(',') : [];
             const tags = queryTags ? queryTags.split(',') : [];
@@ -200,9 +200,28 @@ export class DiscoveryController {
             );
             const mostViewedContributor: MostViewedResponse = contributorResult2.data.data;
 
-            const dao_ids = [mostActiveDAO.link_id, mostViewedDAO.link_id];
+            const dao_ids: string[] = [];
+            const member_ids: string[] = [];
 
-            const member_ids = [mostActiveContributor.link_id, mostViewedContributor.link_id];
+            if (mostActiveDAO || mostViewedDAO) {
+                if (mostActiveDAO && mostActiveDAO?.link_id) {
+                    dao_ids.push(mostActiveDAO.link_id);
+                }
+
+                if (mostViewedDAO && mostViewedDAO?.link_id) {
+                    dao_ids.push(mostViewedDAO.link_id);
+                }
+            }
+
+            if (mostActiveContributor || mostViewedContributor) {
+                if (mostActiveContributor && mostActiveContributor?.link_id) {
+                    member_ids.push(mostActiveContributor.link_id);
+                }
+
+                if (mostViewedContributor && mostViewedContributor?.link_id) {
+                    member_ids.push(mostViewedContributor.link_id);
+                }
+            }
 
             const daoInfoResult = await axios.post(`${process.env.SERVICE_DAO}/dao/getbulkdaofordiscovery`, {
                 dao_ids,
@@ -217,26 +236,26 @@ export class DiscoveryController {
                 }
             );
 
-            var mostActiveDAOData = {};
-            var mostViewedDAOData = {};
-            var mostActiveContributorData = {};
-            var mostViewedContributorData = {};
+            const mostActiveDAOData: any = [];
+            const mostViewedDAOData: any = [];
+            const mostActiveContributorData: any = [];
+            const mostViewedContributorData: any = [];
 
             daoInfoResult.data?.data?.forEach((daoInfo: any) => {
                 if (daoInfo.dao_id === mostActiveDAO.link_id) {
-                    mostActiveDAOData = daoInfo;
+                    mostActiveDAOData.push(daoInfo);
                 }
                 if (daoInfo.dao_id === mostViewedDAO.link_id) {
-                    mostViewedDAOData = daoInfo;
+                    mostViewedDAOData.push(daoInfo);
                 }
             });
 
             memberInfoResult.data?.data?.forEach((memberInfo: any) => {
                 if (memberInfo.member_id === mostActiveContributor.link_id) {
-                    mostActiveContributorData = memberInfo;
+                    mostActiveContributorData.push(memberInfo);
                 }
                 if (memberInfo.member_id === mostViewedContributor.link_id) {
-                    mostViewedContributorData = memberInfo;
+                    mostViewedContributorData.push(memberInfo);
                 }
             });
 

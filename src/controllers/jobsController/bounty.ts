@@ -2,9 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { Bounty, BountyFile, BountyFilter, JobPayout } from './utils/types';
-import { getAttachmentBounties, getAttachmentBounty } from '../../lib/job';
-import { JobPayoutLinkType } from './utils/enums';
+import { Bounty, BountyFile, BountyFilter, JobPayout, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export class BountyController {
     create = async (req: Request, res: Response, next: NextFunction) => {
@@ -36,7 +34,7 @@ export class BountyController {
             if (result && bounty.payout) {
                 await Promise.all(
                     bounty.payout.map(async (payout: JobPayout) => {
-                        payout.link_type = JobPayoutLinkType.BOUNTY;
+                        payout.link_type = JobsEnums.JobPayoutLinkType.BOUNTY;
                         payout.link_id = result.data.bounty_id;
 
                         const res = await axios.post(`${process.env.SERVICE_JOB}/payout/create`, {
@@ -51,7 +49,7 @@ export class BountyController {
             if (bounty.task_id) {
                 const updatedTask = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/associatejob`, {
                     task_id: bounty.task_id,
-                    associated_job_type: JobPayoutLinkType.BOUNTY,
+                    associated_job_type: JobsEnums.JobPayoutLinkType.BOUNTY,
                     associated_job_id: result.data.bounty_id,
                 });
             }
@@ -59,7 +57,7 @@ export class BountyController {
             if (bounty.subtask_id) {
                 const updatedSubTask = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/associatejob`, {
                     subtask_id: bounty.subtask_id,
-                    associated_job_type: JobPayoutLinkType.BOUNTY,
+                    associated_job_type: JobsEnums.JobPayoutLinkType.BOUNTY,
                     associated_job_id: result.data.bounty_id,
                 });
             }
@@ -140,7 +138,7 @@ export class BountyController {
             const limit = 25;
             const offset = (parseInt(page) - 1) * limit;
             const skills = querySkills ? querySkills.split(',') : [];
-            const dao_names = queryDaoNames? queryDaoNames.split(',') : [];
+            const dao_names = queryDaoNames ? queryDaoNames.split(',') : [];
             const result = await axios.post(`${process.env.SERVICE_JOB}/bounty/openlist`, {
                 query,
                 skills,

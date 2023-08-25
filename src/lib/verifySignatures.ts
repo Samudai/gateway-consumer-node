@@ -1,15 +1,15 @@
 import bs58 from 'bs58';
 import { SiweMessage } from 'siwe';
 import { sign } from 'tweetnacl';
-import { WalletType } from '../utils/enums';
+import { PaymentEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export const verifySignature = async (
     message: string,
     signature: string,
     userAddress: string,
-    walletType: WalletType
+    walletType: PaymentEnums.WalletType
 ): Promise<string | null> => {
-    if (walletType === WalletType.ETH) {
+    if (walletType === PaymentEnums.WalletType.ETH) {
         let siweMessage = new SiweMessage(message);
         const fields = await siweMessage.validate(signature as string);
         return fields.nonce;

@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess } from '../../lib/helper/Responsehandler';
-import { DAOMemberRole } from './utils/types';
+import { DAOMemberRole } from '@samudai_xyz/gateway-consumer-types';
 
 export class MemberRoleController {
     create = async (req: Request, res: Response, next: NextFunction) => {

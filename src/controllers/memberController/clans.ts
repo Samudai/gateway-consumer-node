@@ -8,10 +8,18 @@ import {
     DeleteSuccess,
     FetchSuccess,
     UniversalSuccess,
-    UpdateSuccess
+    UpdateSuccess,
 } from '../../lib/helper/Responsehandler';
-import { ClanRole, FetchMemberType } from './utils/enums';
-import { Clan, ClanInvite, ClanMember, ClanMemberInfo, ClanProjectInfo, ClanResponse, ClanView } from './utils/types';
+import {
+    MembersEnums,
+    Clan,
+    ClanInvite,
+    ClanMember,
+    ClanMemberInfo,
+    ClanProjectInfo,
+    ClanResponse,
+    ClanView,
+} from '@samudai_xyz/gateway-consumer-types';
 export class ClansController {
     createClan = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -23,14 +31,14 @@ export class ClansController {
 
             if (result.status === 200) {
                 const memberResponse = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                    type: FetchMemberType.MEMBER_ID,
+                    type: MembersEnums.FetchMemberType.MEMBER_ID,
                     member_id: clan.created_by,
                 });
 
                 const clanMember: ClanMember = {
                     clan_id: result.data.clan_id,
                     member_id: clan.created_by,
-                    role: ClanRole.OWNER,
+                    role: MembersEnums.ClanRole.OWNER,
                     username: memberResponse.data.member.username,
                     profile_picture: memberResponse.data.member.profile_picture,
                     notification: true,
@@ -73,8 +81,10 @@ export class ClansController {
             const clan: ClanView = result.data.clan;
 
             if (result.status === 200) {
-                const admin: ClanMember = clan.members.find((member) => member.role === ClanRole.OWNER)!;
-                const members: ClanMember[] = clan.members.filter((member) => member.role !== ClanRole.OWNER);
+                const admin: ClanMember = clan.members.find((member) => member.role === MembersEnums.ClanRole.OWNER)!;
+                const members: ClanMember[] = clan.members.filter(
+                    (member) => member.role !== MembersEnums.ClanRole.OWNER
+                );
 
                 members.forEach((member: ClanMember) => {
                     clanMembers.push({

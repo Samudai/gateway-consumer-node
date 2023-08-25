@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import { Payout } from './utils/types';
+import { Payout } from '@samudai_xyz/gateway-consumer-types';
 
 export class PayoutController {
     createPayout = async (req: Request, res: Response, next: NextFunction) => {
@@ -84,7 +84,6 @@ export class PayoutController {
 
     completePayout = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/payout/complete/${req.params.payoutId}`);
 
             res.status(201).send({ message: 'Payout Updated PaymentStatus Successfully', data: result.data });
@@ -98,7 +97,6 @@ export class PayoutController {
             }
         }
     };
-
 
     deletePayout = async (req: Request, res: Response, next: NextFunction) => {
         try {

@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { jobs } from 'googleapis/build/src/apis/jobs';
-import { Bounty, Opportunity } from '../controllers/jobsController/utils/types';
+import { Bounty, Opportunity } from '@samudai_xyz/gateway-consumer-types';
 import { bulkMemberMap } from './memberUtils';
 
 export const getAttachmentJob = async (job: any) => {
@@ -47,23 +47,27 @@ export const getAttachmentJobs = async (jobs: Opportunity[]) => {
             });
 
         const depMap = new Map();
-        await Promise.all(departments.map(async (department: any) => {
-            const departmentResponse = await axios.get(
-                `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
-            );
-            departmentResponse.data?.forEach((dep: any) => {
-                if (dep.department_id === department.department_id) {
-                    depMap.set(dep.department_id, dep.name);
-                }
-            });
-        }));
+        await Promise.all(
+            departments.map(async (department: any) => {
+                const departmentResponse = await axios.get(
+                    `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
+                );
+                departmentResponse.data?.forEach((dep: any) => {
+                    if (dep.department_id === department.department_id) {
+                        depMap.set(dep.department_id, dep.name);
+                    }
+                });
+            })
+        );
 
         const fileMap = new Map();
-        await Promise.all(jobs.map(async (job: any) => {
-            const jobfiles = await axios.get(`${process.env.SERVICE_JOB}/jobfile/list/${job.job_id}`);
+        await Promise.all(
+            jobs.map(async (job: any) => {
+                const jobfiles = await axios.get(`${process.env.SERVICE_JOB}/jobfile/list/${job.job_id}`);
 
-            fileMap.set(job.job_id, jobfiles.data);
-        }));
+                fileMap.set(job.job_id, jobfiles.data);
+            })
+        );
 
         const created_by = jobs.map((job: any) => job.created_by);
         const poc_list = jobs.map((job: any) => job.poc_member_id);
@@ -129,22 +133,26 @@ export const getAttachmentBounties = async (bounties: Bounty[]) => {
             });
 
         const depMap = new Map();
-        await Promise.all(departments.map(async (department: any) => {
-            const departmentResponse = await axios.get(
-                `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
-            );
-            departmentResponse.data?.forEach((dep: any) => {
-                if (dep.department_id === department.department_id) {
-                    depMap.set(dep.department_id, dep.name);
-                }
-            });
-        }));
+        await Promise.all(
+            departments.map(async (department: any) => {
+                const departmentResponse = await axios.get(
+                    `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
+                );
+                departmentResponse.data?.forEach((dep: any) => {
+                    if (dep.department_id === department.department_id) {
+                        depMap.set(dep.department_id, dep.name);
+                    }
+                });
+            })
+        );
 
         const fileMap = new Map();
-        await Promise.all(bounties.map(async (bounty: any) => {
-            const bountyFiles = await axios.get(`${process.env.SERVICE_JOB}/bountyfile/list/${bounty.bounty_id}`);
-            fileMap.set(bounty.bounty_id, bountyFiles.data);
-        }));
+        await Promise.all(
+            bounties.map(async (bounty: any) => {
+                const bountyFiles = await axios.get(`${process.env.SERVICE_JOB}/bountyfile/list/${bounty.bounty_id}`);
+                fileMap.set(bounty.bounty_id, bountyFiles.data);
+            })
+        );
 
         const created_by = bounties.map((bounty: any) => bounty.created_by);
         const poc_list = bounties.map((bounty: any) => bounty.poc_member_id);

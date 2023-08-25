@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import { JobPayout } from './utils/types';
+import { JobPayout } from '@samudai_xyz/gateway-consumer-types';
 
 export class JobPayoutController {
     createPayout = async (req: Request, res: Response, next: NextFunction) => {

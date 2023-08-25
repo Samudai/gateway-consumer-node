@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { Token } from './utils/types';
+import { Token } from '@samudai_xyz/gateway-consumer-types';
 
 export class DAOTokenController {
     create = async (req: Request, res: Response, next: NextFunction) => {

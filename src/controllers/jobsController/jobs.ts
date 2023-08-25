@@ -2,10 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { JobFilter, JobPayout, Opportunity } from './utils/types';
-import { getAttachmentJobs, getAttachmentJob } from '../../lib/job';
-import { JobPayoutLinkType } from './utils/enums';
-import { TaskCreatedSource } from '../projectController/utils/enums';
+import { JobFilter, JobPayout, Opportunity, JobsEnums, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
 
 type OpportunityResponse = {
     opportunity: Opportunity[];
@@ -17,7 +14,7 @@ export class JobsController {
             var createdTaskId;
 
             const opportunity: Opportunity = req.body.opportunity;
-            opportunity.transaction_count = opportunity.payout?.length!
+            opportunity.transaction_count = opportunity.payout?.length!;
 
             if (!opportunity.task_id && !opportunity.subtask_id) {
                 const task = {
@@ -28,7 +25,7 @@ export class JobsController {
                     description: opportunity.description,
                     description_raw: opportunity.description_raw,
                     poc_member_id: opportunity.created_by,
-                    source : TaskCreatedSource.JOB
+                    source: ProjectEnums.TaskCreatedSource.JOB,
                 };
 
                 const taskres: any = await axios.post(`${process.env.SERVICE_PROJECT}/task/create`, {
@@ -51,17 +48,17 @@ export class JobsController {
                 await Promise.all(
                     opportunity.payout.map(async (payout: JobPayout, index) => {
                         const indi_amount = payout.payout_amount / contributor_count;
-                        payout.link_type = JobPayoutLinkType.TASK;
+                        payout.link_type = JobsEnums.JobPayoutLinkType.TASK;
                         payout.link_id = result.data.job_id;
                         payout.payout_amount = indi_amount;
-                        payout.rank = index+1;
-                        
+                        payout.rank = index + 1;
+
                         const res: any = await axios.post(`${process.env.SERVICE_JOB}/payout/create/multiple`, {
                             payout: payout,
-                            count : contributor_count
+                            count: contributor_count,
                         });
 
-                        payoutids = [...payoutids, res.data.payout_ids]
+                        payoutids = [...payoutids, res.data.payout_ids];
                     })
                 );
             }
@@ -69,7 +66,7 @@ export class JobsController {
             if (opportunity.task_id) {
                 const updatedTask = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/associatejob`, {
                     task_id: opportunity.task_id,
-                    associated_job_type: JobPayoutLinkType.TASK,
+                    associated_job_type: JobsEnums.JobPayoutLinkType.TASK,
                     associated_job_id: result.data.job_id,
                 });
             }
@@ -77,7 +74,7 @@ export class JobsController {
             if (opportunity.subtask_id) {
                 const updatedSubTask = await axios.post(`${process.env.SERVICE_PROJECT}/subtask/update/associatejob`, {
                     subtask_id: opportunity.subtask_id,
-                    associated_job_type: JobPayoutLinkType.TASK,
+                    associated_job_type: JobsEnums.JobPayoutLinkType.TASK,
                     associated_job_id: result.data.job_id,
                 });
             }
@@ -194,13 +191,13 @@ export class JobsController {
             const limit = 50;
             const offset = (parseInt(page) - 1) * limit;
             const skills = querySkills ? querySkills.split(',') : [];
-            const dao_names = queryDaoNames? queryDaoNames.split(',') : [];
+            const dao_names = queryDaoNames ? queryDaoNames.split(',') : [];
             const result: any = await axios.post(`${process.env.SERVICE_JOB}/job/publiclist`, {
                 query,
                 skills,
                 dao_names,
                 limit: limit,
-                offset: offset
+                offset: offset,
             });
 
             // if(result.data.opportunities){

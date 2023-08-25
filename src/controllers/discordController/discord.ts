@@ -3,8 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { getGuildsWithSteps } from '../../lib/guilds';
 import { DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { FetchMemberType } from '../memberController/utils/enums';
-import { MemberDiscord } from '../memberController/utils/types';
+import { MemberDiscord, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export class DiscordController {
     getEventsByGuildId = async (req: Request, res: Response, next: NextFunction) => {
@@ -21,7 +20,7 @@ export class DiscordController {
         try {
             const memberId = req.params.memberId;
             const memberResponse = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                type: FetchMemberType.MEMBER_ID,
+                type: MembersEnums.FetchMemberType.MEMBER_ID,
                 member_id: memberId,
             });
 
@@ -54,10 +53,8 @@ export class DiscordController {
     disconnectDiscord = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.params.memberId;
-            
-            const result = await axios.delete(
-                `${process.env.SERVICE_DISCORD}/discord/disconnect/${memberId}`
-            );
+
+            const result = await axios.delete(`${process.env.SERVICE_DISCORD}/discord/disconnect/${memberId}`);
             axios.delete(`${process.env.SERVICE_MEMBER}/member/discord/${memberId}`);
 
             new DeleteSuccess(res, 'Disconnect', result);

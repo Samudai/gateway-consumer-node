@@ -31,7 +31,7 @@ export type Payment = {
     status: string;
     chain_id: number;
     payout_id?: string;
-    link_type? : string;
+    link_type?: string;
     type?: string;
     updated_by: string;
 

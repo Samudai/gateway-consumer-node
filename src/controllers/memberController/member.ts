@@ -418,6 +418,15 @@ export class MemberController {
         }
     };
 
+    listDomainsForWorkTags = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/domaintags/list`);
+            new FetchSuccess(res, 'MEMBER DOMAIN TAGS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching a member domain tags'));
+        }
+    };
+
     updateTagsForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.body.memberId;

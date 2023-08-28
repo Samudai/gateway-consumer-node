@@ -90,6 +90,9 @@ export class MemberRouter {
         this.router.get('/fetchsubdomainbymemberid/:memberId', this.memberController.fetchSubdomainByMemberId);
         this.router.post('/getbulkmember/discovery', this.memberController.getBulkMembersForDiscovery);
 
+        // Domain_tags_for_work
+        this.router.get('/domaintags/getall', requireVerifyAuth, this.memberController.listDomainsForWorkTags);
+
         //Tags
         this.router.post('/update/tags', requireVerifyAuth, this.memberController.updateTagsForMember);
         this.router.get('/tag/getall', requireVerifyAuth, this.memberController.listTags);

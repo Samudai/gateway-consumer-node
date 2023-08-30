@@ -89,6 +89,7 @@ export class MemberRouter {
         this.router.get('/checksubdomain/:subdomain', this.memberController.checkSubdomainForMember);
         this.router.get('/fetchsubdomainbymemberid/:memberId', this.memberController.fetchSubdomainByMemberId);
         this.router.post('/getbulkmember/discovery', this.memberController.getBulkMembersForDiscovery);
+        this.router.post('/getbulktelegramchatids', this.memberController.getBulkTelelegramChatIds);
 
         // Domain_tags_for_work
         this.router.get('/domaintags/getall', requireVerifyAuth, this.memberController.listDomainsForWorkTags);

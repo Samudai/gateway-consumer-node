@@ -357,6 +357,28 @@ export class MemberController {
         }
     };
 
+    getBulkTelelegramChatIds = async (req: Request, res: Response) => {
+        try {
+            const member_ids: string[] = req.body.memberIds;
+
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulktelegramchatids`, {
+                member_ids,
+            });
+            return res.status(201).send({
+                message: 'TelelegramChatIds Info successfully fetched',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching members', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
     getInviteCountForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;

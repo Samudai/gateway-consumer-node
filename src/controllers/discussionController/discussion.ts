@@ -538,35 +538,9 @@ export class DiscussionController {
                 limit,
             });
 
-            if (response.data && response.data.length > 0) {
-                for (let message of response.data) {
-                    const member = await mapMemberToUsername(message.sender_id);
-                    const messageData: MessageResponse = {
-                        ...message,
-                    };
-                    if (member) {
-                        messageData.sender = {
-                            name: member.name,
-                            username: member.username,
-                            member_id: member.member_id,
-                            profile_picture: member.profile_picture,
-                        };
-                    } else {
-                        messageData.sender = {
-                            name: 'Unknown',
-                            username: 'Unknown',
-                            member_id: message.sender_id,
-                            profile_picture: '',
-                        };
-                    }
-
-                    messageResponse.push(messageData);
-                }
-            }
-
             return res.status(200).send({
                 message: 'Messages fetched successfully',
-                data: messageResponse,
+                data: response.data,
             });
         } catch (err: any) {
             if (err.response) {

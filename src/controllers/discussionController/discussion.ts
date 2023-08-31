@@ -417,6 +417,57 @@ export class DiscussionController {
         }
     };
 
+    updateMessageContent = async (req: Request, res: Response) => {
+        try {
+            const message_id = req.body.messageId;
+            const content = req.body.content;
+            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/message/update/content`, {
+                message_id,
+                content
+            });
+            return res.status(200).send({
+                message: 'Message updated successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Message Updation failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while updating message content',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    deleteMessageContent = async (req: Request, res: Response) => {
+        try {
+            const message_id: string = req.params.messageId;
+            const result = await axios.delete(`${process.env.SERVICE_DISCUSSION}/message/delete/${message_id}`);
+
+            return res.status(200).send({
+                message: 'Message Deleted successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Message Deletion failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while deleting message content',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
     addParticipant = async (req: Request, res: Response) => {
         try {
             const participant: Participant = req.body.participant;

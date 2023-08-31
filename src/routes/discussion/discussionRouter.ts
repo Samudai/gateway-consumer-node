@@ -30,6 +30,8 @@ export class DiscussionRouter {
         this.router.get('/gettags/:daoId', requireVerifyAuth, this.discussionController.getTagsForDAO);
 
         this.router.post('/message/create', requireVerifyAuth, this.discussionController.createMessage);
+        this.router.post('/message/update/content', requireVerifyAuth, this.discussionController.updateMessageContent);
+        this.router.delete('/message/delete/:messageId', requireVerifyAuth, this.discussionController.deleteMessageContent);
         this.router.get('/message/:discussionId', requireVerifyAuth, this.discussionController.getMessages);
 
         this.router.post('/participant/add', requireVerifyAuth, this.discussionController.addParticipant);

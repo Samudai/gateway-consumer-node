@@ -151,6 +151,12 @@ export class PluginController {
                 value: discord.data.username,
             });
 
+            const telegram = await axios.get(`${process.env.SERVICE_MEMBER}/telegram/exist/${member_id}`);
+            pluginList.push({
+                pluginType: PluginsEnums.PluginType.TELEGRAM,
+                connected: telegram.data.exist,
+                value: telegram.data.username,
+            });
             // const twitterResult = await axios.get(`${process.env.SERVICE_TWITTER}/twitter/verified/${link_id}`);
             // if (twitterResult.data.data) {
             //     pluginList.push({

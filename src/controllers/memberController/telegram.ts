@@ -21,4 +21,14 @@ export class TelegramController {
             next(new ErrorException(err, 'Error while Adding Telegram'));
         }
     };
+
+    DeleteTelegramForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.params.memberId;
+            const result = await axios.delete(`${process.env.SERVICE_MEMBER}/telegram/delete/${memberId}`);
+            new DeleteSuccess(res, 'TELEGRAM', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while Adding Telegram'));
+        }
+    }
 }

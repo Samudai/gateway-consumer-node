@@ -328,9 +328,19 @@ export class DAOProfileController {
                     dashboard: daoDashboard,
                 });
 
+                const addAdminData = await axios.post(
+                    `${process.env.SERVICE_ACTIVITY}/admins/dao/add`, {
+                        admin : {
+                            member_id,
+                            dao_id,
+                            type_of_member: memberOnboarded ? 'contributor' : 'admin',
+                        }
+                });
+
                 const deleteOnboarding = await axios.delete(
                     `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${dao_id}`
                 );
+
 
                 return res.status(201).send({
                     message: 'Dao And Member Onboarding Complete',

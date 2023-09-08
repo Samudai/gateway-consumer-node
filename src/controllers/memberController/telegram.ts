@@ -22,6 +22,20 @@ export class TelegramController {
         }
     };
 
+    addOrUpdateGeneratedTelegramId = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const member_id = req.body.memberId;
+            const generated_telegram_id = req.body.generatedTelegramId;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/telegram/update/generated_id`, {
+                member_id,
+                generated_telegram_id
+            });
+            new UpdateSuccess(res, 'TELEGRAM GENERATED ID', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while Adding Telegram'));
+        }
+    };
+
     DeleteTelegramForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;

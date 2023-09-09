@@ -33,8 +33,8 @@ export class AppConfig {
                 origin = [
                     'http://dev.samudai.xyz', //dev
                     'https://dev.samudai.xyz', //dev
-                    'http://localhost:3001', //dev
-                    'http://localhost:3000', //dev
+                    'http://localhost:3001', //stage, dev, prod
+                    'http://localhost:3000', //stage, dev, prod
                     'https://samudai.xyz', //prod, dev, stage
                     'http://samudai.xyz', //prod, dev, stage
                     'https://dev-parcel.samudai.xyz', //stage, dev, prod
@@ -49,8 +49,8 @@ export class AppConfig {
                     'http://samudai.xyz', //prod, dev, stage
                     'https://dev-parcel.samudai.xyz', //stage, dev, prod
                     'https://samudai-app-view.web.app/', //stage, dev
-                    'http://localhost:3001', //dev
-                    'http://localhost:3000', //dev
+                    'http://localhost:3001', //stage, dev, prod
+                    'http://localhost:3000', //stage, dev, prod
                 ];
                 break;
             case 'prod':
@@ -60,14 +60,16 @@ export class AppConfig {
                     'https://samudai.xyz', //prod, dev, stage
                     'http://samudai.xyz', //prod, dev, stage
                     'https://dev-parcel.samudai.xyz', //stage, dev, prod
+                    'http://localhost:3001', //stage, dev, prod
+                    'http://localhost:3000', //stage, dev, prod
                 ];
                 break;
             default:
                 origin = [
                     'http://dev.samudai.xyz', //dev
                     'https://dev.samudai.xyz', //dev
-                    'http://localhost:3001', //dev
-                    'http://localhost:3000', //dev
+                    'http://localhost:3001', //stage, dev, prod
+                    'http://localhost:3000', //stage, dev, prod
                     'http://stage.samudai.xyz', //stage
                     'https://stage.samudai.xyz', //stage
                     'http://app.samudai.xyz', //prod

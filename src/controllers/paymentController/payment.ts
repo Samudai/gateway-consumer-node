@@ -3,39 +3,35 @@ import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { AddSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { getMemberByWallet } from '../../lib/memberUtils';
-import { FetchMemberType } from '../memberController/utils/enums';
-import { MemberReward } from '../memberController/utils/types';
-import { IMember, Payment } from './utils/types';
-
+import { IMember, Payment, MemberReward, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
 export class PaymentController {
     addPayment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const payment: Payment = req.body.payment;
             let reward: MemberReward = req.body.reward ? req.body.reward : null;
-            let resp : any;
+            let resp: any;
 
             const response = await axios.post(`${process.env.SERVICE_WEB3}/web3/payment/add`, {
                 payment,
             });
 
-            if(payment.payout_id) {
-                if(payment.type === 'Project') {
+            if (payment.payout_id) {
+                if (payment.type === 'Project') {
                     resp = await axios.post(`${process.env.SERVICE_PROJECT}/payout/update/paymentstatus`, {
                         payout_id: payment.payout_id,
-                        payment_status : 'payment-initiated'
+                        payment_status: 'payment-initiated',
                     });
-                }
-                else {
+                } else {
                     resp = await axios.post(`${process.env.SERVICE_JOB}/payout/update/status`, {
                         payout_id: payment.payout_id,
-                        status : 'payment_initiated'
+                        status: 'payment_initiated',
                     });
                 }
             }
 
             if (response.status === 201) {
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                    type: FetchMemberType.MEMBER_ID,
+                    type: MembersEnums.FetchMemberType.MEMBER_ID,
                     member_id: payment.created_by,
                 });
                 const approver: IMember = {
@@ -117,34 +113,32 @@ export class PaymentController {
     };
 
     getUninitiatedByDAOId = async (req: Request, res: Response, next: NextFunction) => {
-        try{
-            const resultProject = await axios.get(`${process.env.SERVICE_PROJECT}/payout/getfordao/${req.params.daoId}`);
-            let updatedResultProject = resultProject.data?.map((payout : any) => ({
+        try {
+            const resultProject = await axios.get(
+                `${process.env.SERVICE_PROJECT}/payout/getfordao/${req.params.daoId}`
+            );
+            let updatedResultProject = resultProject.data?.map((payout: any) => ({
                 ...payout,
-                type : 'Project'
+                type: 'Project',
             }));
 
             const resultJob = await axios.get(`${process.env.SERVICE_JOB}/payout/get/uninitiated/${req.params.daoId}`);
-            let updatedResultJob = resultJob.data?.map((payout : any) => ({
+            let updatedResultJob = resultJob.data?.map((payout: any) => ({
                 ...payout,
-                type : 'Job'
+                type: 'Job',
             }));
 
-            if(updatedResultJob && updatedResultProject){
+            if (updatedResultJob && updatedResultProject) {
                 const result = [...updatedResultProject, ...updatedResultJob];
                 res.status(200).send({ message: 'Payout fetched successfully', data: result });
-            }
-            else if(updatedResultJob && !updatedResultProject){
+            } else if (updatedResultJob && !updatedResultProject) {
                 res.status(200).send({ message: 'Payout fetched successfully', data: updatedResultJob });
-            }
-            else if (!updatedResultJob && updatedResultProject){
+            } else if (!updatedResultJob && updatedResultProject) {
                 res.status(200).send({ message: 'Payout fetched successfully', data: updatedResultProject });
-            }
-            else{
+            } else {
                 res.status(200).send({ message: 'Payout fetched successfully', data: [] });
             }
-        }
-        catch (err: any) {
+        } catch (err: any) {
             if (err.response) {
                 return res
                     .status(err.response.status)
@@ -153,5 +147,5 @@ export class PaymentController {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
+    };
 }

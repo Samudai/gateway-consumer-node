@@ -10,12 +10,18 @@ import {
 } from '../../lib/helper/Responsehandler';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { getTaskContributors } from '../../lib/project';
-import { MemberEventContext, MemberEventType } from '../discoveryController/utils/enums';
-import { MemberEvent } from '../discoveryController/utils/types';
-import { ClanView } from '../memberController/utils/types';
-import { IMember, Task, TaskAssign, TaskResponse, Payout } from './utils/types';
+import {
+    ClanView,
+    MemberEvent,
+    DiscoveryEnums,
+    IMember,
+    Task,
+    TaskAssign,
+    TaskResponse,
+    Payout,
+    AccessEnums,
+} from '@samudai_xyz/gateway-consumer-types';
 import { updatePayouts, updatePayout } from '../../lib/project';
-import { ProjectAccessType } from '../amsController/utils/types';
 
 export class TaskController {
     createTask = async (req: Request, res: Response, next: NextFunction) => {
@@ -31,8 +37,8 @@ export class TaskController {
                 const memberEvent: MemberEvent = {
                     member_id: '',
                     dao_id: '',
-                    event_type: MemberEventType.TASK_CREATED,
-                    event_context: MemberEventContext.TASK,
+                    event_type: DiscoveryEnums.MemberEventType.TASK_CREATED,
+                    event_context: DiscoveryEnums.MemberEventContext.TASK,
                 };
                 try {
                     await axios.post(`${process.env.SERVICE_DISCOVERY}/events/member/create`, {
@@ -63,14 +69,16 @@ export class TaskController {
                 task: task,
             });
 
-            if(task.assignee_member && task.assignee_member?.length > 0) {
-                await Promise.all(task.assignee_member.map(async assignee => {
-                    const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/add/formember`, {
-                        member_id : assignee,
-                        project_id: task.project_id,
-                        access : ProjectAccessType.MANAGE_PROJECT
-                    }); 
-                }))
+            if (task.assignee_member && task.assignee_member?.length > 0) {
+                await Promise.all(
+                    task.assignee_member.map(async (assignee) => {
+                        const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/add/formember`, {
+                            member_id: assignee,
+                            project_id: task.project_id,
+                            access: AccessEnums.ProjectAccessType.MANAGE_PROJECT,
+                        });
+                    })
+                );
             }
 
             new UpdateSuccess(res, 'TASK', result);
@@ -106,14 +114,16 @@ export class TaskController {
                 updated_by: taskAssign.updated_by,
             });
 
-            if(taskAssign.assignee_member && taskAssign.assignee_member?.length > 0) {
-                await Promise.all(taskAssign.assignee_member.map(async assignee => {
-                    const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/add/formember`, {
-                        member_id : assignee,
-                        project_id: taskAssign.project_id,
-                        access : ProjectAccessType.MANAGE_PROJECT
-                    }); 
-                }))
+            if (taskAssign.assignee_member && taskAssign.assignee_member?.length > 0) {
+                await Promise.all(
+                    taskAssign.assignee_member.map(async (assignee) => {
+                        const result = await axios.post(`${process.env.SERVICE_PROJECT}/access/add/formember`, {
+                            member_id: assignee,
+                            project_id: taskAssign.project_id,
+                            access: AccessEnums.ProjectAccessType.MANAGE_PROJECT,
+                        });
+                    })
+                );
             }
 
             new CreateSuccess(res, 'TASK ASSIGNED', result);

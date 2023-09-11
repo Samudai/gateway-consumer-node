@@ -2,9 +2,8 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
-import { Project } from '../projectController/utils/types';
-import { Form } from './utils/types';
+import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+import { Form, Project } from '@samudai_xyz/gateway-consumer-types';
 
 export class FormController {
     createForm = async (req: Request, res: Response, next: NextFunction) => {
@@ -21,11 +20,11 @@ export class FormController {
             if (response.status === 200) {
                 const project: Project = {
                     link_id: form.dao_id,
-                    type: LinkType.DAO,
-                    project_type: ProjectType.INVESTMENT,
+                    type: ProjectEnums.LinkType.DAO,
+                    project_type: ProjectEnums.ProjectType.INVESTMENT,
                     title: 'Investment Board',
                     description: 'Investment Board',
-                    visibility: Visibility.PRIVATE,
+                    visibility: ProjectEnums.Visibility.PRIVATE,
                     created_by: form.created_by,
                     completed: false,
                     pinned: true,

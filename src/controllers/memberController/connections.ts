@@ -2,24 +2,25 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { ConnectionRequest } from './utils/types';
+import { ConnectionRequest } from '@samudai_xyz/gateway-consumer-types';
 
 export class MemberConnectionController {
     createConnection = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const connection = req.body.connection;
 
-            const exist = await axios.get(`${process.env.SERVICE_MEMBER}/connection/exist/${connection.sender_id}/${connection.receiver_id}`)
+            const exist = await axios.get(
+                `${process.env.SERVICE_MEMBER}/connection/exist/${connection.sender_id}/${connection.receiver_id}`
+            );
 
-            if(exist.data){
+            if (exist.data) {
                 return res.status(500).json({ message: 'Request for connection is already there' });
             }
-            
+
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/connection/create`, {
                 connection: connection,
             });
             new CreateSuccess(res, 'connection', result);
-            
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating a connection'));
         }

@@ -9,6 +9,7 @@ import { SignupController } from '../../controllers/memberController/signup';
 import { MemberSocialsController } from '../../controllers/memberController/socials';
 import { MemberWalletController } from '../../controllers/memberController/wallet';
 import { WaitlistController } from '../../controllers/memberController/waitlist';
+import { TelegramController } from '../../controllers/memberController/telegram';
 import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 // import { requireAuth } from '../../middlewares/requireA } from '../../middlewares/verifyAuth';
 
@@ -25,6 +26,7 @@ export class MemberRouter {
     private memberSocialsController: MemberSocialsController;
     private memberReviewController: MemberReviewController;
     private memberRewardController: MemberRewardController;
+    private telegramController: TelegramController;
 
     constructor(app: Express) {
         this.app = app;
@@ -40,6 +42,7 @@ export class MemberRouter {
         this.memberSocialsController = new MemberSocialsController();
         this.memberReviewController = new MemberReviewController();
         this.memberRewardController = new MemberRewardController();
+        this.telegramController = new TelegramController();
     }
 
     memberRouter = () => {
@@ -89,6 +92,10 @@ export class MemberRouter {
         this.router.get('/checksubdomain/:subdomain', this.memberController.checkSubdomainForMember);
         this.router.get('/fetchsubdomainbymemberid/:memberId', this.memberController.fetchSubdomainByMemberId);
         this.router.post('/getbulkmember/discovery', this.memberController.getBulkMembersForDiscovery);
+        this.router.post('/getbulktelegramchatids', this.memberController.getBulkTelelegramChatIds);
+
+        // Domain_tags_for_work
+        this.router.get('/domaintags/getall', requireVerifyAuth, this.memberController.listDomainsForWorkTags);
 
         //Tags
         this.router.post('/update/tags', requireVerifyAuth, this.memberController.updateTagsForMember);
@@ -205,6 +212,11 @@ export class MemberRouter {
 
         //Waitlist
         this.router.get('/waitlist/create/:email', this.waitlistController.createEntry);
+
+        // Telegram
+        this.router.get('/telegram/add', requireVerifyAuth, this.telegramController.addTelegramForMember);
+        this.router.post('/telegram/update/generatedId', requireVerifyAuth, this.telegramController.addOrUpdateGeneratedTelegramId)
+        this.router.delete('/telegram/delete/:memberId', requireVerifyAuth, this.telegramController.DeleteTelegramForMember)
 
         this.app.use('/api/member', this.router);
     };

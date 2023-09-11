@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Provider } from './utils/types';
+import { Provider } from '@samudai_xyz/gateway-consumer-types';
 
 export class ProviderController {
     create = async (req: Request, res: Response) => {
@@ -29,17 +29,16 @@ export class ProviderController {
     };
 
     getProviderById = async (req: Request, res: Response) => {
-        try{
+        try {
             const providerId = req.params.providerId;
 
-            const result = await axios.get(`${process.env.SERVICE_DAO}/provider/get/${providerId}`)
-            
+            const result = await axios.get(`${process.env.SERVICE_DAO}/provider/get/${providerId}`);
+
             return res.status(200).send({
                 message: 'Provider Fetched Successfully',
                 data: result.data,
             });
-
-        }catch (err: any) {
+        } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({
                     message: 'Provider could not be retrieved!',
@@ -52,7 +51,7 @@ export class ProviderController {
                 });
             }
         }
-    }
+    };
 
     getProviderForDAO = async (req: Request, res: Response) => {
         try {

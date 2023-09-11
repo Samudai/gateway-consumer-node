@@ -4,9 +4,14 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { deleteMemberFromRedis } from '../../lib/memberUtils';
 import { upload } from '../../lib/profilePhotoUpload';
-import { MemberOnboardingFlowStep, ProfilePicture } from '../../utils/enums';
-import { FetchMemberType } from './utils/enums';
-import { Member, MemberFetch, MemberFilter, Onboarding, Social } from './utils/types';
+import {
+    MembersEnums,
+    Member,
+    MemberFetch,
+    MemberFilter,
+    Onboarding,
+    Social,
+} from '@samudai_xyz/gateway-consumer-types';
 
 export class MemberController {
     fetchMember = async (req: Request, res: Response, next: NextFunction) => {
@@ -17,31 +22,31 @@ export class MemberController {
             let wallet_address = '';
             let discord_user_id = '';
             let memberResult: any;
-            if (member.type === FetchMemberType.MEMBER_ID) {
+            if (member.type === MembersEnums.FetchMemberType.MEMBER_ID) {
                 member_id = member.value;
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                    type: FetchMemberType.MEMBER_ID,
+                    type: MembersEnums.FetchMemberType.MEMBER_ID,
                     member_id,
                 });
                 memberResult = result.data;
-            } else if (member.type === FetchMemberType.USERNAME) {
+            } else if (member.type === MembersEnums.FetchMemberType.USERNAME) {
                 username = member.value;
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                    type: FetchMemberType.USERNAME,
+                    type: MembersEnums.FetchMemberType.USERNAME,
                     username,
                 });
                 memberResult = result.data;
-            } else if (member.type === FetchMemberType.WALLET_ADDRESS) {
+            } else if (member.type === MembersEnums.FetchMemberType.WALLET_ADDRESS) {
                 wallet_address = member.value;
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                    type: FetchMemberType.WALLET_ADDRESS,
+                    type: MembersEnums.FetchMemberType.WALLET_ADDRESS,
                     wallet_address,
                 });
                 memberResult = result.data;
-            } else if (member.type === FetchMemberType.DISCORD_ID) {
+            } else if (member.type === MembersEnums.FetchMemberType.DISCORD_ID) {
                 discord_user_id = member.value;
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                    type: FetchMemberType.DISCORD_ID,
+                    type: MembersEnums.FetchMemberType.DISCORD_ID,
                     discord_user_id,
                 });
                 memberResult = result.data;
@@ -188,7 +193,7 @@ export class MemberController {
             }
 
             let profilePictureUrl: string = '';
-            if (parseInt(typeOfProfilePicture) === ProfilePicture.Photo && profilePicture) {
+            if (parseInt(typeOfProfilePicture) === MembersEnums.ProfilePicture.Photo && profilePicture) {
                 const result = await upload(profilePicture);
                 profilePictureUrl = result!;
             } else {
@@ -225,7 +230,7 @@ export class MemberController {
             }
 
             let profilePictureUrl: string = '';
-            if (parseInt(typeOfProfilePicture) === ProfilePicture.Photo && profilePicture) {
+            if (parseInt(typeOfProfilePicture) === MembersEnums.ProfilePicture.Photo && profilePicture) {
                 const result = await upload(profilePicture);
                 profilePictureUrl = result!;
             } else {
@@ -330,15 +335,37 @@ export class MemberController {
     };
 
     getBulkMembersForDiscovery = async (req: Request, res: Response) => {
-        try{
+        try {
             const member_ids: string[] = req.body.memberIds;
-            const member_id : string = req.body.memberId;
+            const member_id: string = req.body.memberId;
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulkmembersfordiscovery`, {
                 member_ids,
-                member_id
+                member_id,
             });
             return res.status(201).send({
                 message: 'Members Info successfully fetched',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching members', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    getBulkTelelegramChatIds = async (req: Request, res: Response) => {
+        try {
+            const member_ids: string[] = req.body.memberIds;
+
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/getbulktelegramchatids`, {
+                member_ids,
+            });
+            return res.status(201).send({
+                message: 'TelelegramChatIds Info successfully fetched',
                 data: result.data,
             });
         } catch (err: any) {
@@ -413,6 +440,15 @@ export class MemberController {
         }
     };
 
+    listDomainsForWorkTags = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/domaintags/list`);
+            new FetchSuccess(res, 'MEMBER DOMAIN TAGS', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching a member domain tags'));
+        }
+    };
+
     updateTagsForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.body.memberId;
@@ -440,11 +476,11 @@ export class MemberController {
         try {
             const memberId: string = req.body.memberId;
             const name: string = req.body.name;
-            const profile_picture : string = req.body.profilePicture;
+            const profile_picture: string = req.body.profilePicture;
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/name&pfp`, {
                 member_id: memberId,
                 name,
-                profile_picture
+                profile_picture,
             });
             new UpdateSuccess(res, 'MEMBER Name', result);
         } catch (err: any) {

@@ -2,15 +2,13 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UniversalSuccess } from '../../lib/helper/Responsehandler';
-import { ApplicantStatusType, ApplicantType, JobPayoutStatus, JobStatus } from './utils/enums';
-import { Submission } from './utils/types';
-import { FetchMemberType } from '../memberController/utils/enums';
+import { Submission, JobsEnums, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export class SubmissionController {
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const submission: Submission = req.body.submission;
-            const type: ApplicantType = req.body.type;
+            const type: JobsEnums.ApplicantType = req.body.type;
             const result = await axios.post(`${process.env.SERVICE_JOB}/submission/create`, {
                 submission: submission,
                 type: type,
@@ -37,7 +35,7 @@ export class SubmissionController {
             for (var member of result.data.submissions.clans) {
                 try {
                     const response = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                        type: FetchMemberType.MEMBER_ID,
+                        type: MembersEnums.FetchMemberType.MEMBER_ID,
                         member_id: member.member_id,
                     });
                     result.data.submissions.clans[i].member_details = response.data.member;
@@ -86,8 +84,8 @@ export class SubmissionController {
             const result = await axios.post(`${process.env.SERVICE_JOB}/submission/review`, {
                 submission,
             });
-           
-            if (submission.status == ApplicantStatusType.ACCEPTED) {
+
+            if (submission.status == JobsEnums.ApplicantStatusType.ACCEPTED) {
                 const res = await axios.get(`${process.env.SERVICE_JOB}/bounty/${submission.bounty_id}`);
                 const bounty = res.data.bounty;
 
@@ -99,15 +97,15 @@ export class SubmissionController {
                         rank: submission.rank,
                         receiver_address: address.data.wallet.wallet_address,
                         member_id: submission.member_id,
-                        status: JobPayoutStatus.UNASSIGNED,
+                        status: JobsEnums.JobPayoutStatus.UNASSIGNED,
                     });
                 }
 
-                if(bounty.accepted_submissions == bounty.winner_count){
+                if (bounty.accepted_submissions == bounty.winner_count) {
                     await axios.post(`${process.env.SERVICE_JOB}/bounty/update/status`, {
-                        bounty_id : submission.bounty_id,
-                        status : JobStatus.CLOSED,
-                        updated_by : ''
+                        bounty_id: submission.bounty_id,
+                        status: JobsEnums.JobStatus.CLOSED,
+                        updated_by: '',
                     });
                 }
             }

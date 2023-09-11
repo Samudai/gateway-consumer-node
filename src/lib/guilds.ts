@@ -1,4 +1,4 @@
-import { Guilds, GuildInfo, MemberGuilds } from '../utils/types';
+import { Guilds, GuildInfoResponse, MemberGuilds } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { getNextStepForDAO } from './nextstep';
 
@@ -10,15 +10,15 @@ export const getGuildsWithSteps = async (member_id: string) => {
 
         const guilds: Guilds[] = guildsResult.data;
 
-        const guildsInfo: GuildInfo[] = guilds?.map((guild) => {
+        const guildsInfo: GuildInfoResponse[] = guilds?.map((guild) => {
             return {
                 label: guild.name,
                 value: guild.id,
             };
         });
 
-        if(guildsResult.data){
-            try{
+        if (guildsResult.data) {
+            try {
                 for (const guild of guilds) {
                     const daoInfo = await axios.get(`${process.env.SERVICE_DAO}/dao/byguildid/${guild.id}`);
                     if (daoInfo.data.dao) {
@@ -54,11 +54,10 @@ export const getGuildsWithSteps = async (member_id: string) => {
                             onboardingData: null,
                         };
                     }
-                }   
-            }
-            catch(err){
+                }
+            } catch (err) {
                 console.log(err);
-                throw err
+                throw err;
             }
         }
         return {

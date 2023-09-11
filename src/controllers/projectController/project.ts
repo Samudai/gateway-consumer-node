@@ -3,10 +3,16 @@ import { Request, Response } from 'express';
 import { getAccessLevel, getMemberAccessForDAO, getVisibilityAccessLevel } from '../../lib/accessHelpers';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import { getDepartments } from '../../lib/project';
-import { AccessType, ProjectAccessType } from '../amsController/utils/types';
-import { DAOEventContext, DAOEventType } from '../discoveryController/utils/enums';
-import { DAOEvent } from '../discoveryController/utils/types';
-import { DAODetail, IMember, Project, ProjectColumn, ProjectResponse } from './utils/types';
+import {
+    DiscoveryEnums,
+    AccessEnums,
+    DAOEvent,
+    DAODetail,
+    IMember,
+    Project,
+    ProjectColumn,
+    ProjectResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 
 export class ProjectController {
     createProject = async (req: Request, res: Response) => {
@@ -63,8 +69,8 @@ export class ProjectController {
 
                 const daoEvent: DAOEvent = {
                     dao_id: project.link_id,
-                    event_type: DAOEventType.PROJECT_CREATED,
-                    event_context: DAOEventContext.PROJECT,
+                    event_type: DiscoveryEnums.DAOEventType.PROJECT_CREATED,
+                    event_context: DiscoveryEnums.DAOEventContext.PROJECT,
                 };
                 await axios.post(`${process.env.SERVICE_DISCOVERY}/events/dao/create`, {
                     event: daoEvent,
@@ -89,12 +95,12 @@ export class ProjectController {
                 project: project,
             });
 
-            if(project.poc_member_id){
+            if (project.poc_member_id) {
                 await axios.post(`${process.env.SERVICE_PROJECT}/access/add/formember`, {
-                    member_id : project.poc_member_id,
+                    member_id: project.poc_member_id,
                     project_id: project.project_id,
-                    access : ProjectAccessType.MANAGE_PROJECT
-                }); 
+                    access: AccessEnums.ProjectAccessType.MANAGE_PROJECT,
+                });
             }
 
             res.status(201).send({ message: 'Project updated successfully', data: result.data });
@@ -226,7 +232,7 @@ export class ProjectController {
                     );
                     highestAccess =
                         highestAccess === 'manage_dao' || highestAccess === 'manage_project'
-                            ? AccessType.MANAGE_PROJECT
+                            ? AccessEnums.AccessType.MANAGE_PROJECT
                             : highestAccess;
 
                     if (project.contributors.length > 0) {
@@ -290,7 +296,7 @@ export class ProjectController {
                     );
                     highestAccess =
                         highestAccess === 'manage_dao' || highestAccess === 'manage_project'
-                            ? AccessType.MANAGE_PROJECT
+                            ? AccessEnums.AccessType.MANAGE_PROJECT
                             : highestAccess;
                     if (project.contributors.length > 0) {
                         memberList = await bulkMemberMap(project.contributors!);
@@ -369,8 +375,8 @@ export class ProjectController {
             if (result.status === 200) {
                 const daoEvent: DAOEvent = {
                     dao_id: daoId,
-                    event_type: DAOEventType.PROJECT_DELETED,
-                    event_context: DAOEventContext.PROJECT,
+                    event_type: DiscoveryEnums.DAOEventType.PROJECT_DELETED,
+                    event_context: DiscoveryEnums.DAOEventContext.PROJECT,
                 };
                 await axios.post(`${process.env.SERVICE_DISCOVERY}/events/dao/create`, {
                     event: daoEvent,
@@ -496,8 +502,8 @@ export class ProjectController {
             if (result.status === 200) {
                 const daoEvent: DAOEvent = {
                     dao_id: daoId,
-                    event_type: DAOEventType.PROJECT_COMPLETED,
-                    event_context: DAOEventContext.PROJECT,
+                    event_type: DiscoveryEnums.DAOEventType.PROJECT_COMPLETED,
+                    event_context: DiscoveryEnums.DAOEventContext.PROJECT,
                 };
                 await axios.post(`${process.env.SERVICE_DISCOVERY}/events/dao/create`, {
                     event: daoEvent,
@@ -677,7 +683,7 @@ export class ProjectController {
                     );
                     highestAccess =
                         highestAccess === 'manage_dao' || highestAccess === 'manage_project'
-                            ? AccessType.MANAGE_PROJECT
+                            ? AccessEnums.AccessType.MANAGE_PROJECT
                             : highestAccess;
 
                     if (project.contributors.length > 0) {

@@ -1,8 +1,14 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { FeaturedSuccess, FoundSuccess, UpdateSuccess, VerifySuccess, DeleteSuccess } from '../../lib/helper/Responsehandler';
-import { TwitterResponse } from './utils/types';
+import {
+    FeaturedSuccess,
+    FoundSuccess,
+    UpdateSuccess,
+    VerifySuccess,
+    DeleteSuccess,
+} from '../../lib/helper/Responsehandler';
+import { TwitterResponse } from '@samudai_xyz/gateway-consumer-types';
 
 export class TwitterController {
     verifyTwitterUser = async (req: Request, res: Response, next: NextFunction) => {
@@ -128,13 +134,12 @@ export class TwitterController {
     };
 
     deleteTweet = async (req: Request, res: Response, next: NextFunction) => {
-        try{
+        try {
             const linkId = req.params.linkId;
             const result = await axios.delete(`${process.env.SERVICE_TWITTER}/twitter/delete/${linkId}`);
             new DeleteSuccess(res, 'TWEET', result);
-        }
-        catch (err : any) {
+        } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting the Tweet'));
         }
-    }
+    };
 }

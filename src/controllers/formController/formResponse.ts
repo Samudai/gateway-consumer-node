@@ -2,11 +2,13 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { DiscussionCategory } from '../discussionController/utils/enums';
-import { Discussion } from '../discussionController/utils/types';
-import { ResponseType } from '../projectController/utils/enums';
-import { TaskFormResponse } from '../projectController/utils/types';
-import { FormResponse } from './utils/types';
+import {
+    FormResponse,
+    TaskFormResponse,
+    Discussion,
+    DiscussionEnums,
+    ProjectEnums,
+} from '@samudai_xyz/gateway-consumer-types';
 
 export class FormResponseController {
     magicNumber: number = 65536;
@@ -27,7 +29,7 @@ export class FormResponseController {
             const taskFormResponse: TaskFormResponse = {
                 response_id: '',
                 project_id: projectId,
-                response_type: ResponseType.DEAL,
+                response_type: ProjectEnums.ResponseType.DEAL,
                 mongo_object: response.data.response_id,
                 title: formResponse.wallet,
                 col: 1,
@@ -42,7 +44,7 @@ export class FormResponseController {
                 //discussion_id: '',
                 dao_id: daoId,
                 topic: `Response ${count + 1}`,
-                category: DiscussionCategory.INVESTMENT,
+                category: DiscussionEnums.DiscussionCategory.INVESTMENT,
                 category_id: createResponse.data.response_id,
                 closed: false,
             };

@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Dashboard, DashboardName, DashboardResponse } from './utils/types';
+import { Dashboard, DashboardName, DashboardResponse } from '@samudai_xyz/gateway-consumer-types';
 
 export class DashBoardController {
     createDashboard = async (req: Request, res: Response) => {

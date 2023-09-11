@@ -3,9 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { generateJWT } from '../../lib/jwt';
 import { getNextStepForMember } from '../../lib/nextstep';
-import { MemberOnboardingFlow, MemberOnboardingFlowStep } from '../../utils/enums';
-import { FetchMemberType } from './utils/enums';
-import { Member } from './utils/types';
+import { Member, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export class LoginController {
     // getNonce = async (req: Request, res: Response, next: NextFunction) => {
@@ -25,7 +23,7 @@ export class LoginController {
         const chainId: number = req.body.chainId;
         const member: Member = req.body.member;
         const inviteCode: string = req.body.inviteCode;
-        
+
         let existingMember: any;
         let newMember: any;
         let dao_data: any;
@@ -51,7 +49,7 @@ export class LoginController {
             // }
             try {
                 existingMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                    type: FetchMemberType.WALLET_ADDRESS,
+                    type: MembersEnums.FetchMemberType.WALLET_ADDRESS,
                     wallet_address: walletAddress,
                 });
 
@@ -78,7 +76,6 @@ export class LoginController {
                 }
             } catch (err: any) {
                 if (err.response) {
-
                     newMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/create`, {
                         member: member,
                         chain_id: chainId,
@@ -89,7 +86,7 @@ export class LoginController {
                     if (newMember.status === 200) {
                         const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
                             link_id: newMember.data.member_id,
-                            step_id: MemberOnboardingFlowStep.LOGIN,
+                            step_id: MembersEnums.MemberOnboardingFlowStep.LOGIN,
                             value: {
                                 wallet_address: walletAddress,
                                 chain_id: chainId,
@@ -108,14 +105,12 @@ export class LoginController {
             //console.log('existingMember', existingMember);
 
             if (existingMember && onboardingStatus) {
-
                 let member_type;
 
-                if(onboardingResult.data.onboarding.admin === true){
+                if (onboardingResult.data.onboarding.admin === true) {
                     member_type = 'admin';
-                }
-                else if(onboardingResult.data.onboarding.contributor === true){
-                    member_type = 'contributor'
+                } else if (onboardingResult.data.onboarding.contributor === true) {
+                    member_type = 'contributor';
                 }
 
                 try {
@@ -139,7 +134,7 @@ export class LoginController {
                     data: {
                         isOnboarded: true,
                         member: existingMember.data.member,
-                        member_type : member_type,
+                        member_type: member_type,
                         daoData: dao_data?.data.dao,
                         jwt: memberJWT,
                     },
@@ -186,7 +181,7 @@ export class LoginController {
                         message: 'Successfully created member',
                         data: {
                             isOnboarded: false,
-                            goTo: MemberOnboardingFlow[1],
+                            goTo: MembersEnums.MemberOnboardingFlow[1],
                             member: newMember.data,
                             jwt: memberJWT,
                         },
@@ -213,7 +208,7 @@ export class LoginController {
         try {
             try {
                 existingMember = await axios.post(`${process.env.SERVICE_MEMBER}/member/fetch`, {
-                    type: FetchMemberType.WALLET_ADDRESS,
+                    type: MembersEnums.FetchMemberType.WALLET_ADDRESS,
                     wallet_address: walletAddress,
                 });
             } catch (err: any) {

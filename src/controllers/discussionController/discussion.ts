@@ -1,6 +1,5 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
 import {
     Discussion,
     DiscussionResponse,
@@ -223,7 +222,7 @@ export class DiscussionController {
 
             return res.status(200).send({
                 message: 'Discussion fetched successfully',
-                data: discussionResult.data,
+                data: discussionResult.data === null ? [] : discussionResult.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -281,7 +280,7 @@ export class DiscussionController {
 
             return res.status(200).send({
                 message: 'Discussion fetched successfully',
-                data: discussionResult.data,
+                data: discussionResult.data === null ? [] : discussionResult.data,
             });
         } catch (err: any) {
             if (err.response) {

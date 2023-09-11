@@ -3,7 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import ogs from 'open-graph-scraper';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { Blog } from './utils/types';
+import { Blog } from '@samudai_xyz/gateway-consumer-types';
 
 export class DAOBlogController {
     createBlog = async (req: Request, res: Response, next: NextFunction) => {

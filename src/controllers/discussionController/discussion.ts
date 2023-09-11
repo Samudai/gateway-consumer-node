@@ -1,8 +1,15 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
-import { Discussion, DiscussionResponse, Message, MessageResponse, Participant, UpdateBookmark, BulkParticipantRequest } from './utils/types';
-import { DiscordController } from '../discordController/discord';
+import {
+    Discussion,
+    DiscussionResponse,
+    Message,
+    MessageResponse,
+    Participant,
+    UpdateBookmark,
+    BulkParticipantRequest,
+} from '@samudai_xyz/gateway-consumer-types';
 
 export class DiscussionController {
     create = async (req: Request, res: Response) => {
@@ -208,62 +215,15 @@ export class DiscussionController {
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;
             const offset = (parseInt(page) - 1) * limit;
-            let discussionResponse: DiscussionResponse[] = [];
             const discussionResult = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/bydao/${daoId}`, {
                 empty: empty,
                 offset: offset,
                 limit: limit,
             });
 
-            if (discussionResult.data && discussionResult.data.length > 0) {
-                for (let discussion of discussionResult.data) {
-                    const participants = await bulkMemberMap(discussion.participants);
-                    discussion.participants = participants;
-
-                    if (discussion.messages.length > 0) {
-                        let messageResponse: MessageResponse[] = [];
-                        for (let message of discussion.messages) {
-                            const messageSender = await mapMemberToUsername(message.sender_id);
-
-                            messageResponse.push({
-                                ...message,
-                                sender: {
-                                    name: messageSender ? messageSender.name : 'Unknown',
-                                    username: messageSender ? messageSender.username : 'Unknown',
-                                    profile_picture: messageSender ? messageSender.profile_picture : '',
-                                    member_id: message.sender_id,
-                                },
-                            });
-                        }
-                        discussion.messages = messageResponse;
-                    }
-                    const createdBy = await mapMemberToUsername(discussion.created_by);
-
-                    if (createdBy) {
-                        discussion.created_by = {
-                            member_id: createdBy?.member_id,
-                            username: createdBy?.username,
-                            profile_picture: createdBy?.profile_picture,
-                            name: createdBy?.name,
-                        };
-                    } else {
-                        discussion.created_by = {
-                            member_id: discussion.created_by,
-                            username: '',
-                            profile_picture: '',
-                            name: '',
-                        };
-                    }
-
-                    discussionResponse.push({
-                        ...discussion,
-                    });
-                }
-            }
-
             return res.status(200).send({
                 message: 'Discussion fetched successfully',
-                data: discussionResponse,
+                data: discussionResult.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -314,61 +274,14 @@ export class DiscussionController {
             // const limit = 10;
             // const offset = (parseInt(page) - 1) * limit;
 
-            let discussionResponse: DiscussionResponse[] = [];
             const discussionResult = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/formember`, {
                 dao_id: daoId,
                 member_id: memberId,
             });
 
-            if (discussionResult.data && discussionResult.data.length > 0) {
-                for (let discussion of discussionResult.data) {
-                    const participants = await bulkMemberMap(discussion.participants);
-                    discussion.participants = participants;
-
-                    if (discussion.messages.length > 0) {
-                        let messageResponse: MessageResponse[] = [];
-                        for (let message of discussion.messages) {
-                            const messageSender = await mapMemberToUsername(message.sender_id);
-
-                            messageResponse.push({
-                                ...message,
-                                sender: {
-                                    name: messageSender ? messageSender.name : 'Unknown',
-                                    username: messageSender ? messageSender.username : 'Unknown',
-                                    profile_picture: messageSender ? messageSender.profile_picture : '',
-                                    member_id: message.sender_id,
-                                },
-                            });
-                        }
-                        discussion.messages = messageResponse;
-                    }
-                    const createdBy = await mapMemberToUsername(discussion.created_by);
-
-                    if (createdBy) {
-                        discussion.created_by = {
-                            member_id: createdBy?.member_id,
-                            username: createdBy?.username,
-                            profile_picture: createdBy?.profile_picture,
-                            name: createdBy?.name,
-                        };
-                    } else {
-                        discussion.created_by = {
-                            member_id: discussion.created_by,
-                            username: '',
-                            profile_picture: '',
-                            name: '',
-                        };
-                    }
-
-                    discussionResponse.push({
-                        ...discussion,
-                    });
-                }
-            }
-
             return res.status(200).send({
                 message: 'Discussion fetched successfully',
-                data: discussionResponse,
+                data: discussionResult.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -404,6 +317,57 @@ export class DiscussionController {
             } else if (err.request) {
                 return res.status(500).send({
                     message: 'Error while requesting data from discussion',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    updateMessageContent = async (req: Request, res: Response) => {
+        try {
+            const message_id = req.body.messageId;
+            const content = req.body.content;
+            const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/message/update/content`, {
+                message_id,
+                content
+            });
+            return res.status(200).send({
+                message: 'Message updated successfully',
+                data: response.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Message Updation failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while updating message content',
+                    error: JSON.stringify(err),
+                });
+            }
+        }
+    };
+
+    deleteMessageContent = async (req: Request, res: Response) => {
+        try {
+            const message_id: string = req.params.messageId;
+            const result = await axios.delete(`${process.env.SERVICE_DISCUSSION}/message/delete/${message_id}`);
+
+            return res.status(200).send({
+                message: 'Message Deleted successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(400).send({
+                    message: 'Message Deletion failed!',
+                    error: err.response.data,
+                });
+            } else if (err.request) {
+                return res.status(500).send({
+                    message: 'Error while deleting message content',
                     error: JSON.stringify(err),
                 });
             }
@@ -531,35 +495,9 @@ export class DiscussionController {
                 limit,
             });
 
-            if (response.data && response.data.length > 0) {
-                for (let message of response.data) {
-                    const member = await mapMemberToUsername(message.sender_id);
-                    const messageData: MessageResponse = {
-                        ...message,
-                    };
-                    if (member) {
-                        messageData.sender = {
-                            name: member.name,
-                            username: member.username,
-                            member_id: member.member_id,
-                            profile_picture: member.profile_picture,
-                        };
-                    } else {
-                        messageData.sender = {
-                            name: 'Unknown',
-                            username: 'Unknown',
-                            member_id: message.sender_id,
-                            profile_picture: '',
-                        };
-                    }
-
-                    messageResponse.push(messageData);
-                }
-            }
-
             return res.status(200).send({
                 message: 'Messages fetched successfully',
-                data: messageResponse,
+                data: response.data,
             });
         } catch (err: any) {
             if (err.response) {

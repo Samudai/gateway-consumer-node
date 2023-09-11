@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { CollaborationPass } from './utils/types';
+import { CollaborationPass } from '@samudai_xyz/gateway-consumer-types';
 
 export class DAOCollaborationPassController {
     create = async (req: Request, res: Response, next: NextFunction) => {
@@ -42,7 +42,9 @@ export class DAOCollaborationPassController {
     deleteCollaborationPass = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const collaborationPassId = req.params.collaborationPassId;
-            const result = await axios.delete(`${process.env.SERVICE_DAO}/collaborationpass/delete/${collaborationPassId}`);
+            const result = await axios.delete(
+                `${process.env.SERVICE_DAO}/collaborationpass/delete/${collaborationPassId}`
+            );
             new DeleteSuccess(res, 'DAO Collaboration Pass', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while deleting a dao collaboration'));

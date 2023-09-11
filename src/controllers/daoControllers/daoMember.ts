@@ -3,9 +3,15 @@ import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { mapMemberToUsername } from '../../lib/memberUtils';
-import { Activity } from '../activityController/utils/types';
-import { Member, MemberResponse } from '../memberController/utils/types';
-import { DAOMember, DAORole, MemberDAOView, TeamMember, TeamMemberResponse } from './utils/types';
+import {
+    Activity,
+    DAOMember,
+    DAORole,
+    MemberDAOView,
+    TeamMember,
+    TeamMemberResponse,
+    MemberResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 
 export class DAOMemberController {
     createDAOMember = async (req: Request, res: Response, next: NextFunction) => {
@@ -50,7 +56,7 @@ export class DAOMemberController {
                         roles: daoStats.roles,
                         access: daoStats.access,
                         task_count: member.total_tasks_taken,
-                        skills : member.skills,
+                        skills: member.skills,
                         member_joined: daoStats.member_joined,
                     };
                 }
@@ -132,10 +138,13 @@ export class DAOMemberController {
                         username: memberInfo.username,
                         profile_picture: memberInfo.profile_picture,
                         name: memberInfo.name,
-                        present_role : memberInfo.present_role,
-                        created_at : memberInfo.created_at
+                        present_role: memberInfo.present_role,
+                        created_at: memberInfo.created_at,
                     },
-                    open_task: memberInfo.total_tasks_taken - memberInfo.closed_task >= 0 ? memberInfo.total_tasks_taken - memberInfo.closed_task : memberInfo.total_tasks_taken ,
+                    open_task:
+                        memberInfo.total_tasks_taken - memberInfo.closed_task >= 0
+                            ? memberInfo.total_tasks_taken - memberInfo.closed_task
+                            : memberInfo.total_tasks_taken,
                     closed_task: memberInfo.closed_task,
                     projects: memberProjectsResult.data.projects,
                     last_activity: activity,
@@ -150,11 +159,11 @@ export class DAOMemberController {
                         username: 'Unknown',
                         profile_picture: '',
                         name: 'Unknown',
-                        present_role : '',
-                        created_at: ''
+                        present_role: '',
+                        created_at: '',
                     },
                     open_task: 0,
-                    closed_task : 0,
+                    closed_task: 0,
                     projects: memberProjectsResult.data.projects,
                     last_activity: activity,
                     role: rolesResult.data.roles,

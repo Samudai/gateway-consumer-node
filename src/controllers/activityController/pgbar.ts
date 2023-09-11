@@ -2,25 +2,25 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { UpdateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { ContributorItems, DAOItems } from './utils/enums';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export class ProgressBarController {
     updateProgressForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.body.daoId;
-            const item_id: DAOItems = req.body.itemId;
+            const item_id: ActivityEnums.DAOItems = req.body.itemId;
 
             const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/progressbar/dao/update`, {
                 dao_id,
-                item_id
+                item_id,
             });
 
-            if(item_id === DAOItems.COLLABORATION_PASS_CLAIM){
+            if (item_id === ActivityEnums.DAOItems.COLLABORATION_PASS_CLAIM) {
                 await axios.post(`${process.env.SERVICE_DAO}/collaborationpass/create`, {
-                    collaboration_pass  : {
+                    collaboration_pass: {
                         dao_id,
-                        claimed : true
-                    }
+                        claimed: true,
+                    },
                 });
             }
 
@@ -45,11 +45,11 @@ export class ProgressBarController {
     updateProgressForContributor = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.body.memberId;
-            const item_id: ContributorItems = req.body.itemId;
+            const item_id: ActivityEnums.ContributorItems = req.body.itemId;
 
             const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/progressbar/contributor/update`, {
                 member_id,
-                item_id
+                item_id,
             });
             new UpdateSuccess(res, 'Updated Progress bar for Contributor', result.data);
         } catch (err: any) {

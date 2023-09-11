@@ -1,8 +1,14 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { AddSuccess, CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { Wallet } from './utils/types';
+import {
+    AddSuccess,
+    CreateSuccess,
+    DeleteSuccess,
+    FetchSuccess,
+    UpdateSuccess,
+} from '../../lib/helper/Responsehandler';
+import { Wallet } from '@samudai_xyz/gateway-consumer-types';
 
 export class MemberWalletController {
     addMemberWallet = async (req: Request, res: Response, next: NextFunction) => {

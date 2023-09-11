@@ -2,7 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { AddSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { Analytics } from './utils/types';
+import { Analytics } from '@samudai_xyz/gateway-consumer-types';
 
 export class DAOAnalyticsController {
     addAnalytics = async (req: Request, res: Response, next: NextFunction) => {

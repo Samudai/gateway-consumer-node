@@ -1,15 +1,17 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { getDAOForMember, getDAOInfo } from '../../lib/daoHelpers';
-import { DAOOnboardingFlow } from '../../utils/enums';
-import { Dashboard } from '../dashboardController/utils/types';
-import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
-import { Project } from '../projectController/utils/types';
-import { DAO, MemberDAOView } from './utils/types';
+import {
+    Dashboard,
+    DAOSocial,
+    MembersEnums,
+    DAO,
+    MemberDAOView,
+    Project,
+    ProjectEnums,
+} from '@samudai_xyz/gateway-consumer-types';
 import { completeOnboarding } from '../../lib/onboarding';
-import { ProfilePicture } from '../../utils/enums';
 import { upload } from '../../lib/profilePhotoUpload';
-import { DAOSocial } from './utils/types';
 
 export class DAOProfileController {
     createDAOProfile = async (req: Request, res: Response) => {
@@ -269,11 +271,11 @@ export class DAOProfileController {
             if (onboarding === true && result.status === 200) {
                 const project: Project = {
                     link_id: dao_id,
-                    type: LinkType.DAO,
-                    project_type: ProjectType.INTERNAL,
+                    type: ProjectEnums.LinkType.DAO,
+                    project_type: ProjectEnums.ProjectType.INTERNAL,
                     title: `${dao.name} Task Board`,
                     description: 'DAO Internal project Board',
-                    visibility: Visibility.PUBLIC,
+                    visibility: ProjectEnums.Visibility.PUBLIC,
                     created_by: member_id,
                     completed: false,
                     pinned: true,
@@ -326,9 +328,19 @@ export class DAOProfileController {
                     dashboard: daoDashboard,
                 });
 
+                const addAdminData = await axios.post(
+                    `${process.env.SERVICE_ACTIVITY}/admins/dao/add`, {
+                        admin : {
+                            member_id,
+                            dao_id,
+                            type_of_member: memberOnboarded ? 'contributor' : 'admin',
+                        }
+                });
+
                 const deleteOnboarding = await axios.delete(
                     `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${dao_id}`
                 );
+
 
                 return res.status(201).send({
                     message: 'Dao And Member Onboarding Complete',
@@ -363,7 +375,7 @@ export class DAOProfileController {
             }
 
             let profilePictureUrl: string = '';
-            if (parseInt(typeOfProfilePicture) === ProfilePicture.Photo && profilePicture) {
+            if (parseInt(typeOfProfilePicture) === MembersEnums.ProfilePicture.Photo && profilePicture) {
                 const result = await upload(profilePicture);
                 profilePictureUrl = result!;
             } else {
@@ -446,7 +458,6 @@ export class DAOProfileController {
                 subdomain,
 
                 provider_address,
-
             });
 
             return res.status(201).send({
@@ -486,12 +497,12 @@ export class DAOProfileController {
     };
 
     getBulkDaoForDiscovery = async (req: Request, res: Response) => {
-        try{
+        try {
             const dao_ids: string[] = req.body.daoIds;
-            const member_id : string = req.body.memberId;
+            const member_id: string = req.body.memberId;
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/getbulkdaofordiscovery`, {
                 dao_ids,
-                member_id
+                member_id,
             });
             return res.status(201).send({
                 message: 'Dao Info successfully fetched',

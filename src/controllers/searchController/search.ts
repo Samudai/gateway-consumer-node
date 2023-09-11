@@ -2,9 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { FetchSuccess } from '../../lib/helper/Responsehandler';
-import { DAO } from '../daoControllers/utils/types';
-import { MemberResponse } from '../memberController/utils/types';
-import { UniversalSearchResponse } from './utils/types';
+import { DAO, MemberResponse, UniversalSearchResponse } from '@samudai_xyz/gateway-consumer-types';
 
 export class SearchController {
     memberSearch = async (req: Request, res: Response, next: NextFunction) => {

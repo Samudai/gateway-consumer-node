@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import { SubTask, IMember, SubTaskResponse } from './utils/types';
+import { SubTask, IMember, SubTaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { UpdateSuccess } from '../../lib/helper/Responsehandler';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { updatePayouts, updatePayout } from '../../lib/project';

@@ -2,10 +2,18 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { FetchSuccess } from '../../lib/helper/Responsehandler';
-import { MemberOnboardingFlowStep } from '../../utils/enums';
-import { LinkType, ProjectType, Visibility } from '../projectController/utils/enums';
-import { Project } from '../projectController/utils/types';
-import { GuildForMember, GuildInfo, MapDiscordParams, Member, MemberDiscord, Onboarding, Social } from './utils/types';
+import {
+    ProjectEnums,
+    MembersEnums,
+    Project,
+    GuildForMember,
+    GuildInfo,
+    MapDiscordParams,
+    Member,
+    MemberDiscord,
+    Onboarding,
+    Social,
+} from '@samudai_xyz/gateway-consumer-types';
 import { completeOnboarding } from '../../lib/onboarding';
 
 export class SignupController {
@@ -93,36 +101,36 @@ export class SignupController {
 
                 const onboardingResult = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
                     link_id: memberId,
-                    step_id: MemberOnboardingFlowStep.CONNECT_DISCORD,
+                    step_id: MembersEnums.MemberOnboardingFlowStep.CONNECT_DISCORD,
                     value: {
                         discord: discord,
                     },
                 });
 
-                if(type_of_member === 'contributor'){
+                if (type_of_member === 'contributor') {
                     const result = await completeOnboarding({
-                        member_id : memberId,
-                        admin : false,
-                        contributor : true,
-                        invite_code : ''
-                    })
+                        member_id: memberId,
+                        admin: false,
+                        contributor: true,
+                        invite_code: '',
+                    });
 
                     return res.status(201).send({
                         message: 'Discord linked & Member Onboarding completed successfully ',
                         data: {
                             discord: discord,
                             daoData: dao_data?.data.dao,
-                            onboarding : result
+                            onboarding: result,
                         },
                     });
                 }
-                
+
                 return res.status(201).send({
-                        message: 'Discord linked successfully ',
-                        data: {
-                            discord: discord,
-                            daoData: dao_data?.data.dao
-                        },
+                    message: 'Discord linked successfully ',
+                    data: {
+                        discord: discord,
+                        daoData: dao_data?.data.dao,
+                    },
                 });
             }
         } catch (err: any) {
@@ -164,11 +172,11 @@ export class SignupController {
 
                     const project: Project = {
                         link_id: member.member_id,
-                        type: LinkType.MEMBER,
-                        project_type: ProjectType.INTERNAL,
+                        type: ProjectEnums.LinkType.MEMBER,
+                        project_type: ProjectEnums.ProjectType.INTERNAL,
                         title: 'My Project',
                         description: 'My Personal Project Board',
-                        visibility: Visibility.PRIVATE,
+                        visibility: ProjectEnums.Visibility.PRIVATE,
                         created_by: member.member_id,
                         completed: false,
                         pinned: true,

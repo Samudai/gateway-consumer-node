@@ -215,62 +215,15 @@ export class DiscussionController {
             const page: string = req.query.page ? (req.query.page as string) : '1';
             const limit = 10;
             const offset = (parseInt(page) - 1) * limit;
-            let discussionResponse: DiscussionResponse[] = [];
             const discussionResult = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/bydao/${daoId}`, {
                 empty: empty,
                 offset: offset,
                 limit: limit,
             });
 
-            if (discussionResult.data && discussionResult.data.length > 0) {
-                for (let discussion of discussionResult.data) {
-                    const participants = await bulkMemberMap(discussion.participants);
-                    discussion.participants = participants;
-
-                    if (discussion.messages.length > 0) {
-                        let messageResponse: MessageResponse[] = [];
-                        for (let message of discussion.messages) {
-                            const messageSender = await mapMemberToUsername(message.sender_id);
-
-                            messageResponse.push({
-                                ...message,
-                                sender: {
-                                    name: messageSender ? messageSender.name : 'Unknown',
-                                    username: messageSender ? messageSender.username : 'Unknown',
-                                    profile_picture: messageSender ? messageSender.profile_picture : '',
-                                    member_id: message.sender_id,
-                                },
-                            });
-                        }
-                        discussion.messages = messageResponse;
-                    }
-                    const createdBy = await mapMemberToUsername(discussion.created_by);
-
-                    if (createdBy) {
-                        discussion.created_by = {
-                            member_id: createdBy?.member_id,
-                            username: createdBy?.username,
-                            profile_picture: createdBy?.profile_picture,
-                            name: createdBy?.name,
-                        };
-                    } else {
-                        discussion.created_by = {
-                            member_id: discussion.created_by,
-                            username: '',
-                            profile_picture: '',
-                            name: '',
-                        };
-                    }
-
-                    discussionResponse.push({
-                        ...discussion,
-                    });
-                }
-            }
-
             return res.status(200).send({
                 message: 'Discussion fetched successfully',
-                data: discussionResponse,
+                data: discussionResult.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -321,61 +274,14 @@ export class DiscussionController {
             // const limit = 10;
             // const offset = (parseInt(page) - 1) * limit;
 
-            let discussionResponse: DiscussionResponse[] = [];
             const discussionResult = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/formember`, {
                 dao_id: daoId,
                 member_id: memberId,
             });
 
-            if (discussionResult.data && discussionResult.data.length > 0) {
-                for (let discussion of discussionResult.data) {
-                    const participants = await bulkMemberMap(discussion.participants);
-                    discussion.participants = participants;
-
-                    if (discussion.messages.length > 0) {
-                        let messageResponse: MessageResponse[] = [];
-                        for (let message of discussion.messages) {
-                            const messageSender = await mapMemberToUsername(message.sender_id);
-
-                            messageResponse.push({
-                                ...message,
-                                sender: {
-                                    name: messageSender ? messageSender.name : 'Unknown',
-                                    username: messageSender ? messageSender.username : 'Unknown',
-                                    profile_picture: messageSender ? messageSender.profile_picture : '',
-                                    member_id: message.sender_id,
-                                },
-                            });
-                        }
-                        discussion.messages = messageResponse;
-                    }
-                    const createdBy = await mapMemberToUsername(discussion.created_by);
-
-                    if (createdBy) {
-                        discussion.created_by = {
-                            member_id: createdBy?.member_id,
-                            username: createdBy?.username,
-                            profile_picture: createdBy?.profile_picture,
-                            name: createdBy?.name,
-                        };
-                    } else {
-                        discussion.created_by = {
-                            member_id: discussion.created_by,
-                            username: '',
-                            profile_picture: '',
-                            name: '',
-                        };
-                    }
-
-                    discussionResponse.push({
-                        ...discussion,
-                    });
-                }
-            }
-
             return res.status(200).send({
                 message: 'Discussion fetched successfully',
-                data: discussionResponse,
+                data: discussionResult.data,
             });
         } catch (err: any) {
             if (err.response) {

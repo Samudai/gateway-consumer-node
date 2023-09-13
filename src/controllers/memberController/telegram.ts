@@ -8,6 +8,7 @@ import {
     FetchSuccess,
     UpdateSuccess,
 } from '../../lib/helper/Responsehandler';
+import { generateOTP } from '../../lib/otp';
 
 export class TelegramController {
     addTelegramForMember = async (req: Request, res: Response, next: NextFunction) => {
@@ -22,15 +23,23 @@ export class TelegramController {
         }
     };
 
-    addOrUpdateGeneratedTelegramId = async (req: Request, res: Response, next: NextFunction) => {
+    GenerateOtpForTelegram = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.body.memberId;
-            const generated_telegram_id = req.body.generatedTelegramId;
+
+            const timestamp = new Date().toString()
+            const generatedOtp = generateOTP(member_id, timestamp);
+
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/telegram/update/generated_id`, {
                 member_id,
-                generated_telegram_id
+                generated_telegram_id : generatedOtp
             });
-            new UpdateSuccess(res, 'TELEGRAM GENERATED ID', result);
+
+            if(result.data){
+                result.data.generatedOtp = generatedOtp;
+            }
+
+            new FetchSuccess(res, 'TELEGRAM GENERATED ID', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while Adding Telegram'));
         }

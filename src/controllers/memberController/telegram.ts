@@ -45,6 +45,18 @@ export class TelegramController {
         }
     };
 
+    CheckIfTelegramExists = async (req: Request, res: Response, next: NextFunction) => {
+        try { 
+            const member_id = req.params.memberId;
+
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/telegram/exist/${member_id}`);
+            
+            new FetchSuccess(res, 'TELEGRAM GENERATED ID', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while Checking if Telegram Exists'));
+        }
+    }
+
     DeleteTelegramForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;

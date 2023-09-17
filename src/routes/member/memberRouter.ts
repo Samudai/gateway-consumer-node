@@ -217,6 +217,7 @@ export class MemberRouter {
         this.router.get('/telegram/add', requireVerifyAuth, this.telegramController.addTelegramForMember);
         this.router.post('/telegram/generateOtp', requireVerifyAuth, this.telegramController.GenerateOtpForTelegram)
         this.router.get('/telegram/exists/:memberId', requireVerifyAuth, this.telegramController.CheckIfTelegramExists);
+        this.router.get('/telegram/get/:memberId', requireVerifyAuth, this.telegramController.GetTelegramForMember);
         this.router.delete('/telegram/delete/:memberId', requireVerifyAuth, this.telegramController.DeleteTelegramForMember)
 
         this.app.use('/api/member', this.router);

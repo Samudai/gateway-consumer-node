@@ -57,9 +57,26 @@ export class TelegramController {
         }
     }
 
+    GetTelegramForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try { 
+            const member_id = req.params.memberId;
+
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/telegram/get/${member_id}`);
+            
+            new FetchSuccess(res, 'TELEGRAM', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching Telegram Exists'));
+        }
+    }
+
     DeleteTelegramForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
+
+            const telegram_info = await axios.get(`${process.env.SERVICE_MEMBER}/telegram/get/${memberId}`);
+
+            const disconnectMessage = await axios.delete(`${process.env.GATEWAY_EXTERNAL}/telegram/disconnect/${telegram_info?.data?.telegram.chat_id}`);
+
             const result = await axios.delete(`${process.env.SERVICE_MEMBER}/telegram/delete/${memberId}`);
             new DeleteSuccess(res, 'TELEGRAM', result);
         } catch (err: any) {

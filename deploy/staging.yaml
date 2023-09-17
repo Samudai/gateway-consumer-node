@@ -97,6 +97,8 @@ spec:
               value: http://service-web3
             - name: SERVICE_DISCOVERY
               value: http://service-discovery
+            - name: GATEWAY_EXTERNAL
+              value: http://gateway-external  
             - name: TRIAL_DASHBOARD
               value: 5955f2a9-ce50-4cc0-a2f1-402d1f76137b
             - name: REDIS_URL

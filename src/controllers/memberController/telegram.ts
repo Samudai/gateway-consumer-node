@@ -75,7 +75,7 @@ export class TelegramController {
 
             const telegram_info = await axios.get(`${process.env.SERVICE_MEMBER}/telegram/get/${memberId}`);
 
-            const disconnectMessage = await axios.delete(`${process.env.GATEWAY_EXTERNAL}/telegram/disconnect/${telegram_info?.data?.chat_id}`);
+            const disconnectMessage = await axios.delete(`${process.env.GATEWAY_EXTERNAL}/telegram/disconnect/${telegram_info?.data?.telegram.chat_id}`);
 
             const result = await axios.delete(`${process.env.SERVICE_MEMBER}/telegram/delete/${memberId}`);
             new DeleteSuccess(res, 'TELEGRAM', result);

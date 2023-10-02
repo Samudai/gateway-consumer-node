@@ -1,18 +1,18 @@
-import axios from 'axios';
-import { Request, Response } from 'express';
-import { getAccessLevel, getMemberAccessForDAO, getVisibilityAccessLevel } from '../../lib/accessHelpers';
-import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
-import { getDepartments } from '../../lib/project';
 import {
-    DiscoveryEnums,
     AccessEnums,
-    DAOEvent,
     DAODetail,
+    DAOEvent,
+    DiscoveryEnums,
     IMember,
     Project,
     ProjectColumn,
     ProjectResponse,
 } from '@samudai_xyz/gateway-consumer-types';
+import axios from 'axios';
+import { Request, Response } from 'express';
+import { getMemberAccessForDAO, getVisibilityAccessLevel } from '../../lib/accessHelpers';
+import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
+import { getDepartments } from '../../lib/project';
 
 export class ProjectController {
     createProject = async (req: Request, res: Response) => {

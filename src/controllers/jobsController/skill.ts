@@ -2,6 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { FetchSuccess } from '../../lib/helper/Responsehandler';
+import { getSkillsForJobSchema } from './schemas/jobsSchema';
 
 export class SkillConroller {
     // createSkill = async (req: Request, res: Response, next: NextFunction) => {
@@ -25,7 +26,13 @@ export class SkillConroller {
     getSkillListForJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/skill/list/job`);
-            new FetchSuccess(res, 'SKILL', result);
+            const { error, value } = getSkillsForJobSchema.validate(result.data);
+
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'SKILL', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving skills'));
         }

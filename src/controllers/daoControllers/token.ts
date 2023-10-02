@@ -1,8 +1,9 @@
+import { Token, getTokenRes } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { Token } from '@samudai_xyz/gateway-consumer-types';
+import { GetTokenResSchema } from './schemas/daoSchemas';
 
 export class DAOTokenController {
     create = async (req: Request, res: Response, next: NextFunction) => {
@@ -20,7 +21,15 @@ export class DAOTokenController {
     getToken = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_DAO}/token/bydaoid/${req.params.daoId}`);
-            new FetchSuccess(res, 'TOKEN', result);
+            const resResp: getTokenRes = result.data;
+
+            // Validate the response
+            const { error, value } = GetTokenResSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'TOKEN', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving a Token'));
         }

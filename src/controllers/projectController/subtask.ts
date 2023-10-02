@@ -1,10 +1,10 @@
+import { IMember, SubTask, SubTaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import { SubTask, IMember, SubTaskResponse } from '@samudai_xyz/gateway-consumer-types';
-import { UpdateSuccess } from '../../lib/helper/Responsehandler';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { updatePayouts, updatePayout } from '../../lib/project';
+import { UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
+import { updatePayout, updatePayouts } from '../../lib/project';
 
 export class SubTaskController {
     createSubtask = async (req: Request, res: Response, next: NextFunction) => {

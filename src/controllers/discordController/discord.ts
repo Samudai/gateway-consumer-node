@@ -1,16 +1,25 @@
+import { DiscordEventsRes, MemberDiscord, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { getGuildsWithSteps } from '../../lib/guilds';
 import { DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { MemberDiscord, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
+import { DiscordEventsResSchema } from './schemas/discordSchemas';
 
 export class DiscordController {
     getEventsByGuildId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const guildId: string = req.params.guildId;
             const response = await axios.get(`${process.env.SERVICE_DISCORD}/event/byguildid/${guildId}`);
-            new FetchSuccess(res, 'Events', response);
+            const resResp: DiscordEventsRes = response.data;
+
+            // Validate the response
+            const { error, value } = DiscordEventsResSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'Events', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching events'));
         }
@@ -30,9 +39,18 @@ export class DiscordController {
                 const userId: string = memberData.discord.discord_user_id;
 
                 const response = await axios.get(`${process.env.SERVICE_DISCORD}/event/byuserid/${userId}`);
-                new FetchSuccess(res, 'EVENTS', response);
+                const resResp: DiscordEventsRes = response.data;
+
+                // Validate the response
+                const { error, value } = DiscordEventsResSchema.validate(resResp);
+                if (error) {
+                    throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+                }
+
+                new FetchSuccess(res, 'EVENTS', value);
+            } else {
+                new FetchSuccess(res, 'Events', { data: [] });
             }
-            new FetchSuccess(res, 'Events', []);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching events'));
         }

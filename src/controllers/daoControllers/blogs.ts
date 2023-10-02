@@ -1,9 +1,10 @@
+import { Blog, getBlogResponse } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ogs from 'open-graph-scraper';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { Blog } from '@samudai_xyz/gateway-consumer-types';
+import { getBlogResponseSchema } from './schemas/daoSchemas';
 
 export class DAOBlogController {
     createBlog = async (req: Request, res: Response, next: NextFunction) => {
@@ -30,7 +31,15 @@ export class DAOBlogController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/blog/list/${daoId}`);
-            new FetchSuccess(res, 'Blog list', result);
+            const resResp: getBlogResponse = result.data;
+
+            // Validate the response
+            const { error } = getBlogResponseSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'Blog list', resResp);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a blog'));
         }

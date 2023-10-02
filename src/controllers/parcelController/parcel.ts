@@ -1,9 +1,9 @@
+import { Auth, TxData } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { Networks } from './utils/networks';
-import { Auth, TxData } from '@samudai_xyz/gateway-consumer-types';
 
 export class ParcelController {
     getSafes = async (req: Request, res: Response, next: NextFunction) => {

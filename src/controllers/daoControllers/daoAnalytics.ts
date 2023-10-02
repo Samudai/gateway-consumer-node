@@ -1,8 +1,22 @@
+import {
+    Analytics,
+    GetActiveForumsResponse,
+    GetActiveProjectTasksResponse,
+    GetJobApplicantssResponse,
+    GetPageVisitsResponse,
+    GetPendingProposalsResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { AddSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { Analytics } from '@samudai_xyz/gateway-consumer-types';
+import {
+    GetActiveForumsResponseSchema,
+    GetActiveProjectTasksResponseSchema,
+    GetJobApplicantsResponseSchema,
+    GetPageVisitsResponseSchema,
+    GetPendingProposalsResponseSchema,
+} from './schemas/daoSchemas';
 
 export class DAOAnalyticsController {
     addAnalytics = async (req: Request, res: Response, next: NextFunction) => {
@@ -27,7 +41,15 @@ export class DAOAnalyticsController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/analytics/${daoId}`);
-            new FetchSuccess(res, 'DAO Analytics', result);
+            const respRes: GetPageVisitsResponse = result.data;
+
+            // Validate the response
+            const { error } = GetPageVisitsResponseSchema.validate(respRes);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'DAO Analytics', respRes);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching analytics'));
         }
@@ -37,7 +59,15 @@ export class DAOAnalyticsController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_JOB}/applicant/get/applicantcount/${daoId}`);
-            new FetchSuccess(res, 'Applicant Count Analytics', result);
+            const respRes: GetJobApplicantssResponse = result.data;
+
+            // Validate the response
+            const { error } = GetJobApplicantsResponseSchema.validate(respRes);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'Applicant Count Analytics', respRes);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching analytics'));
         }
@@ -47,7 +77,15 @@ export class DAOAnalyticsController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/getopentasks/${daoId}`);
-            new FetchSuccess(res, 'Task Count Analytics', result);
+            const resRes: GetActiveProjectTasksResponse = result.data;
+
+            // Validate the response
+            const { error } = GetActiveProjectTasksResponseSchema.validate(resRes);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'Task Count Analytics', resRes);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching analytics'));
         }
@@ -57,17 +95,32 @@ export class DAOAnalyticsController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DISCUSSION}/discussion/getactiveforum/${daoId}`);
-            new FetchSuccess(res, 'Forum Count Analytics', result);
+            const resRes: GetActiveForumsResponse = result.data;
+
+            // Validate the response
+            const { error } = GetActiveForumsResponseSchema.validate(resRes);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'Forum Count Analytics', resRes);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching analytics'));
         }
     };
-
     getActiveProposalCountforday = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/proposal/get/activeproposal/${daoId}`);
-            new FetchSuccess(res, 'Pending Proposal Count Analytics', result);
+            const resRes: GetPendingProposalsResponse = result.data;
+
+            // Validate the response
+            const { error } = GetPendingProposalsResponseSchema.validate(resRes);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'Pending Proposal Count Analytics', resRes);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching analytics'));
         }

@@ -1,6 +1,7 @@
+import { Dashboard, DashboardName, DashboardResponse, dashboardIdResponse } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Dashboard, DashboardName, DashboardResponse } from '@samudai_xyz/gateway-consumer-types';
+import { DashboardIdResponseSchema } from './schemas/dashboardSchemas';
 
 export class DashBoardController {
     createDashboard = async (req: Request, res: Response) => {
@@ -42,10 +43,18 @@ export class DashBoardController {
     listDashboardForDAO = async (req: Request, res: Response) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_DASHBOARD}/dashboard/list/${req.params.daoId}`);
+            let resResp: dashboardIdResponse = result.data;
+
+            // Validate the response
+            const { error, value } = DashboardIdResponseSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
             if (res.locals.default) {
-                return res.status(200).send({ message: 'Dashboard list successfully', data: result.data });
+                return res.status(200).send({ message: 'Dashboard list successfully', data: value });
             } else {
-                const dashboardList = result.data.dashboards.filter((dashboard: any) => {
+                const dashboardList = value.data.dashboards.filter((dashboard: any) => {
                     return dashboard.default === true && dashboard.visibility === 'public';
                 });
                 return res

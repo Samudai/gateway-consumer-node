@@ -1,8 +1,9 @@
+import { JobFilter, JobPayout, JobsEnums, Opportunity, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { JobFilter, JobPayout, Opportunity, JobsEnums, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+import { getOpportunityByIdResponseSchema } from './schemas/jobsSchema';
 
 type OpportunityResponse = {
     opportunity: Opportunity[];
@@ -107,11 +108,17 @@ export class JobsController {
     getJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/job/${req.params.jobId}`);
-            // if(result.data.opportunity){
-            //     result.data.opportunity = await getAttachmentJob(result.data.opportunity);
+            const { error, value } = getOpportunityByIdResponseSchema.validate(result.data);
+
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            // if(value.data.opportunity){
+            //     value.data.opportunity = await getAttachmentJob(value.data.opportunity);
             // }
 
-            new FetchSuccess(res, 'OPPORTUNITY', result);
+            new FetchSuccess(res, 'OPPORTUNITY', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving an opportunity'));
         }

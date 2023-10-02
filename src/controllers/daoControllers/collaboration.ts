@@ -1,8 +1,9 @@
+import { Collaboration, fetchCollaborationResponse } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { Collaboration } from '@samudai_xyz/gateway-consumer-types';
+import { fetchCollaborationResponseSchema } from './schemas/daoSchemas';
 
 export class DAOCollaborationController {
     create = async (req: Request, res: Response, next: NextFunction) => {
@@ -21,7 +22,16 @@ export class DAOCollaborationController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/collaboration/list/${daoId}`);
-            new FetchSuccess(res, 'DAO Collaboration List', result);
+            const resResp: fetchCollaborationResponse = result.data;
+
+            // Validate the response with Joi
+            const { error, value } = fetchCollaborationResponseSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            // If validation is successful, value will contain the validated data with default values
+            new FetchSuccess(res, 'DAO Collaboration List', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a dao collaboration'));
         }

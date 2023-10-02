@@ -1,8 +1,9 @@
+import { JobsEnums, MembersEnums, Submission } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UniversalSuccess } from '../../lib/helper/Responsehandler';
-import { Submission, JobsEnums, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
+import { getSubmissionsByIdResponseSchema, getSubmissionsByMemberIdResponseSchema } from './schemas/jobsSchema';
 
 export class SubmissionController {
     create = async (req: Request, res: Response, next: NextFunction) => {
@@ -44,7 +45,14 @@ export class SubmissionController {
                 }
                 i = i + 1;
             }
-            new FetchSuccess(res, 'SUBMISSIONS', result);
+
+            const { error, value } = getSubmissionsByIdResponseSchema.validate(result.data);
+
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'SUBMISSIONS', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving submissions'));
         }
@@ -63,7 +71,14 @@ export class SubmissionController {
                 }
                 j = j + 1;
             }
-            new FetchSuccess(res, 'SUBMISSIONS', result);
+
+            const { error, value } = getSubmissionsByMemberIdResponseSchema.validate(result.data);
+
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'SUBMISSIONS', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving submissions'));
         }

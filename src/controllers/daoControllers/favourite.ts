@@ -1,8 +1,9 @@
+import { FavouriteDAO, FavouriteDaoRes } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { FavouriteDAO } from '@samudai_xyz/gateway-consumer-types';
+import { FavouriteDaoResSchema } from './schemas/daoSchemas';
 
 export class DAOFavouriteController {
     createFavourite = async (req: Request, res: Response, next: NextFunction) => {
@@ -34,7 +35,15 @@ export class DAOFavouriteController {
                 limit,
                 offset,
             });
-            new FetchSuccess(res, 'Favourite', result);
+            const resResp: FavouriteDaoRes = result.data;
+
+            // Validate the response
+            const { error, value } = FavouriteDaoResSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'Favourite', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a favourite'));
         }

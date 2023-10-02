@@ -1,9 +1,10 @@
+import { DAOAccess, DAOAccessResponse } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { bulkMemberMap } from '../../lib/memberUtils';
-import { DAOAccess, DAOAccessResponse } from '@samudai_xyz/gateway-consumer-types';
+import { DAOAccessResponseSchema } from './schemas/amsSchemas';
 
 export class AccessController {
     createAccess = async (req: Request, res: Response, next: NextFunction) => {
@@ -26,6 +27,11 @@ export class AccessController {
             const daoAccess = result.data;
 
             for (const access of daoAccess) {
+                const { error } = DAOAccessResponseSchema.validate(access);
+                if (error) {
+                    throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+                }
+
                 if (access.members) {
                     const members = await bulkMemberMap(access.members);
                     daoAccessResponse.push({

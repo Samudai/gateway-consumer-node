@@ -1,17 +1,30 @@
+import {
+    DAO,
+    DAOSocial,
+    Dashboard,
+    MemberDAOView,
+    MembersEnums,
+    Project,
+    ProjectEnums,
+    checkSubdomainDaoResponse,
+    fetchSubdomainInfoResponse,
+    getAllTagsResponse,
+    getLatestDaoForMemberResponse,
+    getSingleDaoResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { Request, Response } from 'express';
 import { getDAOForMember, getDAOInfo } from '../../lib/daoHelpers';
-import {
-    Dashboard,
-    DAOSocial,
-    MembersEnums,
-    DAO,
-    MemberDAOView,
-    Project,
-    ProjectEnums,
-} from '@samudai_xyz/gateway-consumer-types';
 import { completeOnboarding } from '../../lib/onboarding';
 import { upload } from '../../lib/profilePhotoUpload';
+import {
+    checkSubdomainDaoResponseSchema,
+    daoDataSchema,
+    fetchSubdomainInfoResponseSchema,
+    getAllTagsResponseSchema,
+    getLatestDaoForMemberResponseSchema,
+    getSingleDaoResponseSchema,
+} from './schemas/daoSchemas';
 
 export class DAOProfileController {
     createDAOProfile = async (req: Request, res: Response) => {
@@ -40,9 +53,18 @@ export class DAOProfileController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/${daoId}`);
+            const resResp: getSingleDaoResponse = result.data;
+
+            // Validate the response with Joi
+            const { error, value } = getSingleDaoResponseSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            // If validation is successful, value will contain the validated data with default values
             return res.status(200).send({
                 message: 'DAO fetched successfully',
-                data: result.data,
+                data: value,
             });
         } catch (err: any) {
             if (err.response) {
@@ -59,10 +81,19 @@ export class DAOProfileController {
         try {
             const guildId = req.params.guildId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/byguildid/${guildId}`);
-            if (result.data.dao) {
+            const resResp: getLatestDaoForMemberResponse = result.data;
+
+            // Validate the response with Joi
+            const { error, value } = getLatestDaoForMemberResponseSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            // If validation is successful, value will contain the validated data with default values
+            if (value.data.dao.dao_id) {
                 return res.status(200).send({
                     message: 'DAO fetched successfully',
-                    data: result.data,
+                    data: value,
                 });
             } else {
                 return res.status(200).send({
@@ -85,9 +116,20 @@ export class DAOProfileController {
         try {
             const memberId = req.params.memberId;
             const result = await getDAOForMember(memberId);
+            const resResp: MemberDAOView[] = result;
+
+            // Validate each item in the response with Joi
+            const validatedData = resResp.map((item) => {
+                const { error, value } = daoDataSchema.validate(item);
+                if (error) {
+                    throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+                }
+                return value;
+            });
+
             return res.status(200).send({
                 message: 'DAO fetched successfully',
-                data: result,
+                data: validatedData,
             });
         } catch (err: any) {
             if (err.response) {
@@ -328,19 +370,17 @@ export class DAOProfileController {
                     dashboard: daoDashboard,
                 });
 
-                const addAdminData = await axios.post(
-                    `${process.env.SERVICE_ACTIVITY}/admins/dao/add`, {
-                        admin : {
-                            member_id,
-                            dao_id,
-                            type_of_member: memberOnboarded ? 'contributor' : 'admin',
-                        }
+                const addAdminData = await axios.post(`${process.env.SERVICE_ACTIVITY}/admins/dao/add`, {
+                    admin: {
+                        member_id,
+                        dao_id,
+                        type_of_member: memberOnboarded ? 'contributor' : 'admin',
+                    },
                 });
 
                 const deleteOnboarding = await axios.delete(
                     `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${dao_id}`
                 );
-
 
                 return res.status(201).send({
                     message: 'Dao And Member Onboarding Complete',
@@ -431,10 +471,17 @@ export class DAOProfileController {
     listTags = async (req: Request, res: Response) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_DAO}/tag/list`);
+            const tagsResp: getAllTagsResponse = result.data;
+
+            // Validate the response with Joi
+            const { error, value } = getAllTagsResponseSchema.validate(tagsResp);
+            if (error) {
+                throw error;
+            }
 
             return res.status(201).send({
                 message: 'DAO Tags fetched successfully',
-                data: result.data,
+                data: value,
             });
         } catch (err: any) {
             if (err.response) {
@@ -480,10 +527,17 @@ export class DAOProfileController {
             const subdomain = req.params.subdomain;
 
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/checksubdomain/${subdomain}`);
+            const resResp: checkSubdomainDaoResponse = result.data;
+
+            // Validate the response with Joi
+            const { error, value } = checkSubdomainDaoResponseSchema.validate(resResp);
+            if (error) {
+                throw error;
+            }
 
             return res.status(201).send({
                 message: 'Subdomain successfully checked for DAO',
-                data: result.data,
+                data: value,
             });
         } catch (err: any) {
             if (err.response) {
@@ -524,10 +578,17 @@ export class DAOProfileController {
             const dao_id = req.params.daoId;
 
             const result = await axios.get(`${process.env.SERVICE_DAO}/dao/fetchsubdomainfordao/${dao_id}`);
+            const resResp: fetchSubdomainInfoResponse = result.data;
+
+            // Validate the response
+            const { error } = fetchSubdomainInfoResponseSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
 
             return res.status(201).send({
                 message: 'Subdomain successfully fetched for DAO',
-                data: result.data,
+                data: resResp,
             });
         } catch (err: any) {
             if (err.response) {

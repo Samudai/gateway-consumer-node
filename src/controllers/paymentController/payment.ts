@@ -1,9 +1,10 @@
+import { IMember, MemberReward, MembersEnums, Payment } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { AddSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { getMemberByWallet } from '../../lib/memberUtils';
-import { IMember, Payment, MemberReward, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
+import { getPaymentBYDaoResponseSchema } from './schemas/paymentSchemas';
 export class PaymentController {
     addPayment = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -60,8 +61,13 @@ export class PaymentController {
         try {
             const daoId = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_WEB3}/web3/payment/get/${daoId}`);
+            const { error, value } = getPaymentBYDaoResponseSchema.validate(response.data);
 
-            new FetchSuccess(res, 'Payments for DAO', response);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'Payments for DAO', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Payment could not be retrieved!'));
         }

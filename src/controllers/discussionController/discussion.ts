@@ -1,14 +1,16 @@
-import axios from 'axios';
-import { Request, Response } from 'express';
 import {
+    BulkParticipantRequest,
     Discussion,
-    DiscussionResponse,
     Message,
     MessageResponse,
     Participant,
     UpdateBookmark,
-    BulkParticipantRequest,
+    discussionByProposalRes,
+    getTagsResponse,
 } from '@samudai_xyz/gateway-consumer-types';
+import axios from 'axios';
+import { Request, Response } from 'express';
+import { DiscussionByProposalResSchema, GetTagsResponseSchema } from './schemas/discussionSchema';
 
 export class DiscussionController {
     create = async (req: Request, res: Response) => {
@@ -187,10 +189,17 @@ export class DiscussionController {
         try {
             const dao_id: string = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_DISCUSSION}/discussion/gettags/${dao_id}`);
+            const resResp: getTagsResponse = response.data;
+
+            // Validate the response
+            const { error, value } = GetTagsResponseSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
 
             return res.status(200).send({
                 message: 'Tags fetched successfully',
-                data: response.data,
+                data: value.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -245,10 +254,17 @@ export class DiscussionController {
             const discussionResult = await axios.get(
                 `${process.env.SERVICE_DISCUSSION}/discussion/byproposal/${proposalId}`
             );
+            const resResp: discussionByProposalRes = discussionResult.data;
+
+            // Validate the response
+            const { error, value } = DiscussionByProposalResSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
 
             return res.status(200).send({
                 message: 'Discussion fetched successfully',
-                data: discussionResult.data,
+                data: value.data,
             });
         } catch (err: any) {
             if (err.response) {
@@ -328,7 +344,7 @@ export class DiscussionController {
             const content = req.body.content;
             const response = await axios.post(`${process.env.SERVICE_DISCUSSION}/message/update/content`, {
                 message_id,
-                content
+                content,
             });
             return res.status(200).send({
                 message: 'Message updated successfully',

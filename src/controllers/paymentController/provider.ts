@@ -1,6 +1,11 @@
+import { Provider } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Provider } from '@samudai_xyz/gateway-consumer-types';
+import {
+    getDefaultProviderRequestSchema,
+    iChainListResponseSchema,
+    providerResponseSchema,
+} from './schemas/paymentSchemas';
 
 export class ProviderController {
     create = async (req: Request, res: Response) => {
@@ -57,17 +62,27 @@ export class ProviderController {
         try {
             const daoId = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_DAO}/provider/list/${daoId}`);
+            let responseData;
+
             if (response.data.provider_list !== null) {
-                return res.status(200).send({
+                responseData = {
                     message: 'Providers retrieved successfully',
                     data: { data: response.data.provider_list },
-                });
+                };
             } else {
-                return res.status(200).send({
+                responseData = {
                     message: 'No Providers found',
                     data: { data: [] },
-                });
+                };
             }
+
+            const { error, value } = providerResponseSchema.validate(responseData);
+
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            res.status(200).send(value);
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({
@@ -134,10 +149,18 @@ export class ProviderController {
     getChainList = async (req: Request, res: Response) => {
         try {
             const response = await axios.get(`${process.env.SERVICE_MEMBER}/chain/list`);
-            res.status(200).send({
+            const responseData = {
                 message: 'Chain list retrieved successfully',
                 data: response.data,
-            });
+            };
+
+            const { error, value } = iChainListResponseSchema.validate(responseData);
+
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            res.status(200).send(value);
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({
@@ -157,10 +180,18 @@ export class ProviderController {
         try {
             const daoId = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_DAO}/provider/default/${daoId}`);
-            res.status(200).send({
+            const responseData = {
                 message: 'Default provider retrieved successfully',
                 data: response.data.provider,
-            });
+            };
+
+            const { error, value } = getDefaultProviderRequestSchema.validate(responseData);
+
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            res.status(200).send(value);
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({

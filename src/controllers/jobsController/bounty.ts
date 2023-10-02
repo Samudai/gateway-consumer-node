@@ -1,8 +1,16 @@
+import {
+    Bounty,
+    BountyFile,
+    BountyFilter,
+    JobPayout,
+    JobsEnums,
+    getBountyByIdResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { Bounty, BountyFile, BountyFilter, JobPayout, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { getBountyByIdResponseSchema } from './schemas/jobsSchema';
 
 export class BountyController {
     create = async (req: Request, res: Response, next: NextFunction) => {
@@ -78,12 +86,18 @@ export class BountyController {
     getBountyById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
+            const { error, value } = getBountyByIdResponseSchema.validate(result.data);
 
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            const resResp: getBountyByIdResponse = value;
             // if (result.data.bounty) {
             //     result.data.bounty = await getAttachmentBounty(result.data.bounty);
             // }
 
-            new FetchSuccess(res, 'BOUNTY', result);
+            new FetchSuccess(res, 'BOUNTY', resResp);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a bounty'));
         }

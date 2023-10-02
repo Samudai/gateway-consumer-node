@@ -1,8 +1,13 @@
+import {
+    ActivityEnums,
+    getContributorProgressResponse,
+    getDaoProgressResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { UpdateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
+import { getContributorProgressResponseSchema, getDaoProgressResponseSchema } from './schemas/activitySchemas';
 
 export class ProgressBarController {
     updateProgressForDAO = async (req: Request, res: Response, next: NextFunction) => {
@@ -15,6 +20,14 @@ export class ProgressBarController {
                 item_id,
             });
 
+            const resResp: getDaoProgressResponse = result.data;
+
+            let { error, value } = getDaoProgressResponseSchema.validate(resResp);
+
+            if (error) {
+                throw error;
+            }
+
             if (item_id === ActivityEnums.DAOItems.COLLABORATION_PASS_CLAIM) {
                 await axios.post(`${process.env.SERVICE_DAO}/collaborationpass/create`, {
                     collaboration_pass: {
@@ -24,7 +37,7 @@ export class ProgressBarController {
                 });
             }
 
-            new UpdateSuccess(res, 'Updated Progress bar for DAO', result.data);
+            new UpdateSuccess(res, 'Updated Progress bar for DAO', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while adding Onboarding Step'));
         }
@@ -35,8 +48,14 @@ export class ProgressBarController {
             const daoId: string = req.params.daoId;
 
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/progressbar/dao/${daoId}`);
+            const resResp: getDaoProgressResponse = result.data;
 
-            new FetchSuccess(res, 'Progress fetched successfully for DAO', result.data);
+            let { error, value } = getDaoProgressResponseSchema.validate(resResp);
+
+            if (error) {
+                throw error;
+            }
+            new FetchSuccess(res, 'Progress fetched successfully for DAO', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while adding Onboarding Step'));
         }
@@ -62,8 +81,14 @@ export class ProgressBarController {
             const member_id: string = req.params.memberId;
 
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/progressbar/contributor/${member_id}`);
+            const resResp: getContributorProgressResponse = result.data;
 
-            new FetchSuccess(res, 'Progress fetched successfully for Contributor', result.data);
+            let { error, value } = getContributorProgressResponseSchema.validate(resResp);
+
+            if (error) {
+                throw error;
+            }
+            new FetchSuccess(res, 'Progress fetched successfully for Contributor', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while adding Onboarding Step'));
         }

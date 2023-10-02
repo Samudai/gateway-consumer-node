@@ -1,6 +1,7 @@
+import { Activity, Feedback, activityResponse } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Activity, Feedback } from '@samudai_xyz/gateway-consumer-types';
+import { activityResponseSchema } from './schemas/activitySchemas';
 
 export class ActivityController {
     createActivity = async (req: Request, res: Response) => {
@@ -26,7 +27,15 @@ export class ActivityController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/dao/${daoId}`);
-            res.status(200).send({ message: 'Activity fetched successfully', data: result.data.data });
+            const resResp: activityResponse = result.data;
+
+            let { error, value } = activityResponseSchema.validate(resResp);
+
+            if (error) {
+                throw error;
+            }
+
+            res.status(200).send({ message: 'Activity fetched successfully', data: value.data });
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({
@@ -99,7 +108,14 @@ export class ActivityController {
         try {
             const projectId = req.params.projectId;
             const result = await axios.get(`${process.env.SERVICE_ACTIVITY}/activity/project/${projectId}`);
-            res.status(200).send({ message: 'Activity fetched successfully', data: result.data.data });
+            const resResp: activityResponse = result.data;
+
+            let { error, value } = activityResponseSchema.validate(resResp);
+
+            if (error) {
+                throw error;
+            }
+            res.status(200).send({ message: 'Activity fetched successfully', data: value.data });
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({

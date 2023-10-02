@@ -1,7 +1,7 @@
+import { Plugin, PluginsEnums } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import { mapMemberToUsername } from '../../lib/memberUtils';
-import { Plugin, PluginsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { getConnectionResponseSchema } from './schemas/pluginSchemas';
 
 export class PluginController {
     getPluginListForDAO = async (req: Request, res: Response, next: NextFunction) => {
@@ -90,10 +90,18 @@ export class PluginController {
                 });
             }
 
-            return res.status(200).send({
+            const responseData = {
                 message: 'Plugin List',
                 data: pluginList,
-            });
+            };
+
+            const { error, value } = getConnectionResponseSchema.validate(responseData);
+
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            res.status(200).send(value);
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({
@@ -171,10 +179,18 @@ export class PluginController {
             //     });
             // }
 
-            return res.status(200).send({
+            const responseData = {
                 message: 'Plugin List',
                 data: pluginList,
-            });
+            };
+
+            const { error, value } = getConnectionResponseSchema.validate(responseData);
+
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            res.status(200).send(value);
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({

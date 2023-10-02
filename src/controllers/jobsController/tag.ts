@@ -2,6 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { FetchSuccess } from '../../lib/helper/Responsehandler';
+import { getAllTagsResponseSchema } from './schemas/jobsSchema';
 
 export class TagController {
     // createTag = async (req: Request, res: Response, next: NextFunction) => {
@@ -25,7 +26,13 @@ export class TagController {
     getTagListForJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/tag/list/job`);
-            new FetchSuccess(res, 'TAG', result);
+            const { error, value } = getAllTagsResponseSchema.validate(result.data);
+
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'TAG', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving tags'));
         }

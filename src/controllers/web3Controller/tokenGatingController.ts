@@ -1,8 +1,8 @@
+import { AccessControlConditions, ResourceId } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { AccessControlConditions, ResourceId } from '@samudai_xyz/gateway-consumer-types';
 
 export class TokenGatingController {
     addTokenGating = async (req: Request, res: Response, next: NextFunction) => {

@@ -1,7 +1,9 @@
+import { getDepartmentByDaoIdResponse } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
+import { GetDepartmentByDaoIdResponseSchema } from './schemas/daoSchemas';
 
 export class DAODepartmentController {
     createDepartmentOnboarding = async (req: Request, res: Response, next: NextFunction) => {
@@ -45,7 +47,15 @@ export class DAODepartmentController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/department/list/${daoId}`);
-            new FetchSuccess(res, 'DEPARTMENT', result);
+            const resResp: getDepartmentByDaoIdResponse = result.data;
+
+            // Validate the response
+            const { error, value } = GetDepartmentByDaoIdResponseSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'DEPARTMENT', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a department'));
         }

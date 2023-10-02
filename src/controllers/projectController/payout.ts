@@ -1,6 +1,6 @@
+import { Payout } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
-import { Payout } from '@samudai_xyz/gateway-consumer-types';
 
 export class PayoutController {
     createPayout = async (req: Request, res: Response, next: NextFunction) => {

@@ -1,8 +1,9 @@
+import { FileFolder, ProjectFile, TaskFile } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { FileFolder, ProjectFile, TaskFile } from '@samudai_xyz/gateway-consumer-types';
+import { getFolderByFIdResSchema } from './schemas/projectSchemas';
 
 export class FileController {
     createProjectFolders = async (req: Request, res: Response, next: NextFunction) => {
@@ -20,7 +21,13 @@ export class FileController {
     getProjectFolderById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/folder/${req.params.folderId}`);
-            new FetchSuccess(res, 'Project Folder', result);
+            const { error, value } = getFolderByFIdResSchema.validate(result.data);
+
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'Project Folder', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while retrieving project folder'));
         }

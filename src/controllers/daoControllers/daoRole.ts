@@ -1,8 +1,9 @@
+import { DAORole, getRolesResponse } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { DAORole } from '@samudai_xyz/gateway-consumer-types';
+import { GetRolesResponseSchema } from './schemas/daoSchemas';
 
 export class DAORoleController {
     createDAORole = async (req: Request, res: Response, next: NextFunction) => {
@@ -22,7 +23,15 @@ export class DAORoleController {
         try {
             const daoId = req.params.daoId;
             const result = await axios.get(`${process.env.SERVICE_DAO}/role/list/${daoId}`);
-            new FetchSuccess(res, 'DAO', result);
+            const rolesResp: getRolesResponse = result.data;
+
+            // Validate the response
+            const { error, value } = GetRolesResponseSchema.validate(rolesResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'DAO', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a dao'));
         }

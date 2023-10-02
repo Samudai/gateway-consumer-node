@@ -1,9 +1,10 @@
+import { ProjectAccess, ProjectAccessResponse } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { bulkMemberMap } from '../../lib/memberUtils';
-import { ProjectAccess, ProjectAccessResponse } from '@samudai_xyz/gateway-consumer-types';
+import { ProjectAccessResponseSchema, ProjectAccessSchema } from './schemas/amsSchemas';
 
 export class ProjectAccessController {
     createProjectAccess = async (req: Request, res: Response, next: NextFunction) => {
@@ -26,11 +27,23 @@ export class ProjectAccessController {
             const projectAccess: ProjectAccess[] = result.data;
 
             for (const access of projectAccess) {
+                const { error } = ProjectAccessSchema.validate(access);
+                if (error) {
+                    throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+                }
+
                 const members = await bulkMemberMap(access.members);
-                projectAccessResponse.push({
+                const validatedAccess = {
                     ...access,
                     members,
-                });
+                };
+
+                const { error: responseError } = ProjectAccessResponseSchema.validate(validatedAccess);
+                if (responseError) {
+                    throw new Error(`Validation error: ${responseError.details.map((x) => x.message).join(', ')}`);
+                }
+
+                projectAccessResponse.push(validatedAccess);
             }
             new FetchSuccess(res, 'Project Access for project id', projectAccessResponse);
         } catch (err: any) {
@@ -82,6 +95,14 @@ export class ProjectAccessController {
             const visibility: string = req.body.visibility;
             const project_id: string = req.body.projectId;
             const updated_by = req.body.updatedBy;
+
+            // Validate each ProjectAccess object in the request body
+            for (const access of projectAccess) {
+                const { error } = ProjectAccessSchema.validate(access);
+                if (error) {
+                    throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+                }
+            }
 
             const visibiltyResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/update/visibility`, {
                 visibility: visibility,

@@ -1,9 +1,9 @@
+import { Form, Project, ProjectEnums, getFormRes } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
-import { Form, Project } from '@samudai_xyz/gateway-consumer-types';
+import { GetFormResSchema } from './schemas/formSchema';
 
 export class FormController {
     createForm = async (req: Request, res: Response, next: NextFunction) => {
@@ -58,7 +58,15 @@ export class FormController {
         try {
             const dao_id = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/bydao/${dao_id}`);
-            new CreateSuccess(res, 'Form by DAO', response);
+            const resResp: getFormRes = response.data;
+
+            // Validate the response
+            const { error, value } = GetFormResSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new CreateSuccess(res, 'Form by DAO', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Form fetch failed!'));
         }
@@ -78,7 +86,15 @@ export class FormController {
         try {
             const form_id = req.params.formId;
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/${form_id}`);
-            new FetchSuccess(res, 'Form by ID', response);
+            const resResp: getFormRes = response.data;
+
+            // Validate the response
+            const { error, value } = GetFormResSchema.validate(resResp);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'Form by ID', value);
         } catch (err: any) {
             next(new ErrorException(err, 'Form fetch failed!'));
         }

@@ -1,17 +1,18 @@
-import axios from 'axios';
-import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../errors/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
-import { mapMemberToUsername } from '../../lib/memberUtils';
 import {
     Activity,
     DAOMember,
     DAORole,
     MemberDAOView,
+    MemberResponse,
     TeamMember,
     TeamMemberResponse,
-    MemberResponse,
 } from '@samudai_xyz/gateway-consumer-types';
+import axios from 'axios';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
+import { mapMemberToUsername } from '../../lib/memberUtils';
+import { TeamMemberResponseSchema } from './schemas/daoSchemas';
 
 export class DAOMemberController {
     createDAOMember = async (req: Request, res: Response, next: NextFunction) => {
@@ -131,8 +132,10 @@ export class DAOMemberController {
 
             const activity: Activity = activityResult.data.data;
 
+            let teamMemberResponse: TeamMemberResponse;
+
             if (memberInfo) {
-                let teamMemberResponse: TeamMemberResponse = {
+                teamMemberResponse = {
                     member: {
                         member_id: memberInfo.member_id,
                         username: memberInfo.username,
@@ -151,9 +154,8 @@ export class DAOMemberController {
                     role: rolesResult.data.roles,
                     skills: memberInfo.skills,
                 };
-                new FetchSuccess(res, 'TEAM MEMBER', teamMemberResponse);
             } else {
-                let teamMemberResponse: TeamMemberResponse = {
+                teamMemberResponse = {
                     member: {
                         member_id: memberId,
                         username: 'Unknown',
@@ -169,8 +171,15 @@ export class DAOMemberController {
                     role: rolesResult.data.roles,
                     skills: [],
                 };
-                new FetchSuccess(res, 'TEAM MEMBER', teamMemberResponse);
             }
+
+            // Validate the response
+            const { error } = TeamMemberResponseSchema.validate(teamMemberResponse);
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            new FetchSuccess(res, 'TEAM MEMBER', teamMemberResponse);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a dao member'));
         }

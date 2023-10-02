@@ -1,3 +1,13 @@
+import {
+    AccessEnums,
+    ClanView,
+    DiscoveryEnums,
+    IMember,
+    MemberEvent,
+    Task,
+    TaskAssign,
+    TaskResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
@@ -9,19 +19,7 @@ import {
     UpdateSuccess,
 } from '../../lib/helper/Responsehandler';
 import { bulkMemberMap, mapMemberToUsername } from '../../lib/memberUtils';
-import { getTaskContributors } from '../../lib/project';
-import {
-    ClanView,
-    MemberEvent,
-    DiscoveryEnums,
-    IMember,
-    Task,
-    TaskAssign,
-    TaskResponse,
-    Payout,
-    AccessEnums,
-} from '@samudai_xyz/gateway-consumer-types';
-import { updatePayouts, updatePayout } from '../../lib/project';
+import { getTaskContributors, updatePayout, updatePayouts } from '../../lib/project';
 
 export class TaskController {
     createTask = async (req: Request, res: Response, next: NextFunction) => {

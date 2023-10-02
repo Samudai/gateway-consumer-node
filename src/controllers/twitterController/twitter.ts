@@ -1,14 +1,14 @@
+import { TwitterResponse } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import {
+    DeleteSuccess,
     FeaturedSuccess,
     FoundSuccess,
     UpdateSuccess,
     VerifySuccess,
-    DeleteSuccess,
 } from '../../lib/helper/Responsehandler';
-import { TwitterResponse } from '@samudai_xyz/gateway-consumer-types';
 
 export class TwitterController {
     verifyTwitterUser = async (req: Request, res: Response, next: NextFunction) => {

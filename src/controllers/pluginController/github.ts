@@ -1,5 +1,6 @@
 import axios from 'axios';
-import { Request, Response, NextFunction } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import { gitHubReposResSchema } from './schemas/pluginSchemas';
 
 export class GithubController {
     serviceGithub = `${process.env.SERVICE_PLUGIN}/plugins/github`;
@@ -155,10 +156,18 @@ export class GithubController {
         try {
             const dao_id = req.params.daoId;
             const response = await axios.get(`${this.serviceGithubApp}/getrepos/${dao_id}`);
-            return res.status(200).send({
+            const responseData = {
                 message: 'Get Repos successful',
                 data: response.data,
-            });
+            };
+
+            const { error, value } = gitHubReposResSchema.validate(responseData);
+
+            if (error) {
+                throw new Error(`Validation error: ${error.details.map((x) => x.message).join(', ')}`);
+            }
+
+            res.status(200).send(value);
         } catch (err: any) {
             if (err.response) {
                 return res.status(400).send({

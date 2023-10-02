@@ -1,0 +1,149 @@
+import axios from 'axios';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
+import lighthouse from '@lighthouse-web3/sdk';
+import * as fs from 'fs';
+const path = require('path');
+import ejs from 'ejs';
+
+export class SubdomainController {
+    requestSubdomain = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.body.memberId;
+            const walletAddress = req.body.walletAddress;
+            const subdomain = req.body.subdomain;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/onboarding/requestsubdomain`, {
+                member_id: memberId,
+                wallet_address: walletAddress,
+                subdomain: subdomain,
+            });
+            new UpdateSuccess(res, 'MEMBER Subdomain', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while requesting subdomain'));
+        }
+    };
+
+    checkSubdomainForMember = async (req: Request, res: Response) => {
+        try {
+            const subdomain = req.params.subdomain;
+
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/onboarding/checksubdomain/${subdomain}`);
+
+            return res.status(201).send({
+                message: 'Subdomain successfully checked for Member',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while checking subdomain', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    fetchSubdomainByMemberId = async (req: Request, res: Response) => {
+        try {
+            const member_id = req.params.memberId;
+
+            const result = await axios.get(
+                `${process.env.SERVICE_MEMBER}/onboarding/fetchsubdomainformember/${member_id}`
+            );
+
+            return res.status(201).send({
+                message: 'Subdomain successfully fetched for Member',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching subdomain', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    getCID = async (req: Request, res: Response) => {
+        try {
+            const memberId = req.params.memberId;
+            const inputFilePath = path.join(__dirname, '../../public/input.html');
+            const outputFilePath = path.join(__dirname, '../../public/output.html');
+            let response;
+
+            if (fs.existsSync(inputFilePath)) {
+                let htmlFile = fs.readFileSync(inputFilePath).toString();
+
+                htmlFile = htmlFile.replace("host", process.env.SAMUDAI_URL!);
+                htmlFile = htmlFile.replace("MEMBER_ID", memberId);
+                fs.writeFileSync(outputFilePath, htmlFile);
+                response = await lighthouse.upload(outputFilePath, '3e80ad40.8afc4cfe819842e09df236d325173e64');
+            } else {
+                console.log("Not found");
+            }
+
+            return res.status(201).send({
+                message: 'Members Info successfully fetched',
+                data: {cid : response?.data.Hash},
+            });
+
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching subdomain', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    createSubdomain = async (req: Request, res: Response) => {
+        try{
+            const subdomain = req.body.subdomain;
+
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/subdomain/add`, {
+                subdomain
+            });
+
+            return res.status(201).send({
+                message: 'Subdomain successfully added for Member',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while adding subdomain', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
+
+    getSubdomainForMember = async (req: Request, res: Response) => {
+        try{ 
+            const memberId = req.params.member_id;
+
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/subdomain/get/${memberId}`);
+
+            return res.status(201).send({
+                message: 'Subdomain successfully fetched for Member',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching subdomain', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+}

@@ -71,8 +71,8 @@ export class SubdomainController {
     getCID = async (req: Request, res: Response) => {
         try {
             const memberId = req.params.memberId;
-            const inputFilePath = path.join(__dirname, '../../public/input.html');
-            const outputFilePath = path.join(__dirname, '../../public/output.html');
+            const inputFilePath = path.join(__dirname, '/public/input.html');
+            const outputFilePath = path.join(__dirname, '/public/output.html');
             let response;
 
             if (fs.existsSync(inputFilePath)) {

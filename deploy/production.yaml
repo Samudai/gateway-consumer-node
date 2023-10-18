@@ -159,3 +159,5 @@ spec:
               value: 2fd93ca5-3826-4705-99a8-c5e2c6481304,d35c0c16-d802-4c25-84c0-4f41fa9b601c
             - name: SAMUDAI_URL
               value: https://app.samudai.xyz
+            - name: LIGHTHOUSE_TOKEN
+              value: 5e2b9880.229b465ba027490baf53ab8c62c2f550

@@ -159,3 +159,5 @@ spec:
               value: 8f877ac1-d676-4f58-b401-ed960a53408c,108e8478-88a9-4999-8dad-7bb75259eb0d
             - name: SAMUDAI_URL
               value: https://stage.samudai.xyz
+            - name: LIGHTHOUSE_TOKEN
+              value: c1add14c.88ad23ec2cd443a1a82a522f789546e4

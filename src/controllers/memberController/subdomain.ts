@@ -81,7 +81,7 @@ export class SubdomainController {
                 htmlFile = htmlFile.replace("host", process.env.SAMUDAI_URL!);
                 htmlFile = htmlFile.replace("MEMBER_ID", memberId);
                 fs.writeFileSync(outputFilePath, htmlFile);
-                response = await lighthouse.upload(outputFilePath, '3e80ad40.8afc4cfe819842e09df236d325173e64');
+                response = await lighthouse.upload(outputFilePath, process.env.LIGHTHOUSE_TOKEN!);
             } else {
                 console.log("Not found");
             }

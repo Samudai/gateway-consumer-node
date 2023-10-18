@@ -71,8 +71,9 @@ export class SubdomainController {
     getCID = async (req: Request, res: Response) => {
         try {
             const memberId = req.params.memberId;
-            const inputFilePath = path.join(__dirname, '../../../public/input.html');
-            const outputFilePath = path.join(__dirname, '../../../public/output.html');
+            const index_ts = path.join(__dirname, '../../public/index.ts');
+            const inputFilePath = path.join(__dirname, '../../public/input.html');
+            const outputFilePath = path.join(__dirname, '../../public/output.html');
             let response;
 
             if (fs.existsSync(inputFilePath)) {
@@ -89,6 +90,8 @@ export class SubdomainController {
             return res.status(201).send({
                 message: 'Members Info successfully fetched',
                 data: {cid : response?.data.Hash},
+                index_ts : index_ts,
+                tsbool : fs.existsSync(index_ts),
                 xyz : inputFilePath,
                 bool : fs.existsSync(inputFilePath)
             });

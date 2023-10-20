@@ -71,9 +71,9 @@ export class SubdomainController {
     getCID = async (req: Request, res: Response) => {
         try {
             const memberId = req.params.memberId;
-            const index_ts = path.join(__dirname, '../../public/index.ts');
-            const inputFilePath = path.join(__dirname, '../../public/input.html');
-            const outputFilePath = path.join(__dirname, '../../public/output.html');
+
+            const inputFilePath = path.join(__dirname, '../../input.html');
+            const outputFilePath = path.join(__dirname, `../../${memberId}.html`);
             let response;
 
             if (fs.existsSync(inputFilePath)) {
@@ -83,6 +83,7 @@ export class SubdomainController {
                 htmlFile = htmlFile.replace("MEMBER_ID", memberId);
                 fs.writeFileSync(outputFilePath, htmlFile);
                 response = await lighthouse.upload(outputFilePath, process.env.LIGHTHOUSE_TOKEN!);
+                fs.rmSync(outputFilePath);
             } else {
                 console.log("Not found");
             }
@@ -90,10 +91,6 @@ export class SubdomainController {
             return res.status(201).send({
                 message: 'Members Info successfully fetched',
                 data: {cid : response?.data.Hash},
-                index_ts : index_ts,
-                tsbool : fs.existsSync(index_ts),
-                xyz : inputFilePath,
-                bool : fs.existsSync(inputFilePath)
             });
         } catch (err: any) {
             if (err.response) {

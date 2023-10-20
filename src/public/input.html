@@ -3,8 +3,47 @@
   <head>
     <meta http-equiv="refresh" content="0; url='host/redirect?id=MEMBER_ID&type=subdomain'" />
     <title>Samudai</title>
+    <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script> 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
+    <style>
+      body {
+        display: flex;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+        background: #161819;
+      }
+      .content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        color: #FFF;
+        font-family: Lato;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+      }
+    </style>
   </head>
   <body>
-    <p>You will be redirected to the redirected page</p>
+    <div class="content">
+      <div style="
+      display: flex;
+      width: 128px;
+      height: 128px;
+      padding: 17.6px 17.48px 17.48px 17.6px;
+      justify-content: center;
+      align-items: center;
+      ">
+        <dotlottie-player src="https://lottie.host/d865b4b2-498e-4c40-9719-3e6ac86f1771/DCFqhyEYaL.json" background="transparent" speed="1" style="width: 300px; height: 300px;" loop autoplay></dotlottie-player>
+      </div>
+      <div>
+        <p>Please wait while you’re being redirected</p>
+      </div>
+    </div>
   </body>
 </html>

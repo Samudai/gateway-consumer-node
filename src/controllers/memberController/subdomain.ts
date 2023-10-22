@@ -147,4 +147,25 @@ export class SubdomainController {
         }
     };
 
+    checkSubdomainCreateForMember = async (req: Request, res: Response) => {
+        try{ 
+            const memberId = req.params.member_id;
+
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/subdomain/checksubdomaincreate/${memberId}`);
+
+            return res.status(201).send({
+                message: 'Subdomain create access successfully fetched for Member',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while checking subdomain access', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    }
+
 }

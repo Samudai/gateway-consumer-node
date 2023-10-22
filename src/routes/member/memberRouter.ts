@@ -101,6 +101,7 @@ export class MemberRouter {
         this.router.get('/getCID/:memberId', this.subdomainController.getCID);
         this.router.post('/subdomain/create', this.subdomainController.createSubdomain)
         this.router.get('/subdomain/get/:member_id', this.subdomainController.getSubdomainForMember)
+        this.router.get('/subdomain/checksubdomaincreate/:member_id', this.subdomainController.checkSubdomainCreateForMember)
 
         // Domain_tags_for_work
         this.router.get('/domaintags/getall', requireVerifyAuth, this.memberController.listDomainsForWorkTags);

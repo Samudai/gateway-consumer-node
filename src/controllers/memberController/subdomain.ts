@@ -82,7 +82,7 @@ export class SubdomainController {
 
                 htmlFile = htmlFile.replace("host", process.env.SAMUDAI_URL!);
                 htmlFile = htmlFile.replace("MEMBER_ID", memberId);
-                htmlFile = htmlFile.replace("sub", subdomain)
+                htmlFile = htmlFile.replace("XYZ", subdomain)
 
                 fs.writeFileSync(outputFilePath, htmlFile);
                 response = await lighthouse.upload(outputFilePath, process.env.LIGHTHOUSE_TOKEN!);

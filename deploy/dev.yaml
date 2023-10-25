@@ -157,3 +157,7 @@ spec:
                   key: elastic-apm-env
             - name: DEFAULT_CONNECTION_MEMBERS
               value: 9f8a3efb-fac2-476a-bce2-053d321d83a1,d8f95adb-a6c7-461e-a702-ce5569581a9f
+            - name: SAMUDAI_URL
+              value: https://dev.samudai.xyz
+            - name: LIGHTHOUSE_TOKEN
+              value: 509e28a7.65953e55727f483d86492c6cdec6eb0b

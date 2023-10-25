@@ -98,9 +98,9 @@ export class MemberRouter {
         this.router.post('/update/subdomainrequest', requireVerifyAuth, this.subdomainController.requestSubdomain);
         this.router.get('/checksubdomain/:subdomain', this.subdomainController.checkSubdomainForMember);
         this.router.get('/fetchsubdomainbymemberid/:memberId', this.subdomainController.fetchSubdomainByMemberId);
-        this.router.get('/getCID/:memberId', this.subdomainController.getCID);
+        this.router.get('/getCID/:memberId/:subdomain', this.subdomainController.getCID);
         this.router.post('/subdomain/create', this.subdomainController.createSubdomain)
-        this.router.get('/subdomain/get/:member_id', this.subdomainController.getSubdomainForMember)
+        this.router.get('/subdomain/get/:member_id/:subdomain', this.subdomainController.getSubdomainForMember)
         this.router.get('/subdomain/checksubdomaincreate/:member_id', this.subdomainController.checkSubdomainCreateForMember)
 
         // Domain_tags_for_work

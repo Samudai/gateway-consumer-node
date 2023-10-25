@@ -71,6 +71,7 @@ export class SubdomainController {
     getCID = async (req: Request, res: Response) => {
         try {
             const memberId = req.params.memberId;
+            const subdomain = req.params.subdomain;
 
             const inputFilePath = path.join(__dirname, '../../input.html');
             const outputFilePath = path.join(__dirname, `../../${memberId}.html`);
@@ -81,6 +82,8 @@ export class SubdomainController {
 
                 htmlFile = htmlFile.replace("host", process.env.SAMUDAI_URL!);
                 htmlFile = htmlFile.replace("MEMBER_ID", memberId);
+                htmlFile = htmlFile.replace("sub", subdomain)
+
                 fs.writeFileSync(outputFilePath, htmlFile);
                 response = await lighthouse.upload(outputFilePath, process.env.LIGHTHOUSE_TOKEN!);
                 fs.rmSync(outputFilePath);
@@ -134,8 +137,9 @@ export class SubdomainController {
     getSubdomainForMember = async (req: Request, res: Response) => {
         try{ 
             const memberId = req.params.member_id;
+            const subdomain = req.params.subdomain;
 
-            const result = await axios.get(`${process.env.SERVICE_MEMBER}/subdomain/get/${memberId}`);
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/subdomain/get/${memberId}/${subdomain}`);
 
             return res.status(201).send({
                 message: 'Subdomain successfully fetched for Member',

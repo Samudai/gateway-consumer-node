@@ -111,6 +111,11 @@ export class SubdomainController {
                 subdomain
             });
 
+            const subdomainUpdate = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/subdomain`, {
+                member_id: subdomain.member_id,
+                subdomain: subdomain.subdomain
+            });
+
             return res.status(201).send({
                 message: 'Subdomain successfully added for Member',
                 data: result.data,

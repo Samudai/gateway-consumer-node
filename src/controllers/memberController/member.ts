@@ -4,6 +4,7 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { deleteMemberFromRedis } from '../../lib/memberUtils';
 import { upload } from '../../lib/profilePhotoUpload';
+import ogs from 'open-graph-scraper';
 import {
     MembersEnums,
     Member,
@@ -361,6 +362,11 @@ export class MemberController {
         try {
             const memberId: string = req.body.member_id;
             const featured_projects = req.body.featured_projects;
+            const options = { url: featured_projects.url };
+            const scrapperInfo = await ogs(options);
+
+            featured_projects.metadata = scrapperInfo.result;
+
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/featuredprojects`, {
                 member_id: memberId,
                 featured_projects: featured_projects,

@@ -234,11 +234,13 @@ export const getDepartments = async (projects: ProjectResponse[]): Promise<any |
                 const departmentResponse = await axios.get(
                     `${process.env.SERVICE_DAO}/department/list/${department.dao_id}`
                 );
-                departmentResponse.data.forEach((dep: any) => {
-                    if (dep.department_id === department.department_id) {
-                        depMap.set(dep.department_id, dep.name);
-                    }
-                });
+                if(departmentResponse.data){
+                    departmentResponse.data.forEach((dep: any) => {
+                        if (dep.department_id === department.department_id) {
+                            depMap.set(dep.department_id, dep.name);
+                        }
+                    });
+                }
             })
         );
         return depMap;

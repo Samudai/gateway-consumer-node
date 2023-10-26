@@ -12,6 +12,7 @@ import {
     MemberFilter,
     Onboarding,
     Social,
+    FeaturedProjects,
 } from '@samudai_xyz/gateway-consumer-types';
 
 export class MemberController {
@@ -361,11 +362,14 @@ export class MemberController {
     updateFeaturedProjectsForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.body.member_id;
-            const featured_projects = req.body.featured_projects;
-            const options = { url: featured_projects.url };
+            const featured_projects: FeaturedProjects[] = req.body.featured_projects;
+
+            const options = { url: featured_projects[0].url };
             const scrapperInfo = await ogs(options);
 
-            featured_projects.metadata = scrapperInfo.result;
+            console.log(scrapperInfo.result);
+
+            featured_projects[0].metadata = scrapperInfo.result;
 
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/featuredprojects`, {
                 member_id: memberId,

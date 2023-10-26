@@ -364,12 +364,12 @@ export class MemberController {
             const memberId: string = req.body.member_id;
             const featured_projects: FeaturedProjects[] = req.body.featured_projects;
 
-            const options = { url: featured_projects[featured_projects.length].url };
+            const options = { url: featured_projects[featured_projects.length-1].url };
             const scrapperInfo = await ogs(options);
 
             console.log(scrapperInfo.result);
 
-            featured_projects[featured_projects.length].metadata = scrapperInfo.result;
+            featured_projects[featured_projects.length-1].metadata = scrapperInfo.result;
 
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/featuredprojects`, {
                 member_id: memberId,

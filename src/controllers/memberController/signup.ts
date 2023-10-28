@@ -1,19 +1,19 @@
-import axios from 'axios';
-import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../errors/exceptionHandlerHelper';
-import { FetchSuccess } from '../../lib/helper/Responsehandler';
 import {
-    ProjectEnums,
-    MembersEnums,
-    Project,
     GuildForMember,
     GuildInfo,
     MapDiscordParams,
     Member,
     MemberDiscord,
+    MembersEnums,
     Onboarding,
+    Project,
+    ProjectEnums,
     Social,
 } from '@samudai_xyz/gateway-consumer-types';
+import axios from 'axios';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { FetchSuccess } from '../../lib/helper/Responsehandler';
 import { completeOnboarding } from '../../lib/onboarding';
 
 export class SignupController {

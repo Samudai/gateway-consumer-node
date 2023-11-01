@@ -10,20 +10,20 @@ export class OnboardingController {
             const step_id: string = req.body.stepId;
             const value: any = req.body.value;
 
-            // if (step_id === 'TYPE_OF_MEMBER' && value.name) {
-            //     const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/name&pfp`, {
-            //         member_id: link_id,
-            //         name: value.name,
-            //         profile_picture: value.profile_picture,
-            //     });
-            // }
-
             if (step_id === 'TYPE_OF_MEMBER' && value.name) {
-                const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/userorignialname`, {
+                const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/name&pfp`, {
                     member_id: link_id,
-                    name: value.name,
+                    // name: value.name,
+                    profile_picture: value.profile_picture,
                 });
             }
+
+            // if (step_id === 'TYPE_OF_MEMBER' && value.name) {
+            //     const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/userorignialname`, {
+            //         member_id: link_id,
+            //         name: value.name,
+            //     });
+            // }
 
             const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
                 link_id,

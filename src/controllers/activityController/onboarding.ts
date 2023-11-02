@@ -13,7 +13,7 @@ export class OnboardingController {
             if (step_id === 'TYPE_OF_MEMBER' && value.name) {
                 const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/name&pfp`, {
                     member_id: link_id,
-                    // name: value.name,
+                    name: value.name,
                     profile_picture: value.profile_picture,
                 });
             }

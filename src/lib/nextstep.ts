@@ -24,11 +24,7 @@ export const getNextStepForMember = async (member_id: string) => {
 
         console.log(onboardingStep.data.data.steps);
         
-        const typeOfMemberSteps = onboardingStep.data.data.steps.filter((step: any) => step.step_id == 'TYPE_OF_MEMBER');
-
-        const member_type = typeOfMemberSteps[typeOfMemberSteps.length - 1]
-            ? typeOfMemberSteps[typeOfMemberSteps.length - 1].value[0].user
-            : null;
+        const member_type = onboardingStep.data.data.steps[1] ? onboardingStep.data.data.steps[1].value[onboardingStep.data.data.steps[1].value.length - 1].user : null;
         console.log('Member Type', member_type);
 
         const last_step_count = MembersEnums.MemberOnboardingFlowStepNumber[last_step] as any;
@@ -37,7 +33,7 @@ export const getNextStepForMember = async (member_id: string) => {
         if (member_type && member_type === 'contributor') {
             nextStep = MembersEnums.MemberOnboardingFlow[last_step_count];
         } else if (member_type && member_type === 'admin') {
-            if (last_step_count === 5) {
+            if (last_step_count === 4) {
                 nextStep = DAOEnums.DAOOnboardingFlow[0];
             } else {
                 nextStep = MembersEnums.MemberOnboardingFlow[last_step_count];

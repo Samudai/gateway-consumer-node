@@ -4,7 +4,6 @@ import {
     MemberGuilds,
     MembersEnums,
     DAOEnums,
-    MemberOnboardingFlowStepNumber,
 } from '@samudai_xyz/gateway-consumer-types';
 import { getGuildsWithSteps } from './guilds';
 import { getKeysFromArrayofObjects } from './utils';
@@ -23,16 +22,18 @@ export const getNextStepForMember = async (member_id: string) => {
         let onboardingStepValue = onboardingStep.data.data.steps.length;
         const last_step = onboardingStep.data.data.steps[onboardingStepValue - 1].step_id;
 
-        const typeOfMemberSteps = onboardingStep.data.data.steps.filter((step: any) => {
-            step.step_id === 'TYPE_OF_MEMBER';
-        });
+        console.log(onboardingStep.data.data.steps);
+        
+        const typeOfMemberSteps = onboardingStep.data.data.steps.filter((step: any) => step.step_id == 'TYPE_OF_MEMBER');
 
         const member_type = typeOfMemberSteps[typeOfMemberSteps.length - 1]
             ? typeOfMemberSteps[typeOfMemberSteps.length - 1].value[0].user
             : null;
         console.log('Member Type', member_type);
 
-        const last_step_count = MemberOnboardingFlowStepNumber[last_step];
+        const last_step_count = MembersEnums.MemberOnboardingFlowStepNumber[last_step] as any;
+        
+        nextStep = MembersEnums.MemberOnboardingFlow[1];
         if (member_type && member_type === 'contributor') {
             nextStep = MembersEnums.MemberOnboardingFlow[last_step_count];
         } else if (member_type && member_type === 'admin') {

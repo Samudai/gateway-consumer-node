@@ -1,10 +1,5 @@
 import axios from 'axios';
-import {
-    GuildInfoResponse,
-    MemberGuilds,
-    MembersEnums,
-    DAOEnums,
-} from '@samudai_xyz/gateway-consumer-types';
+import { GuildInfoResponse, MemberGuilds, MembersEnums, DAOEnums } from '@samudai_xyz/gateway-consumer-types';
 import { getGuildsWithSteps } from './guilds';
 import { getKeysFromArrayofObjects } from './utils';
 
@@ -20,87 +15,66 @@ export const getNextStepForMember = async (member_id: string) => {
         const onboardingStep = await axios.get(`${process.env.SERVICE_ACTIVITY}/onboarding/get/${member_id}`);
 
         let onboardingStepValue = onboardingStep.data.data.steps.length;
-        const last_step = onboardingStep.data.data.steps[onboardingStepValue - 1].step_id;
 
-        console.log(onboardingStep.data.data.steps);
-        
-        const member_type = onboardingStep.data.data.steps[1] ? onboardingStep.data.data.steps[1].value[onboardingStep.data.data.steps[1].value.length - 1].user : null;
+        const member_type = onboardingStep.data.data.steps[1] ? onboardingStep.data.data.steps[1].value[0].user : null;
         console.log('Member Type', member_type);
-
-        const last_step_count = MembersEnums.MemberOnboardingFlowStepNumber[last_step] as any;
-        
-        nextStep = MembersEnums.MemberOnboardingFlow[1];
         if (member_type && member_type === 'contributor') {
-            nextStep = MembersEnums.MemberOnboardingFlow[last_step_count];
+            console;
+            if (
+                onboardingStep.data.data.steps.some((step : any) =>  
+                    step.step_id === MembersEnums.MemberOnboardingFlowStep.CONNECT_DISCORD
+                )
+            ) {
+                onboardingStepValue = onboardingStepValue - 1;
+
+                // const integrations = getKeysFromArrayofObjects(
+                //     onboardingStep.data.data.steps[onboardingStepValue].value
+                // );
+
+                // integrations.map((integration) => {
+                //     memberOnboardingIntegration.push({
+                //         [integration]: true,
+                //     });
+                // });
+            } else {
+                onboardingStepValue = onboardingStep.data.data.steps.length;
+            }
+            nextStep = MembersEnums.MemberOnboardingFlow[onboardingStepValue];
         } else if (member_type && member_type === 'admin') {
-            if (last_step_count === 4) {
+            if (
+                onboardingStep.data.data.steps.some((step : any) => 
+                    step.step_id === MembersEnums.MemberOnboardingFlowStep.CONNECT_DISCORD
+                )
+            ) {
+                // const integrations = getKeysFromArrayofObjects(
+                //     onboardingStep.data.data.steps[onboardingStepValue].value
+                // );
+                // integrations.map((integration) => {
+                //     memberOnboardingIntegration.push({
+                //         [integration]: true,
+                //     });
+                // });
+
+                // const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
+                // guildInfoResponse = guildsInfo;
+                // memberGuildsResponse = memberGuilds;
+
+                // Object.keys(memberGuildsResponse).map((guild) => {
+                //     if (memberGuildsResponse[guild].onboardingIntegration) {
+                //         memberGuildsResponse[guild].onboardingIntegration.push(...memberOnboardingIntegration);
+                //     } else {
+                //         memberGuildsResponse[guild].onboardingIntegration = memberOnboardingIntegration;
+                //     }
+                // });
                 nextStep = DAOEnums.DAOOnboardingFlow[0];
             } else {
-                nextStep = MembersEnums.MemberOnboardingFlow[last_step_count];
+                onboardingStepValue = onboardingStep.data.data.steps.length;
+                nextStep = MembersEnums.MemberOnboardingFlow[onboardingStepValue];
             }
+            console.log(onboardingStepValue);
         } else {
-            nextStep = MembersEnums.MemberOnboardingFlow[last_step_count];
+            nextStep = MembersEnums.MemberOnboardingFlow[onboardingStepValue];
         }
-
-        // const member_type = onboardingStep.data.data.steps[1] ? onboardingStep.data.data.steps[1].value[0].user : null;
-        // console.log('Member Type', member_type);
-        // if (member_type && member_type === 'contributor') {
-        //     console;
-        //     if (
-        //         onboardingStep.data.data.steps.some((step : any) =>
-        //             step.step_id === MembersEnums.MemberOnboardingFlowStep.CONNECT_DISCORD
-        //         )
-        //     ) {
-        //         onboardingStepValue = onboardingStepValue - 1;
-
-        //         // const integrations = getKeysFromArrayofObjects(
-        //         //     onboardingStep.data.data.steps[onboardingStepValue].value
-        //         // );
-
-        //         // integrations.map((integration) => {
-        //         //     memberOnboardingIntegration.push({
-        //         //         [integration]: true,
-        //         //     });
-        //         // });
-        //     } else {
-        //         onboardingStepValue = onboardingStep.data.data.steps.length;
-        //     }
-        //     nextStep = MembersEnums.MemberOnboardingFlow[onboardingStepValue];
-        // } else if (member_type && member_type === 'admin') {
-        //     if (
-        //         onboardingStep.data.data.steps.some((step : any) =>
-        //             step.step_id === MembersEnums.MemberOnboardingFlowStep.CONNECT_DISCORD
-        //         )
-        //     ) {
-        //         // const integrations = getKeysFromArrayofObjects(
-        //         //     onboardingStep.data.data.steps[onboardingStepValue].value
-        //         // );
-        //         // integrations.map((integration) => {
-        //         //     memberOnboardingIntegration.push({
-        //         //         [integration]: true,
-        //         //     });
-        //         // });
-
-        //         // const { guildsInfo, memberGuilds } = await getGuildsWithSteps(member_id);
-        //         // guildInfoResponse = guildsInfo;
-        //         // memberGuildsResponse = memberGuilds;
-
-        //         // Object.keys(memberGuildsResponse).map((guild) => {
-        //         //     if (memberGuildsResponse[guild].onboardingIntegration) {
-        //         //         memberGuildsResponse[guild].onboardingIntegration.push(...memberOnboardingIntegration);
-        //         //     } else {
-        //         //         memberGuildsResponse[guild].onboardingIntegration = memberOnboardingIntegration;
-        //         //     }
-        //         // });
-        //         nextStep = DAOEnums.DAOOnboardingFlow[0];
-        //     } else {
-        //         onboardingStepValue = onboardingStep.data.data.steps.length;
-        //         nextStep = MembersEnums.MemberOnboardingFlow[onboardingStepValue];
-        //     }
-        //     console.log(onboardingStepValue);
-        // } else {
-        //     nextStep = MembersEnums.MemberOnboardingFlow[onboardingStepValue];
-        // }
 
         return {
             nextStep: nextStep,

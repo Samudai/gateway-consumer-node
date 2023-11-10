@@ -7,10 +7,10 @@ import { MemberReviewController } from '../../controllers/memberController/revie
 import { MemberRewardController } from '../../controllers/memberController/rewards';
 import { SignupController } from '../../controllers/memberController/signup';
 import { MemberSocialsController } from '../../controllers/memberController/socials';
-import { SubdomainController } from '../../controllers/memberController/subdomain';
-import { TelegramController } from '../../controllers/memberController/telegram';
-import { WaitlistController } from '../../controllers/memberController/waitlist';
 import { MemberWalletController } from '../../controllers/memberController/wallet';
+import { WaitlistController } from '../../controllers/memberController/waitlist';
+import { TelegramController } from '../../controllers/memberController/telegram';
+import { SubdomainController } from '../../controllers/memberController/subdomain'
 import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 // import { requireAuth } from '../../middlewares/requireA } from '../../middlewares/verifyAuth';
 
@@ -28,7 +28,7 @@ export class MemberRouter {
     private memberReviewController: MemberReviewController;
     private memberRewardController: MemberRewardController;
     private telegramController: TelegramController;
-    private subdomainController: SubdomainController;
+    private subdomainController: SubdomainController
 
     constructor(app: Express) {
         this.app = app;
@@ -93,18 +93,15 @@ export class MemberRouter {
         );
         this.router.post('/getbulkmember/discovery', this.memberController.getBulkMembersForDiscovery);
         this.router.post('/getbulktelegramchatids', this.memberController.getBulkTelelegramChatIds);
-
+        
         // Subdomain
         this.router.post('/update/subdomainrequest', requireVerifyAuth, this.subdomainController.requestSubdomain);
         this.router.get('/checksubdomain/:subdomain', this.subdomainController.checkSubdomainForMember);
         this.router.get('/fetchsubdomainbymemberid/:memberId', this.subdomainController.fetchSubdomainByMemberId);
         this.router.get('/getCID/:memberId/:subdomain', this.subdomainController.getCID);
-        this.router.post('/subdomain/create', this.subdomainController.createSubdomain);
-        this.router.get('/subdomain/get/:member_id/:subdomain', this.subdomainController.getSubdomainForMember);
-        this.router.get(
-            '/subdomain/checksubdomaincreate/:member_id',
-            this.subdomainController.checkSubdomainCreateForMember
-        );
+        this.router.post('/subdomain/create', this.subdomainController.createSubdomain)
+        this.router.get('/subdomain/get/:member_id/:subdomain', this.subdomainController.getSubdomainForMember)
+        this.router.get('/subdomain/checksubdomaincreate/:member_id', this.subdomainController.checkSubdomainCreateForMember)
 
         // Domain_tags_for_work
         this.router.get('/domaintags/getall', requireVerifyAuth, this.memberController.listDomainsForWorkTags);
@@ -123,7 +120,6 @@ export class MemberRouter {
         this.router.post('/update/pfp', requireVerifyAuth, this.memberController.updateProfilePicture);
 
         this.router.post('/onboarding', this.memberController.updateOnBoarding);
-        this.router.post('/update/userorignialname', this.memberController.updateMemberOriginalName);
         this.router.post('/uploadfiles', this.memberController.uploadFiles);
         //Adding the router to the app
 
@@ -228,14 +224,10 @@ export class MemberRouter {
 
         // Telegram
         this.router.get('/telegram/add', requireVerifyAuth, this.telegramController.addTelegramForMember);
-        this.router.post('/telegram/generateOtp', requireVerifyAuth, this.telegramController.GenerateOtpForTelegram);
+        this.router.post('/telegram/generateOtp', requireVerifyAuth, this.telegramController.GenerateOtpForTelegram)
         this.router.get('/telegram/exists/:memberId', requireVerifyAuth, this.telegramController.CheckIfTelegramExists);
         this.router.get('/telegram/get/:memberId', requireVerifyAuth, this.telegramController.GetTelegramForMember);
-        this.router.delete(
-            '/telegram/delete/:memberId',
-            requireVerifyAuth,
-            this.telegramController.DeleteTelegramForMember
-        );
+        this.router.delete('/telegram/delete/:memberId', requireVerifyAuth, this.telegramController.DeleteTelegramForMember)
 
         this.app.use('/api/member', this.router);
     };

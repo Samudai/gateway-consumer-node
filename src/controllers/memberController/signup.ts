@@ -1,19 +1,20 @@
+import axios from 'axios';
+import { NextFunction, Request, Response } from 'express';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { FetchSuccess } from '../../lib/helper/Responsehandler';
 import {
+    ProjectEnums,
+    MembersEnums,
+    Project,
     GuildForMember,
     GuildInfo,
     MapDiscordParams,
     Member,
     MemberDiscord,
-    MembersEnums,
     Onboarding,
-    Project,
-    ProjectEnums,
     Social,
 } from '@samudai_xyz/gateway-consumer-types';
-import axios from 'axios';
-import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../errors/exceptionHandlerHelper';
-import { FetchSuccess } from '../../lib/helper/Responsehandler';
+import { completeOnboarding } from '../../lib/onboarding';
 
 export class SignupController {
     linkDiscord = async (req: Request, res: Response, next: NextFunction) => {
@@ -105,6 +106,24 @@ export class SignupController {
                         discord: discord,
                     },
                 });
+
+                if (type_of_member === 'contributor') {
+                    const result = await completeOnboarding({
+                        member_id: memberId,
+                        admin: false,
+                        contributor: true,
+                        invite_code: '',
+                    });
+
+                    return res.status(201).send({
+                        message: 'Discord linked & Member Onboarding completed successfully ',
+                        data: {
+                            discord: discord,
+                            daoData: dao_data?.data.dao,
+                            onboarding: result,
+                        },
+                    });
+                }
 
                 return res.status(201).send({
                     message: 'Discord linked successfully ',

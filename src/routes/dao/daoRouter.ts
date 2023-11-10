@@ -14,6 +14,7 @@ import { DAOFavouriteController } from '../../controllers/daoControllers/favouri
 import { MemberRoleController } from '../../controllers/daoControllers/memberRole';
 import { DAOReviewController } from '../../controllers/daoControllers/review';
 import { DAOTokenController } from '../../controllers/daoControllers/token';
+import { DAOSubdomainController } from '../../controllers/daoControllers/subdomain';
 //import { adminRoleAuth } from '../../middlewares/DAORoleAuth';
 import { DAOAnalyticsController } from '../../controllers/daoControllers/daoAnalytics';
 import { manageDAOAccess, viewAccess } from '../../middlewares/DAORoleAuth';
@@ -38,6 +39,7 @@ export class DAORouter {
     private daoBlogController: DAOBlogController;
     private daoReviewController: DAOReviewController;
     private analyticsController: DAOAnalyticsController;
+    private subdomainController: DAOSubdomainController;
 
     constructor(app: Express) {
         this.app = app;
@@ -58,6 +60,7 @@ export class DAORouter {
         this.daoBlogController = new DAOBlogController();
         this.daoReviewController = new DAOReviewController();
         this.analyticsController = new DAOAnalyticsController();
+        this.subdomainController = new DAOSubdomainController();
     }
 
     daoRouter = () => {
@@ -77,6 +80,12 @@ export class DAORouter {
         this.router.post('/getbulkdao/discovery', this.daoProfileController.getBulkDaoForDiscovery);
 
         this.router.get('/fetchsubdomainbydaoid/:daoId', this.daoProfileController.fetchSubdomainByDAOId);
+        this.router.post('/subdomain/create', this.subdomainController.createSubdomain);
+        this.router.get('/subdomain/get/:dao_id/:subdomain', this.subdomainController.getSubdomainForDao);
+        this.router.get(
+            '/subdomain/checksubdomaincreate/:dao_id',
+            this.subdomainController.checkSubdomainCreateForDao
+        );
 
 
         // Tags

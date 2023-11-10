@@ -1,19 +1,19 @@
+import {
+    FeaturedProjects,
+    Member,
+    MemberFetch,
+    MemberFilter,
+    MembersEnums,
+    Onboarding,
+    Social,
+} from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
+import ogs from 'open-graph-scraper';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { deleteMemberFromRedis } from '../../lib/memberUtils';
 import { upload } from '../../lib/profilePhotoUpload';
-import ogs from 'open-graph-scraper';
-import {
-    MembersEnums,
-    Member,
-    MemberFetch,
-    MemberFilter,
-    Onboarding,
-    Social,
-    FeaturedProjects,
-} from '@samudai_xyz/gateway-consumer-types';
 
 export class MemberController {
     fetchMember = async (req: Request, res: Response, next: NextFunction) => {
@@ -364,12 +364,12 @@ export class MemberController {
             const memberId: string = req.body.member_id;
             const featured_projects: FeaturedProjects[] = req.body.featured_projects;
 
-            const options = { url: featured_projects[featured_projects.length-1].url };
+            const options = { url: featured_projects[featured_projects.length - 1].url };
             const scrapperInfo = await ogs(options);
 
             console.log(scrapperInfo.result);
 
-            featured_projects[featured_projects.length-1].metadata = scrapperInfo.result;
+            featured_projects[featured_projects.length - 1].metadata = scrapperInfo.result;
 
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/featuredprojects`, {
                 member_id: memberId,
@@ -447,6 +447,20 @@ export class MemberController {
             new UpdateSuccess(res, 'MEMBER ONBOARDING', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while updating a member onboarding'));
+        }
+    };
+
+    updateMemberOriginalName = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.body.memberId;
+            const name: string = req.body.name;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/userorignialname`, {
+                member_id: memberId,
+                name,
+            });
+            new UpdateSuccess(res, 'MEMBER Name', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating member tags'));
         }
     };
 

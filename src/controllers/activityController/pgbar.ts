@@ -8,21 +8,12 @@ export class ProgressBarController {
     updateProgressForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.body.daoId;
-            const item_id: ActivityEnums.DAOItems = req.body.itemId;
+            const item_id: ActivityEnums.DAOItems[] = req.body.itemId;
 
             const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/progressbar/dao/update`, {
                 dao_id,
                 item_id,
             });
-
-            if (item_id === ActivityEnums.DAOItems.COLLABORATION_PASS_CLAIM) {
-                await axios.post(`${process.env.SERVICE_DAO}/collaborationpass/create`, {
-                    collaboration_pass: {
-                        dao_id,
-                        claimed: true,
-                    },
-                });
-            }
 
             new UpdateSuccess(res, 'Updated Progress bar for DAO', result.data);
         } catch (err: any) {
@@ -45,7 +36,7 @@ export class ProgressBarController {
     updateProgressForContributor = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.body.memberId;
-            const item_id: ActivityEnums.ContributorItems = req.body.itemId;
+            const item_id: ActivityEnums.ContributorItems[] = req.body.itemId;
 
             const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/progressbar/contributor/update`, {
                 member_id,

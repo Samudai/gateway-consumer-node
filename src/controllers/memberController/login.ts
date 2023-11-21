@@ -90,18 +90,18 @@ export class LoginController {
                             const result = await axios.post(`${process.env.SERVICE_MEMBER}/privy/add`, {
                                 privy: {
                                     member_id: newMember.data.member_id,
-                                    privy_did: privyUserDetails.userId,
-                                    privy_email: privyUserDetails.userEmailAddress,
+                                    privy_did: privyUserDetails?.userId,
+                                    privy_email: privyUserDetails?.userEmailAddress || '',
                                     privy_google: {
-                                        gmail: privyUserDetails.google.email,
+                                        gmail: privyUserDetails?.google?.email,
                                         subject: '',
-                                        name: privyUserDetails.google.name,
+                                        name: privyUserDetails?.google?.name,
                                     },
                                     privy_github: {
-                                        email: privyUserDetails.github.email,
+                                        email: privyUserDetails?.github?.email,
                                         subject: '',
-                                        name: privyUserDetails.github.name,
-                                        username: privyUserDetails.github.username,
+                                        name: privyUserDetails?.github?.name,
+                                        username: privyUserDetails?.github?.username,
                                     },
                                 },
                             });

@@ -8,7 +8,7 @@ export class ProgressBarController {
     updateProgressForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.body.daoId;
-            const item_id: ActivityEnums.NewDAOItems = req.body.itemId;
+            const item_id: ActivityEnums.NewDAOItems[] = req.body.itemId;
 
             const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/progressbar/dao/update`, {
                 dao_id,
@@ -45,7 +45,7 @@ export class ProgressBarController {
     updateProgressForContributor = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.body.memberId;
-            const item_id: ActivityEnums.NewContributorItems = req.body.itemId;
+            const item_id: ActivityEnums.NewContributorItems[] = req.body.itemId;
 
             const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/progressbar/contributor/update`, {
                 member_id,

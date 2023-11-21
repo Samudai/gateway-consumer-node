@@ -23,6 +23,8 @@ export class LoginController {
         const chainId: number = req.body.chainId;
         const member: Member = req.body.member;
         const inviteCode: string = req.body.inviteCode;
+        const isPrivy: boolean = req.body.isPrivy;
+        const privyUserDetails = req.body.privyUserDetails;
 
         let existingMember: any;
         let newMember: any;
@@ -84,6 +86,26 @@ export class LoginController {
                     });
 
                     if (newMember.status === 200) {
+                        if (isPrivy) {
+                            const result = await axios.post(`${process.env.SERVICE_MEMBER}/privy/add`, {
+                                privy: {
+                                    member_id: newMember.data.member_id,
+                                    privy_did: privyUserDetails.userId,
+                                    privy_email: privyUserDetails.userEmailAddress,
+                                    privy_google: {
+                                        gmail: privyUserDetails.google.email,
+                                        subject: '',
+                                        name: privyUserDetails.google.name,
+                                    },
+                                    privy_github: {
+                                        email: privyUserDetails.github.email,
+                                        subject: '',
+                                        name: privyUserDetails.github.name,
+                                        username: privyUserDetails.github.username,
+                                    },
+                                },
+                            });
+                        }
                         const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
                             link_id: newMember.data.member_id,
                             step_id: MembersEnums.MemberOnboardingFlowStep.LOGIN,

@@ -84,6 +84,8 @@ export class MemberRouter {
         this.router.post('/update/ceramic', requireVerifyAuth, this.memberController.updateCeramicStream);
         this.router.post('/update/subdomain', requireVerifyAuth, this.memberController.updateSubdomainForMember);
         this.router.post('/update/claimnft', requireVerifyAuth, this.memberController.updateClaimNFT);
+        this.router.post('/update/email', requireVerifyAuth, this.memberController.updateEmailForMember);
+        this.router.get('/is/emailupdated/:member_id', requireVerifyAuth, this.memberController.isEmailUpdated);
         this.router.get('/get/invitecount/:memberId', requireVerifyAuth, this.memberController.getInviteCountForMember);
         this.router.get('/get/all/contributors', requireVerifyAuth, this.memberController.getAllContributor);
         this.router.get(
@@ -93,6 +95,7 @@ export class MemberRouter {
         );
         this.router.post('/getbulkmember/discovery', this.memberController.getBulkMembersForDiscovery);
         this.router.post('/getbulktelegramchatids', this.memberController.getBulkTelelegramChatIds);
+        this.router.post('/adddao', this.memberController.addDaoForMember);
 
         // Subdomain
         this.router.post('/update/subdomainrequest', requireVerifyAuth, this.subdomainController.requestSubdomain);

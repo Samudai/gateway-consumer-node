@@ -246,20 +246,20 @@ export class DAOProfileController {
             const memberOnboarded = req.body.memberOnboarded;
             let adminOnboardingComplete: any;
 
-            if (!memberOnboarded) {
-                try {
-                    adminOnboardingComplete = await completeOnboarding({
-                        member_id,
-                        admin: true,
-                        contributor: false,
-                        invite_code: '',
-                    });
-                } catch (err) {
-                    return res
-                        .status(500)
-                        .send({ message: 'Error completing admin onboarding', error: JSON.stringify(err) });
-                }
-            }
+            // if (!memberOnboarded) {
+            //     try {
+            //         adminOnboardingComplete = await completeOnboarding({
+            //             member_id,
+            //             admin: true,
+            //             contributor: false,
+            //             invite_code: '',
+            //         });
+            //     } catch (err) {
+            //         return res
+            //             .status(500)
+            //             .send({ message: 'Error completing admin onboarding', error: JSON.stringify(err) });
+            //     }
+            // }
 
             const result = await axios.post(`${process.env.SERVICE_DAO}/dao/update/onboarding`, {
                 dao_id,
@@ -337,9 +337,9 @@ export class DAOProfileController {
                         }
                 });
 
-                const deleteOnboarding = await axios.delete(
-                    `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${dao_id}`
-                );
+                // const deleteOnboarding = await axios.delete(
+                //     `${process.env.SERVICE_ACTIVITY}/onboarding/delete/${dao_id}`
+                // );
 
 
                 return res.status(201).send({
@@ -504,6 +504,26 @@ export class DAOProfileController {
                 dao_ids,
                 member_id,
             });
+            return res.status(201).send({
+                message: 'Dao Info successfully fetched',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching daos', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    linkdiscordbotForDAO = async (req: Request, res: Response) => {
+        try {
+            const dao_id: string = req.params.dao_id;
+            const guild_id: string = req.params.guild_id;
+            const result = await axios.post(`${process.env.SAMUDAI_BOT}/linkdiscord/dao/${dao_id}/${guild_id}`);
             return res.status(201).send({
                 message: 'Dao Info successfully fetched',
                 data: result.data,

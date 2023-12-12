@@ -33,6 +33,10 @@ export class LoginController {
         let onboardingStatus: boolean = false;
         //let onboardingStepValue = 0;
         let member_type = '';
+
+        if(!member.email) {
+            member.email = privyUserDetails?.userEmailAddress || privyUserDetails?.google?.email
+        }
         try {
             // if (!req.body.message || !req.body.signature) {
             //   res.status(422).json({

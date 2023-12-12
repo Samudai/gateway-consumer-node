@@ -99,6 +99,8 @@ spec:
               value: http://service-discovery
             - name: GATEWAY_EXTERNAL
               value: http://gateway-external
+            - name: SAMUDAI_BOT
+              value: http://samudai-bot
             - name: TRIAL_DASHBOARD
               value: dd304ed6-f758-4dec-8413-3d972eb08a39
             - name: REDIS_URL

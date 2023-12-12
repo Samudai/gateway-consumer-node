@@ -113,7 +113,7 @@ export class DAOMemberController {
             const memberInfo = await mapMemberToUsername(memberId);
 
             const rolesResult = await axios.get(`${process.env.SERVICE_DAO}/role/listbymemberid/${daoId}/${memberId}`);
-            let roleIds = rolesResult.data.roles.map((role: DAORole) => role.role_id);
+            let roleIds = rolesResult?.data?.roles?.map((role: DAORole) => role.role_id);
 
             const memberProjectsResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/bymember`, {
                 member_id: memberId,

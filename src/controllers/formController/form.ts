@@ -22,12 +22,13 @@ export class FormController {
                     link_id: form.dao_id,
                     type: ProjectEnums.LinkType.DAO,
                     project_type: ProjectEnums.ProjectType.INVESTMENT,
-                    title: 'Investment Board',
-                    description: 'Investment Board',
+                    title: form.name,
+                    description: form.description,
                     visibility: ProjectEnums.Visibility.PRIVATE,
                     created_by: form.created_by,
                     completed: false,
                     pinned: true,
+                    form_id: form_id,
                 };
 
                 const projectResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {

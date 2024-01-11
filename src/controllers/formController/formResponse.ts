@@ -9,6 +9,7 @@ import {
     DiscussionEnums,
     ProjectEnums,
 } from '@samudai_xyz/gateway-consumer-types';
+import { Visibility } from '@samudai_xyz/gateway-consumer-types/dist/types/discussions/enums';
 
 export class FormResponseController {
     magicNumber: number = 65536;
@@ -47,6 +48,7 @@ export class FormResponseController {
                 category: DiscussionEnums.DiscussionCategory.INVESTMENT,
                 category_id: createResponse.data.response_id,
                 closed: false,
+                visibility: Visibility.PRIVATE,
             };
 
             const createDiscussion = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/create`, {

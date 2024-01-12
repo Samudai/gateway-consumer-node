@@ -84,7 +84,7 @@ export class FormController {
     deleteForm = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const form_id = req.params.formId;
-            const response = await axios.delete(`${process.env.SERVICE_FORMS}/deal/questions/${form_id}`);
+            const response = await axios.delete(`${process.env.SERVICE_FORMS}/deal/questions/delete/${form_id}`);
             new DeleteSuccess(res, 'Form', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Form deletion failed!'));

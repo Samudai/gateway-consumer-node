@@ -64,7 +64,8 @@ export class FormController {
             let forms = response.data.form;
 
             const created_by = forms.map((form: any) => form.created_by);
-            const memberList = await bulkMemberMap(created_by);
+            const updated_by = forms.map((form: any) => form.updated_by);
+            const memberList = await bulkMemberMap([...created_by, ...updated_by]);
             const memberMap = new Map();
 
             memberList?.forEach((member: any) => {
@@ -73,6 +74,7 @@ export class FormController {
 
             forms = forms.map((form: any) => {
                 form.created_by = memberMap.get(form.created_by) || form.created_by;
+                form.updated_by = memberMap.get(form.updated_by) || form.updated_by;
                 return form;
             })
             new CreateSuccess(res, 'Form by DAO', forms);

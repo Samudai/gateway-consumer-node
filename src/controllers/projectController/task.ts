@@ -281,7 +281,7 @@ export class TaskController {
 
             if (col === totalcol) {
                 try {
-                    const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);
+                    const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${task_id}`);
 
                     const payouts = result.data.payout;
                     const jobPayouts: any = [];

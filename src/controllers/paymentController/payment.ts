@@ -148,4 +148,42 @@ export class PaymentController {
             }
         }
     };
+
+    updateInitiateByPayout = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const payouts = req.body.payouts;
+            const initiated_by = req.body.initiatedBy;
+
+            const jobPayouts: any = [];
+            const projectPayouts: any = [];
+
+            payouts.forEach((payout: any) => {
+                if (payout.rank === 0 && payout.status) {
+                    jobPayouts.push(payout);
+                } else {
+                    projectPayouts.push(payout);
+                }
+            });
+
+            const resultProject = await axios.post(`${process.env.SERVICE_PROJECT}/payout/update/initiated_by`, {
+                payouts: projectPayouts,
+                initiated_by,
+            });
+
+            const resultJob = await axios.post(`${process.env.SERVICE_JOB}/payout/update/initiated_by`, {
+                payouts: jobPayouts,
+                initiated_by,
+            });
+
+            new UpdateSuccess(res, 'Payment', resultJob);
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Error while fetching payout', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

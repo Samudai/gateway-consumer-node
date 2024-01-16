@@ -34,7 +34,6 @@ export class PaymentRouter {
             requireVerifyAuth,
             this.paymentController.getUninitiatedByDAOId
         );
-        this.router.post('/payment/update/initiatedByPayout', requireVerifyAuth, this.paymentController.updateInitiateByPayout)
 
         //Provider
         this.router.post('/provider/create', this.providerController.create);

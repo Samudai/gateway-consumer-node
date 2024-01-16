@@ -271,13 +271,46 @@ export class TaskController {
 
     updateTaskColumn = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const { task_id, col, updated_by } = req.body;
+            const { task_id, col, updated_by, totalcol } = req.body;
 
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/task/update/column`, {
                 task_id: task_id,
                 col: col,
                 updated_by: updated_by,
             });
+
+            if (col === totalcol) {
+                try {
+                    const result = await axios.get(`${process.env.SERVICE_PROJECT}/task/${req.params.taskId}`);
+
+                    const payouts = result.data.payout;
+                    const jobPayouts: any = [];
+                    const projectPayouts: any = [];
+
+                    payouts.forEach((payout: any) => {
+                        if (payout.rank === 0 && payout.status) {
+                            jobPayouts.push(payout);
+                        } else {
+                            projectPayouts.push(payout);
+                        }
+                    });
+
+                    const resultProject = await axios.post(
+                        `${process.env.SERVICE_PROJECT}/payout/update/initiated_by`,
+                        {
+                            payouts: projectPayouts,
+                            initiated_by: updated_by,
+                        }
+                    );
+
+                    const resultJob = await axios.post(`${process.env.SERVICE_JOB}/payout/update/initiated_by`, {
+                        payouts: jobPayouts,
+                        initiated_by: updated_by,
+                    });
+                } catch (err: any) {
+                    next(new ErrorException(err, 'Error while updating task status'));
+                }
+            }
             new UpdateSuccess(res, 'TASK STATUS', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while updating task status'));

@@ -98,6 +98,7 @@ export class SubmissionController {
                         receiver_address: address.data.wallet.wallet_address,
                         member_id: submission.member_id,
                         status: JobsEnums.JobPayoutStatus.UNASSIGNED,
+                        initiated_by: submission.updated_by
                     });
                 }
 

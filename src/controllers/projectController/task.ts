@@ -288,25 +288,29 @@ export class TaskController {
                     const projectPayouts: any = [];
 
                     payouts.forEach((payout: any) => {
-                        if (payout.rank === 0 && payout.status) {
+                        if (payout.payment_type === 'Job') {
                             jobPayouts.push(payout);
                         } else {
                             projectPayouts.push(payout);
                         }
                     });
 
-                    const resultProject = await axios.post(
-                        `${process.env.SERVICE_PROJECT}/payout/update/initiated_by`,
-                        {
-                            payouts: projectPayouts,
-                            initiated_by: updated_by,
-                        }
-                    );
+                    if (projectPayouts.length > 0) {
+                        const resultProject = await axios.post(
+                            `${process.env.SERVICE_PROJECT}/payout/update/initiated_by`,
+                            {
+                                payouts: projectPayouts,
+                                initiated_by: updated_by,
+                            }
+                        );
+                    }
 
-                    const resultJob = await axios.post(`${process.env.SERVICE_JOB}/payout/update/initiated_by`, {
-                        payouts: jobPayouts,
-                        initiated_by: updated_by,
-                    });
+                    if (jobPayouts.length > 0) {
+                        const resultJob = await axios.post(`${process.env.SERVICE_JOB}/payout/update/initiated_by`, {
+                            payouts: jobPayouts,
+                            initiated_by: updated_by,
+                        });
+                    }
                 } catch (err: any) {
                     next(new ErrorException(err, 'Error while updating task status'));
                 }

@@ -1,9 +1,9 @@
+import { Form, Project, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
+import { redis } from '../../config/redisConfig';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
-import { Form, Project } from '@samudai_xyz/gateway-consumer-types';
 import { bulkMemberMap } from '../../lib/memberUtils';
 
 export class FormController {
@@ -35,6 +35,13 @@ export class FormController {
                 const projectResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
                     project,
                 });
+
+                // Invalidate cache
+                try {
+                    await redis.del(`form:dao:${form.dao_id}`);
+                } catch (err) {
+                    console.error('Redis error:', err);
+                }
             }
 
             form.form_id = form_id;
@@ -50,6 +57,15 @@ export class FormController {
             const response = await axios.post(`${process.env.SERVICE_FORMS}/deal/questions/update`, {
                 form,
             });
+
+            // Invalidate cache
+            try {
+                await redis.del(`form:dao:${form.dao_id}`);
+                await redis.del(`form:id:${form.form_id}`);
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
             new UpdateSuccess(res, 'Form', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Form update failed!'));
@@ -59,6 +75,22 @@ export class FormController {
     getFormByDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.params.daoId;
+            const cacheKey = `form:dao:${dao_id}`;
+
+            // Try to fetch the result from cache
+            let cachedResult;
+            try {
+                cachedResult = await redis.get(cacheKey);
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
+            if (cachedResult) {
+                // If the result is in the cache, parse it and return it
+                return new FetchSuccess(res, 'Form by DAO', JSON.parse(cachedResult));
+            }
+
+            // If the result is not in the cache, make the request
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/bydao/${dao_id}`);
 
             let forms = response.data.form;
@@ -76,8 +108,16 @@ export class FormController {
                 form.created_by = memberMap.get(form.created_by) || form.created_by;
                 form.updated_by = memberMap.get(form.updated_by) || form.updated_by;
                 return form;
-            })
-            new CreateSuccess(res, 'Form by DAO', forms);
+            });
+
+            // Store the result in the cache for future use
+            try {
+                await redis.setex(cacheKey, 60 * 60, JSON.stringify(forms)); // Cache for 1 hour
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
+            new FetchSuccess(res, 'Form by DAO', forms);
         } catch (err: any) {
             next(new ErrorException(err, 'Form fetch failed!'));
         }
@@ -87,6 +127,15 @@ export class FormController {
         try {
             const form_id = req.params.formId;
             const response = await axios.delete(`${process.env.SERVICE_FORMS}/deal/questions/delete/${form_id}`);
+
+            // Invalidate cache
+            try {
+                await redis.del(`form:id:${form_id}`);
+                // If req has the DAO ID, need to invalidate `form:dao:${dao_id}`
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
             new DeleteSuccess(res, 'Form', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Form deletion failed!'));
@@ -96,7 +145,27 @@ export class FormController {
     getFormById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const form_id = req.params.formId;
+            const cacheKey = `form:id:${form_id}`;
+
+            let cachedResult;
+            try {
+                cachedResult = await redis.get(cacheKey);
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
+            if (cachedResult) {
+                return new FetchSuccess(res, 'Form by ID', JSON.parse(cachedResult));
+            }
+
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/${form_id}`);
+
+            try {
+                await redis.setex(cacheKey, 60 * 60, JSON.stringify(response)); // Cache for 1 hour
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
             new FetchSuccess(res, 'Form by ID', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Form fetch failed!'));
@@ -105,7 +174,27 @@ export class FormController {
 
     getSupportQuestions = async (req: Request, res: Response, next: NextFunction) => {
         try {
+            const cacheKey = `support:questions`;
+
+            let cachedResult;
+            try {
+                cachedResult = await redis.get(cacheKey);
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
+            if (cachedResult) {
+                return new FetchSuccess(res, 'Support Questions', JSON.parse(cachedResult));
+            }
+
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/support`);
+
+            try {
+                await redis.setex(cacheKey, 60 * 60, JSON.stringify(response)); // Cache for 1 hour
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
             new FetchSuccess(res, 'Support Questions', response);
         } catch (err: any) {
             next(new ErrorException(err, 'SUPPORT QUESTIONS fetch failed!'));

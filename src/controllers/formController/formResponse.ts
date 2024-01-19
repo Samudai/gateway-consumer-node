@@ -1,14 +1,15 @@
-import axios from 'axios';
-import { NextFunction, Request, Response } from 'express';
-import ErrorException from '../../errors/exceptionHandlerHelper';
-import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import {
-    FormResponse,
-    TaskFormResponse,
     Discussion,
     DiscussionEnums,
+    FormResponse,
     ProjectEnums,
+    TaskFormResponse,
 } from '@samudai_xyz/gateway-consumer-types';
+import axios from 'axios';
+import { NextFunction, Request, Response } from 'express';
+import { redis } from '../../config/redisConfig';
+import ErrorException from '../../errors/exceptionHandlerHelper';
+import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 
 export class FormResponseController {
     magicNumber: number = 65536;
@@ -20,7 +21,16 @@ export class FormResponseController {
                 response: formResponse,
             });
 
-            const investment = await axios.get(`${process.env.SERVICE_PROJECT}/project/investment/forms/${daoId}/${formResponse.form_id}`);
+            // Invalidate cache
+            try {
+                await redis.del(`response:form:${formResponse.form_id}`);
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
+            const investment = await axios.get(
+                `${process.env.SERVICE_PROJECT}/project/investment/forms/${daoId}/${formResponse.form_id}`
+            );
             const projectId: string = investment.data.project_id;
 
             const getresponses = await axios.get(`${process.env.SERVICE_PROJECT}/response/allresponse/${projectId}`);
@@ -71,7 +81,28 @@ export class FormResponseController {
 
     getFormResponse = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/${req.params.responseId}`);
+            const responseId = req.params.responseId;
+            const cacheKey = `response:id:${responseId}`;
+
+            let cachedResult;
+            try {
+                cachedResult = await redis.get(cacheKey);
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
+            if (cachedResult) {
+                return new FetchSuccess(res, 'RESPONSE', JSON.parse(cachedResult));
+            }
+
+            const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/${responseId}`);
+
+            try {
+                await redis.setex(cacheKey, 60 * 60, JSON.stringify(response)); // Cache for 1 hour
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
             new FetchSuccess(res, 'RESPONSE', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Response fetch failed'));
@@ -81,7 +112,26 @@ export class FormResponseController {
     getFormResponseForForm = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const form_id = req.params.formId;
+            const cacheKey = `response:form:${form_id}`;
+
+            let cachedResult;
+            try {
+                cachedResult = await redis.get(cacheKey);
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
+            if (cachedResult) {
+                return new FetchSuccess(res, 'RESPONSE', JSON.parse(cachedResult));
+            }
+
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
+
+            try {
+                await redis.setex(cacheKey, 60 * 60, JSON.stringify(response)); // Cache for 1 hour
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
 
             new FetchSuccess(res, 'RESPONSE', response);
         } catch (err: any) {
@@ -92,12 +142,29 @@ export class FormResponseController {
     getResponseByDAOId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
+            const cacheKey = `response:dao:${daoId}`;
+
+            let cachedResult;
+            try {
+                cachedResult = await redis.get(cacheKey);
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
+            if (cachedResult) {
+                return new FetchSuccess(res, 'RESPONSE', JSON.parse(cachedResult));
+            }
 
             const formResult = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/bydao/${daoId}`);
             const form_id = formResult.data.form.form_id;
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/byform/${form_id}`);
 
-            //console.log(response.data);
+            try {
+                await redis.setex(cacheKey, 60 * 60, JSON.stringify(response)); // Cache for 1 hour
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
             new FetchSuccess(res, 'RESPONSE', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Response fetch failed'));
@@ -108,6 +175,15 @@ export class FormResponseController {
         try {
             const response_id = req.params.responseId;
             const response = await axios.delete(`${process.env.SERVICE_FORMS}/deal/response/${response_id}`);
+
+            // Invalidate cache
+            try {
+                await redis.del(`response:id:${response_id}`);
+                // If you have the DAO ID, you should also invalidate `response:dao:${dao_id}`
+            } catch (err) {
+                console.error('Redis error:', err);
+            }
+
             new DeleteSuccess(res, 'RESPONSE', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Response delete failed'));

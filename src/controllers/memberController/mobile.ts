@@ -73,7 +73,7 @@ export class MobileController {
 
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/mobile/get/linkedstaus/${member_id}`);
 
-            new FetchSuccess(res, 'MOBILE LINKED STATUA', result);
+            new FetchSuccess(res, 'MOBILE LINKED STATUS', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching mobile linked status'));
         }

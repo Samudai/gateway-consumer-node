@@ -247,9 +247,9 @@ export class MemberRouter {
         );
 
         // Mobile App
-        this.router.post('/mobile/add', requireVerifyAuth, this.mobileController.addMobileForMember)
+        this.router.post('/mobile/add', this.mobileController.addMobileForMember)
         this.router.post('/mobile/generateOtp', requireVerifyAuth, this.mobileController.GenerateOtpForMobile);
-        this.router.get('/mobile/get/linkstatus/:memberId', requireVerifyAuth, this.mobileController.GetLinkedStatusForMobile);
+        this.router.get('/mobile/get/linkstatus/:memberId', this.mobileController.GetLinkedStatusForMobile);
         this.router.delete(
             '/mobile/delete/:memberId',
             requireVerifyAuth,

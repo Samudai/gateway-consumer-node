@@ -1,9 +1,11 @@
 import { Request, Response, NextFunction } from 'express';
-import jwt from 'jsonwebtoken';
+import jwt, { TokenExpiredError } from 'jsonwebtoken';
 import { NotAuthorisedError } from '../errors/authError';
 
 interface MemberPayload {
     member_id?: string;
+    exp?: any;
+    iat?: any;
 }
 
 declare global {
@@ -41,6 +43,10 @@ export const requireVerifyAuth = (req: Request, res: Response, next: NextFunctio
 
             req.member = payload;
         } catch (err) {
+            if (err instanceof TokenExpiredError) {
+                throw new NotAuthorisedError('Token Expired, User is not Authorized');
+            }
+
             throw new NotAuthorisedError('Invalid token, User is not Authorized');
         }
     }

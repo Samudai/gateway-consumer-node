@@ -12,6 +12,7 @@ import { TelegramController } from '../../controllers/memberController/telegram'
 import { WaitlistController } from '../../controllers/memberController/waitlist';
 import { MemberWalletController } from '../../controllers/memberController/wallet';
 import { requireVerifyAuth } from '../../middlewares/verifyAuth';
+import { MobileController } from '../../controllers/memberController/mobile';
 // import { requireAuth } from '../../middlewares/requireA } from '../../middlewares/verifyAuth';
 
 export class MemberRouter {
@@ -28,6 +29,7 @@ export class MemberRouter {
     private memberReviewController: MemberReviewController;
     private memberRewardController: MemberRewardController;
     private telegramController: TelegramController;
+    private mobileController: MobileController;
     private subdomainController: SubdomainController;
 
     constructor(app: Express) {
@@ -45,10 +47,14 @@ export class MemberRouter {
         this.memberReviewController = new MemberReviewController();
         this.memberRewardController = new MemberRewardController();
         this.telegramController = new TelegramController();
+        this.mobileController = new MobileController();
         this.subdomainController = new SubdomainController();
     }
 
     memberRouter = () => {
+        // Generate Auth Token using RefreshToken
+        this.router.post('/reauth/refresh-token', this.loginController.reauth);
+
         //Login - 1
         this.router.post('/login', this.loginController.login);
         this.router.post('/demo/login', this.loginController.demoLogin);
@@ -238,6 +244,16 @@ export class MemberRouter {
             '/telegram/delete/:memberId',
             requireVerifyAuth,
             this.telegramController.DeleteTelegramForMember
+        );
+
+        // Mobile App
+        this.router.post('/mobile/add', requireVerifyAuth, this.mobileController.addMobileForMember)
+        this.router.post('/mobile/generateOtp', requireVerifyAuth, this.mobileController.GenerateOtpForMobile);
+        this.router.get('/mobile/get/linkstatus/:memberId', requireVerifyAuth, this.mobileController.GetLinkedStatusForMobile);
+        this.router.delete(
+            '/mobile/delete/:memberId',
+            requireVerifyAuth,
+            this.mobileController.DeleteMobileForMember
         );
 
         this.app.use('/api/member', this.router);

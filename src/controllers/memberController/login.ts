@@ -281,37 +281,52 @@ export class LoginController {
     };
 
     reauth = async (req: Request, res: Response, next: NextFunction) => {
-        let refreshToken = req.headers['x-auth-token'] || req.headers.authorization || req.body.refresh_token;
+        try {
+            let refreshToken = req.headers['x-auth-token'] || req.headers['authorization'] || req.headers.authorization || req.body.refresh_token;
 
-        if (refreshToken.startsWith('Bearer ')) {
-            refreshToken = refreshToken.slice(7, refreshToken.length);
+            if (refreshToken && refreshToken.startsWith('Bearer ')) {
+                refreshToken = refreshToken.slice(7, refreshToken.length);
 
-            if (!refreshToken || refreshToken === '') {
-                throw new NotAuthorisedError('Token not provided');
-            }
-
-            try {
-                const payload = jwt.verify(refreshToken, process.env.JWT_KEY!) as MemberPayload;
-
-                console.log(payload);
-                
-
-                const { access_token, refresh_token } = generateJWTWithExpiration(payload.member_id!);
-
-                res.status(200).send({
-                    message: 'Successfully created auth token',
-                    data: {
-                        access_token,
-                        refresh_token,
-                    },
-                });
-            } catch (err) {
-                if (err instanceof TokenExpiredError) {
-                    throw new NotAuthorisedError('Refresh Token Expired, Please login again');
+                if (!refreshToken || refreshToken === '') {
+                    res.status(401).send({
+                        message: 'Token not provided',
+                    });
                 } else {
-                    throw new NotAuthorisedError('Invalid token, User is not Authorized');
+                    try {
+                        const payload = jwt.verify(refreshToken, process.env.JWT_KEY!) as MemberPayload;
+
+                        console.log(payload);
+
+                        const { access_token, refresh_token } = generateJWTWithExpiration(payload.member_id!);
+
+                        res.status(200).send({
+                            message: 'Successfully created auth token',
+                            data: {
+                                access_token,
+                                refresh_token,
+                            },
+                        });
+                    } catch (err) {
+                        if (err instanceof TokenExpiredError) {
+                            res.status(401).send({
+                                message: 'Refresh Token Expired, Please login again',
+                            });
+                        } else {
+                            res.status(401).send({
+                                message: 'Invalid token, User is not Authorized',
+                            });
+                        }
+                    }
                 }
+            } else {
+                res.status(401).send({
+                    message: 'Token not provided, User is not Authorized',
+                });
             }
+        } catch (error) {
+            res.status(500).send({
+                message: 'Internal Server Error',
+            });
         }
     };
 }

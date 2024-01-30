@@ -255,7 +255,9 @@ export class MemberRouter {
             requireVerifyAuth,
             this.mobileController.DeleteMobileForMember
         );
-
+        this.router.post('/mobile/fetch/imember', requireVerifyAuth, this.mobileController.FetchIMemberForMobile)
+        this.router.get('/mobile/fetch/idaosformember/:memberId', requireVerifyAuth, this.mobileController.getIDAOForMobile)
+        
         this.app.use('/api/member', this.router);
     };
 }

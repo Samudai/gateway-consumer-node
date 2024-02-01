@@ -28,7 +28,7 @@ export class FormController {
                     visibility: ProjectEnums.Visibility.PRIVATE,
                     created_by: form.created_by,
                     completed: false,
-                    pinned: true,
+                    pinned: false,
                     form_id: form_id,
                 };
 

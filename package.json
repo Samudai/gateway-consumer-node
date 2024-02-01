@@ -15,7 +15,7 @@
     "dependencies": {
         "@aws-sdk/client-s3": "^3.137.0",
         "@lighthouse-web3/sdk": "^0.2.8",
-        "@samudai_xyz/gateway-consumer-types": "^0.8.86",
+        "@samudai_xyz/gateway-consumer-types": "^0.8.90",
         "@samudai_xyz/web3-sdk": "^0.0.53",
         "aws-sdk": "^2.1183.0",
         "axios": "^0.27.2",

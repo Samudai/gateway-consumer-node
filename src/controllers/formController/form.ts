@@ -4,6 +4,7 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Form, Project } from '@samudai_xyz/gateway-consumer-types';
+import { bulkMemberMap } from '../../lib/memberUtils';
 
 export class FormController {
     createForm = async (req: Request, res: Response, next: NextFunction) => {
@@ -22,12 +23,13 @@ export class FormController {
                     link_id: form.dao_id,
                     type: ProjectEnums.LinkType.DAO,
                     project_type: ProjectEnums.ProjectType.INVESTMENT,
-                    title: 'Investment Board',
-                    description: 'Investment Board',
+                    title: form.name,
+                    description: `${form.name} Responses`,
                     visibility: ProjectEnums.Visibility.PRIVATE,
                     created_by: form.created_by,
                     completed: false,
-                    pinned: true,
+                    pinned: false,
+                    form_id: form_id,
                 };
 
                 const projectResult = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
@@ -58,7 +60,24 @@ export class FormController {
         try {
             const dao_id = req.params.daoId;
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/bydao/${dao_id}`);
-            new CreateSuccess(res, 'Form by DAO', response);
+
+            let forms = response.data.form;
+
+            const created_by = forms.map((form: any) => form.created_by);
+            const updated_by = forms.map((form: any) => form.updated_by);
+            const memberList = await bulkMemberMap([...created_by, ...updated_by]);
+            const memberMap = new Map();
+
+            memberList?.forEach((member: any) => {
+                memberMap.set(member.member_id, member);
+            });
+
+            forms = forms.map((form: any) => {
+                form.created_by = memberMap.get(form.created_by) || form.created_by;
+                form.updated_by = memberMap.get(form.updated_by) || form.updated_by;
+                return form;
+            })
+            new CreateSuccess(res, 'Form by DAO', forms);
         } catch (err: any) {
             next(new ErrorException(err, 'Form fetch failed!'));
         }
@@ -67,7 +86,7 @@ export class FormController {
     deleteForm = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const form_id = req.params.formId;
-            const response = await axios.delete(`${process.env.SERVICE_FORMS}/deal/questions/${form_id}`);
+            const response = await axios.delete(`${process.env.SERVICE_FORMS}/deal/questions/delete/${form_id}`);
             new DeleteSuccess(res, 'Form', response);
         } catch (err: any) {
             next(new ErrorException(err, 'Form deletion failed!'));

@@ -559,4 +559,25 @@ export class DAOProfileController {
             }
         }
     };
+
+    getSubscriptionForDAO = async (req: Request, res: Response) => {
+        try {
+            const dao_id = req.params.daoId;
+
+            const result = await axios.get(`${process.env.SERVICE_DAO}/dao/getsubscription/fordao/${dao_id}`);
+
+            return res.status(201).send({
+                message: 'Subscription successfully fetched for DAO',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while fetching subscription', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

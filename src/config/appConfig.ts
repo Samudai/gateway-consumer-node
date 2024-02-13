@@ -1,4 +1,4 @@
-import { Express } from 'express';
+import express, { Express } from 'express';
 import cors from 'cors';
 import { json } from 'body-parser';
 import cookieParser from 'cookie-parser';
@@ -17,7 +17,14 @@ export class AppConfig {
     setAppConfig = () => {
         // this.app.use(timeout('5s'));
         // this.app.use(timeoutHandler);
-        this.app.use(json({limit : '10mb'}));
+        this.app.use((req, res, next) => {
+            if (req.originalUrl === '/api/stripe/webhook') {
+                next();
+            } else {
+                express.json({ limit: '10mb' })(req, res, next);
+            }
+        });
+
         this.app.set('trust proxy', true);
         //this.app.use(cookieParser());
         this.app.use(

@@ -15,13 +15,13 @@ export class FormController {
                 `${process.env.SERVICE_DAO}/dao/getsubscription/fordao/${form.dao_id}`
             );
 
-            const formLimit = subscriptionData.data.data.current_plan.forms
-        
+            const formLimit = subscriptionData.data.data.current_plan.forms;
+
             const formCount = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/count/${form.dao_id}`);
 
-            const formUsed = formCount.data.count
+            const formUsed = formCount.data.count;
 
-            if(formUsed >= formLimit) {
+            if (formUsed >= formLimit) {
                 return res.status(500).send({ message: 'Form Creating Limit Used', error: 'Form Creating Limit Used' });
             }
 
@@ -91,7 +91,7 @@ export class FormController {
                 form.created_by = memberMap.get(form.created_by) || form.created_by;
                 form.updated_by = memberMap.get(form.updated_by) || form.updated_by;
                 return form;
-            })
+            });
             new FetchSuccess(res, 'Form by DAO', forms);
         } catch (err: any) {
             next(new ErrorException(err, 'Form fetch failed!'));

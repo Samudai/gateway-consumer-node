@@ -86,7 +86,9 @@ export class DAOMemberController {
             });
 
             members = members.map((member:any)  => {
-                member.member_id = memberMap.get(member.member_id) || member.member_id;
+                member.name = memberMap.get(member.member_id).name || '';
+                member.username = memberMap.get(member.member_id).username || '';
+                member.profile_picture = memberMap.get(member.member_id).profile_picture || '';
                 return member;
             })
             

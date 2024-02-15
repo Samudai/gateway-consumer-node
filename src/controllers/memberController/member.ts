@@ -14,6 +14,8 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 import { deleteMemberFromRedis } from '../../lib/memberUtils';
 import { upload } from '../../lib/profilePhotoUpload';
+import { daoOnboarding, daoOnboardingComplete } from '../../lib/onboarding';
+
 
 export class MemberController {
     fetchMember = async (req: Request, res: Response, next: NextFunction) => {
@@ -276,6 +278,30 @@ export class MemberController {
         }
     };
 
+    updateEmailForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.body.memberId;
+            const email = req.body.email;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/email`, {
+                member_id: memberId,
+                email
+            });
+            new UpdateSuccess(res, 'MEMBER Email', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating Email'));
+        }
+    }
+
+    isEmailUpdated = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const member_id = req.params.member_id;
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/member/is/emailupdated/${member_id}`);
+            new FetchSuccess(res, 'MEMBER IsEmailUpdated', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while requesting IsUpdatedEmail'));
+        }
+    }
+
     getBulkMembersForDiscovery = async (req: Request, res: Response) => {
         try {
             const member_ids: string[] = req.body.memberIds;
@@ -317,6 +343,38 @@ export class MemberController {
                     .send({ message: 'Something went wrong while fetching members', error: err.response.data });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+
+    addDaoForMember = async (req: Request, res: Response) => {
+        try {
+            const member_id: string = req.body.memberId;
+            const value = req.body.value;
+
+            const daoId = await daoOnboarding(member_id, value)
+
+            const daoOnbComplete = await daoOnboardingComplete(daoId, member_id);
+
+            return res.status(201).send({
+                message: 'Member Onboarding completed successfully ',
+                data: {
+                    daoId: daoId,
+                    daoOnboardingComplete: daoOnbComplete
+                },
+            });
+        } catch (err: any) {
+            if (err.response) {
+                // Handle Axios errors with response status
+                return res
+                    .status(err.response.status)
+                    .send({ message: `Error: ${err.message}`, data: err.response.data });
+            } else if (err.request) {
+                // Handle Axios errors without response (e.g., network error)
+                return res.status(500).send({ message: 'Network error', error: err.message });
+            } else {
+                // Handle other errors
+                return res.status(500).send({ message: 'Internal server error', error: err.message });
             }
         }
     };

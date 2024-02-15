@@ -20,7 +20,7 @@ export class FormResponseController {
                 response: formResponse,
             });
 
-            const investment = await axios.get(`${process.env.SERVICE_PROJECT}/project/investment/${daoId}`);
+            const investment = await axios.get(`${process.env.SERVICE_PROJECT}/project/investment/forms/${daoId}/${formResponse.form_id}`);
             const projectId: string = investment.data.project_id;
 
             const getresponses = await axios.get(`${process.env.SERVICE_PROJECT}/response/allresponse/${projectId}`);
@@ -47,6 +47,7 @@ export class FormResponseController {
                 category: DiscussionEnums.DiscussionCategory.INVESTMENT,
                 category_id: createResponse.data.response_id,
                 closed: false,
+                visibility: DiscussionEnums.Visibility.PRIVATE,
             };
 
             const createDiscussion = await axios.post(`${process.env.SERVICE_DISCUSSION}/discussion/create`, {

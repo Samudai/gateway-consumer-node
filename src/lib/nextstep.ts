@@ -30,17 +30,19 @@ export const getNextStepForMember = async (member_id: string) => {
         const last_step_count = MembersEnums.MemberOnboardingFlowStepNumber[last_step] as any;
         
         nextStep = MembersEnums.MemberOnboardingFlow[1];
-        if (member_type && member_type === 'contributor') {
-            nextStep = MembersEnums.MemberOnboardingFlow[last_step_count];
-        } else if (member_type && member_type === 'admin') {
-            if (last_step_count === 4) {
-                nextStep = DAOEnums.DAOOnboardingFlow[0];
-            } else {
-                nextStep = MembersEnums.MemberOnboardingFlow[last_step_count];
-            }
-        } else {
-            nextStep = MembersEnums.MemberOnboardingFlow[last_step_count];
-        }
+        nextStep = MembersEnums.MemberOnboardingFlow[last_step_count];
+        
+        // if (member_type && member_type === 'contributor') {
+        //     nextStep = MembersEnums.MemberOnboardingFlow[last_step_count];
+        // } else if (member_type && member_type === 'admin') {
+        //     if (last_step_count === 3) {
+        //         nextStep = DAOEnums.DAOOnboardingFlow[0];
+        //     } else {
+        //         nextStep = MembersEnums.MemberOnboardingFlow[last_step_count];
+        //     }
+        // } else {
+        //     nextStep = MembersEnums.MemberOnboardingFlow[last_step_count];
+        // }
 
         // const member_type = onboardingStep.data.data.steps[1] ? onboardingStep.data.data.steps[1].value[0].user : null;
         // console.log('Member Type', member_type);
@@ -125,7 +127,7 @@ export const getNextStepForDAO = async (dao_id: string) => {
 
         if (
             onboardingStep.data.data.steps[onboardingStepValue - 1].step_id ===
-            MembersEnums.MemberOnboardingFlowStep.CONNECT_DISCORD
+            MembersEnums.MemberOnboardingFlowStep.SETUP_PROFILE
         ) {
             onboardingStepValue = onboardingStepValue - 1;
 
@@ -141,7 +143,7 @@ export const getNextStepForDAO = async (dao_id: string) => {
         } else {
             onboardingStepValue = onboardingStep.data.data.steps.length;
         }
-        nextStep = DAOEnums.DAOOnboardingFlow[onboardingStepValue];
+        // nextStep = DAOEnums.DAOOnboardingFlow[onboardingStepValue];
 
         return {
             nextStep: nextStep,

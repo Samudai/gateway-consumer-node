@@ -1,9 +1,17 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { generateJWT } from '../../lib/jwt';
+import { generateJWT, generateJWTWithExpiration } from '../../lib/jwt';
 import { getNextStepForMember } from '../../lib/nextstep';
 import { Member, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
+import { NotAuthorisedError } from '../../errors/authError';
+import jwt, { TokenExpiredError } from 'jsonwebtoken';
+
+interface MemberPayload {
+    member_id?: string;
+    exp?: any;
+    iat?: any;
+}
 
 export class LoginController {
     // getNonce = async (req: Request, res: Response, next: NextFunction) => {
@@ -23,6 +31,8 @@ export class LoginController {
         const chainId: number = req.body.chainId;
         const member: Member = req.body.member;
         const inviteCode: string = req.body.inviteCode;
+        const isPrivy: boolean = req.body.isPrivy;
+        const privyUserDetails = req.body.privyUserDetails;
 
         let existingMember: any;
         let newMember: any;
@@ -31,6 +41,10 @@ export class LoginController {
         let onboardingStatus: boolean = false;
         //let onboardingStepValue = 0;
         let member_type = '';
+
+        if (!member.email) {
+            member.email = privyUserDetails?.userEmailAddress || privyUserDetails?.google?.email;
+        }
         try {
             // if (!req.body.message || !req.body.signature) {
             //   res.status(422).json({
@@ -84,6 +98,26 @@ export class LoginController {
                     });
 
                     if (newMember.status === 200) {
+                        if (isPrivy) {
+                            const result = await axios.post(`${process.env.SERVICE_MEMBER}/privy/add`, {
+                                privy: {
+                                    member_id: newMember.data.member_id,
+                                    privy_did: privyUserDetails?.userId,
+                                    privy_email: privyUserDetails?.userEmailAddress || '',
+                                    privy_google: {
+                                        gmail: privyUserDetails?.google?.email,
+                                        subject: '',
+                                        name: privyUserDetails?.google?.name,
+                                    },
+                                    privy_github: {
+                                        email: privyUserDetails?.github?.email,
+                                        subject: '',
+                                        name: privyUserDetails?.github?.name,
+                                        username: privyUserDetails?.github?.username,
+                                    },
+                                },
+                            });
+                        }
                         const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
                             link_id: newMember.data.member_id,
                             step_id: MembersEnums.MemberOnboardingFlowStep.LOGIN,
@@ -243,6 +277,56 @@ export class LoginController {
             }
         } catch (err: any) {
             next(new ErrorException(err, 'Error while logging in a member'));
+        }
+    };
+
+    reauth = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            let refreshToken = req.headers['x-auth-token'] || req.headers['authorization'] || req.headers.authorization || req.body.refresh_token;
+
+            if (refreshToken && refreshToken.startsWith('Bearer ')) {
+                refreshToken = refreshToken.slice(7, refreshToken.length);
+
+                if (!refreshToken || refreshToken === '') {
+                    res.status(401).send({
+                        message: 'Token not provided',
+                    });
+                } else {
+                    try {
+                        const payload = jwt.verify(refreshToken, process.env.JWT_KEY!) as MemberPayload;
+
+                        console.log(payload);
+
+                        const { access_token, refresh_token } = generateJWTWithExpiration(payload.member_id!);
+
+                        res.status(200).send({
+                            message: 'Successfully created auth token',
+                            data: {
+                                access_token,
+                                refresh_token,
+                            },
+                        });
+                    } catch (err) {
+                        if (err instanceof TokenExpiredError) {
+                            res.status(401).send({
+                                message: 'Refresh Token Expired, Please login again',
+                            });
+                        } else {
+                            res.status(401).send({
+                                message: 'Invalid token, User is not Authorized',
+                            });
+                        }
+                    }
+                }
+            } else {
+                res.status(401).send({
+                    message: 'Token not provided, User is not Authorized',
+                });
+            }
+        } catch (error) {
+            res.status(500).send({
+                message: 'Internal Server Error',
+            });
         }
     };
 }

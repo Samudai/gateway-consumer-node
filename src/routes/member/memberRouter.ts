@@ -12,6 +12,7 @@ import { TelegramController } from '../../controllers/memberController/telegram'
 import { WaitlistController } from '../../controllers/memberController/waitlist';
 import { MemberWalletController } from '../../controllers/memberController/wallet';
 import { requireVerifyAuth } from '../../middlewares/verifyAuth';
+import { MobileController } from '../../controllers/memberController/mobile';
 // import { requireAuth } from '../../middlewares/requireA } from '../../middlewares/verifyAuth';
 
 export class MemberRouter {
@@ -28,6 +29,7 @@ export class MemberRouter {
     private memberReviewController: MemberReviewController;
     private memberRewardController: MemberRewardController;
     private telegramController: TelegramController;
+    private mobileController: MobileController;
     private subdomainController: SubdomainController;
 
     constructor(app: Express) {
@@ -45,10 +47,14 @@ export class MemberRouter {
         this.memberReviewController = new MemberReviewController();
         this.memberRewardController = new MemberRewardController();
         this.telegramController = new TelegramController();
+        this.mobileController = new MobileController();
         this.subdomainController = new SubdomainController();
     }
 
     memberRouter = () => {
+        // Generate Auth Token using RefreshToken
+        this.router.post('/reauth/refresh-token', this.loginController.reauth);
+
         //Login - 1
         this.router.post('/login', this.loginController.login);
         this.router.post('/demo/login', this.loginController.demoLogin);
@@ -84,6 +90,8 @@ export class MemberRouter {
         this.router.post('/update/ceramic', requireVerifyAuth, this.memberController.updateCeramicStream);
         this.router.post('/update/subdomain', requireVerifyAuth, this.memberController.updateSubdomainForMember);
         this.router.post('/update/claimnft', requireVerifyAuth, this.memberController.updateClaimNFT);
+        this.router.post('/update/email', requireVerifyAuth, this.memberController.updateEmailForMember);
+        this.router.get('/is/emailupdated/:member_id', requireVerifyAuth, this.memberController.isEmailUpdated);
         this.router.get('/get/invitecount/:memberId', requireVerifyAuth, this.memberController.getInviteCountForMember);
         this.router.get('/get/all/contributors', requireVerifyAuth, this.memberController.getAllContributor);
         this.router.get(
@@ -93,6 +101,7 @@ export class MemberRouter {
         );
         this.router.post('/getbulkmember/discovery', this.memberController.getBulkMembersForDiscovery);
         this.router.post('/getbulktelegramchatids', this.memberController.getBulkTelelegramChatIds);
+        this.router.post('/adddao', this.memberController.addDaoForMember);
 
         // Subdomain
         this.router.post('/update/subdomainrequest', requireVerifyAuth, this.subdomainController.requestSubdomain);
@@ -237,6 +246,18 @@ export class MemberRouter {
             this.telegramController.DeleteTelegramForMember
         );
 
+        // Mobile App
+        this.router.post('/mobile/add', this.mobileController.addMobileForMember)
+        this.router.post('/mobile/generateOtp', requireVerifyAuth, this.mobileController.GenerateOtpForMobile);
+        this.router.get('/mobile/get/linkstatus/:memberId', this.mobileController.GetLinkedStatusForMobile);
+        this.router.delete(
+            '/mobile/delete/:memberId',
+            requireVerifyAuth,
+            this.mobileController.DeleteMobileForMember
+        );
+        this.router.post('/mobile/fetch/imember', requireVerifyAuth, this.mobileController.FetchIMemberForMobile)
+        this.router.get('/mobile/fetch/idaosformember/:memberId', requireVerifyAuth, this.mobileController.getIDAOForMobile)
+        
         this.app.use('/api/member', this.router);
     };
 }

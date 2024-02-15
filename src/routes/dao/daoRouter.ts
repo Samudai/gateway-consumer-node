@@ -78,6 +78,7 @@ export class DAORouter {
         this.router.post('/claimsubdomain', this.daoProfileController.claimSubdomainForDAO);
         this.router.get('/checksubdomain/:subdomain', this.daoProfileController.checkSubdomainForDAO);
         this.router.post('/getbulkdao/discovery', this.daoProfileController.getBulkDaoForDiscovery);
+        this.router.post('/linkdiscordbot/:dao_id/:guild_id', this.daoProfileController.linkdiscordbotForDAO);
 
         this.router.get('/fetchsubdomainbydaoid/:daoId', this.daoProfileController.fetchSubdomainByDAOId);
         this.router.post('/subdomain/create', this.subdomainController.createSubdomain);

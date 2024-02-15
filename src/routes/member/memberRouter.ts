@@ -13,6 +13,7 @@ import { WaitlistController } from '../../controllers/memberController/waitlist'
 import { MemberWalletController } from '../../controllers/memberController/wallet';
 import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 import { MobileController } from '../../controllers/memberController/mobile';
+import { CoposterController } from '../../controllers/memberController/coposter';
 // import { requireAuth } from '../../middlewares/requireA } from '../../middlewares/verifyAuth';
 
 export class MemberRouter {
@@ -30,6 +31,7 @@ export class MemberRouter {
     private memberRewardController: MemberRewardController;
     private telegramController: TelegramController;
     private mobileController: MobileController;
+    private coposterController: CoposterController;
     private subdomainController: SubdomainController;
 
     constructor(app: Express) {
@@ -48,6 +50,7 @@ export class MemberRouter {
         this.memberRewardController = new MemberRewardController();
         this.telegramController = new TelegramController();
         this.mobileController = new MobileController();
+        this.coposterController = new CoposterController();
         this.subdomainController = new SubdomainController();
     }
 
@@ -247,17 +250,20 @@ export class MemberRouter {
         );
 
         // Mobile App
-        this.router.post('/mobile/add', this.mobileController.addMobileForMember)
+        this.router.post('/mobile/add', this.mobileController.addMobileForMember);
         this.router.post('/mobile/generateOtp', requireVerifyAuth, this.mobileController.GenerateOtpForMobile);
         this.router.get('/mobile/get/linkstatus/:memberId', this.mobileController.GetLinkedStatusForMobile);
-        this.router.delete(
-            '/mobile/delete/:memberId',
+        this.router.delete('/mobile/delete/:memberId', requireVerifyAuth, this.mobileController.DeleteMobileForMember);
+        this.router.post('/mobile/fetch/imember', requireVerifyAuth, this.mobileController.FetchIMemberForMobile);
+        this.router.get(
+            '/mobile/fetch/idaosformember/:memberId',
             requireVerifyAuth,
-            this.mobileController.DeleteMobileForMember
+            this.mobileController.getIDAOForMobile
         );
-        this.router.post('/mobile/fetch/imember', requireVerifyAuth, this.mobileController.FetchIMemberForMobile)
-        this.router.get('/mobile/fetch/idaosformember/:memberId', requireVerifyAuth, this.mobileController.getIDAOForMobile)
-        
+
+        // Coposting Extension
+        this.router.post('/coposter/forcaster/createcast', this.coposterController.createForcasterCast);
+
         this.app.use('/api/member', this.router);
     };
 }

@@ -2,7 +2,6 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import lighthouse from '@lighthouse-web3/sdk';
 import * as fs from 'fs';
 const path = require('path');
 import ejs from 'ejs';
@@ -80,20 +79,20 @@ export class SubdomainController {
             if (fs.existsSync(inputFilePath)) {
                 let htmlFile = fs.readFileSync(inputFilePath).toString();
 
-                htmlFile = htmlFile.replace("host", process.env.SAMUDAI_URL!);
-                htmlFile = htmlFile.replace("MEMBER_ID", memberId);
-                htmlFile = htmlFile.replace("XYZ", subdomain)
+                htmlFile = htmlFile.replace('host', process.env.SAMUDAI_URL!);
+                htmlFile = htmlFile.replace('MEMBER_ID', memberId);
+                htmlFile = htmlFile.replace('XYZ', subdomain);
 
                 fs.writeFileSync(outputFilePath, htmlFile);
-                response = await lighthouse.upload(outputFilePath, process.env.LIGHTHOUSE_TOKEN!);
+                response = 'xyz';
                 fs.rmSync(outputFilePath);
             } else {
-                console.log("Not found");
+                console.log('Not found');
             }
 
             return res.status(201).send({
                 message: 'Members Info successfully fetched',
-                data: {cid : response?.data.Hash},
+                data: { cid: response},
             });
         } catch (err: any) {
             if (err.response) {
@@ -107,16 +106,16 @@ export class SubdomainController {
     };
 
     createSubdomain = async (req: Request, res: Response) => {
-        try{
+        try {
             const subdomain = req.body.subdomain;
 
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/subdomain/add`, {
-                subdomain
+                subdomain,
             });
 
             const subdomainUpdate = await axios.post(`${process.env.SERVICE_MEMBER}/member/update/subdomain`, {
                 member_id: subdomain.member_id,
-                subdomain: subdomain.subdomain
+                subdomain: subdomain.subdomain,
             });
 
             return res.status(201).send({
@@ -132,10 +131,10 @@ export class SubdomainController {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
+    };
 
     getSubdomainForMember = async (req: Request, res: Response) => {
-        try{ 
+        try {
             const memberId = req.params.member_id;
             const subdomain = req.params.subdomain;
 
@@ -157,7 +156,7 @@ export class SubdomainController {
     };
 
     checkSubdomainCreateForMember = async (req: Request, res: Response) => {
-        try{ 
+        try {
             const memberId = req.params.member_id;
 
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/subdomain/checksubdomaincreate/${memberId}`);
@@ -168,13 +167,13 @@ export class SubdomainController {
             });
         } catch (err: any) {
             if (err.response) {
-                return res
-                    .status(err.response.status)
-                    .send({ message: 'Something went wrong while checking subdomain access', error: err.response.data });
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while checking subdomain access',
+                    error: err.response.data,
+                });
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
         }
-    }
-
+    };
 }

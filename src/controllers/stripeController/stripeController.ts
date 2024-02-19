@@ -139,16 +139,13 @@ export class stripeController {
                         payment_method_update: {
                             enabled: true,
                         },
-                        subscription_pause: {
-                            enabled: false,
-                        },
                         subscription_cancel: {
                             cancellation_reason: {
                                 enabled: true,
                                 options: ['too_expensive', 'missing_features', 'switched_service', 'unused', 'other'],
                             },
                             enabled: true,
-                            mode: 'immediately',
+                            mode: 'at_period_end',
                         },
                         subscription_update: {
                             default_allowed_updates: ['quantity', 'price'],

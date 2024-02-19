@@ -10,112 +10,112 @@ const endpointSecret = 'whsec_333f363d6b501dd39b09a0e895213eb533c104718033f9dad8
 
 export class stripeController {
     webhook = async (req: Request, res: Response, next: NextFunction) => {
-        // const sig = req.headers['stripe-signature'];
+        const sig = req.headers['stripe-signature'];
 
-        // let event;
+        let event;
 
-        // try {
-        //     event = stripe.webhooks.constructEvent(req.body, sig, endpointSecret);
-        // } catch (err) {
-        //     res.status(400).send(`Webhook Error: ${err}`);
-        //     return;
-        // }
+        try {
+            event = stripe.webhooks.constructEvent(req.body, sig, endpointSecret);
+        } catch (err) {
+            res.status(400).send(`Webhook Error: ${err}`);
+            return;
+        }
 
-        // if (event.type === 'checkout.session.completed') {
-        //     try {
-        //         const checkoutCompleted = event.data.object;
-        //         const client_ref_id = checkoutCompleted.client_reference_id;
+        if (event.type === 'checkout.session.completed') {
+            try {
+                const checkoutCompleted = event.data.object;
+                const client_ref_id = checkoutCompleted.client_reference_id;
 
-        //         console.log(checkoutCompleted);
+                console.log(checkoutCompleted);
 
-        //         const x = client_ref_id.split('_');
-        //         const dao_id = x[0];
-        //         const member_id = x[1];
+                const x = client_ref_id.split('_');
+                const dao_id = x[0];
+                const member_id = x[1];
 
-        //         const customer = checkoutCompleted.customer_details;
+                const customer = checkoutCompleted.customer_details;
 
-        //         console.log(customer);
+                console.log(customer);
 
-        //         const res1 = await axios.post(`${process.env.SERVICE_DAO}/stripe/customer/add`, {
-        //             customer: {
-        //                 customer_id: checkoutCompleted.customer,
-        //                 name: customer.name,
-        //                 email: customer.email,
-        //                 address: customer.address,
-        //                 phone: customer.phone,
-        //             },
-        //         });
+                const res1 = await axios.post(`${process.env.SERVICE_DAO}/stripe/customer/add`, {
+                    customer: {
+                        customer_id: checkoutCompleted.customer,
+                        name: customer.name,
+                        email: customer.email,
+                        address: customer.address,
+                        phone: customer.phone,
+                    },
+                });
 
-        //         const subscription = await stripe.subscriptions.retrieve(checkoutCompleted.subscription);
+                const subscription = await stripe.subscriptions.retrieve(checkoutCompleted.subscription);
 
-        //         const current_period_end = new Date(subscription.current_period_end * 1000).toISOString();
-        //         const current_period_start = new Date(subscription.current_period_start * 1000).toISOString();
+                const current_period_end = new Date(subscription.current_period_end * 1000).toISOString();
+                const current_period_start = new Date(subscription.current_period_start * 1000).toISOString();
 
-        //         const created_at = new Date(subscription.created * 1000).toISOString();
+                const created_at = new Date(subscription.created * 1000).toISOString();
 
-        //         const result = await axios.post(`${process.env.SERVICE_DAO}/stripe/subscription/add`, {
-        //             subscription: {
-        //                 dao_id,
-        //                 member_id,
-        //                 subscription_id: checkoutCompleted.subscription,
-        //                 customer_id: checkoutCompleted.customer,
-        //                 invoice_ids: [checkoutCompleted.invoice],
-        //                 subscription_status: subscription.status,
-        //                 quantity: subscription.quantity,
-        //                 // current_period_end,
-        //                 // current_period_start,
-        //                 plan: {
-        //                     plan_id: subscription.plan.id,
-        //                     active: subscription.plan.active,
-        //                     currency: subscription.plan.currency,
-        //                     interval: subscription.plan.interval,
-        //                     interval_count: subscription.plan.interval_count,
-        //                 },
-        //                 // created_at,
-        //             },
-        //         });
-        //     } catch (err) {
-        //         console.log(err);
-        //     }
-        // }
-        // if (event.type === 'customer.subscription.updated') {
-        //     const updatedSubscription = event.data.object;
+                const result = await axios.post(`${process.env.SERVICE_DAO}/stripe/subscription/add`, {
+                    subscription: {
+                        dao_id,
+                        member_id,
+                        subscription_id: checkoutCompleted.subscription,
+                        customer_id: checkoutCompleted.customer,
+                        invoice_ids: [checkoutCompleted.invoice],
+                        subscription_status: subscription.status,
+                        quantity: subscription.quantity,
+                        // current_period_end,
+                        // current_period_start,
+                        plan: {
+                            plan_id: subscription.plan.id,
+                            active: subscription.plan.active,
+                            currency: subscription.plan.currency,
+                            interval: subscription.plan.interval,
+                            interval_count: subscription.plan.interval_count,
+                        },
+                        // created_at,
+                    },
+                });
+            } catch (err) {
+                console.log(err);
+            }
+        }
+        if (event.type === 'customer.subscription.updated') {
+            const updatedSubscription = event.data.object;
 
-        //     const current_period_end = new Date(updatedSubscription.current_period_end * 1000);
-        //     const current_period_start = new Date(updatedSubscription.current_period_start * 1000);
+            const current_period_end = new Date(updatedSubscription.current_period_end * 1000);
+            const current_period_start = new Date(updatedSubscription.current_period_start * 1000);
 
-        //     const result = await axios.post(`${process.env.SERVICE_DAO}/stripe/subscription/update`, {
-        //         subscription: {
-        //             subscription_id: updatedSubscription.id,
-        //             invoice_ids: [updatedSubscription.latest_invoice],
-        //             subscription_status: updatedSubscription.status,
-        //             quantity: updatedSubscription.quantity,
-        //             // current_period_end,
-        //             // current_period_start,
-        //             plan: {
-        //                 plan_id: updatedSubscription.plan.id,
-        //                 active: updatedSubscription.plan.active,
-        //                 currency: updatedSubscription.plan.currency,
-        //                 interval: updatedSubscription.plan.interval,
-        //                 interval_count: updatedSubscription.plan.interval_count,
-        //             },
-        //         },
-        //     });
-        // }
-        // if (event.type === 'customer.updated') {
-        //     const updatedCustomer = event.data.object;
-        //     console.log(updatedCustomer);
+            const result = await axios.post(`${process.env.SERVICE_DAO}/stripe/subscription/update`, {
+                subscription: {
+                    subscription_id: updatedSubscription.id,
+                    invoice_ids: [updatedSubscription.latest_invoice],
+                    subscription_status: updatedSubscription.status,
+                    quantity: updatedSubscription.quantity,
+                    // current_period_end,
+                    // current_period_start,
+                    plan: {
+                        plan_id: updatedSubscription.plan.id,
+                        active: updatedSubscription.plan.active,
+                        currency: updatedSubscription.plan.currency,
+                        interval: updatedSubscription.plan.interval,
+                        interval_count: updatedSubscription.plan.interval_count,
+                    },
+                },
+            });
+        }
+        if (event.type === 'customer.updated') {
+            const updatedCustomer = event.data.object;
+            console.log(updatedCustomer);
 
-        //     const res1 = await axios.post(`${process.env.SERVICE_DAO}/stripe/customer/update`, {
-        //         customer: {
-        //             customer_id: updatedCustomer.customer,
-        //             name: updatedCustomer.name,
-        //             email: updatedCustomer.email,
-        //             address: updatedCustomer.address,
-        //             phone: updatedCustomer.phone,
-        //         },
-        //     });
-        // }
+            const res1 = await axios.post(`${process.env.SERVICE_DAO}/stripe/customer/update`, {
+                customer: {
+                    customer_id: updatedCustomer.customer,
+                    name: updatedCustomer.name,
+                    email: updatedCustomer.email,
+                    address: updatedCustomer.address,
+                    phone: updatedCustomer.phone,
+                },
+            });
+        }
     };
 
     getPaymentLinkForDAO = async (req: Request, res: Response, next: NextFunction) => {

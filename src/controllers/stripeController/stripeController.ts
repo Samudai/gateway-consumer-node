@@ -108,7 +108,7 @@ export class stripeController {
 
             const res1 = await axios.post(`${process.env.SERVICE_DAO}/stripe/customer/update`, {
                 customer: {
-                    customer_id: updatedCustomer.customer,
+                    customer_id: updatedCustomer.id,
                     name: updatedCustomer.name,
                     email: updatedCustomer.email,
                     address: updatedCustomer.address,
@@ -167,7 +167,7 @@ export class stripeController {
 
                 session = await stripe.billingPortal.sessions.create({
                     customer: result.data.customerId,
-                    return_url: 'https://dev.samudai.xyz',
+                    return_url: 'https://dev.samudai.xyz/billing',
                     configuration: configuration.id,
                 });
             }
@@ -202,8 +202,8 @@ export class stripeController {
 
             const session = await stripe.checkout.sessions.create({
                 client_reference_id: `${daoID}_${memberID}`,
-                success_url: 'https://dev.samudai.xyz',
-                cancel_url: 'https://dev.samudai.xyz',
+                success_url: 'https://dev.samudai.xyz/billing/',
+                cancel_url: 'https://dev.samudai.xyz/billing/',
                 customer_email,
                 line_items: [
                     {

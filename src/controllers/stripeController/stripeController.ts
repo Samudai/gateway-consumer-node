@@ -6,7 +6,7 @@ const stripe = require('stripe')(
     'sk_test_51OablxGX4twrWFbH5RJh7rmZiJajpaAd1mU67S60kQaGquz7VdLmCtXSGqCgAY6yegccwm5dWnm3e4Vg07kHsZvh00pCeVRhRW'
 );
 
-const endpointSecret = 'whsec_333f363d6b501dd39b09a0e895213eb533c104718033f9dad8ec080e50f5e2a1';
+const endpointSecret = process.env.STRIPE_WEBHOOK_SIGNING_SECRET;
 
 export class stripeController {
     webhook = async (req: Request, res: Response, next: NextFunction) => {

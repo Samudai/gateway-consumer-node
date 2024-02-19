@@ -164,3 +164,5 @@ spec:
               value: https://dev.samudai.xyz
             - name: LIGHTHOUSE_TOKEN
               value: 509e28a7.65953e55727f483d86492c6cdec6eb0b
+            - name: STRIPE_WEBHOOK_SIGNING_SECRET
+              value: whsec_pw32YDiZN9okkEuPe4GqHlMwdPO2q9u2

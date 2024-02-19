@@ -26,8 +26,6 @@ export class stripeController {
                 const checkoutCompleted = event.data.object;
                 const client_ref_id = checkoutCompleted.client_reference_id;
 
-                console.log(checkoutCompleted);
-
                 const x = client_ref_id.split('_');
                 const dao_id = x[0];
                 const member_id = x[1];
@@ -142,7 +140,7 @@ export class stripeController {
                             enabled: true,
                         },
                         subscription_pause: {
-                            enabled: true,
+                            enabled: false,
                         },
                         subscription_cancel: {
                             cancellation_reason: {
@@ -150,7 +148,7 @@ export class stripeController {
                                 options: ['too_expensive', 'missing_features', 'switched_service', 'unused', 'other'],
                             },
                             enabled: true,
-                            mode: 'at_period_end',
+                            mode: 'immediately',
                         },
                         subscription_update: {
                             default_allowed_updates: ['quantity', 'price'],
@@ -167,7 +165,7 @@ export class stripeController {
 
                 session = await stripe.billingPortal.sessions.create({
                     customer: result.data.customerId,
-                    return_url: 'https://dev.samudai.xyz/billing',
+                    return_url: process.env.SAMUDAI_URL + '/billing',
                     configuration: configuration.id,
                 });
             }
@@ -202,8 +200,8 @@ export class stripeController {
 
             const session = await stripe.checkout.sessions.create({
                 client_reference_id: `${daoID}_${memberID}`,
-                success_url: 'https://dev.samudai.xyz/billing/',
-                cancel_url: 'https://dev.samudai.xyz/billing/',
+                success_url: process.env.SAMUDAI_URL + '/billing',
+                cancel_url: process.env.SAMUDAI_URL + '/billing',
                 customer_email,
                 line_items: [
                     {

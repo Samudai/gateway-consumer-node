@@ -1,9 +1,10 @@
 // import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { AddSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
+import { AddSuccess, CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { makeCastAdd, NobleEd25519Signer, FarcasterNetwork, makeLinkAdd } from '@farcaster/hub-nodejs';
 import { createAppClient, viemConnector, createWalletClient, parseSignInURI } from '@farcaster/auth-client';
+import axios from 'axios';
 const path = require('path');
 export class CoposterController {
     MNEMONIC = 'trophy iron man course strike shoot mind type arrest boat usage business';
@@ -118,4 +119,30 @@ export class CoposterController {
             next(new ErrorException(err, 'Error while Creating Cast'));
         }
     };
+
+    createUser = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const body = req.body;
+
+            const data = {
+                is_authenticated: body.is_authenticated,
+                signer_uuid: body.signer_uuid,
+                fid: body.fid,
+            };
+            console.log(data);
+
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/coposter/user/add`, {
+                coposter_user: data,
+            });
+
+            res.setHeader('coposter_user', result.data.coposterUserId);
+            new CreateSuccess(res, 'Coposter User', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while Creating Cast'));
+        }
+    };
+
+    createFarcasterCast = async (req: Request, res: Response, next: NextFunction) => {
+        
+    }
 }

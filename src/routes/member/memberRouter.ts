@@ -267,6 +267,8 @@ export class MemberRouter {
         this.router.post('/coposter/forcaster/oauthstatus', this.coposterController.farcasterOauthStatus);
         this.router.post('/coposter/forcaster/walletClientParse', this.coposterController.farcasterWalletClientParse);
         this.router.get('/coposter/forcaster/neynarouth', this.coposterController.neynarOauth);
+        this.router.post('/coposter/forcaster/createuser', this.coposterController.createUser);
+        this.router.post('/coposter/forcaster/cast', this.coposterController.createFarcasterCast)
 
         this.app.use('/api/member', this.router);
     };

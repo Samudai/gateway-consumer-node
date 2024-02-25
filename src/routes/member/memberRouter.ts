@@ -269,6 +269,7 @@ export class MemberRouter {
         this.router.get('/coposter/forcaster/neynarouth', this.coposterController.neynarOauth);
         this.router.post('/coposter/forcaster/createuser', this.coposterController.createUser);
         this.router.post('/coposter/forcaster/cast', this.coposterController.sendMultipleCast);
+        this.router.post('/coposter/forcaster/replytocast', this.coposterController.replyToPrevCast);
         this.router.post('/coposter/twitter/tweet', this.coposterController.sendMultipleTweet);
         this.router.get(
             '/coposter/forcaster/getUserDetails/:coposterUserId',

@@ -142,29 +142,6 @@ export class CoposterController {
         }
     };
 
-    createFarcasterCast = async (req: Request, res: Response, next: NextFunction) => {
-        try {
-            const coposter_user_id = req.body.coposterUserId;
-            const textMessage = req.body.textMessage;
-            const result = await axios.get(`${process.env.SERVICE_MEMBER}/coposter/getuser/byId/${coposter_user_id}`);
-            const signer_uuid = result.data.coposterUser.signer_uuid;
-            const createCast = await axios.post(
-                `https://api.neynar.com/v2/farcaster/cast`,
-                {
-                    signer_uuid: signer_uuid,
-                    text: textMessage,
-                },
-                {
-                    headers: {
-                        api_key: process.env.NEYNAR_API_KEY!,
-                    },
-                }
-            );
-            new CreateSuccess(res, 'Coposter User', createCast);
-        } catch (err: any) {
-            next(new ErrorException(err, 'Error while Creating Cast'));
-        }
-    };
     getFarcasterUserDetails = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const coposter_user_id = req.params.coposterUserId;
@@ -184,6 +161,100 @@ export class CoposterController {
             new FetchSuccess(res, 'Coposter User', userDetails);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while Creating Cast'));
+        }
+    };
+    sendMultipleCast = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const coposter_user_id = req.body.coposterUserId;
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/coposter/getuser/byId/${coposter_user_id}`);
+            const signer_uuid = result.data.coposterUser.signer_uuid;
+            const fid = result.data.coposterUser.fid;
+            const textMessageArray = req.body.textMessageArray;
+            let prev_hash = '';
+            for (let i = 0; i < textMessageArray.length; i++) {
+                const textMessage = textMessageArray[i];
+                if (prev_hash !== '') {
+                    const createCast = await axios.post(
+                        `https://api.neynar.com/v2/farcaster/cast`,
+                        {
+                            signer_uuid: signer_uuid,
+                            text: textMessage,
+                            parent: prev_hash,
+                        },
+                        {
+                            headers: {
+                                api_key: process.env.NEYNAR_API_KEY!,
+                            },
+                        }
+                    );
+                    prev_hash = await createCast.data.cast.hash;
+                } else {
+                    const createCast = await axios.post(
+                        `https://api.neynar.com/v2/farcaster/cast`,
+                        {
+                            signer_uuid: signer_uuid,
+                            text: textMessage,
+                        },
+                        {
+                            headers: {
+                                api_key: process.env.NEYNAR_API_KEY!,
+                            },
+                        }
+                    );
+                    prev_hash = await createCast.data.cast.hash;
+                }
+            }
+            new CreateSuccess(res, 'Coposter User', {});
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while Creating Cast'));
+        }
+    };
+    sendMultipleTweet = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const accessToken = req.headers['access_token'] || req.headers.access_token || req.body.access_token;
+            const textMessageArray = req.body.textMessageArray;
+            let prev_tweet_id = '';
+            for (let i = 0; i < textMessageArray.length; i++) {
+                const textMessage = textMessageArray[i];
+                console.log('PREV_ID', prev_tweet_id);
+                if (prev_tweet_id !== '') {
+                    const createTweet = await axios.post(
+                        `https://api.twitter.com/2/tweets`,
+                        {
+                            text: textMessage,
+                            reply: {
+                                in_reply_to_tweet_id: prev_tweet_id,
+                            },
+                        },
+                        {
+                            headers: {
+                                'Content-Type': 'application/json',
+                                Authorization: `Bearer ${accessToken}`,
+                            },
+                        }
+                    );
+                    prev_tweet_id = await createTweet.data.data.id;
+                    console.log('PREV', createTweet.data.data.id);
+                } else {
+                    const createTweet = await axios.post(
+                        `https://api.twitter.com/2/tweets`,
+                        {
+                            text: textMessage,
+                        },
+                        {
+                            headers: {
+                                'Content-Type': 'application/json',
+                                Authorization: `Bearer ${accessToken}`,
+                            },
+                        }
+                    );
+                    prev_tweet_id = await createTweet.data.data.id;
+                    console.log('PREV', createTweet.data.data.id);
+                }
+            }
+            new CreateSuccess(res, 'Twitter User', {});
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while Creating a Tweet'));
         }
     };
 }

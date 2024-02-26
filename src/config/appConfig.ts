@@ -17,8 +17,10 @@ export class AppConfig {
     setAppConfig = () => {
         // this.app.use(timeout('5s'));
         // this.app.use(timeoutHandler);
+        // this.app.use(json({limit : '10mb'}));
         this.app.use((req, res, next) => {
             if (req.originalUrl === '/api/stripe/webhook') {
+                console.log(req.originalUrl);
                 next();
             } else {
                 express.json({ limit: '10mb' })(req, res, next);

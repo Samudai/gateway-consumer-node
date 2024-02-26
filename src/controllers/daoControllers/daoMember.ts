@@ -71,7 +71,7 @@ export class DAOMemberController {
     getMembersForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
-           
+
             const result = await axios.get(`${process.env.SERVICE_DAO}/member/getfordao/${daoId}`);
 
             let members = result.data.members;
@@ -85,13 +85,13 @@ export class DAOMemberController {
                 memberMap.set(member.member_id, member);
             });
 
-            members = members.map((member:any)  => {
+            members = members.map((member: any) => {
                 member.name = memberMap.get(member.member_id).name || '';
                 member.username = memberMap.get(member.member_id).username || '';
                 member.profile_picture = memberMap.get(member.member_id).profile_picture || '';
                 return member;
-            })
-            
+            });
+
             new FetchSuccess(res, 'DAO MEMBER', members);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching a dao member'));
@@ -209,7 +209,7 @@ export class DAOMemberController {
     updateDAOMemberLicense = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.body.daoId;
-            const member_id = req.body.memerId;
+            const member_id = req.body.memberId;
             const licensed_member = req.body.licensedMember;
 
             const result = await axios.post(`${process.env.SERVICE_DAO}/member/update/license`, {
@@ -226,7 +226,7 @@ export class DAOMemberController {
     updateDAOMemberLicenseBulk = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.body.daoId;
-            const member_ids = req.body.memerIds;
+            const member_ids = req.body.memberIds;
             const licensed_member = req.body.licensedMember;
 
             const result = await axios.post(`${process.env.SERVICE_DAO}/member/update/licensebulk`, {

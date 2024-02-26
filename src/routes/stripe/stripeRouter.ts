@@ -1,5 +1,4 @@
 import express, { Express, Router } from 'express';
-import { requireVerifyAuth } from '../../middlewares/verifyAuth';
 import { stripeController } from '../../controllers/stripeController/stripeController';
 
 export class StripeRouter {

@@ -6,7 +6,7 @@ const stripe = require('stripe')(
     'sk_test_51OablxGX4twrWFbH5RJh7rmZiJajpaAd1mU67S60kQaGquz7VdLmCtXSGqCgAY6yegccwm5dWnm3e4Vg07kHsZvh00pCeVRhRW'
 );
 
-const endpointSecret = 'whsec_333f363d6b501dd39b09a0e895213eb533c104718033f9dad8ec080e50f5e2a1';
+const endpointSecret = process.env.STRIPE_WEBHOOK_SIGNING_SECRET;
 
 export class stripeController {
     webhook = async (req: Request, res: Response, next: NextFunction) => {
@@ -25,8 +25,6 @@ export class stripeController {
             try {
                 const checkoutCompleted = event.data.object;
                 const client_ref_id = checkoutCompleted.client_reference_id;
-
-                console.log(checkoutCompleted);
 
                 const x = client_ref_id.split('_');
                 const dao_id = x[0];
@@ -108,7 +106,7 @@ export class stripeController {
 
             const res1 = await axios.post(`${process.env.SERVICE_DAO}/stripe/customer/update`, {
                 customer: {
-                    customer_id: updatedCustomer.customer,
+                    customer_id: updatedCustomer.id,
                     name: updatedCustomer.name,
                     email: updatedCustomer.email,
                     address: updatedCustomer.address,
@@ -142,7 +140,7 @@ export class stripeController {
                             enabled: true,
                         },
                         subscription_pause: {
-                            enabled: true,
+                            enabled: false,
                         },
                         subscription_cancel: {
                             cancellation_reason: {
@@ -150,7 +148,7 @@ export class stripeController {
                                 options: ['too_expensive', 'missing_features', 'switched_service', 'unused', 'other'],
                             },
                             enabled: true,
-                            mode: 'at_period_end',
+                            mode: 'immediately',
                         },
                         subscription_update: {
                             default_allowed_updates: ['quantity', 'price'],
@@ -167,7 +165,7 @@ export class stripeController {
 
                 session = await stripe.billingPortal.sessions.create({
                     customer: result.data.customerId,
-                    return_url: 'https://dev.samudai.xyz',
+                    return_url: process.env.SAMUDAI_URL + '/billing',
                     configuration: configuration.id,
                 });
             }
@@ -202,8 +200,8 @@ export class stripeController {
 
             const session = await stripe.checkout.sessions.create({
                 client_reference_id: `${daoID}_${memberID}`,
-                success_url: 'https://dev.samudai.xyz',
-                cancel_url: 'https://dev.samudai.xyz',
+                success_url: process.env.SAMUDAI_URL + '/billing',
+                cancel_url: process.env.SAMUDAI_URL + '/billing',
                 customer_email,
                 line_items: [
                     {

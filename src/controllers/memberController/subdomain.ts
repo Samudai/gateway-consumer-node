@@ -2,7 +2,6 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
-import lighthouse from '@lighthouse-web3/sdk';
 import * as fs from 'fs';
 const path = require('path');
 import ejs from 'ejs';
@@ -85,7 +84,7 @@ export class SubdomainController {
                 htmlFile = htmlFile.replace("XYZ", subdomain)
 
                 fs.writeFileSync(outputFilePath, htmlFile);
-                response = await lighthouse.upload(outputFilePath, process.env.LIGHTHOUSE_TOKEN!);
+                response = 'xyz';
                 fs.rmSync(outputFilePath);
             } else {
                 console.log("Not found");
@@ -93,7 +92,7 @@ export class SubdomainController {
 
             return res.status(201).send({
                 message: 'Members Info successfully fetched',
-                data: {cid : response?.data.Hash},
+                data: {cid : response},
             });
         } catch (err: any) {
             if (err.response) {

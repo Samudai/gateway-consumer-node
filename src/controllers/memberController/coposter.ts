@@ -204,7 +204,7 @@ export class CoposterController {
                     prev_hash = await createCast.data.cast.hash;
                 }
             }
-            new CreateSuccess(res, 'Coposter User', {});
+            new CreateSuccess(res, 'Coposter User', { success: 'true' });
         } catch (err: any) {
             next(new ErrorException(err, 'Error while Creating Cast'));
         }
@@ -252,7 +252,7 @@ export class CoposterController {
                     console.log('PREV', createTweet.data.data.id);
                 }
             }
-            new CreateSuccess(res, 'Twitter User', {});
+            new CreateSuccess(res, 'Twitter User', { success: 'true' });
         } catch (err: any) {
             next(new ErrorException(err, 'Error while Creating a Tweet'));
         }

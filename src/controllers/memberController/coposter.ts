@@ -257,4 +257,40 @@ export class CoposterController {
             next(new ErrorException(err, 'Error while Creating a Tweet'));
         }
     };
+    replyToPrevCast = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const coposter_user_id = req.body.coposterUserId;
+            const result = await axios.get(`${process.env.SERVICE_MEMBER}/coposter/getuser/byId/${coposter_user_id}`);
+            const signer_uuid = result.data.coposterUser.signer_uuid;
+            const fid = result.data.coposterUser.fid;
+            const replyText = req.body.replyText;
+            const getCast = await axios.get(
+                `https://api.neynar.com/v2/farcaster/feed?feed_type=filter&filter_type=fids&fids=${fid}&with_recasts=false&with_replies=false&limit=1'`,
+                {
+                    headers: {
+                        api_key: process.env.NEYNAR_API_KEY!,
+                    },
+                }
+            );
+            const prev_hash = await getCast.data.casts[0].hash;
+            if (prev_hash) {
+                const createCast = await axios.post(
+                    `https://api.neynar.com/v2/farcaster/cast`,
+                    {
+                        signer_uuid: signer_uuid,
+                        text: replyText,
+                        parent: prev_hash,
+                    },
+                    {
+                        headers: {
+                            api_key: process.env.NEYNAR_API_KEY!,
+                        },
+                    }
+                );
+                new CreateSuccess(res, 'Reply to Cast', createCast);
+            }
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while Creating a Tweet'));
+        }
+    };
 }

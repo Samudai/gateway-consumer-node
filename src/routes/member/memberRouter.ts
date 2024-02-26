@@ -262,10 +262,6 @@ export class MemberRouter {
         );
 
         // Coposting Extension
-        // this.router.post('/coposter/forcaster/createcast', this.coposterController.createFarcasterCast);
-        this.router.post('/coposter/forcaster/oauth', this.coposterController.farcasterOauth);
-        this.router.post('/coposter/forcaster/oauthstatus', this.coposterController.farcasterOauthStatus);
-        this.router.post('/coposter/forcaster/walletClientParse', this.coposterController.farcasterWalletClientParse);
         this.router.get('/coposter/forcaster/neynarouth', this.coposterController.neynarOauth);
         this.router.post('/coposter/forcaster/createuser', this.coposterController.createUser);
         this.router.post('/coposter/forcaster/cast', this.coposterController.sendMultipleCast);

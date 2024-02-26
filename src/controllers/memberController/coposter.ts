@@ -8,7 +8,7 @@ export class CoposterController {
 
     neynarOauth = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            res.sendFile(path.join(__dirname, '../../public/farcasterOauth.html'));
+            res.sendFile(path.join(__dirname, '../../farcasterOauth.html'));
         } catch (err: any) {
             next(new ErrorException(err, 'Error while Creating Cast'));
         }

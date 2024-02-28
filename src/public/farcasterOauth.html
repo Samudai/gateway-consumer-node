@@ -63,13 +63,12 @@
                 data-success-callback="onSignInSuccess"
                 data-theme="dark"
             >
-                <!-- defaults to light, unless specified -->
             </div>
         </div>
         <script src="https://neynarxyz.github.io/siwn/raw/1.0.0/index.js" async></script>
         <script>
             function onSignInSuccess(data) {
-                const apiUrl = `${SAMUDAI_URL}/api/member/coposter/forcaster/createuser`;
+                const apiUrl = `${process.env.SAMUDAI_URL}/api/member/coposter/forcaster/createuser`;
                 const requestOptions = {
                     method: 'POST',
                     headers: {

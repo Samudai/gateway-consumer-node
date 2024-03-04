@@ -48,6 +48,7 @@ export class AppConfig {
                     'http://samudai.xyz', //prod, dev, stage
                     'https://dev-parcel.samudai.xyz', //stage, dev, prod
                     'https://samudai-app-view.web.app/', //stage, dev
+                    'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
                 ];
                 break;
             case 'stage':
@@ -60,6 +61,7 @@ export class AppConfig {
                     'https://samudai-app-view.web.app/', //stage, dev
                     'http://localhost:3001', //stage, dev, prod
                     'http://localhost:3000', //stage, dev, prod
+                    'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
                 ];
                 break;
             case 'prod':
@@ -71,6 +73,7 @@ export class AppConfig {
                     'https://dev-parcel.samudai.xyz', //stage, dev, prod
                     'http://localhost:3001', //stage, dev, prod
                     'http://localhost:3000', //stage, dev, prod
+                    'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
                 ];
                 break;
             default:
@@ -87,6 +90,7 @@ export class AppConfig {
                     'http://samudai.xyz', //prod, dev, stage
                     'https://dev-parcel.samudai.xyz', //stage, dev, prod
                     'https://samudai-app-view.web.app/', //stage, dev
+                    'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
                 ];
                 break;
         }
@@ -110,6 +114,7 @@ export class AppConfig {
                     'projectId',
                     'taskid',
                     'taskId',
+                    'access_token',
                 ],
             })
         );

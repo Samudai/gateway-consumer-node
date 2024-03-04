@@ -103,7 +103,7 @@ export class CoposterController {
         }
     };
     sendMultipleTweet = async (req: Request, res: Response, next: NextFunction) => {
-        const accessToken = req.headers['access_token'] || req.headers.access_token || req.body.access_token;
+        const accessToken = req.headers['access_token'] || req.headers['Access_token'] || req.headers.access_token || req.body.access_token;
         let createTweet;
         try {
             console.log('accessToken :::: ', accessToken);
@@ -150,7 +150,7 @@ export class CoposterController {
             }
             new CreateSuccess(res, 'Twitter User', { success: 'true' });
         } catch (err: any) {
-            next(new ErrorException({err, accessToken, createTweet}, 'Error while Creating a Tweet'));
+            next(new ErrorException({ accessToken }, 'Error while Creating a Tweet'));
         }
     };
     replyToPrevCast = async (req: Request, res: Response, next: NextFunction) => {

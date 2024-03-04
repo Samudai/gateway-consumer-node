@@ -106,6 +106,8 @@ export class CoposterController {
     sendMultipleTweet = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const accessToken = req.headers['access_token'] || req.headers.access_token || req.body.access_token;
+            console.log("accessToken :::: ", accessToken);
+            
             const textMessageArray = req.body.textMessageArray;
             let prev_tweet_id = '';
             for (let i = 0; i < textMessageArray.length; i++) {

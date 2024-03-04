@@ -150,7 +150,7 @@ export class CoposterController {
             }
             new CreateSuccess(res, 'Twitter User', { success: 'true' });
         } catch (err: any) {
-            next(new ErrorException({ accessToken }, 'Error while Creating a Tweet'));
+            next(new ErrorException({ headers : req.headers, accessToken }, 'Error while Creating a Tweet'));
         }
     };
     replyToPrevCast = async (req: Request, res: Response, next: NextFunction) => {

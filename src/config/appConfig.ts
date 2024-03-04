@@ -116,8 +116,7 @@ export class AppConfig {
                     'projectId',
                     'taskid',
                     'taskId',
-                    'Access_token',
-                    'access_token',
+                    'Access-Token',
                 ],
             })
         );

@@ -5,6 +5,7 @@ import { AddSuccess, CreateSuccess, FetchSuccess } from '../../lib/helper/Respon
 import axios from 'axios';
 const path = require('path');
 export class CoposterController {
+
     neynarOauth = async (req: Request, res: Response, next: NextFunction) => {
         try {
             res.sendFile(path.join(__dirname, '../../farcasterOauth.html'));
@@ -103,11 +104,8 @@ export class CoposterController {
         }
     };
     sendMultipleTweet = async (req: Request, res: Response, next: NextFunction) => {
-        const accessToken = req.headers['access_token'] || req.headers['Access_token'] || req.headers.access_token || req.body.access_token;
-        let createTweet;
         try {
-            console.log('accessToken :::: ', accessToken);
-
+            const accessToken = req.headers['Access-Token'] || req.headers.access_token || req.body.access_token;
             const textMessageArray = req.body.textMessageArray;
             let prev_tweet_id = '';
             for (let i = 0; i < textMessageArray.length; i++) {
@@ -132,7 +130,7 @@ export class CoposterController {
                     prev_tweet_id = await createTweet.data.data.id;
                     console.log('PREV', createTweet.data.data.id);
                 } else {
-                    createTweet = await axios.post(
+                    const createTweet = await axios.post(
                         `https://api.twitter.com/2/tweets`,
                         {
                             text: textMessage,
@@ -150,7 +148,7 @@ export class CoposterController {
             }
             new CreateSuccess(res, 'Twitter User', { success: 'true' });
         } catch (err: any) {
-            next(new ErrorException({ headers : req.headers, accessToken }, 'Error while Creating a Tweet'));
+            next(new ErrorException(err, 'Error while Creating a Tweet'));
         }
     };
     replyToPrevCast = async (req: Request, res: Response, next: NextFunction) => {

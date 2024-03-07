@@ -188,6 +188,7 @@ export class stripeController {
 
             const monthly = 'price_1OcdnQGX4twrWFbH79dZfoRe';
             const yearly = 'price_1OccZOGX4twrWFbHpS56r7XI';
+            const sixMonthsLaterTimestamp = Math.floor(Date.now() / 1000) + (6 * 30 * 24 * 60 * 60);
 
             let quantity = 0;
             if (price_tier === 'small') {
@@ -213,6 +214,9 @@ export class stripeController {
                     },
                 ],
                 mode: 'subscription',
+                subscription_data : {
+                    trial_end: sixMonthsLaterTimestamp
+                }
             });
 
             new FetchSuccess(res, 'FIRST TIME CHECKOUT', session);

@@ -4,7 +4,14 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { AddSuccess, CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import axios from 'axios';
 const path = require('path');
-
+interface Tweet {
+    tweet_id: string;
+    text: string;
+}
+interface Cast {
+    cast_hash: string;
+    text: string;
+}
 export class CoposterController {
     neynarOauth = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -65,11 +72,13 @@ export class CoposterController {
     };
     sendMultipleCast = async (req: Request, res: Response, next: NextFunction) => {
         try {
+            const member_id = req.body.member_id;
             const coposter_user_id = req.body.coposterUserId;
             const result = await axios.get(`${process.env.SERVICE_MEMBER}/coposter/getuser/byId/${coposter_user_id}`);
             const signer_uuid = result.data.coposterUser.signer_uuid;
             const fid = result.data.coposterUser.fid;
             const textMessageArray = req.body.textMessageArray;
+            let castArr: Cast[] = [];
             let prev_hash = '';
             for (let i = 0; i < textMessageArray.length; i++) {
                 const textMessage = textMessageArray[i];
@@ -88,6 +97,7 @@ export class CoposterController {
                         }
                     );
                     prev_hash = await createCast.data.cast.hash;
+                    castArr.push({ cast_hash: prev_hash, text: textMessage });
                 } else {
                     const createCast = await axios.post(
                         `https://api.neynar.com/v2/farcaster/cast`,
@@ -102,8 +112,15 @@ export class CoposterController {
                         }
                     );
                     prev_hash = await createCast.data.cast.hash;
+                    castArr.push({ cast_hash: prev_hash, text: textMessage });
                 }
             }
+            const addCast = await axios.post(`${process.env.SERVICE_MEMBER}/coposter/warpcast/addCast`, {
+                cast_info: {
+                    member_id: member_id,
+                    casts: castArr,
+                },
+            });
             new CreateSuccess(res, 'Coposter User', { success: 'true' });
         } catch (err: any) {
             next(new ErrorException(err, 'Error while Creating Cast'));
@@ -111,12 +128,13 @@ export class CoposterController {
     };
     sendMultipleTweet = async (req: Request, res: Response, next: NextFunction) => {
         try {
+            const member_id = req.body.member_id;
+            let tweetArr: Tweet[] = [];
             const accessToken = req.body.accessToken;
             const textMessageArray = req.body.textMessageArray;
             let prev_tweet_id = '';
             for (let i = 0; i < textMessageArray.length; i++) {
                 const textMessage = textMessageArray[i];
-                console.log('PREV_ID', prev_tweet_id);
                 if (prev_tweet_id !== '') {
                     const createTweet = await axios.post(
                         `https://api.twitter.com/2/tweets`,
@@ -134,7 +152,7 @@ export class CoposterController {
                         }
                     );
                     prev_tweet_id = await createTweet.data.data.id;
-                    console.log('PREV', createTweet.data.data.id);
+                    tweetArr.push({ tweet_id: prev_tweet_id, text: textMessage });
                 } else {
                     const createTweet = await axios.post(
                         `https://api.twitter.com/2/tweets`,
@@ -149,9 +167,15 @@ export class CoposterController {
                         }
                     );
                     prev_tweet_id = await createTweet.data.data.id;
-                    console.log('PREV', createTweet.data.data.id);
+                    tweetArr.push({ tweet_id: await createTweet.data.data.id, text: textMessage });
                 }
             }
+            const addTweet = await axios.post(`${process.env.SERVICE_MEMBER}/coposter/x/addTweet`, {
+                tweet_info: {
+                    member_id: member_id,
+                    tweets: tweetArr,
+                },
+            });
             new CreateSuccess(res, 'Twitter User', { success: 'true' });
         } catch (err: any) {
             next(new ErrorException(err, 'Error while Creating a Tweet'));

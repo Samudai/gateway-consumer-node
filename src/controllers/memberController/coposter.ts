@@ -4,11 +4,16 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { AddSuccess, CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import axios from 'axios';
 const path = require('path');
-export class CoposterController {
 
+export class CoposterController {
     neynarOauth = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            res.sendFile(path.join(__dirname, '../../farcasterOauth.html'));
+            const memberId = req.params.memberId;
+
+            res.render(path.join(__dirname, `../../farcasterOauth.ejs`), {
+                memberId,
+                samudaiUrl: process.env.SAMUDAI_URL,
+            });
         } catch (err: any) {
             next(new ErrorException(err, 'Error while Creating Cast'));
         }
@@ -19,9 +24,10 @@ export class CoposterController {
             const body = req.body;
 
             const data = {
-                is_authenticated: body.is_authenticated,
-                signer_uuid: body.signer_uuid,
-                fid: body.fid,
+                is_authenticated: body.data.is_authenticated,
+                signer_uuid: body.data.signer_uuid,
+                fid: body.data.fid,
+                member_id: body.memberId,
             };
             console.log(data);
 

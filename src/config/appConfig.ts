@@ -18,6 +18,7 @@ export class AppConfig {
         // this.app.use(timeout('5s'));
         // this.app.use(timeoutHandler);
         // this.app.use(json({limit : '10mb'}));
+        this.app.set('view engine', 'ejs');
         this.app.use((req, res, next) => {
             if (req.originalUrl === '/api/stripe/webhook') {
                 console.log(req.originalUrl);

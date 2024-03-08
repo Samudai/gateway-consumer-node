@@ -50,7 +50,8 @@ export class AppConfig {
                     'https://dev-parcel.samudai.xyz', //stage, dev, prod
                     'https://samudai-app-view.web.app/', //stage, dev
                     'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
-                    'chrome-extension://fgpgmgneolmlcfmaoleokngephfmdfnc'
+                    'chrome-extension://fgpgmgneolmlcfmaoleokngephfmdfnc',
+                    'https://dev-gcn.samudai.xyz/',
                 ];
                 break;
             case 'stage':
@@ -93,7 +94,8 @@ export class AppConfig {
                     'https://dev-parcel.samudai.xyz', //stage, dev, prod
                     'https://samudai-app-view.web.app/', //stage, dev
                     'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
-                    'chrome-extension://fgpgmgneolmlcfmaoleokngephfmdfnc'
+                    'chrome-extension://fgpgmgneolmlcfmaoleokngephfmdfnc',
+                    'https://dev-gcn.samudai.xyz/',
                 ];
                 break;
         }

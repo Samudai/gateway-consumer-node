@@ -33,6 +33,7 @@ export class LoginController {
         const inviteCode: string = req.body.inviteCode;
         const isPrivy: boolean = req.body.isPrivy;
         const privyUserDetails = req.body.privyUserDetails;
+        const isXcaster: boolean = req.body.isXcaster;
 
         let existingMember: any;
         let newMember: any;
@@ -116,6 +117,11 @@ export class LoginController {
                                         username: privyUserDetails?.github?.username,
                                     },
                                 },
+                            });
+                        }
+                        if (isXcaster) {
+                            const result = await axios.post(`${process.env.SERVICE_MEMBER}/xcaster/add`, {
+                                member_id: newMember.data.member_id,
                             });
                         }
                         const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {
@@ -282,7 +288,11 @@ export class LoginController {
 
     reauth = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            let refreshToken = req.headers['x-auth-token'] || req.headers['authorization'] || req.headers.authorization || req.body.refresh_token;
+            let refreshToken =
+                req.headers['x-auth-token'] ||
+                req.headers['authorization'] ||
+                req.headers.authorization ||
+                req.body.refresh_token;
 
             if (refreshToken && refreshToken.startsWith('Bearer ')) {
                 refreshToken = refreshToken.slice(7, refreshToken.length);

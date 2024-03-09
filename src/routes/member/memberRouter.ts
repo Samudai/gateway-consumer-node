@@ -271,6 +271,8 @@ export class MemberRouter {
             '/coposter/forcaster/getUserDetails/:coposterUserId',
             this.coposterController.getFarcasterUserDetails
         );
+        this.router.post('/coposter/x/updateUser', this.coposterController.updateXUser);
+        this.router.post('/coposter/warpcast/updateUser', this.coposterController.updateWarpcastUser);
 
         this.app.use('/api/member', this.router);
     };

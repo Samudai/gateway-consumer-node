@@ -217,4 +217,36 @@ export class CoposterController {
             next(new ErrorException(err, 'Error while Creating a Tweet'));
         }
     };
+    updateXUser = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const member_id = req.body.member_id;
+            const username = req.body.username;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/coposter/xcaster/updateXUser`, {
+                update_x_user: {
+                    member_id: member_id,
+                    x_username: username,
+                },
+            });
+
+            new CreateSuccess(res, 'Updated X User', { success: 'true' });
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while Creating a Tweet'));
+        }
+    };
+    updateWarpcastUser = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const member_id = req.body.member_id;
+            const username = req.body.username;
+            const result = await axios.post(`${process.env.SERVICE_MEMBER}/coposter/xcaster/updateWarpcastUser`, {
+                update_warpcast_user: {
+                    member_id: member_id,
+                    warpcast_username: username,
+                },
+            });
+
+            new CreateSuccess(res, 'Updated Warpcast User', { success: 'true' });
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while Creating a Tweet'));
+        }
+    };
 }

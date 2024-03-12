@@ -65,6 +65,7 @@ export class AppConfig {
                     'http://localhost:3001', //stage, dev, prod
                     'http://localhost:3000', //stage, dev, prod
                     'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
+                    'https://stage-gcn.samudai.xyz/',
                 ];
                 break;
             case 'prod':
@@ -77,6 +78,7 @@ export class AppConfig {
                     'http://localhost:3001', //stage, dev, prod
                     'http://localhost:3000', //stage, dev, prod
                     'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
+                    'https://gcn.samudai.xyz/',
                 ];
                 break;
             default:

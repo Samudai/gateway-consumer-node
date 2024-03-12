@@ -67,6 +67,18 @@ export class LoginController {
                     type: MembersEnums.FetchMemberType.WALLET_ADDRESS,
                     wallet_address: walletAddress,
                 });
+                if (existingMember && isXcaster) {
+                    const user = await axios.get(
+                        `${process.env.SERVICE_MEMBER}/coposter/fetch/${existingMember.data.member.member_id}`
+                    );
+                    if (!user.data) {
+                        const result = await axios.post(`${process.env.SERVICE_MEMBER}/coposter/xcaster/addUser`, {
+                            xcaster_user: {
+                                member_id: existingMember.data.member.member_id,
+                            },
+                        });
+                    }
+                }
 
                 onboardingResult = await axios.get(
                     `${process.env.SERVICE_MEMBER}/onboarding/${existingMember.data.member.member_id}`
@@ -120,8 +132,10 @@ export class LoginController {
                             });
                         }
                         if (isXcaster) {
-                            const result = await axios.post(`${process.env.SERVICE_MEMBER}/xcaster/add`, {
-                                member_id: newMember.data.member_id,
+                            const result = await axios.post(`${process.env.SERVICE_MEMBER}/coposter/xcaster/addUser`, {
+                                xcaster_user: {
+                                    member_id: newMember.data.member_id,
+                                },
                             });
                         }
                         const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/onboarding/add`, {

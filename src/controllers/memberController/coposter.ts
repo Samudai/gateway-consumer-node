@@ -19,7 +19,7 @@ export class CoposterController {
 
             res.render(path.join(__dirname, `../../farcasterOauth.ejs`), {
                 memberId,
-                samudaiUrl: process.env.SAMUDAI_URL,
+                samudaiUrl: process.env.GCN_URL,
             });
         } catch (err: any) {
             next(new ErrorException(err, 'Error while Creating Cast'));

@@ -163,6 +163,6 @@ spec:
             - name: SAMUDAI_URL
               value: https://stage.samudai.xyz
             - name: GCN_URL
-              value: https://stage-gcn.samudai.xyz/
+              value: https://stage-gcn.samudai.xyz
             - name: LIGHTHOUSE_TOKEN
               value: c1add14c.88ad23ec2cd443a1a82a522f789546e4

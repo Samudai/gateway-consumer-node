@@ -163,7 +163,7 @@ spec:
             - name: SAMUDAI_URL
               value: https://dev.samudai.xyz
             - name: GCN_URL
-              value: https://dev-gcn.samudai.xyz/
+              value: https://dev-gcn.samudai.xyz
             - name: LIGHTHOUSE_TOKEN
               value: 509e28a7.65953e55727f483d86492c6cdec6eb0b
             - name: NEYNAR_API_KEY

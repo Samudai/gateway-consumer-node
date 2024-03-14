@@ -219,8 +219,9 @@ export class CoposterController {
     };
     updateXUser = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const member_id = req.body.member_id;
-            const username = req.body.username;
+            const bodyData = JSON.parse(req.body.body);
+            const member_id = bodyData.member_id;
+            const username = bodyData.username;
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/coposter/xcaster/updateXUser`, {
                 update_x_user: {
                     member_id: member_id,
@@ -235,8 +236,9 @@ export class CoposterController {
     };
     updateWarpcastUser = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const member_id = req.body.member_id;
-            const username = req.body.username;
+            const bodyData = JSON.parse(req.body.body);
+            const member_id = bodyData.member_id;
+            const username = bodyData.username;
             const result = await axios.post(`${process.env.SERVICE_MEMBER}/coposter/xcaster/updateWarpcastUser`, {
                 update_warpcast_user: {
                     member_id: member_id,

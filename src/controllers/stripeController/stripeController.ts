@@ -2,9 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { FetchSuccess } from '../../lib/helper/Responsehandler';
-const stripe = require('stripe')(
-    'sk_test_51OablxGX4twrWFbH5RJh7rmZiJajpaAd1mU67S60kQaGquz7VdLmCtXSGqCgAY6yegccwm5dWnm3e4Vg07kHsZvh00pCeVRhRW'
-);
+const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 const endpointSecret = process.env.STRIPE_WEBHOOK_SIGNING_SECRET;
 
@@ -46,11 +44,6 @@ export class stripeController {
 
                 const subscription = await stripe.subscriptions.retrieve(checkoutCompleted.subscription);
 
-                const current_period_end = new Date(subscription.current_period_end * 1000).toISOString();
-                const current_period_start = new Date(subscription.current_period_start * 1000).toISOString();
-
-                const created_at = new Date(subscription.created * 1000).toISOString();
-
                 const result = await axios.post(`${process.env.SERVICE_DAO}/stripe/subscription/add`, {
                     subscription: {
                         dao_id,
@@ -60,8 +53,6 @@ export class stripeController {
                         invoice_ids: [checkoutCompleted.invoice],
                         subscription_status: subscription.status,
                         quantity: subscription.quantity,
-                        // current_period_end,
-                        // current_period_start,
                         plan: {
                             plan_id: subscription.plan.id,
                             active: subscription.plan.active,
@@ -69,7 +60,6 @@ export class stripeController {
                             interval: subscription.plan.interval,
                             interval_count: subscription.plan.interval_count,
                         },
-                        // created_at,
                     },
                 });
             } catch (err) {
@@ -78,9 +68,6 @@ export class stripeController {
         }
         if (event.type === 'customer.subscription.updated') {
             const updatedSubscription = event.data.object;
-
-            const current_period_end = new Date(updatedSubscription.current_period_end * 1000);
-            const current_period_start = new Date(updatedSubscription.current_period_start * 1000);
 
             const result = await axios.post(`${process.env.SERVICE_DAO}/stripe/subscription/update`, {
                 subscription: {
@@ -102,7 +89,6 @@ export class stripeController {
         }
         if (event.type === 'customer.updated') {
             const updatedCustomer = event.data.object;
-            console.log(updatedCustomer);
 
             const res1 = await axios.post(`${process.env.SERVICE_DAO}/stripe/customer/update`, {
                 customer: {
@@ -114,6 +100,8 @@ export class stripeController {
                 },
             });
         }
+
+        res.send();
     };
 
     getPaymentLinkForDAO = async (req: Request, res: Response, next: NextFunction) => {
@@ -126,7 +114,7 @@ export class stripeController {
                 console.log(result.data.customerId);
                 const configuration = await stripe.billingPortal.configurations.create({
                     business_profile: {
-                        headline: 'Cactus Practice partners with Stripe for simplified billing.',
+                        headline: 'Samudai partners with Stripe for simplified billing.',
                     },
                     features: {
                         customer_update: {

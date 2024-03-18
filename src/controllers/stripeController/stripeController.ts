@@ -188,7 +188,6 @@ export class stripeController {
 
             const monthly = 'price_1OcdnQGX4twrWFbH79dZfoRe';
             const yearly = 'price_1OccZOGX4twrWFbHpS56r7XI';
-            const sixMonthsLaterTimestamp = Math.floor(Date.now() / 1000) + (6 * 30 * 24 * 60 * 60);
 
             let quantity = 0;
             if (price_tier === 'small') {
@@ -199,25 +198,49 @@ export class stripeController {
                 quantity = 51;
             }
 
-            const session = await stripe.checkout.sessions.create({
-                client_reference_id: `${daoID}_${memberID}`,
-                success_url: process.env.SAMUDAI_URL + '/billing',
-                cancel_url: process.env.SAMUDAI_URL + '/billing',
-                customer_email,
-                line_items: [
-                    {
-                        quantity,
-                        adjustable_quantity: {
-                            enabled: true,
+            const result = await axios.get(`${process.env.SERVICE_DAO}/stripe/get/subscriptioncount/${daoID}`);
+            const subscriptionCount = result.data.count;
+
+            let session;
+            if (subscriptionCount === 0) {
+                const sixMonthsLaterTimestamp = Math.floor(Date.now() / 1000) + 6 * 30 * 24 * 60 * 60;
+                session = await stripe.checkout.sessions.create({
+                    client_reference_id: `${daoID}_${memberID}`,
+                    success_url: process.env.SAMUDAI_URL + '/billing',
+                    cancel_url: process.env.SAMUDAI_URL + '/billing',
+                    customer_email,
+                    line_items: [
+                        {
+                            quantity,
+                            adjustable_quantity: {
+                                enabled: true,
+                            },
+                            price: billing === 'monthly' ? monthly : yearly,
                         },
-                        price: billing === 'monthly' ? monthly : yearly,
+                    ],
+                    mode: 'subscription',
+                    subscription_data: {
+                        trial_end: sixMonthsLaterTimestamp,
                     },
-                ],
-                mode: 'subscription',
-                subscription_data : {
-                    trial_end: sixMonthsLaterTimestamp
-                }
-            });
+                });
+            } else {
+                session = await stripe.checkout.sessions.create({
+                    client_reference_id: `${daoID}_${memberID}`,
+                    success_url: process.env.SAMUDAI_URL + '/billing',
+                    cancel_url: process.env.SAMUDAI_URL + '/billing',
+                    customer_email,
+                    line_items: [
+                        {
+                            quantity,
+                            adjustable_quantity: {
+                                enabled: true,
+                            },
+                            price: billing === 'monthly' ? monthly : yearly,
+                        },
+                    ],
+                    mode: 'subscription',
+                });
+            }
 
             new FetchSuccess(res, 'FIRST TIME CHECKOUT', session);
         } catch (err: any) {

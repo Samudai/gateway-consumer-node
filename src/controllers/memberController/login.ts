@@ -71,7 +71,7 @@ export class LoginController {
                     const user = await axios.get(
                         `${process.env.SERVICE_MEMBER}/coposter/fetch/${existingMember.data.member.member_id}`
                     );
-                    if (!user.data) {
+                    if (!user.data.data) {
                         const result = await axios.post(`${process.env.SERVICE_MEMBER}/coposter/xcaster/addUser`, {
                             xcaster_user: {
                                 member_id: existingMember.data.member.member_id,

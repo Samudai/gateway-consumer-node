@@ -166,3 +166,7 @@ spec:
               value: https://stage-gcn.samudai.xyz
             - name: LIGHTHOUSE_TOKEN
               value: c1add14c.88ad23ec2cd443a1a82a522f789546e4
+            - name: STRIPE_SECRET_KEY
+              value: sk_test_51OablxGX4twrWFbH5RJh7rmZiJajpaAd1mU67S60kQaGquz7VdLmCtXSGqCgAY6yegccwm5dWnm3e4Vg07kHsZvh00pCeVRhRW
+            - name: STRIPE_WEBHOOK_SIGNING_SECRET
+              value: whsec_4TdDpazI0XtpvfWYSy9eNa8vjMtVgxjw

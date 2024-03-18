@@ -33,6 +33,7 @@ export class LoginController {
         const inviteCode: string = req.body.inviteCode;
         const isPrivy: boolean = req.body.isPrivy;
         const privyUserDetails = req.body.privyUserDetails;
+        const isXcaster: boolean = req.body.isXcaster;
 
         let existingMember: any;
         let newMember: any;
@@ -66,6 +67,18 @@ export class LoginController {
                     type: MembersEnums.FetchMemberType.WALLET_ADDRESS,
                     wallet_address: walletAddress,
                 });
+                if (existingMember && isXcaster) {
+                    const user = await axios.get(
+                        `${process.env.SERVICE_MEMBER}/coposter/fetch/${existingMember.data.member.member_id}`
+                    );
+                    if (!user.data) {
+                        const result = await axios.post(`${process.env.SERVICE_MEMBER}/coposter/xcaster/addUser`, {
+                            xcaster_user: {
+                                member_id: existingMember.data.member.member_id,
+                            },
+                        });
+                    }
+                }
 
                 onboardingResult = await axios.get(
                     `${process.env.SERVICE_MEMBER}/onboarding/${existingMember.data.member.member_id}`
@@ -115,6 +128,13 @@ export class LoginController {
                                         name: privyUserDetails?.github?.name,
                                         username: privyUserDetails?.github?.username,
                                     },
+                                },
+                            });
+                        }
+                        if (isXcaster) {
+                            const result = await axios.post(`${process.env.SERVICE_MEMBER}/coposter/xcaster/addUser`, {
+                                xcaster_user: {
+                                    member_id: newMember.data.member_id,
                                 },
                             });
                         }
@@ -282,7 +302,11 @@ export class LoginController {
 
     reauth = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            let refreshToken = req.headers['x-auth-token'] || req.headers['authorization'] || req.headers.authorization || req.body.refresh_token;
+            let refreshToken =
+                req.headers['x-auth-token'] ||
+                req.headers['authorization'] ||
+                req.headers.authorization ||
+                req.body.refresh_token;
 
             if (refreshToken && refreshToken.startsWith('Bearer ')) {
                 refreshToken = refreshToken.slice(7, refreshToken.length);

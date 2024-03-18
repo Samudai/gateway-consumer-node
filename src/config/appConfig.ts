@@ -18,6 +18,7 @@ export class AppConfig {
         // this.app.use(timeout('5s'));
         // this.app.use(timeoutHandler);
         // this.app.use(json({limit : '10mb'}));
+        this.app.set('view engine', 'ejs');
         this.app.use((req, res, next) => {
             if (req.originalUrl === '/api/stripe/webhook') {
                 console.log(req.originalUrl);
@@ -47,7 +48,10 @@ export class AppConfig {
                     'https://samudai.xyz', //prod, dev, stage
                     'http://samudai.xyz', //prod, dev, stage
                     'https://dev-parcel.samudai.xyz', //stage, dev, prod
+                    'https://dev-gcn.samudai.xyz/',
                     'https://samudai-app-view.web.app/', //stage, dev
+                    'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
+                    'chrome-extension://hhgjpkmpogpkbkbhhmdhpcfcljdeegab',
                 ];
                 break;
             case 'stage':
@@ -60,6 +64,8 @@ export class AppConfig {
                     'https://samudai-app-view.web.app/', //stage, dev
                     'http://localhost:3001', //stage, dev, prod
                     'http://localhost:3000', //stage, dev, prod
+                    'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
+                    'https://stage-gcn.samudai.xyz/',
                 ];
                 break;
             case 'prod':
@@ -71,6 +77,8 @@ export class AppConfig {
                     'https://dev-parcel.samudai.xyz', //stage, dev, prod
                     'http://localhost:3001', //stage, dev, prod
                     'http://localhost:3000', //stage, dev, prod
+                    'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
+                    'https://gcn.samudai.xyz/',
                 ];
                 break;
             default:
@@ -87,6 +95,9 @@ export class AppConfig {
                     'http://samudai.xyz', //prod, dev, stage
                     'https://dev-parcel.samudai.xyz', //stage, dev, prod
                     'https://samudai-app-view.web.app/', //stage, dev
+                    'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
+                    'chrome-extension://hhgjpkmpogpkbkbhhmdhpcfcljdeegab',
+                    'https://dev-gcn.samudai.xyz/',
                 ];
                 break;
         }
@@ -110,6 +121,7 @@ export class AppConfig {
                     'projectId',
                     'taskid',
                     'taskId',
+                    'Access-Token',
                 ],
             })
         );

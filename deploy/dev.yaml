@@ -162,8 +162,12 @@ spec:
               value: 9f8a3efb-fac2-476a-bce2-053d321d83a1,d8f95adb-a6c7-461e-a702-ce5569581a9f
             - name: SAMUDAI_URL
               value: https://dev.samudai.xyz
+            - name: GCN_URL
+              value: https://dev-gcn.samudai.xyz
             - name: LIGHTHOUSE_TOKEN
               value: 509e28a7.65953e55727f483d86492c6cdec6eb0b
+            - name: NEYNAR_API_KEY
+              value: 78CF4189-51CD-4272-878B-5CD2F491EDA1
             - name: STRIPE_SECRET_KEY
               value: sk_test_51OablxGX4twrWFbH5RJh7rmZiJajpaAd1mU67S60kQaGquz7VdLmCtXSGqCgAY6yegccwm5dWnm3e4Vg07kHsZvh00pCeVRhRW
             - name: STRIPE_WEBHOOK_SIGNING_SECRET

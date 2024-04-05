@@ -92,7 +92,7 @@ export class SubdomainController {
 
             return res.status(201).send({
                 message: 'Members Info successfully fetched',
-                data: { cid: response},
+                data: {cid : response},
             });
         } catch (err: any) {
             if (err.response) {

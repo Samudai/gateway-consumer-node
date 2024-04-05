@@ -16,15 +16,15 @@ export class OnboardingController {
                 step_id,
                 value,
             });
-            
-            if (step_id === 'PROFILE_DETAILS' && value.name) {
 
-                await axios.post(`${process.env.SERVICE_MEMBER}/member/update/name&pfp`, {
+            if (step_id === 'PROFILE_DETAILS' && value.name) {
+                await axios.post(`${process.env.SERVICE_MEMBER}/member/update/name&pfp&email`, {
                     member_id: link_id,
                     name: value.name,
                     profile_picture: value.profile_picture,
+                    email: value.email,
                 });
-    
+
                 const res1 = await completeOnboarding({
                     member_id: link_id,
                     admin: value.type_of_member === 'admin' ? true : false,
@@ -33,15 +33,15 @@ export class OnboardingController {
                 });
 
                 if (value.type_of_member === 'admin' && value.name) {
-                    const daoId = await daoOnboarding(link_id, value)
+                    const daoId = await daoOnboarding(link_id, value);
 
                     const daoOnbComplete = await daoOnboardingComplete(daoId, link_id);
-    
+
                     return res.status(201).send({
                         message: 'Member Onboarding completed successfully ',
                         data: {
                             daoId: daoId,
-                            daoOnboardingComplete: daoOnbComplete
+                            daoOnboardingComplete: daoOnbComplete,
                         },
                     });
                 }

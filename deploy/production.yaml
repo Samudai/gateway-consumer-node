@@ -166,6 +166,8 @@ spec:
               value: https://gcn.samudai.xyz
             - name: LIGHTHOUSE_TOKEN
               value: 5e2b9880.229b465ba027490baf53ab8c62c2f550
+            - name: NEYNAR_API_KEY
+              value: 78CF4189-51CD-4272-878B-5CD2F491EDA1
             - name: STRIPE_SECRET_KEY
               value: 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
             - name: STRIPE_WEBHOOK_SIGNING_SECRET

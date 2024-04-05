@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
-import { Activity, Feedback } from '@samudai_xyz/gateway-consumer-types';
+import { Activity, CancellationFeedback, Feedback } from '@samudai_xyz/gateway-consumer-types';
 
 export class ActivityController {
     createActivity = async (req: Request, res: Response) => {
@@ -170,6 +170,24 @@ export class ActivityController {
                 feedback,
             });
             res.status(200).send({ message: 'Feedback added successfully', data: result.data.data });
+        } catch (err: any) {
+            if (err.response) {
+                return res.status(err.response.status).send({
+                    message: 'Something went wrong while fetching Adding Feedback',
+                    error: err.response.data,
+                });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
+    addCancellationFeedbackForSamudai = async (req: Request, res: Response) => {
+        try {
+            const feedback: CancellationFeedback = req.body.feedback;
+            const result = await axios.post(`${process.env.SERVICE_ACTIVITY}/feedback/samudai/addCancellation`, {
+                feedback,
+            });
+            res.status(200).send({ message: 'Cancellation Feedback added successfully', data: result.data.data });
         } catch (err: any) {
             if (err.response) {
                 return res.status(err.response.status).send({

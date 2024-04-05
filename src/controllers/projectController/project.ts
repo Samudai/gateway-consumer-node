@@ -19,6 +19,23 @@ export class ProjectController {
         try {
             const project: Project = req.body.project;
             let projectResponse: ProjectResponse;
+
+            if (project.type === 'dao') {
+                const subscriptionData = await axios.get(
+                    `${process.env.SERVICE_DAO}/dao/getsubscription/fordao/${project.link_id}`
+                );
+
+                const projectLimit = subscriptionData.data.data.current_plan.projects
+            
+                const projectCount = await axios.get(`${process.env.SERVICE_PROJECT}/project/get/projectcount/${project.link_id}`);
+
+                const projectUsed = projectCount.data.count
+
+                if(projectUsed >= projectLimit) {
+                    return res.status(500).send({ message: 'Project Creating Limit Used', error: 'Project Creating Limit Used' });
+                }
+            }
+
             const result = await axios.post(`${process.env.SERVICE_PROJECT}/project/create`, {
                 project: project,
             });

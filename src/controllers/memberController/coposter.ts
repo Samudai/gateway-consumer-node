@@ -17,7 +17,7 @@ export class CoposterController {
         try {
             const memberId = req.params.memberId;
 
-            res.render(path.join(__dirname, `../../farcasterOauth.ejs`), {
+            res.render(`farcasterOauth.ejs`, {
                 memberId,
                 samudaiUrl: process.env.GCN_URL,
             });

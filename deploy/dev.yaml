@@ -172,3 +172,9 @@ spec:
               value: sk_test_51OablxGX4twrWFbH5RJh7rmZiJajpaAd1mU67S60kQaGquz7VdLmCtXSGqCgAY6yegccwm5dWnm3e4Vg07kHsZvh00pCeVRhRW
             - name: STRIPE_WEBHOOK_SIGNING_SECRET
               value: whsec_pw32YDiZN9okkEuPe4GqHlMwdPO2q9u2
+            - name: STRIPE_MONTHLY_PRICE_ID
+              value: price_1OcdnQGX4twrWFbH79dZfoRe
+            - name: STRIPE_YEARLY_PRICE_ID
+              value: price_1OccZOGX4twrWFbHpS56r7XI
+            - name: STRIPE_PRODUCT_ID
+              value: prod_PRVaImBDI4LoW8

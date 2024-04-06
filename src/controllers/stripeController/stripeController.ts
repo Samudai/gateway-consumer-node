@@ -143,8 +143,8 @@ export class stripeController {
                             enabled: true,
                             products: [
                                 {
-                                    prices: ['price_1OcdnQGX4twrWFbH79dZfoRe', 'price_1OccZOGX4twrWFbHpS56r7XI'],
-                                    product: 'prod_PRVaImBDI4LoW8',
+                                    prices: [process.env.STRIPE_MONTHLY_PRICE_ID, process.env.STRIPE_YEARLY_PRICE_ID],
+                                    product: process.env.STRIPE_PRODUCT_ID,
                                 },
                             ],
                         },
@@ -174,8 +174,8 @@ export class stripeController {
             const customer_email = req.body.customerEmail;
             const price_tier = req.body.priceTier;
 
-            const monthly = 'price_1OcdnQGX4twrWFbH79dZfoRe';
-            const yearly = 'price_1OccZOGX4twrWFbHpS56r7XI';
+            const monthly = process.env.STRIPE_MONTHLY_PRICE_ID;
+            const yearly = process.env.STRIPE_YEARLY_PRICE_ID;
 
             let quantity = 0;
             if (price_tier === 'small') {

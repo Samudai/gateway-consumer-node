@@ -35,7 +35,9 @@ export MASTER_JWT=$MASTER_JWT
 export SAMUDAI_BOT=$SAMUDAI_BOT
 
 export ENVIRONMENT=$ENVIRONMENT
-
+export NEYNAR_API_KEY=78CF4189-51CD-4272-878B-5CD2F491EDA1
+export SAMUDAI_URL=https://dev.samudai.xyz/
+export GCN_URL=https://dev-gcn.samudai.xyz/
 export PORT=5001
 
 npm run dev

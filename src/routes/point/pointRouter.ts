@@ -32,6 +32,7 @@ export class PointsRouter {
         // Point Member
         this.router.post('/member/fetch', this.pointMemberController.fetchMember);
         this.router.post('/member/update/name&email', this.pointMemberController.UpdateNameAndEmail);
+        this.router.post('/member/update/isonboarded', this.pointMemberController.UpdateIsOnboarded);
         this.router.post('/member/addpoint', this.pointMemberController.CreatePointForMember)
 
         this.app.use('/api/point', this.router);

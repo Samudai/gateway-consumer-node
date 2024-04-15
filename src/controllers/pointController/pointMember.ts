@@ -76,6 +76,22 @@ export class PointMemberController {
         }
     };
 
+    UpdateIsOnboarded = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.body.memberId;
+            const IsOnboarded = req.body.IsOnboarded;
+
+            const result = await axios.post(`${process.env.SERVICE_POINT}/member/update/isonboarded`, {
+                member_id: memberId,
+                is_onboarded: IsOnboarded,
+            });
+
+            new UpdateSuccess(res, 'Successfully updated IsOnboarded', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while updating IsOnboarded'));
+        }
+    };
+
     CreatePointForMember = async (req: Request, res: Response) => {
         try {
             const memberId: string = req.body.memberId;

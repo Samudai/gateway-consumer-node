@@ -98,6 +98,8 @@ spec:
               value: http://service-web3
             - name: SERVICE_DISCOVERY
               value: http://service-discovery
+            - name: SERVICE_POINT
+              value: http://service-point  
             - name: GATEWAY_EXTERNAL
               value: http://gateway-external
             - name: SAMUDAI_BOT

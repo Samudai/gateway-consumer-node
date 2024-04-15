@@ -1,0 +1,39 @@
+import express, { Express, Router } from 'express';
+import { PointController } from '../../controllers/pointController/point';
+import { PointLoginController } from '../../controllers/pointController/pointLogin';
+import { PointMemberController } from '../../controllers/pointController/pointMember';
+
+export class PointsRouter {
+    app: Express;
+    private router: Router;
+    pointController: PointController;
+    pointLoginController: PointLoginController;
+    pointMemberController: PointMemberController;
+
+    constructor(app: Express) {
+        this.app = app;
+
+        this.router = express.Router();
+        this.pointController = new PointController();
+        this.pointLoginController = new PointLoginController();
+        this.pointMemberController = new PointMemberController();
+    }
+
+    pointsRouter = () => {
+        // Login
+        this.router.post('/login', this.pointLoginController.login);
+        this.router.post('/sendverificationmail/:memberId', this.pointLoginController.sendEmailVerificationMail);
+        this.router.post('/verifyemail', this.pointLoginController.verifyEmail);
+        this.router.post('/linkdiscord', this.pointLoginController.linkDiscordPoints)
+
+        // Point
+        this.router.post('/add', this.pointController.addPoint);
+
+        // Point Member
+        this.router.post('/member/fetch', this.pointMemberController.fetchMember);
+        this.router.post('/member/update/name&email', this.pointMemberController.UpdateNameAndEmail);
+        this.router.post('/member/addpoint', this.pointMemberController.CreatePointForMember)
+
+        this.app.use('/api/point', this.router);
+    };
+}

@@ -1,6 +1,8 @@
 import express, { Express } from 'express';
 import { AppConfig } from './config/appConfig';
 import { Routes } from './routes/routes';
+import mqConnection from './config/rabbitmqConfig';
+
 require('dotenv').config();
 
 export class Server {
@@ -23,6 +25,7 @@ export class Server {
         try {
             this.appConfig();
             this.routeConfig();
+            await mqConnection.connect();
             this.server = this.app.listen(process.env.PORT, () => {
                 console.log('Gateway consumer is running on port', process.env.PORT);
             });

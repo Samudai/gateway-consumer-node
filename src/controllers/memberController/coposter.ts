@@ -3,6 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { AddSuccess, CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import axios from 'axios';
+import { sendAPIreq } from '../../utils/rmqUtil';
 const path = require('path');
 interface Tweet {
     tweet_id: string;
@@ -247,6 +248,16 @@ export class CoposterController {
             });
 
             new CreateSuccess(res, 'Updated Warpcast User', { success: 'true' });
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while Creating a Tweet'));
+        }
+    };
+    triggerHello = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            console.log('Triggered🔥');
+            console.log(JSON.stringify(req.body));
+            sendAPIreq(JSON.stringify(req.body));
+            new CreateSuccess(res, 'SENT TO SERVICE-POINT', { success: 'true' });
         } catch (err: any) {
             next(new ErrorException(err, 'Error while Creating a Tweet'));
         }

@@ -38,4 +38,10 @@ export ENVIRONMENT=$ENVIRONMENT
 
 export PORT=5001
 
+export RMQUSER=guest
+export RMQPASS=guest
+export RABBITMQ_URL=localhost
+export API_REQUEST_QUEUE=@api_request
+export API_EXCHANGE=@api_exchange
+
 npm run dev

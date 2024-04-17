@@ -92,7 +92,7 @@ export class PointMemberController {
         }
     };
 
-    CreatePointForMember = async (req: Request, res: Response) => {
+    CreatePointForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.body.memberId;
             const value = req.body.value;
@@ -139,6 +139,18 @@ export class PointMemberController {
                 // Handle other errors
                 return res.status(500).send({ message: 'Internal server error', error: err.message });
             }
+        }
+    };
+
+    GetDiscordForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.body.memberId;
+
+            const result = await axios.post(`${process.env.SERVICE_POINT}/member/fetchdiscord/${memberId}`);
+            
+            new FetchSuccess(res, 'Successfully fetched Discord For Member', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching Discord For Member'));
         }
     };
 }

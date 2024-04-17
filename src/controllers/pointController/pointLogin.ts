@@ -4,7 +4,15 @@ import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess } from '../../lib/helper/Responsehandler';
 import { generateOTPWithoutMemberID } from '../../lib/otp';
-import { GuildForMember, GuildInfo, MapDiscordParams, MemberDiscord, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
+import {
+    GuildForMember,
+    GuildForMemberPoints,
+    GuildInfo,
+    GuildPointsInfo,
+    MapDiscordParams,
+    MemberDiscord,
+    MembersEnums,
+} from '@samudai_xyz/gateway-consumer-types';
 
 export class PointLoginController {
     login = async (req: Request, res: Response, next: NextFunction) => {
@@ -154,12 +162,13 @@ export class PointLoginController {
 
                 if (discord_data && discord_data.data) {
                     try {
-                        const data: GuildForMember[] = discord_data.data;
-                        let guilds: GuildInfo[] = [];
-                        data.forEach((member: GuildForMember) => {
-                            const guild: GuildInfo = {
+                        const data: GuildForMemberPoints[] = discord_data.data;
+                        let guilds: GuildPointsInfo[] = [];
+                        data.forEach((member: GuildForMemberPoints) => {
+                            const guild: GuildPointsInfo = {
                                 guild_id: member.guild_id,
                                 discord_roles: member.roles,
+                                points_num: member.points_num,
                                 joined_at: member.joined_at,
                             };
                             guilds.push(guild);

@@ -16,4 +16,24 @@ export class PointController {
             next(new ErrorException(err, 'Error while creating Point System'));
         }
     };
+
+    linkdiscordbotForPoint = async (req: Request, res: Response) => {
+        try {
+            const dao_id: string = req.params.dao_id;
+            const guild_id: string = req.params.guild_id;
+            const result = await axios.post(`${process.env.SAMUDAI_BOT}/linkdiscord/point/${dao_id}/${guild_id}`);
+            return res.status(201).send({
+                message: 'Bot Linked With Point System Successfully',
+                data: result.data,
+            });
+        } catch (err: any) {
+            if (err.response) {
+                return res
+                    .status(err.response.status)
+                    .send({ message: 'Something went wrong while linking bot to Point', error: err.response.data });
+            } else {
+                return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
+            }
+        }
+    };
 }

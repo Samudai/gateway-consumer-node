@@ -56,9 +56,9 @@ export class PointLoginController {
                         res.status(200).send({
                             message: 'Successfully fetched member',
                             data: {
-                                isOnboarded: newMember.data.member.is_onboarded,
-                                email_verified: existingMember.data.member.email_verified,
-                                member: newMember.data.member,
+                                isOnboarded: newlyCreatedMember.data.member.is_onboarded,
+                                email_verified: newlyCreatedMember.data.member.email_verified,
+                                member: newlyCreatedMember.data.member,
                             },
                         });
                     }

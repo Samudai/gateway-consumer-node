@@ -92,7 +92,7 @@ export class PointMemberController {
         }
     };
 
-    CreatePointForMember = async (req: Request, res: Response) => {
+    CreatePointForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.body.memberId;
             const value = req.body.value;
@@ -139,6 +139,61 @@ export class PointMemberController {
                 // Handle other errors
                 return res.status(500).send({ message: 'Internal server error', error: err.message });
             }
+        }
+    };
+    GetPointForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId = req.params.member_id;
+
+            const result = await axios.get(`${process.env.SERVICE_POINT}/point/bymemberid/${memberId}`, {});
+
+            new FetchSuccess(res, 'Successfully fetched point system for member', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching point system for member'));
+        }
+    };
+    GetActivity = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const point_id = req.params.point_id;
+            const hours = req.params.hours;
+            const guild_id = await axios.get(`${process.env.SERVICE_POINT}/point/guild_id/${point_id}`, {});
+            console.log('GUILD_ID: ', guild_id.data.point);
+            const result = await axios.get(
+                `${process.env.SERVICE_DISCORD}/point/event/getRecentActivity/${guild_id.data.point}/${hours}`,
+                {}
+            );
+
+            new FetchSuccess(res, 'Successfully fetched Activity', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching point system for member'));
+        }
+    };
+    GetLeaderBoard = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const point_id = req.params.point_id;
+            const number = req.params.number;
+            const guild_id = await axios.get(`${process.env.SERVICE_POINT}/point/guild_id/${point_id}`, {});
+
+            const result = await axios.get(
+                `${process.env.SERVICE_DISCORD}/point/event/getLeaderBoard/${guild_id.data.point}/${number}`,
+                {}
+            );
+
+            new FetchSuccess(res, 'Successfully fetched LeaderBoard', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching point system for member'));
+        }
+    };
+
+    GetDiscordForMember = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.body.memberId;
+
+            const result = await axios.post(`${process.env.SERVICE_POINT}/member/fetchdiscord/${memberId}`);
+            
+            new FetchSuccess(res, 'Successfully fetched Discord For Member', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching Discord For Member'));
         }
     };
 }

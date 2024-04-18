@@ -25,15 +25,20 @@ export class PointsRouter {
         this.router.post('/sendverificationmail/:memberId', this.pointLoginController.sendEmailVerificationMail);
         this.router.post('/verifyemail', this.pointLoginController.verifyEmail);
         this.router.post('/linkdiscord', this.pointLoginController.linkDiscordPoints)
-
+        
         // Point
         this.router.post('/add', this.pointController.addPoint);
+        this.router.post('/linkdiscordbot/:point_id/:guild_id', this.pointController.linkdiscordbotForPoint);
 
         // Point Member
         this.router.post('/member/fetch', this.pointMemberController.fetchMember);
         this.router.post('/member/update/name&email', this.pointMemberController.UpdateNameAndEmail);
         this.router.post('/member/update/isonboarded', this.pointMemberController.UpdateIsOnboarded);
-        this.router.post('/member/addpoint', this.pointMemberController.CreatePointForMember)
+        this.router.post('/member/addpoint', this.pointMemberController.CreatePointForMember);
+        this.router.get('/member/getpoint/:member_id', this.pointMemberController.GetPointForMember);
+        this.router.get('/member/getActivity/:point_id/:hours', this.pointMemberController.GetActivity);
+        this.router.get('/member/getLeaderBoard/:point_id/:number', this.pointMemberController.GetLeaderBoard);
+        this.router.get('/member/getdiscord/:member_id', this.pointMemberController.GetDiscordForMember)
 
         this.app.use('/api/point', this.router);
     };

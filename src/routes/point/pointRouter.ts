@@ -22,7 +22,7 @@ export class PointsRouter {
     pointsRouter = () => {
         // Login
         this.router.post('/login', this.pointLoginController.login);
-        this.router.post('/sendverificationmail/:memberId', this.pointLoginController.sendEmailVerificationMail);
+        this.router.post('/sendverificationmail', this.pointLoginController.sendEmailVerificationMail);
         this.router.post('/verifyemail', this.pointLoginController.verifyEmail);
         this.router.post('/linkdiscord', this.pointLoginController.linkDiscordPoints)
         

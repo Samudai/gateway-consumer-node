@@ -76,7 +76,8 @@ export class PointLoginController {
 
     sendEmailVerificationMail = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const memberId = req.params.memberId;
+            const memberId = req.body.memberId;
+            const toemail = req.body.toemail;
             const otp = generateOTPWithoutMemberID();
 
             const result = await axios.post(`${process.env.SERVICE_POINT}/member/update/verificationcode`, {
@@ -94,7 +95,7 @@ export class PointLoginController {
 
             const mailOptions = {
                 from: 'vanshkapoor1408@gmail.com',
-                to: 'vanshkapoor2001@gmail.com',
+                to: toemail,
                 subject: 'Your OTP',
                 html: `<p>Your OTP is: <strong>${otp}</strong></p>`,
             };

@@ -29,6 +29,7 @@ export class PointsRouter {
         // Point
         this.router.post('/add', this.pointController.addPoint);
         this.router.post('/linkdiscordbot/:point_id/:guild_id', this.pointController.linkdiscordbotForPoint);
+        this.router.get('/getpointbyid/:point_id', this.pointController.getPointByPointId);
 
         // Point Member
         this.router.post('/member/fetch', this.pointMemberController.fetchMember);
@@ -38,7 +39,7 @@ export class PointsRouter {
         this.router.get('/member/getpoint/:member_id', this.pointMemberController.GetPointForMember);
         this.router.get('/member/getActivity/:point_id/:hours', this.pointMemberController.GetActivity);
         this.router.get('/member/getLeaderBoard/:point_id/:number', this.pointMemberController.GetLeaderBoard);
-        this.router.get('/member/getdiscord/:member_id', this.pointMemberController.GetDiscordForMember)
+        this.router.get('/member/getdiscord/:memberId', this.pointMemberController.GetDiscordForMember);
 
         this.app.use('/api/point', this.router);
     };

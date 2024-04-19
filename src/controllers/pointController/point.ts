@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { CreateSuccess } from '../../lib/helper/Responsehandler';
+import { CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 
 export class PointController {
     addPoint = async (req: Request, res: Response, next: NextFunction) => {
@@ -34,6 +34,17 @@ export class PointController {
             } else {
                 return res.status(500).send({ message: 'Internal server error', error: JSON.stringify(err) });
             }
+        }
+    };
+
+    getPointByPointId = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const point_id = req.params.point_id;
+            const result = await axios.get(`${process.env.SERVICE_POINT}/point/getpointbyid/${point_id}`);
+
+            new FetchSuccess(res, 'POINT SYSTEM', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while creating Point System'));
         }
     };
 }

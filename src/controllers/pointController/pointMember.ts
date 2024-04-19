@@ -187,9 +187,9 @@ export class PointMemberController {
 
     GetDiscordForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const memberId: string = req.body.memberId;
+            const memberId: string = req.params.memberId;
 
-            const result = await axios.post(`${process.env.SERVICE_POINT}/member/fetchdiscord/${memberId}`);
+            const result = await axios.get(`${process.env.SERVICE_POINT}/member/fetchdiscord/${memberId}`);
             
             new FetchSuccess(res, 'Successfully fetched Discord For Member', result);
         } catch (err: any) {

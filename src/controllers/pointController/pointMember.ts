@@ -155,11 +155,12 @@ export class PointMemberController {
     GetActivity = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const point_id = req.params.point_id;
-            const hours = req.params.hours;
-            const guild_id = await axios.get(`${process.env.SERVICE_POINT}/point/guild_id/${point_id}`, {});
-            console.log('GUILD_ID: ', guild_id.data.point);
+            const page_number = req.params.page_number;
+            const limit = req.params.limit;
+            const guild_id_obj = await axios.get(`${process.env.SERVICE_POINT}/point/guild_id/${point_id}`, {});
+            const guild_id = guild_id_obj.data.point;
             const result = await axios.get(
-                `${process.env.SERVICE_DISCORD}/point/event/getRecentActivity/${guild_id.data.point}/${hours}`,
+                `${process.env.SERVICE_DISCORD}/point/event/getRecentActivity/${guild_id}/${page_number}/${limit}`,
                 {}
             );
 
@@ -168,14 +169,16 @@ export class PointMemberController {
             next(new ErrorException(err, 'Error while fetching point system for member'));
         }
     };
+
     GetLeaderBoard = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const point_id = req.params.point_id;
-            const number = req.params.number;
+            const page_number = req.params.page_number;
+            const limit = req.params.limit;
             const guild_id = await axios.get(`${process.env.SERVICE_POINT}/point/guild_id/${point_id}`, {});
 
             const result = await axios.get(
-                `${process.env.SERVICE_DISCORD}/point/event/getLeaderBoard/${guild_id.data.point}/${number}`,
+                `${process.env.SERVICE_DISCORD}/point/event/getLeaderBoard/${guild_id.data.point}/${page_number}/${limit}`,
                 {}
             );
 

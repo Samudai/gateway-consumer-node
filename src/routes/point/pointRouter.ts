@@ -39,6 +39,10 @@ export class PointsRouter {
         this.router.get('/member/getpoint/:member_id', this.pointMemberController.GetPointForMember);
         this.router.get('/member/getActivity/:point_id/:page_number/:limit', this.pointMemberController.GetActivity);
         this.router.get(
+            '/member/getMemberActivity/:member_id/:page_number/:limit',
+            this.pointMemberController.GetMemberActivity
+        );
+        this.router.get(
             '/member/getLeaderBoard/:point_id/:page_number/:limit',
             this.pointMemberController.GetLeaderBoard
         );

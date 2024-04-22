@@ -190,7 +190,7 @@ export class PointMemberController {
 
     GetDiscordForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const memberId: string = req.params.memberId;
+            const memberId: string = req.params.member_id;
 
             const result = await axios.get(`${process.env.SERVICE_POINT}/member/fetchdiscord/${memberId}`);
             

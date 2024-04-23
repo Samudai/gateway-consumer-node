@@ -53,8 +53,8 @@ export class AppConfig {
                     'https://samudai-app-view.web.app/', //stage, dev
                     'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
                     'chrome-extension://hhgjpkmpogpkbkbhhmdhpcfcljdeegab',
-                    'https://dev.points.samudai.xyz/',
-                    'http://dev.points.samudai.xyz/',
+                    'https://dev.points.samudai.xyz',
+                    'http://dev.points.samudai.xyz',
                 ];
                 break;
             case 'stage':
@@ -68,9 +68,9 @@ export class AppConfig {
                     'http://localhost:3001', //stage, dev, prod
                     'http://localhost:3000', //stage, dev, prod
                     'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
-                    'https://stage-gcn.samudai.xyz/',
-                    'https://stage.points.samudai.xyz/',
-                    'http://stage.points.samudai.xyz/',
+                    'https://stage-gcn.samudai.xyz',
+                    'https://stage.points.samudai.xyz',
+                    'http://stage.points.samudai.xyz',
                 ];
                 break;
             case 'prod':
@@ -83,9 +83,9 @@ export class AppConfig {
                     'http://localhost:3001', //stage, dev, prod
                     'http://localhost:3000', //stage, dev, prod
                     'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
-                    'https://gcn.samudai.xyz/',
-                    'https://app.points.samudai.xyz/',
-                    'http://app.points.samudai.xyz/',
+                    'https://gcn.samudai.xyz',
+                    'https://app.points.samudai.xyz',
+                    'http://app.points.samudai.xyz',
                 ];
                 break;
             default:
@@ -101,12 +101,12 @@ export class AppConfig {
                     'https://samudai.xyz', //prod, dev, stage
                     'http://samudai.xyz', //prod, dev, stage
                     'https://dev-parcel.samudai.xyz', //stage, dev, prod
-                    'https://samudai-app-view.web.app/', //stage, dev
+                    'https://samudai-app-view.web.app', //stage, dev
                     'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
                     'chrome-extension://hhgjpkmpogpkbkbhhmdhpcfcljdeegab',
-                    'https://dev-gcn.samudai.xyz/',
-                    'https://dev.points.samudai.xyz/',
-                    'http://dev.points.samudai.xyz/',
+                    'https://dev-gcn.samudai.xyz',
+                    'https://dev.points.samudai.xyz',
+                    'http://dev.points.samudai.xyz',
                 ];
                 break;
         }

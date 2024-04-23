@@ -19,7 +19,7 @@ export class AppConfig {
         // this.app.use(timeoutHandler);
         // this.app.use(json({limit : '10mb'}));
         this.app.set('view engine', 'ejs');
-        this.app.set('views',  './src/views')
+        this.app.set('views', './src/views');
         this.app.use((req, res, next) => {
             if (req.originalUrl === '/api/stripe/webhook') {
                 console.log(req.originalUrl);
@@ -53,6 +53,8 @@ export class AppConfig {
                     'https://samudai-app-view.web.app/', //stage, dev
                     'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
                     'chrome-extension://hhgjpkmpogpkbkbhhmdhpcfcljdeegab',
+                    'https://dev.points.samudai.xyz/',
+                    'http://dev.points.samudai.xyz/',
                 ];
                 break;
             case 'stage':
@@ -67,6 +69,8 @@ export class AppConfig {
                     'http://localhost:3000', //stage, dev, prod
                     'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
                     'https://stage-gcn.samudai.xyz/',
+                    'https://stage.points.samudai.xyz/',
+                    'http://stage.points.samudai.xyz/',
                 ];
                 break;
             case 'prod':
@@ -80,6 +84,8 @@ export class AppConfig {
                     'http://localhost:3000', //stage, dev, prod
                     'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
                     'https://gcn.samudai.xyz/',
+                    'https://app.points.samudai.xyz/',
+                    'http://app.points.samudai.xyz/',
                 ];
                 break;
             default:
@@ -99,6 +105,8 @@ export class AppConfig {
                     'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
                     'chrome-extension://hhgjpkmpogpkbkbhhmdhpcfcljdeegab',
                     'https://dev-gcn.samudai.xyz/',
+                    'https://dev.points.samudai.xyz/',
+                    'http://dev.points.samudai.xyz/',
                 ];
                 break;
         }

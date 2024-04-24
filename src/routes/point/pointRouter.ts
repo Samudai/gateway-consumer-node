@@ -2,6 +2,7 @@ import express, { Express, Router } from 'express';
 import { PointController } from '../../controllers/pointController/point';
 import { PointLoginController } from '../../controllers/pointController/pointLogin';
 import { PointMemberController } from '../../controllers/pointController/pointMember';
+import { PointAccessController } from '../../controllers/pointController/pointAccess';
 
 export class PointsRouter {
     app: Express;
@@ -9,6 +10,7 @@ export class PointsRouter {
     pointController: PointController;
     pointLoginController: PointLoginController;
     pointMemberController: PointMemberController;
+    pointAccessController: PointAccessController;
 
     constructor(app: Express) {
         this.app = app;
@@ -17,6 +19,7 @@ export class PointsRouter {
         this.pointController = new PointController();
         this.pointLoginController = new PointLoginController();
         this.pointMemberController = new PointMemberController();
+        this.pointAccessController = new PointAccessController();
     }
 
     pointsRouter = () => {
@@ -43,6 +46,15 @@ export class PointsRouter {
             this.pointMemberController.GetLeaderBoard
         );
         this.router.get('/member/getdiscord/:member_id', this.pointMemberController.GetDiscordForMember);
+
+        // Point Access
+        this.router.post('/access/create', this.pointAccessController.createAccess);
+        this.router.get('/access/get/:pointId', this.pointAccessController.getAccessForPoint);
+        this.router.post('/access/update', this.pointAccessController.updateAccessRole);
+        this.router.post('/access/update/allaccess', this.pointAccessController.updateAllAccessRole);
+        this.router.delete('/access/delete/:pointId', this.pointAccessController.deleteAccess);
+        this.router.get('/access/:pointId/:memberId', this.pointAccessController.getAccessForMember);
+        this.router.get('/accessbydiscord&guild/:guildId/:discordUserId', this.pointAccessController.getAccessForMemberByGuildId);
 
         this.app.use('/api/point', this.router);
     };

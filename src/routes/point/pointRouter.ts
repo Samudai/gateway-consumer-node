@@ -3,6 +3,7 @@ import { PointController } from '../../controllers/pointController/point';
 import { PointLoginController } from '../../controllers/pointController/pointLogin';
 import { PointMemberController } from '../../controllers/pointController/pointMember';
 import { PointAccessController } from '../../controllers/pointController/pointAccess';
+import { PointRoleController } from '../../controllers/pointController/pointRole';
 
 export class PointsRouter {
     app: Express;
@@ -11,6 +12,7 @@ export class PointsRouter {
     pointLoginController: PointLoginController;
     pointMemberController: PointMemberController;
     pointAccessController: PointAccessController;
+    pointRoleController: PointRoleController;
 
     constructor(app: Express) {
         this.app = app;
@@ -20,6 +22,7 @@ export class PointsRouter {
         this.pointLoginController = new PointLoginController();
         this.pointMemberController = new PointMemberController();
         this.pointAccessController = new PointAccessController();
+        this.pointRoleController = new PointRoleController();
     }
 
     pointsRouter = () => {
@@ -38,6 +41,7 @@ export class PointsRouter {
         this.router.post('/member/fetch', this.pointMemberController.fetchMember);
         this.router.post('/member/update/name&email', this.pointMemberController.UpdateNameAndEmail);
         this.router.post('/member/update/isonboarded', this.pointMemberController.UpdateIsOnboarded);
+        this.router.get('/member/list/:pointId', this.pointMemberController.getPointMembers);
         this.router.post('/member/addpoint', this.pointMemberController.CreatePointForMember);
         this.router.get('/member/getpoint/:member_id', this.pointMemberController.GetPointForMember);
         this.router.get('/member/getActivity/:point_id/:page_number/:limit', this.pointMemberController.GetActivity);
@@ -54,7 +58,13 @@ export class PointsRouter {
         this.router.post('/access/update/allaccess', this.pointAccessController.updateAllAccessRole);
         this.router.delete('/access/delete/:pointId', this.pointAccessController.deleteAccess);
         this.router.get('/access/:pointId/:memberId', this.pointAccessController.getAccessForMember);
-        this.router.get('/accessbydiscord&guild/:guildId/:discordUserId', this.pointAccessController.getAccessForMemberByGuildId);
+        this.router.get(
+            '/accessbydiscord&guild/:guildId/:discordUserId',
+            this.pointAccessController.getAccessForMemberByGuildId
+        );
+
+        // Point Roles
+        this.router.get('/role/get/:pointId', this.pointRoleController.getDAORole);
 
         this.app.use('/api/point', this.router);
     };

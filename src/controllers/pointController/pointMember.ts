@@ -92,6 +92,23 @@ export class PointMemberController {
         }
     };
 
+    getPointMembers = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const pointId = req.params.pointId;
+            const query = req.query.query;
+            const page: string = req.query.page ? (req.query.page as string) : '1';
+            const limit = 50;
+            const offset = (parseInt(page) - 1) * limit;
+            const result = await axios.post(`${process.env.SERVICE_POINT}/member/list/${pointId}`, {
+                offset: offset,
+            });
+
+            new FetchSuccess(res, 'Point MEMBER', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching a Point member'));
+        }
+    };
+
     CreatePointForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.body.memberId;

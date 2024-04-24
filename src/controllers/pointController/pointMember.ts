@@ -186,6 +186,25 @@ export class PointMemberController {
             next(new ErrorException(err, 'Error while fetching point system for member'));
         }
     };
+    GetMemberActivity = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const memberId: string = req.params.member_id;
+
+            const discord = await axios.get(`${process.env.SERVICE_POINT}/member/fetchdiscord/${memberId}`);
+            const page_number = req.params.page_number;
+            const limit = req.params.limit;
+            const discord_id = discord.data.discord.discord_user_id;
+            console.log(discord_id);
+            const result = await axios.get(
+                `${process.env.SERVICE_DISCORD}/point/event/getMemberActivity/${discord_id}/${page_number}/${limit}`,
+                {}
+            );
+
+            new FetchSuccess(res, 'Successfully fetched Member Activity', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching point system for member'));
+        }
+    };
 
     GetLeaderBoard = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -210,7 +229,7 @@ export class PointMemberController {
             const memberId: string = req.params.member_id;
 
             const result = await axios.get(`${process.env.SERVICE_POINT}/member/fetchdiscord/${memberId}`);
-            
+
             new FetchSuccess(res, 'Successfully fetched Discord For Member', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching Discord For Member'));

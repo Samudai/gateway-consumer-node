@@ -4,6 +4,7 @@ import { PointLoginController } from '../../controllers/pointController/pointLog
 import { PointMemberController } from '../../controllers/pointController/pointMember';
 import { PointAccessController } from '../../controllers/pointController/pointAccess';
 import { PointRoleController } from '../../controllers/pointController/pointRole';
+import { PointDiscordController } from '../../controllers/pointController/pointDiscord';
 
 export class PointsRouter {
     app: Express;
@@ -13,6 +14,7 @@ export class PointsRouter {
     pointMemberController: PointMemberController;
     pointAccessController: PointAccessController;
     pointRoleController: PointRoleController;
+    pointDiscordController: PointDiscordController;
 
     constructor(app: Express) {
         this.app = app;
@@ -23,6 +25,7 @@ export class PointsRouter {
         this.pointMemberController = new PointMemberController();
         this.pointAccessController = new PointAccessController();
         this.pointRoleController = new PointRoleController();
+        this.pointDiscordController = new PointDiscordController();
     }
 
     pointsRouter = () => {
@@ -69,6 +72,9 @@ export class PointsRouter {
 
         // Point Roles
         this.router.get('/role/get/:pointId', this.pointRoleController.getDAORole);
+
+        // Point Discord 
+        this.router.get('/discord/get/guilds/:memberId', this.pointDiscordController.getMemberGuildsForOnboarding);
 
         this.app.use('/api/point', this.router);
     };

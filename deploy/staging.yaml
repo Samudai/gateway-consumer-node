@@ -180,3 +180,7 @@ spec:
               value: price_1OccZOGX4twrWFbHpS56r7XI
             - name: STRIPE_PRODUCT_ID
               value: prod_PRVaImBDI4LoW8
+            - name: SAMUDAI_MAIL
+              value: hi@samudai.xyz
+            - name: SAMUDAI_MAIL_PASSWORD
+              value: noov fxzi rsmy dyen

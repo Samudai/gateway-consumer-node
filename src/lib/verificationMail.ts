@@ -1,6 +1,9 @@
 import axios from 'axios';
 import { generateOTPWithoutMemberID } from './otp';
 import nodemailer from 'nodemailer';
+import ejs from 'ejs';
+import path from 'path';
+import fs from 'fs';
 
 export const sendEmailVerificationMail = async (memberId: string, tomail: string) => {
     try {
@@ -14,16 +17,22 @@ export const sendEmailVerificationMail = async (memberId: string, tomail: string
         let transporter = nodemailer.createTransport({
             service: 'gmail',
             auth: {
-                user: 'vanshkapoor1408@gmail.com',
-                pass: 'epkz byeg ofck ahvo',
+                user: process.env.SAMUDAI_MAIL,
+                pass: process.env.SAMUDAI_MAIL_PASSWORD,
             },
         });
+        // Read the EJS template file
+        const templatePath = path.join(__dirname, '../views/mail.ejs');
+        const template = fs.readFileSync(templatePath, 'utf-8');
+
+        // Render the template with the OTP
+        const html = ejs.render(template, { otp: otp });
 
         const mailOptions = {
             from: 'vanshkapoor1408@gmail.com',
             to: tomail,
             subject: 'Your OTP',
-            html: `<p>Your OTP is: <strong>${otp}</strong></p>`,
+            html: html,
         };
 
         await transporter.sendMail(mailOptions);

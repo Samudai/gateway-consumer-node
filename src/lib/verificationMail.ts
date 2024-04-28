@@ -22,14 +22,14 @@ export const sendEmailVerificationMail = async (memberId: string, tomail: string
             },
         });
         // Read the EJS template file
-        const templatePath = path.join(__dirname, '../views/mail.ejs');
+        const templatePath = path.join(__dirname, '../mail.ejs');
         const template = fs.readFileSync(templatePath, 'utf-8');
 
         // Render the template with the OTP
         const html = ejs.render(template, { otp: otp });
 
         const mailOptions = {
-            from: 'vanshkapoor1408@gmail.com',
+            from: process.env.SAMUDAI_MAIL,
             to: tomail,
             subject: 'Your OTP',
             html: html,

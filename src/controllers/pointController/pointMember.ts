@@ -235,4 +235,19 @@ export class PointMemberController {
             next(new ErrorException(err, 'Error while fetching Discord For Member'));
         }
     };
+    GetMetricsData = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const point_id = req.params.point_id;
+            const days = req.params.days;
+            const guild_id = await axios.get(`${process.env.SERVICE_POINT}/point/guild_id/${point_id}`, {});
+            const result = await axios.get(
+                `${process.env.SERVICE_DISCORD}/point/discord/getMetric/${guild_id.data.point}/${days}`,
+                {}
+            );
+
+            new FetchSuccess(res, 'Successfully fetched Metrics for Point System', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching Metrics'));
+        }
+    };
 }

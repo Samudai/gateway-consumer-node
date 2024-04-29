@@ -25,5 +25,8 @@ export class CronRouter {
             this.pendingProposalsController.pendingProposalCron();
             this.pointCronController.guildMetricCron();
         });
+        cron.schedule('0 30 23 * * *', () => {
+            this.pointCronController.removeDuplicateCron();
+        });
     };
 }

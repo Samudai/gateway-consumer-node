@@ -98,6 +98,8 @@ spec:
               value: http://service-web3
             - name: SERVICE_DISCOVERY
               value: http://service-discovery
+            - name: SERVICE_POINT
+              value: http://service-point
             - name: GATEWAY_EXTERNAL
               value: http://gateway-external
             - name: SAMUDAI_BOT
@@ -178,3 +180,7 @@ spec:
               value: price_1ObSlBGX4twrWFbHF92eWMva
             - name: STRIPE_PRODUCT_ID
               value: prod_PQJLTM0RFdI2JY
+            - name: SAMUDAI_MAIL
+              value: hi@samudai.xyz
+            - name: SAMUDAI_MAIL_PASSWORD
+              value: noov fxzi rsmy dyen

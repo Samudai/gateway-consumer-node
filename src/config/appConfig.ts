@@ -84,8 +84,8 @@ export class AppConfig {
                     'http://localhost:3000', //stage, dev, prod
                     'chrome-extension://aiipihanfbemhegopmlekpccbeojgfgk',
                     'https://gcn.samudai.xyz',
-                    'https://app.points.samudai.xyz',
-                    'http://app.points.samudai.xyz',
+                    'https://points.samudai.xyz',
+                    'http://points.samudai.xyz',
                 ];
                 break;
             default:

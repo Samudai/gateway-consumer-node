@@ -205,10 +205,9 @@ export class PointMemberController {
             const point_id = req.params.point_id;
             const page_number = req.params.page_number;
             const limit = req.params.limit;
-            const guild_id = await axios.get(`${process.env.SERVICE_POINT}/point/guild_id/${point_id}`, {});
 
             const result = await axios.get(
-                `${process.env.SERVICE_DISCORD}/point/event/getLeaderBoard/${guild_id.data.point}/${page_number}/${limit}`,
+                `${process.env.SERVICE_DISCORD}/point/event/getLeaderBoard/${point_id}/${page_number}/${limit}`,
                 {}
             );
 

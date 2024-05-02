@@ -174,10 +174,8 @@ export class PointMemberController {
             const point_id = req.params.point_id;
             const page_number = req.params.page_number;
             const limit = req.params.limit;
-            const guild_id_obj = await axios.get(`${process.env.SERVICE_POINT}/point/guild_id/${point_id}`, {});
-            const guild_id = guild_id_obj.data.point;
             const result = await axios.get(
-                `${process.env.SERVICE_DISCORD}/point/event/getRecentActivity/${guild_id}/${page_number}/${limit}`,
+                `${process.env.SERVICE_DISCORD}/point/event/getRecentActivity/${point_id}/${page_number}/${limit}`,
                 {}
             );
 
@@ -189,14 +187,10 @@ export class PointMemberController {
     GetMemberActivity = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId: string = req.params.member_id;
-
-            const discord = await axios.get(`${process.env.SERVICE_POINT}/member/fetchdiscord/${memberId}`);
             const page_number = req.params.page_number;
             const limit = req.params.limit;
-            const discord_id = discord.data.discord.discord_user_id;
-            console.log(discord_id);
             const result = await axios.get(
-                `${process.env.SERVICE_DISCORD}/point/event/getMemberActivity/${discord_id}/${page_number}/${limit}`,
+                `${process.env.SERVICE_DISCORD}/point/event/getMemberActivity/${memberId}/${page_number}/${limit}`,
                 {}
             );
 
@@ -211,10 +205,9 @@ export class PointMemberController {
             const point_id = req.params.point_id;
             const page_number = req.params.page_number;
             const limit = req.params.limit;
-            const guild_id = await axios.get(`${process.env.SERVICE_POINT}/point/guild_id/${point_id}`, {});
 
             const result = await axios.get(
-                `${process.env.SERVICE_DISCORD}/point/event/getLeaderBoard/${guild_id.data.point}/${page_number}/${limit}`,
+                `${process.env.SERVICE_DISCORD}/point/event/getLeaderBoard/${point_id}/${page_number}/${limit}`,
                 {}
             );
 

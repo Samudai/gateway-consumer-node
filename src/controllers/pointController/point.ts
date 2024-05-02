@@ -47,4 +47,15 @@ export class PointController {
             next(new ErrorException(err, 'Error while creating Point System'));
         }
     };
+
+    getPointByWallet = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const wallet_address = req.params.wallet_address;
+            const result = await axios.get(`${process.env.SERVICE_DISCORD}/member/getpointbywallet/${wallet_address}`);
+
+            new FetchSuccess(res, 'POINT IDS By Wallet', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching Point Ids'));
+        }
+    }
 }

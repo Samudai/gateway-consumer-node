@@ -42,6 +42,7 @@ export class PointsRouter {
         this.router.post('/add', this.pointController.addPoint);
         this.router.post('/linkdiscordbot/:point_id/:guild_id', this.pointController.linkdiscordbotForPoint);
         this.router.get('/getpointbyid/:point_id', this.pointController.getPointByPointId);
+        this.router.post('/merge', this.pointController.merge);
         this.router.get('/getpointsbywallet/:wallet_address', this.pointController.getPointByWallet);
 
         // Point Member

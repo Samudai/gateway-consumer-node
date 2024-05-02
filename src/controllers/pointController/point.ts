@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
+import { CreateSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 
 export class PointController {
     addPoint = async (req: Request, res: Response, next: NextFunction) => {
@@ -45,6 +45,18 @@ export class PointController {
             new FetchSuccess(res, 'POINT SYSTEM', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while creating Point System'));
+        }
+    };
+    merge = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const mergeParam = req.body.merge;
+            const result = await axios.post(`${process.env.SERVICE_DISCORD}/point/discord/merge`, {
+                merge: mergeParam,
+            });
+
+            new UpdateSuccess(res, 'Merged Successfully', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error merging'));
         }
     };
 }

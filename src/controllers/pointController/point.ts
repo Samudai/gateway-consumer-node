@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
-import { CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
+import { CreateSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
 
 export class PointController {
     addPoint = async (req: Request, res: Response, next: NextFunction) => {
@@ -47,4 +47,27 @@ export class PointController {
             next(new ErrorException(err, 'Error while creating Point System'));
         }
     };
+    merge = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const mergeParam = req.body.merge;
+            const result = await axios.post(`${process.env.SERVICE_DISCORD}/point/discord/merge`, {
+                merge: mergeParam,
+            });
+
+            new UpdateSuccess(res, 'Merged Successfully', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error merging'));
+        }
+    };
+
+    getPointByWallet = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const wallet_address = req.params.wallet_address;
+            const result = await axios.get(`${process.env.SERVICE_DISCORD}/member/getpointbywallet/${wallet_address}`);
+
+            new FetchSuccess(res, 'POINT IDS By Wallet', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching Point Ids'));
+        }
+    }
 }

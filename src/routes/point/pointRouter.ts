@@ -5,6 +5,7 @@ import { PointMemberController } from '../../controllers/pointController/pointMe
 import { PointAccessController } from '../../controllers/pointController/pointAccess';
 import { PointRoleController } from '../../controllers/pointController/pointRole';
 import { PointDiscordController } from '../../controllers/pointController/pointDiscord';
+import { PointContractController } from '../../controllers/pointController/pointContract';
 
 export class PointsRouter {
     app: Express;
@@ -15,6 +16,7 @@ export class PointsRouter {
     pointAccessController: PointAccessController;
     pointRoleController: PointRoleController;
     pointDiscordController: PointDiscordController;
+    pointContractController: PointContractController;
 
     constructor(app: Express) {
         this.app = app;
@@ -26,6 +28,7 @@ export class PointsRouter {
         this.pointAccessController = new PointAccessController();
         this.pointRoleController = new PointRoleController();
         this.pointDiscordController = new PointDiscordController();
+        this.pointContractController = new PointContractController();
     }
 
     pointsRouter = () => {
@@ -39,6 +42,8 @@ export class PointsRouter {
         this.router.post('/add', this.pointController.addPoint);
         this.router.post('/linkdiscordbot/:point_id/:guild_id', this.pointController.linkdiscordbotForPoint);
         this.router.get('/getpointbyid/:point_id', this.pointController.getPointByPointId);
+        this.router.post('/merge', this.pointController.merge);
+        this.router.get('/getpointsbywallet/:wallet_address', this.pointController.getPointByWallet);
 
         // Point Member
         this.router.post('/member/fetch', this.pointMemberController.fetchMember);
@@ -71,10 +76,18 @@ export class PointsRouter {
             this.pointAccessController.getAccessForMemberByGuildId
         );
 
+        // Point Contract
+        this.router.post('/contract/add', this.pointContractController.addContract);
+        this.router.post('/contract/update', this.pointContractController.updateContract);
+        this.router.delete(
+            '/contract/delete/:pointId/:contract_address/:topic',
+            this.pointContractController.deleteContract
+        );
+
         // Point Roles
         this.router.get('/role/get/:pointId', this.pointRoleController.getDAORole);
 
-        // Point Discord 
+        // Point Discord
         this.router.get('/discord/get/guilds/:memberId', this.pointDiscordController.getMemberGuildsForOnboarding);
 
         this.app.use('/api/point', this.router);

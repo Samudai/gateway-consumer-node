@@ -63,6 +63,7 @@ export class PointsRouter {
         );
         this.router.get('/member/getdiscord/:member_id', this.pointMemberController.GetDiscordForMember);
         this.router.get('/member/getMetricsData/:point_id/:days', this.pointMemberController.GetMetricsData);
+        this.router.post('/member/linkwallet', this.pointMemberController.LinkWallet);
 
         // Point Access
         this.router.post('/access/create', this.pointAccessController.createAccess);

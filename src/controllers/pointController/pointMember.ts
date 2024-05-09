@@ -232,9 +232,8 @@ export class PointMemberController {
         try {
             const point_id = req.params.point_id;
             const days = req.params.days;
-            const guild_id = await axios.get(`${process.env.SERVICE_POINT}/point/guild_id/${point_id}`, {});
             const result = await axios.get(
-                `${process.env.SERVICE_DISCORD}/point/discord/getMetric/${guild_id.data.point}/${days}`,
+                `${process.env.SERVICE_DISCORD}/point/discord/getMetric/${point_id}/${days}`,
                 {}
             );
 

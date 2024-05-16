@@ -242,4 +242,16 @@ export class PointMemberController {
             next(new ErrorException(err, 'Error while fetching Metrics'));
         }
     };
+    LinkWallet = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const wallet = req.body.wallet;
+            const result = await axios.post(`${process.env.SERVICE_POINT}/wallet/create`, {
+                wallet
+            });
+
+            new FetchSuccess(res, 'Successfully Linked Wallet', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching Metrics'));
+        }
+    };
 }

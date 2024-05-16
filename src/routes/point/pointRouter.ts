@@ -6,6 +6,9 @@ import { PointAccessController } from '../../controllers/pointController/pointAc
 import { PointRoleController } from '../../controllers/pointController/pointRole';
 import { PointDiscordController } from '../../controllers/pointController/pointDiscord';
 import { PointContractController } from '../../controllers/pointController/pointContract';
+import { PointCustomProductController } from '../../controllers/pointController/customProduct';
+import { PointCustomMemberController } from '../../controllers/pointController/customMember';
+import { PointCustomEventsController } from '../../controllers/pointController/customEvents';
 
 export class PointsRouter {
     app: Express;
@@ -17,6 +20,9 @@ export class PointsRouter {
     pointRoleController: PointRoleController;
     pointDiscordController: PointDiscordController;
     pointContractController: PointContractController;
+    pointCustomProductController: PointCustomProductController;
+    pointCustomMemberController: PointCustomMemberController;
+    pointCustomEventsController: PointCustomEventsController;
 
     constructor(app: Express) {
         this.app = app;
@@ -29,6 +35,9 @@ export class PointsRouter {
         this.pointRoleController = new PointRoleController();
         this.pointDiscordController = new PointDiscordController();
         this.pointContractController = new PointContractController();
+        this.pointCustomProductController = new PointCustomProductController();
+        this.pointCustomMemberController = new PointCustomMemberController();
+        this.pointCustomEventsController = new PointCustomEventsController();
     }
 
     pointsRouter = () => {
@@ -90,6 +99,27 @@ export class PointsRouter {
 
         // Point Discord
         this.router.get('/discord/get/guilds/:memberId', this.pointDiscordController.getMemberGuildsForOnboarding);
+
+        // Point Costum Products
+        this.router.post('/customproduct/add', this.pointCustomProductController.addCustomProduct);
+        this.router.post('/customproduct/update', this.pointCustomProductController.updateCustomProduct);
+        this.router.get(
+            '/customproduct/fetchbyproductid/:productId',
+            this.pointCustomProductController.getCustomProductById
+        );
+        this.router.get('/customproduct/fetchbypointid/:pointId', this.pointCustomProductController.getCustomPointById);
+        this.router.post('/customproduct/updatestatus', this.pointCustomProductController.updateCustomProductStatus);
+
+        // Member Product
+        this.router.post('/memberproduct/add', this.pointCustomMemberController.addCustomMember);
+
+        // Product Events
+        this.router.post('/productevent/add', this.pointCustomEventsController.addProductEvents);
+        this.router.post('/productevent/update', this.pointCustomEventsController.updateProductEvents);
+        this.router.delete(
+            '/productevent/delete/:pointId/:productId/:eventName',
+            this.pointCustomEventsController.deleteProductEvents
+        );
 
         this.app.use('/api/point', this.router);
     };

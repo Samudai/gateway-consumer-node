@@ -12,7 +12,7 @@ export const errorHandler = (error: Error, req: Request, res: Response, next: Ne
     if (error instanceof HttpException) {
         return res.status(error.status).json({
             message: error.message,
-            error: error.error,
+            error: error.error.message,
         });
     }
 

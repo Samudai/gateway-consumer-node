@@ -59,6 +59,18 @@ export class PointController {
             next(new ErrorException(err, 'Error merging'));
         }
     };
+    mergeV2 = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const mergeParam = req.body.merge;
+            const result = await axios.post(`${process.env.SERVICE_DISCORD}/point/discord/mergeV2`, {
+                merge: mergeParam,
+            });
+
+            new UpdateSuccess(res, 'Merged Successfully', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error merging'));
+        }
+    };
 
     getPointByWallet = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -69,5 +81,5 @@ export class PointController {
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching Point Ids'));
         }
-    }
+    };
 }

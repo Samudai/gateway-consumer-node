@@ -232,13 +232,24 @@ export class PointMemberController {
         try {
             const point_id = req.params.point_id;
             const days = req.params.days;
-            const guild_id = await axios.get(`${process.env.SERVICE_POINT}/point/guild_id/${point_id}`, {});
             const result = await axios.get(
-                `${process.env.SERVICE_DISCORD}/point/discord/getMetric/${guild_id.data.point}/${days}`,
+                `${process.env.SERVICE_DISCORD}/point/discord/getMetric/${point_id}/${days}`,
                 {}
             );
 
             new FetchSuccess(res, 'Successfully fetched Metrics for Point System', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching Metrics'));
+        }
+    };
+    LinkWallet = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const wallet = req.body.wallet;
+            const result = await axios.post(`${process.env.SERVICE_POINT}/wallet/create`, {
+                wallet
+            });
+
+            new FetchSuccess(res, 'Successfully Linked Wallet', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while fetching Metrics'));
         }

@@ -13,9 +13,9 @@ export abstract class HttpException extends Error {
 class ErrorException extends HttpException {
     constructor(err: any, message: string) {
         if (err.hasOwnProperty('response')) {
-            super(err.response.status, message, err.response.data);
+            super(err.response.status, message, err.response.data.error);
         } else {
-            super(500, `Internal Server Error`, JSON.stringify(err));
+            super(500, message, err);
         }
     }
 }

@@ -7,6 +7,9 @@ import { PointRoleController } from '../../controllers/pointController/pointRole
 import { PointDiscordController } from '../../controllers/pointController/pointDiscord';
 import { PointContractController } from '../../controllers/pointController/pointContract';
 import { PointTelegramController } from '../../controllers/pointController/telegram';
+import { PointCustomProductController } from '../../controllers/pointController/customProduct';
+import { PointCustomMemberController } from '../../controllers/pointController/customMember';
+import { PointCustomEventsController } from '../../controllers/pointController/customEvents';
 
 export class PointsRouter {
     app: Express;
@@ -19,6 +22,9 @@ export class PointsRouter {
     pointDiscordController: PointDiscordController;
     pointContractController: PointContractController;
     pointTelegramController: PointTelegramController;
+    pointCustomProductController: PointCustomProductController;
+    pointCustomMemberController: PointCustomMemberController;
+    pointCustomEventsController: PointCustomEventsController;
 
     constructor(app: Express) {
         this.app = app;
@@ -32,6 +38,9 @@ export class PointsRouter {
         this.pointDiscordController = new PointDiscordController();
         this.pointContractController = new PointContractController();
         this.pointTelegramController = new PointTelegramController();
+        this.pointCustomProductController = new PointCustomProductController();
+        this.pointCustomMemberController = new PointCustomMemberController();
+        this.pointCustomEventsController = new PointCustomEventsController();
     }
 
     pointsRouter = () => {
@@ -46,6 +55,7 @@ export class PointsRouter {
         this.router.post('/linkdiscordbot/:point_id/:guild_id', this.pointController.linkdiscordbotForPoint);
         this.router.get('/getpointbyid/:point_id', this.pointController.getPointByPointId);
         this.router.post('/merge', this.pointController.merge);
+        this.router.post('/mergeV2', this.pointController.mergeV2);
         this.router.get('/getpointsbywallet/:wallet_address', this.pointController.getPointByWallet);
 
         // Point Member
@@ -102,6 +112,27 @@ export class PointsRouter {
         this.router.post('/telegram/events/add', this.pointTelegramController.AddTelegramEvents);
         this.router.post('/telegram/events/update', this.pointTelegramController.UpdateTelegramEvents);
         this.router.get('/telegram/getevents/:pointId',  this.pointTelegramController.GetTelegramEventsForPoint);
+
+        // Point Costum Products
+        this.router.post('/customproduct/add', this.pointCustomProductController.addCustomProduct);
+        this.router.post('/customproduct/update', this.pointCustomProductController.updateCustomProduct);
+        this.router.get(
+            '/customproduct/fetchbyproductid/:productId',
+            this.pointCustomProductController.getCustomProductById
+        );
+        this.router.get('/customproduct/fetchbypointid/:pointId', this.pointCustomProductController.getCustomPointById);
+        this.router.post('/customproduct/updatestatus', this.pointCustomProductController.updateCustomProductStatus);
+
+        // Member Product
+        this.router.post('/memberproduct/add', this.pointCustomMemberController.addCustomMember);
+
+        // Product Events
+        this.router.post('/productevent/add', this.pointCustomEventsController.addProductEvents);
+        this.router.post('/productevent/update', this.pointCustomEventsController.updateProductEvents);
+        this.router.delete(
+            '/productevent/delete/:pointId/:productId/:eventName',
+            this.pointCustomEventsController.deleteProductEvents
+        );
 
         this.app.use('/api/point', this.router);
     };

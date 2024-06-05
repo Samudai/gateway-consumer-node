@@ -6,6 +6,7 @@ import { PointAccessController } from '../../controllers/pointController/pointAc
 import { PointRoleController } from '../../controllers/pointController/pointRole';
 import { PointDiscordController } from '../../controllers/pointController/pointDiscord';
 import { PointContractController } from '../../controllers/pointController/pointContract';
+import { PointTelegramController } from '../../controllers/pointController/telegram';
 
 export class PointsRouter {
     app: Express;
@@ -17,6 +18,7 @@ export class PointsRouter {
     pointRoleController: PointRoleController;
     pointDiscordController: PointDiscordController;
     pointContractController: PointContractController;
+    pointTelegramController: PointTelegramController;
 
     constructor(app: Express) {
         this.app = app;
@@ -29,6 +31,7 @@ export class PointsRouter {
         this.pointRoleController = new PointRoleController();
         this.pointDiscordController = new PointDiscordController();
         this.pointContractController = new PointContractController();
+        this.pointTelegramController = new PointTelegramController();
     }
 
     pointsRouter = () => {
@@ -90,6 +93,15 @@ export class PointsRouter {
 
         // Point Discord
         this.router.get('/discord/get/guilds/:memberId', this.pointDiscordController.getMemberGuildsForOnboarding);
+
+        // Telegram
+        this.router.get('/telegram/add', this.pointTelegramController.addTelegramForMember);
+        this.router.post('/telegram/generateOtp', this.pointTelegramController.GenerateOtpForTelegram);
+        this.router.get('/telegram/getformember/:memberId',  this.pointTelegramController.GetTelegramForMember);
+        this.router.get('/telegram/getforpoint/:pointId',  this.pointTelegramController.GetTelegramForPoint);
+        this.router.post('/telegram/events/add', this.pointTelegramController.AddTelegramEvents);
+        this.router.post('/telegram/events/update', this.pointTelegramController.UpdateTelegramEvents);
+        this.router.get('/telegram/getevents/:pointId',  this.pointTelegramController.GetTelegramEventsForPoint);
 
         this.app.use('/api/point', this.router);
     };

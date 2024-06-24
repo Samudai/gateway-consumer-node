@@ -10,6 +10,9 @@ import { PointTelegramController } from '../../controllers/pointController/teleg
 import { PointCustomProductController } from '../../controllers/pointController/customProduct';
 import { PointCustomMemberController } from '../../controllers/pointController/customMember';
 import { PointCustomEventsController } from '../../controllers/pointController/customEvents';
+import { PointTwitterController } from '../../controllers/pointController/twitter';
+import { PointTwitterMemberController } from '../../controllers/pointController/twitterMember';
+import { PointTwitterPointsController } from '../../controllers/pointController/twitterPoints';
 
 export class PointsRouter {
     app: Express;
@@ -25,6 +28,9 @@ export class PointsRouter {
     pointCustomProductController: PointCustomProductController;
     pointCustomMemberController: PointCustomMemberController;
     pointCustomEventsController: PointCustomEventsController;
+    pointTwitterController: PointTwitterController;
+    pointTwitterMemberController: PointTwitterMemberController;
+    pointTwitterPointsController: PointTwitterPointsController;
 
     constructor(app: Express) {
         this.app = app;
@@ -41,6 +47,9 @@ export class PointsRouter {
         this.pointCustomProductController = new PointCustomProductController();
         this.pointCustomMemberController = new PointCustomMemberController();
         this.pointCustomEventsController = new PointCustomEventsController();
+        this.pointTwitterController = new PointTwitterController();
+        this.pointTwitterMemberController = new PointTwitterMemberController();
+        this.pointTwitterPointsController = new PointTwitterPointsController();
     }
 
     pointsRouter = () => {
@@ -133,6 +142,26 @@ export class PointsRouter {
             '/productevent/delete/:pointId/:productId/:eventName',
             this.pointCustomEventsController.deleteProductEvents
         );
+
+        // Twitter Oauth
+        this.router.post('/twitter/oauth', this.pointTwitterController.twitterOauth);
+
+        // Twitter
+        this.router.post('/twitter/add', this.pointTwitterController.addTwitter);
+        this.router.post('/twitter/update', this.pointTwitterController.updateTwitter);
+        this.router.post('/twitter/updatetokens', this.pointTwitterController.updateTwitterTokens);
+        this.router.post('/twitter/updatestatus', this.pointTwitterController.updateTwitterStatus);
+        this.router.get('/twitter/getbypointid/:pointId', this.pointTwitterController.getTwitterByPointId);
+
+        // Twitter Member
+        this.router.post('/twittermember/add', this.pointTwitterMemberController.addTwitterMember);
+        this.router.post('/twittermember/update', this.pointTwitterMemberController.updateTwitterMember);
+        this.router.get('/twittermember/getbyid/:memberId', this.pointTwitterMemberController.getTwitterMemberById);
+
+        // Twitter Points
+        this.router.post('/twitterpoints/add', this.pointTwitterPointsController.addTwitterPoints);
+        this.router.post('/twitterpoints/update', this.pointTwitterPointsController.updateTwitterPoints);
+        this.router.get('/twitterpoints/getbyid/:pointId', this.pointTwitterPointsController.getTwitterPointsById);
 
         this.app.use('/api/point', this.router);
     };

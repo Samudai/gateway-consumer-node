@@ -18,9 +18,9 @@ export class PointTwitterPointsController {
 
     updateTwitterPoints = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const twitter = req.body.twitter;
+            const twitter_points = req.body.twitter_points;
             const result = await axios.post(`${process.env.SERVICE_POINT}/twitterpoints/update`, {
-                twitter,
+                twitter_points,
             });
             new UpdateSuccess(res, 'Updated twitter points', result);
         } catch (err: any) {

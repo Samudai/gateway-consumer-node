@@ -116,11 +116,11 @@ export class PointsRouter {
         // Telegram
         this.router.get('/telegram/add', this.pointTelegramController.addTelegramForMember);
         this.router.post('/telegram/generateOtp', this.pointTelegramController.GenerateOtpForTelegram);
-        this.router.get('/telegram/getformember/:memberId',  this.pointTelegramController.GetTelegramForMember);
-        this.router.get('/telegram/getforpoint/:pointId',  this.pointTelegramController.GetTelegramForPoint);
+        this.router.get('/telegram/getformember/:memberId', this.pointTelegramController.GetTelegramForMember);
+        this.router.get('/telegram/getforpoint/:pointId', this.pointTelegramController.GetTelegramForPoint);
         this.router.post('/telegram/events/add', this.pointTelegramController.AddTelegramEvents);
         this.router.post('/telegram/events/update', this.pointTelegramController.UpdateTelegramEvents);
-        this.router.get('/telegram/getevents/:pointId',  this.pointTelegramController.GetTelegramEventsForPoint);
+        this.router.get('/telegram/getevents/:pointId', this.pointTelegramController.GetTelegramEventsForPoint);
 
         // Point Costum Products
         this.router.post('/customproduct/add', this.pointCustomProductController.addCustomProduct);
@@ -131,6 +131,10 @@ export class PointsRouter {
         );
         this.router.get('/customproduct/fetchbypointid/:pointId', this.pointCustomProductController.getCustomPointById);
         this.router.post('/customproduct/updatestatus', this.pointCustomProductController.updateCustomProductStatus);
+        this.router.get(
+            '/customproduct/getpointforuser/:productId/:uniqueUserId',
+            this.pointCustomProductController.getPointsForUserByProductId
+        );
 
         // Member Product
         this.router.post('/memberproduct/add', this.pointCustomMemberController.addCustomMember);

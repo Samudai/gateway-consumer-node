@@ -59,4 +59,17 @@ export class PointCustomProductController {
             next(new ErrorException(err, 'Error while updating a Custom Product'));
         }
     };
+
+    getPointsForUserByProductId = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const productId = req.params.productId;
+            const uniqueUserId = req.params.uniqueUserId;
+            const result = await axios.get(
+                `${process.env.SERVICE_DISCORD}/point/event/getcpuserpoints/${productId}/${uniqueUserId}`
+            );
+            new FetchSuccess(res, 'Custom User Points', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching a Custom User Points'));
+        }
+    };
 }

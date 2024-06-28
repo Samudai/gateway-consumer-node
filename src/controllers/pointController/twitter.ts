@@ -11,7 +11,7 @@ export class PointTwitterController {
             const result = await axios.post(`https://api.twitter.com/2/oauth2/token`, {
                 code: Oauth.code,
                 grant_type: 'authorization_code',
-                client_id: 'Tk1KM0psZ3RyNTROZElTS0M2blU6MTpjaQ',
+                client_id: process.env.TWITTER_CLIENT_ID!,
                 redirect_uri: Oauth.redirect_uri,
                 code_verifier: 'challenge',
             });

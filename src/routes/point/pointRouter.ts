@@ -10,6 +10,9 @@ import { PointTelegramController } from '../../controllers/pointController/teleg
 import { PointCustomProductController } from '../../controllers/pointController/customProduct';
 import { PointCustomMemberController } from '../../controllers/pointController/customMember';
 import { PointCustomEventsController } from '../../controllers/pointController/customEvents';
+import { PointTwitterController } from '../../controllers/pointController/twitter';
+import { PointTwitterMemberController } from '../../controllers/pointController/twitterMember';
+import { PointTwitterPointsController } from '../../controllers/pointController/twitterPoints';
 
 export class PointsRouter {
     app: Express;
@@ -25,6 +28,9 @@ export class PointsRouter {
     pointCustomProductController: PointCustomProductController;
     pointCustomMemberController: PointCustomMemberController;
     pointCustomEventsController: PointCustomEventsController;
+    pointTwitterController: PointTwitterController;
+    pointTwitterMemberController: PointTwitterMemberController;
+    pointTwitterPointsController: PointTwitterPointsController;
 
     constructor(app: Express) {
         this.app = app;
@@ -41,6 +47,9 @@ export class PointsRouter {
         this.pointCustomProductController = new PointCustomProductController();
         this.pointCustomMemberController = new PointCustomMemberController();
         this.pointCustomEventsController = new PointCustomEventsController();
+        this.pointTwitterController = new PointTwitterController();
+        this.pointTwitterMemberController = new PointTwitterMemberController();
+        this.pointTwitterPointsController = new PointTwitterPointsController();
     }
 
     pointsRouter = () => {
@@ -107,11 +116,11 @@ export class PointsRouter {
         // Telegram
         this.router.get('/telegram/add', this.pointTelegramController.addTelegramForMember);
         this.router.post('/telegram/generateOtp', this.pointTelegramController.GenerateOtpForTelegram);
-        this.router.get('/telegram/getformember/:memberId',  this.pointTelegramController.GetTelegramForMember);
-        this.router.get('/telegram/getforpoint/:pointId',  this.pointTelegramController.GetTelegramForPoint);
+        this.router.get('/telegram/getformember/:memberId', this.pointTelegramController.GetTelegramForMember);
+        this.router.get('/telegram/getforpoint/:pointId', this.pointTelegramController.GetTelegramForPoint);
         this.router.post('/telegram/events/add', this.pointTelegramController.AddTelegramEvents);
         this.router.post('/telegram/events/update', this.pointTelegramController.UpdateTelegramEvents);
-        this.router.get('/telegram/getevents/:pointId',  this.pointTelegramController.GetTelegramEventsForPoint);
+        this.router.get('/telegram/getevents/:pointId', this.pointTelegramController.GetTelegramEventsForPoint);
 
         // Point Costum Products
         this.router.post('/customproduct/add', this.pointCustomProductController.addCustomProduct);
@@ -122,6 +131,10 @@ export class PointsRouter {
         );
         this.router.get('/customproduct/fetchbypointid/:pointId', this.pointCustomProductController.getCustomPointById);
         this.router.post('/customproduct/updatestatus', this.pointCustomProductController.updateCustomProductStatus);
+        this.router.get(
+            '/customproduct/getpointforuser/:productId/:uniqueUserId',
+            this.pointCustomProductController.getPointsForUserByProductId
+        );
 
         // Member Product
         this.router.post('/memberproduct/add', this.pointCustomMemberController.addCustomMember);
@@ -133,6 +146,26 @@ export class PointsRouter {
             '/productevent/delete/:pointId/:productId/:eventName',
             this.pointCustomEventsController.deleteProductEvents
         );
+
+        // Twitter Oauth
+        this.router.post('/twitter/oauth', this.pointTwitterController.twitterOauth);
+
+        // Twitter
+        this.router.post('/twitter/add', this.pointTwitterController.addTwitter);
+        this.router.post('/twitter/update', this.pointTwitterController.updateTwitter);
+        this.router.post('/twitter/updatetokens', this.pointTwitterController.updateTwitterTokens);
+        this.router.post('/twitter/updatestatus', this.pointTwitterController.updateTwitterStatus);
+        this.router.get('/twitter/getbypointid/:pointId', this.pointTwitterController.getTwitterByPointId);
+
+        // Twitter Member
+        this.router.post('/twittermember/add', this.pointTwitterMemberController.addTwitterMember);
+        this.router.post('/twittermember/update', this.pointTwitterMemberController.updateTwitterMember);
+        this.router.get('/twittermember/getbyid/:memberId', this.pointTwitterMemberController.getTwitterMemberById);
+
+        // Twitter Points
+        this.router.post('/twitterpoints/add', this.pointTwitterPointsController.addTwitterPoints);
+        this.router.post('/twitterpoints/update', this.pointTwitterPointsController.updateTwitterPoints);
+        this.router.get('/twitterpoints/getbyid/:pointId', this.pointTwitterPointsController.getTwitterPointsById);
 
         this.app.use('/api/point', this.router);
     };

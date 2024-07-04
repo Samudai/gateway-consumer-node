@@ -72,4 +72,16 @@ export class PointCustomProductController {
             next(new ErrorException(err, 'Error while fetching a Custom User Points'));
         }
     };
+    getActivtyForUserByProductId = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const productId = req.params.productId;
+            const uniqueUserId = req.params.uniqueUserId;
+            const result = await axios.get(
+                `${process.env.SERVICE_DISCORD}/point/event/getcpuserActivity/${productId}/${uniqueUserId}`
+            );
+            new FetchSuccess(res, 'Custom User Activity', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while fetching a Custom User Activity'));
+        }
+    };
 }

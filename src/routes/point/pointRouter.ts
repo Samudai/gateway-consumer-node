@@ -135,6 +135,10 @@ export class PointsRouter {
             '/customproduct/getpointforuser/:productId/:uniqueUserId',
             this.pointCustomProductController.getPointsForUserByProductId
         );
+        this.router.get(
+            '/customproduct/getactivityforuser/:productId/:uniqueUserId',
+            this.pointCustomProductController.getActivtyForUserByProductId
+        );
 
         // Member Product
         this.router.post('/memberproduct/add', this.pointCustomMemberController.addCustomMember);

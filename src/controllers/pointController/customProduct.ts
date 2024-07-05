@@ -84,4 +84,26 @@ export class PointCustomProductController {
             next(new ErrorException(err, 'Error while fetching a Custom User Activity'));
         }
     };
+    addReferralPoints = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const referral_body = req.body.referralBody;
+            const result = await axios.post(`${process.env.SERVICE_POINT}/referral/update`, {
+                referral_body,
+            });
+            new UpdateSuccess(res, 'Added Referral Points', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while adding referral points'));
+        }
+    };
+    updateStatus = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const referral_status = req.body.referralStatus;
+            const result = await axios.post(`${process.env.SERVICE_POINT}/referral/updatestatus`, {
+                referral_status,
+            });
+            new UpdateSuccess(res, 'Referral Status', result);
+        } catch (err: any) {
+            next(new ErrorException(err, 'Error while adding referral status'));
+        }
+    };
 }

@@ -171,6 +171,10 @@ export class PointsRouter {
         this.router.post('/twitterpoints/update', this.pointTwitterPointsController.updateTwitterPoints);
         this.router.get('/twitterpoints/getbyid/:pointId', this.pointTwitterPointsController.getTwitterPointsById);
 
+        // Referral
+        this.router.post('/referral/addpoints', this.pointCustomProductController.addReferralPoints);
+        this.router.post('/referral/updatestatus', this.pointCustomProductController.updateStatus);
+
         this.app.use('/api/point', this.router);
     };
 }

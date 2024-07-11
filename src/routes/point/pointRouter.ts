@@ -13,6 +13,7 @@ import { PointCustomEventsController } from '../../controllers/pointController/c
 import { PointTwitterController } from '../../controllers/pointController/twitter';
 import { PointTwitterMemberController } from '../../controllers/pointController/twitterMember';
 import { PointTwitterPointsController } from '../../controllers/pointController/twitterPoints';
+import { PointSDKController } from '../../controllers/pointController/sdk';
 
 export class PointsRouter {
     app: Express;
@@ -31,6 +32,7 @@ export class PointsRouter {
     pointTwitterController: PointTwitterController;
     pointTwitterMemberController: PointTwitterMemberController;
     pointTwitterPointsController: PointTwitterPointsController;
+    pointSdkController: PointSDKController;
 
     constructor(app: Express) {
         this.app = app;
@@ -50,6 +52,7 @@ export class PointsRouter {
         this.pointTwitterController = new PointTwitterController();
         this.pointTwitterMemberController = new PointTwitterMemberController();
         this.pointTwitterPointsController = new PointTwitterPointsController();
+        this.pointSdkController = new PointSDKController();
     }
 
     pointsRouter = () => {
@@ -174,6 +177,11 @@ export class PointsRouter {
         // Referral
         this.router.post('/referral/addpoints', this.pointCustomProductController.addReferralPoints);
         this.router.post('/referral/updatestatus', this.pointCustomProductController.updateStatus);
+
+        // SDK
+        this.router.post('/sdk/add', this.pointSdkController.addSdk);
+        this.router.post('/sdk/update', this.pointSdkController.updateSdk);
+        this.router.get('/sdk/getbymember/:memberId', this.pointSdkController.getSdkByMember);
 
         this.app.use('/api/point', this.router);
     };

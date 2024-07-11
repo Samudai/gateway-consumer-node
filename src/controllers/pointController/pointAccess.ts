@@ -2,6 +2,7 @@ import axios from 'axios';
 import { NextFunction, Request, Response } from 'express';
 import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../lib/helper/Responsehandler';
+import { redis } from '../../config/redisConfig';
 
 export class PointAccessController {
     createAccess = async (req: Request, res: Response, next: NextFunction) => {
@@ -27,12 +28,24 @@ export class PointAccessController {
         }
     };
 
+    deleteByPointId = async (pointId: any) => {
+        const keysToDelete = await redis.smembers(`point${pointId}:index`);
+
+        const deletePromises = keysToDelete.map((key) => redis.del(key));
+        await Promise.all(deletePromises);
+
+        await redis.del(`point${pointId}:index`);
+    };
+
     updateAccessRole = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const access = req.body.access;
             const result = await axios.post(`${process.env.SERVICE_POINT}/access/update`, {
                 access,
             });
+
+            await this.deleteByPointId(access.point_id);
+
             new UpdateSuccess(res, 'Access Role', result);
         } catch (err: any) {
             next(new ErrorException(err, 'Error while updating an Access Role'));
@@ -44,6 +57,10 @@ export class PointAccessController {
             const accesses = req.body.accesses;
             const result = await axios.post(`${process.env.SERVICE_POINT}/access/update/allaccess`, {
                 accesses,
+            });
+
+            accesses.forEach(async (access: any) => {
+                await this.deleteByPointId(access.point_id);
             });
             new UpdateSuccess(res, 'Access Role', result);
         } catch (err: any) {

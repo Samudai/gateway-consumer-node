@@ -15,6 +15,7 @@ import { PointTwitterMemberController } from '../../controllers/pointController/
 import { PointTwitterPointsController } from '../../controllers/pointController/twitterPoints';
 import { PointSDKController } from '../../controllers/pointController/sdk';
 import { requireSdkAuth } from '../../middlewares/SDKAuth';
+import { pointAdminAccess } from '../../middlewares/PointRoleAuth';
 
 export class PointsRouter {
     app: Express;

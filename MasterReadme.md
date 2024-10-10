@@ -14,7 +14,8 @@ The Samudai Points project consists of multiple services that work together to c
 
 Below is a flowchart illustrating the architecture and logic flow of all the services in the Samudai Points project:
 
-![Samudai Points Project Architecture]!(https://github.com/user-attachments/assets/0db0a727-4b1b-4789-9e66-3ec9d8ce788c)
+![Samudai Points Project Architecture]!(htt![Blank diagram](https://github.com/user-attachments/assets/f79207b2-e58a-4350-aa4f-deb338b3bab5)
+
 
 
 This diagram provides a visual representation of how the different services interact and the overall flow of data and logic within the system.

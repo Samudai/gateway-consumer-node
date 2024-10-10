@@ -14,7 +14,8 @@ The Samudai Points project consists of multiple services that work together to c
 
 Below is a flowchart illustrating the architecture and logic flow of all the services in the Samudai Points project:
 
-![Samudai Points Project Architecture](./samudai_points_architecture.png)
+![Samudai Points Project Architecture]!(https://github.com/user-attachments/assets/0db0a727-4b1b-4789-9e66-3ec9d8ce788c)
+
 
 This diagram provides a visual representation of how the different services interact and the overall flow of data and logic within the system.
 
@@ -22,13 +23,13 @@ This diagram provides a visual representation of how the different services inte
 
 The following services are part of the Samudai Points project:
 
-1. [gateway-consumer-node](./gateway-consumer-node/README.md)
-2. [webhook-samudai](./webhook-samudai/README.md)
-3. [gateway-external](./gateway-external/README.md)
-4. [service-points](./service-points/README.md)
-5. [service-discord](./service-discord/README.md)
-6. [service-x](./service-x/README.md)
-7. [cron-service](./cron-service/README.md)
+1. [[gateway-consumer-node](./gateway-consumer-node/README.md)](https://github.com/Samudai/gateway-consumer-node/blob/develop/README.md)
+2. [[webhook-samudai](./webhook-samudai/README.md)](https://github.com/Samudai/webhook-samudai/blob/develop/README.md)
+3. [[gateway-external](./gateway-external/README.md)](https://github.com/Samudai/gateway-external/blob/develop/README.md)
+4. [[service-points](./service-points/README.md)](https://github.com/Samudai/service-point/blob/develop/README.md)
+5. [[service-discord](./service-discord/README.md)](https://github.com/Samudai/service-discord/blob/develop/README.md)
+6. [[service-x](./service-x/README.md)](https://github.com/Samudai/service-x/blob/develop/README.md)
+7. [[cron-service](./cron-service/README.md)](https://github.com/Samudai/cron-service/blob/develop/README.md)
 
 Each service has its own README file with specific instructions for setup and operation. Click on the service name to view its dedicated README.
 

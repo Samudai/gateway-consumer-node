@@ -6,6 +6,15 @@ import { Bounty, BountyFile, BountyFilter } from './utils/types';
 import { getAttachmentBounties, getAttachmentBounty } from '../../lib/job';
 
 export class BountyController {
+    /**
+     * POST /api/bounty/create
+     * @summary create
+     * @tags bounty
+     * @security BasicAuth
+     * @param {Bounty} request.body.required
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const bounty: Bounty = req.body.bounty;
@@ -18,6 +27,15 @@ export class BountyController {
         }
     };
 
+    /**
+     * GET /api/bounty/{bountyId}
+     * @summary getBountyById
+     * @tags bounty
+     * @security BasicAuth
+     * @param {string} bountyId.path - Enter a bountyId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getBountyById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/bounty/${req.params.bountyId}`);
@@ -31,6 +49,15 @@ export class BountyController {
         }
     };
 
+    /**
+     * GET /api/bounty/list/{daoId}
+     * @summary listBountyForDao
+     * @tags bounty
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listBountyForDao = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
@@ -50,6 +77,15 @@ export class BountyController {
         }
     };
 
+    /**
+     * GET /api/bounty/get/openlist
+     * @summary listOpenBounty
+     * @tags bounty
+     * @security BasicAuth
+     * @param {string} page.query.required - Enter page no.
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listOpenBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
@@ -70,6 +106,16 @@ export class BountyController {
         }
     };
 
+    /**
+     * GET /api/bounty/list/created/{memberId}
+     * @summary listCreatedBountyByMember
+     * @tags bounty
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a daoId
+     * @param {string} page.query.required - Enter page no.
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listCreatedBountyByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
@@ -89,6 +135,22 @@ export class BountyController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} listForMember
+     * @property {Array<string>} dao_ids.required - The daoids
+     * @property {BountyFilter} filter.required - The filter
+     */
+
+    /**
+     * POST /api/bounty/list/member
+     * @summary listForMember
+     * @tags bounty
+     * @security BasicAuth
+     * @param {listForMember} request.body.required
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_ids: string[] = req.body.dao_ids;
@@ -107,6 +169,15 @@ export class BountyController {
         }
     };
 
+    /**
+     * POST /api/bounty/update
+     * @summary updateBounty
+     * @tags bounty
+     * @security BasicAuth
+     * @param {Bounty} request.body.required
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     updateBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const bounty: Bounty = req.body.bounty;
@@ -119,6 +190,15 @@ export class BountyController {
         }
     };
 
+    /**
+     * DELETE /api/bounty/delete/{bountyId}
+     * @summary deleteBounty
+     * @tags bounty
+     * @security BasicAuth
+     * @param {string} bountyId.path - Enter a bountyId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/bounty/delete/${req.params.bountyId}`);
@@ -128,6 +208,15 @@ export class BountyController {
         }
     };
 
+    /**
+     * POST /api/bountyFile/create
+     * @summary bountyFileCreate
+     * @tags bountyFile
+     * @security BasicAuth
+     * @param {BountyFile} request.body.required
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     bountyFileCreate = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const bounty_file: BountyFile = req.body.bountyFile;
@@ -141,6 +230,15 @@ export class BountyController {
         }
     };
 
+    /**
+     * GET /api/bountyFile/list/{bountyId}
+     * @summary getBountyFile
+     * @tags bountyFile
+     * @security BasicAuth
+     * @param {string} bountyId.path - Enter a bountyId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getBountyFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/bountyfile/list/${req.params.bountyId}`);
@@ -150,6 +248,15 @@ export class BountyController {
         }
     };
 
+    /**
+     * DELETE /api/bountyFile/delete/{fileId}
+     * @summary deleteBountyFile
+     * @tags bountyFile
+     * @security BasicAuth
+     * @param {string} fileId.path - Enter a fileId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteBountyFile = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/bountyfile/${req.params.bountyFileId}`);

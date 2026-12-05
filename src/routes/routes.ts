@@ -22,6 +22,8 @@ import { SearchRouter } from './search/searchRouter';
 import { TwitterRouter } from './twitter/twitterRouter';
 import { Web3Router } from './web3/web3Router';
 
+const expressJSDocSwagger = require('express-jsdoc-swagger');
+
 export class Routes {
     app: Express;
     daoRouter: DAORouter;
@@ -90,6 +92,39 @@ export class Routes {
         this.searchRouter.searchRouter();
         this.notificationRouter.notificationRouter();
         this.discoveryRouter.discoveryRouter();
+
+        const options = {
+            info: {
+                version: '1.0.0',
+                title: 'Gateway Consumer Node',
+                description: 'Docs for GCN',
+                contact: {
+                    name: 'Samudai',
+                    url: 'https://samudai.xyz',
+                    email: 'hi@samudai.xyz',
+                },
+            },
+            baseDir: __dirname,
+            // Glob pattern to find your jsdoc files (multiple patterns can be added in an array)
+            filesPattern: ['../controllers/**/*.ts', '../controllers/**/utils/*.ts'],
+            // URL where SwaggerUI will be rendered
+            swaggerUIPath: '/docs',
+            // Expose OpenAPI UI
+            exposeSwaggerUI: true,
+            // Expose Open API JSON Docs documentation in `apiDocsPath` path.
+            exposeApiDocs: false,
+            // Open API JSON Docs endpoint.
+            apiDocsPath: '/v3/api-docs',
+            // Set non-required fields as nullable by default
+            notRequiredAsNullable: false,
+            // You can customize your UI options.
+            // you can extend swagger-ui-express config. You can checkout an example of this
+            // in the `example/configuration/swaggerOptions.js`
+            swaggerUiOptions: {},
+            // multiple option in case you want more that one instance
+            multiple: true,
+        };
+        expressJSDocSwagger(this.app)(options);
 
         this.app.get('/health', (req, res) => {
             res.send('Gateway Consumer is running!');

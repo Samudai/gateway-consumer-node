@@ -8,6 +8,15 @@ import { Member } from '../memberController/utils/types';
 import { DAOMember, DAORole, MemberDAOView, TeamMember, TeamMemberResponse } from './utils/types';
 
 export class DAOMemberController {
+    /**
+     * POST /api/dao/member/create
+     * @summary createDAOMember
+     * @tags access
+     * @security BasicAuth
+     * @param {DAOMember} request.body.required - DAOMember type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createDAOMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member: DAOMember = req.body.member;
@@ -20,6 +29,17 @@ export class DAOMemberController {
         }
     };
 
+    /**
+     * GET /api/dao/member/list/{daoId}
+     * @summary getDAOMember
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @param {string} query.query.required  - Enter a query
+     * @param {string} page.query.required  - Enter a page
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getDAOMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -64,6 +84,16 @@ export class DAOMemberController {
         }
     };
 
+    /**
+     * DELETE /api/dao/member/delete/{daoId}/{memberId}
+     * @summary deleteDAOMember
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter an daoId
+     * @param {string} memberId.path - Enter an memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteDAOMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -76,6 +106,15 @@ export class DAOMemberController {
         }
     };
 
+    /**
+     * POST /api/dao/member/createbulk
+     * @summary createBulkDAOMember
+     * @tags dao
+     * @security BasicAuth
+     * @param {array<string>} request.body.required - members Array
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createBulkDAOMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             // const memberTemp = {
@@ -91,6 +130,15 @@ export class DAOMemberController {
         }
     };
 
+    /**
+     * GET /api/dao/member/getalluuid/{daoId}
+     * @summary listmemberforDAOUUID
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listmemberforDAOUUID = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -101,6 +149,16 @@ export class DAOMemberController {
         }
     };
 
+    /**
+     * GET /api/dao/member/team/{daoId}/{memberId}
+     * @summary getTeamMemberInfo
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getTeamMemberInfo = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;

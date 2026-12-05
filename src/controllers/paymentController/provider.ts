@@ -5,6 +5,15 @@ import { AddSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../../li
 import { Provider } from './utils/types';
 
 export class ProviderController {
+    /**
+     * POST /api/provider/create
+     * @summary create
+     * @tags provider
+     * @security BasicAuth
+     * @param {Provider} request.body.required - Provider type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const provider: Provider = req.body.provider;
@@ -17,6 +26,15 @@ export class ProviderController {
         }
     };
 
+    /**
+     * GET /api/provider/get/dao/{daoId}
+     * @summary getProviderForDAO
+     * @tags provider
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getProviderForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -32,6 +50,15 @@ export class ProviderController {
         }
     };
 
+    /**
+     * POST /api/provider/update
+     * @summary updateProvider
+     * @tags provider
+     * @security BasicAuth
+     * @param {Provider} request.body.required - Provider type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateProvider = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const provider: Provider = req.body.provider;
@@ -44,6 +71,15 @@ export class ProviderController {
         }
     };
 
+    /**
+     * GET /api/provider/delete/{providerId}
+     * @summary deleteProvider
+     * @tags provider
+     * @security BasicAuth
+     * @param {string} providerId.path - Enter a providerId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteProvider = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const providerId = req.params.providerId;
@@ -54,6 +90,14 @@ export class ProviderController {
         }
     };
 
+    /**
+     * GET /api/chain/list
+     * @summary getChainList
+     * @tags provider
+     * @security BasicAuth
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getChainList = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const response = await axios.get(`${process.env.SERVICE_MEMBER}/chain/list`);
@@ -63,6 +107,15 @@ export class ProviderController {
         }
     };
 
+    /**
+     * GET /api/provider/get/default/{daoId}
+     * @summary getDAODefaultProvider
+     * @tags provider
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getDAODefaultProvider = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -73,6 +126,22 @@ export class ProviderController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} updateDefPro
+     * @property {string} dao_id - The dao_id
+     * @property {string} provider_id - The provider_id
+     */
+
+    /**
+     * POST /api/provider/update
+     * @summary updateDefaultProvider
+     * @tags provider
+     * @security BasicAuth
+     * @param {updateDefPro} request.body.required - updateDefPro type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateDefaultProvider = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.body.daoId;

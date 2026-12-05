@@ -16,6 +16,11 @@ export interface IExtras {
     [key: string]: any;
 }
 
+/**
+ * Project Type
+ * @typedef {Project} Project
+ *
+ */
 export type Project = {
     project_id?: string;
     link_id: string;
@@ -48,6 +53,11 @@ export type Project = {
     updated_at?: string;
 };
 
+/**
+ * ProjectFile Type
+ * @typedef {ProjectFile} ProjectFile
+ *
+ */
 export type ProjectFile = {
     project_file_id: string;
     folder_id: string;
@@ -59,6 +69,11 @@ export type ProjectFile = {
     updated_at?: string;
 };
 
+/**
+ * Task Type
+ * @typedef {Task} Task
+ *
+ */
 export type Task = {
     task_id: string;
     project_id: string;
@@ -91,13 +106,23 @@ export type Task = {
     discussion_id?: string;
 };
 
+/**
+ * GithubPR Type
+ * @typedef {GithubPR} GithubPR
+ *
+ */
 export type GithubPR = {
     id: string;
     title: string;
     html_url: string;
     state: string;
-}
+};
 
+/**
+ * Payout Type
+ * @typedef {Payout} Payout
+ *
+ */
 export type Payout = {
     id: string;
     name: string;
@@ -110,6 +135,11 @@ export type Payout = {
     completed: boolean;
 };
 
+/**
+ * TaskFile Type
+ * @typedef {TaskFile} TaskFile
+ *
+ */
 export type TaskFile = {
     task_file_id: string;
     task_id: string;
@@ -121,6 +151,11 @@ export type TaskFile = {
     updated_at?: string;
 };
 
+/**
+ * SubTask Type
+ * @typedef {SubTask} SubTask
+ *
+ */
 export type SubTask = {
     subtask_id: string;
     task_id: string;
@@ -131,6 +166,11 @@ export type SubTask = {
     updated_at?: string;
 };
 
+/**
+ * Comment Type
+ * @typedef {Comment} Comment
+ *
+ */
 export type Comment = {
     id: string;
     link_id: string;
@@ -146,6 +186,11 @@ export type Comment = {
     updated_at?: string;
 };
 
+/**
+ * TaskAssign Type
+ * @typedef {TaskAssign} TaskAssign
+ *
+ */
 export type TaskAssign = {
     type: string;
     task_id: string;
@@ -154,23 +199,42 @@ export type TaskAssign = {
     updated_by: string;
 };
 
+/**
+ * DAODetail Type
+ * @typedef {DAODetail} DAODetail
+ *
+ */
 export type DAODetail = {
     dao_id: string;
     roles: string[];
 };
 
+/**
+ * Pagination Type
+ * @typedef {Pagination} Pagination
+ *
+ */
 export type Pagination = {
     offset: number;
     limit: number;
 };
 
+/**
+ * ProjectColumn Type
+ * @typedef {ProjectColumn} ProjectColumn
+ *
+ */
 export type ProjectColumn = {
     column_id: number;
     name: string;
 };
 
+/**
+ * ProjectResponse Type
+ * @typedef {ProjectResponse} ProjectResponse
+ *
+ */
 //Responses
-
 export type ProjectResponse = {
     project_id?: string;
     link_id: string;
@@ -212,6 +276,11 @@ export type ProjectResponse = {
     updated_at?: string;
 };
 
+/**
+ * TaskResponse Type
+ * @typedef {TaskResponse} TaskResponse
+ *
+ */
 export type TaskResponse = {
     task_id: string;
     project_id: string;
@@ -247,6 +316,11 @@ export type TaskResponse = {
     updated_at?: string;
 };
 
+/**
+ * TaskFormResponse Type
+ * @typedef {TaskFormResponse} TaskFormResponse
+ *
+ */
 export type TaskFormResponse = {
     response_id: string;
     project_id: string;
@@ -265,12 +339,22 @@ export type TaskFormResponse = {
     updated_at?: string;
 };
 
+/**
+ * UpdateResponseColumn Type
+ * @typedef {UpdateResponseColumn} UpdateResponseColumn
+ *
+ */
 export type UpdateResponseColumn = {
     response_id: string;
     col: number;
     updated_by: string;
 };
 
+/**
+ * AssignResponse Type
+ * @typedef {AssignResponse} AssignResponse
+ *
+ */
 export type AssignResponse = {
     type: ApplicantType;
     response_id: string;
@@ -279,6 +363,11 @@ export type AssignResponse = {
     updated_by: string;
 };
 
+/**
+ * UpdateResponsePosition Type
+ * @typedef {UpdateResponsePosition} UpdateResponsePosition
+ *
+ */
 export type UpdateResponsePosition = {
     response_id: string;
     position: number;
@@ -286,6 +375,11 @@ export type UpdateResponsePosition = {
     project_id: string;
 };
 
+/**
+ * UpdateProjectPinned Type
+ * @typedef {UpdateProjectPinned} UpdateProjectPinned
+ *
+ */
 export type UpdateProjectPinned = {
     project_id: string;
     pinned: boolean;
@@ -293,6 +387,11 @@ export type UpdateProjectPinned = {
     link_id: string;
 };
 
+/**
+ * FileFolder Type
+ * @typedef {FileFolder} FileFolder
+ *
+ */
 export type FileFolder = {
     folder_id: string;
     project_id: string;
@@ -306,6 +405,11 @@ export type FileFolder = {
     updated_at?: string;
 };
 
+/**
+ * TaskCredentials Type
+ * @typedef {TaskCredentials} TaskCredentials
+ *
+ */
 export type TaskCredentials = {
     task_id: string;
     member_id: string;

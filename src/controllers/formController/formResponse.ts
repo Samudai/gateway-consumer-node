@@ -10,6 +10,16 @@ import { FormResponse } from './utils/types';
 
 export class FormResponseController {
     magicNumber: number = 65536;
+
+    /**
+     * POST /api/form/deal/response/create
+     * @summary createForm
+     * @tags form
+     * @security BasicAuth
+     * @param {FormResponse} request.body.required
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createResponse = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const formResponse: FormResponse = req.body.response;
@@ -66,6 +76,15 @@ export class FormResponseController {
         }
     };
 
+    /**
+     * GET /api/form/deal/response/get/{responseId}
+     * @summary getFormResponse
+     * @tags form
+     * @security BasicAuth
+     * @param {string} responseId.path - Enter a responseId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getFormResponse = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/response/${req.params.responseId}`);
@@ -75,6 +94,15 @@ export class FormResponseController {
         }
     };
 
+    /**
+     * GET /api/form/deal/response/getbyform/{formId}
+     * @summary getFormResponseForForm
+     * @tags form
+     * @security BasicAuth
+     * @param {string} formId.path - Enter a formId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getFormResponseForForm = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const form_id = req.params.formId;
@@ -86,6 +114,15 @@ export class FormResponseController {
         }
     };
 
+    /**
+     * GET /api/form/deal/response/getbydao/{daoId}
+     * @summary getResponseByDAOId
+     * @tags form
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getResponseByDAOId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -101,6 +138,15 @@ export class FormResponseController {
         }
     };
 
+    /**
+     * DELETE /api/form/deal/response/delete/{responseId}
+     * @summary deleteResponse
+     * @tags form
+     * @security BasicAuth
+     * @param {string} responseId.path - Enter a responseId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteResponse = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const response_id = req.params.responseId;

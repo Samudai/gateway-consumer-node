@@ -10,6 +10,15 @@ type OpportunityResponse = {
 };
 
 export class JobsController {
+    /**
+     * POST /api/jobs/create
+     * @summary createJob
+     * @tags jobs
+     * @security BasicAuth
+     * @param {Opportunity} request.body.required
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const opportunity: Opportunity = req.body.opportunity;
@@ -22,6 +31,15 @@ export class JobsController {
         }
     };
 
+    /**
+     * POST /api/jobs/update
+     * @summary updateJob
+     * @tags jobs
+     * @security BasicAuth
+     * @param {Opportunity} request.body.required
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const opportunity: Opportunity = req.body.opportunity;
@@ -34,6 +52,15 @@ export class JobsController {
         }
     };
 
+    /**
+     * GET /api/jobs/get/{jobId}
+     * @summary getJob
+     * @tags jobs
+     * @security BasicAuth
+     * @param {string} jobId.path - Enter a jobId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/job/${req.params.jobId}`);
@@ -46,6 +73,16 @@ export class JobsController {
         }
     };
 
+    /**
+     * GET /api/jobs/getjobsbymember/{memberId}
+     * @summary getJobCreatedByMember
+     * @tags jobs
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @param {string} page.query.required - Enter a page no.
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getJobCreatedByMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
@@ -64,6 +101,16 @@ export class JobsController {
         }
     };
 
+    /**
+     * GET /api/jobs/list/{daoId}
+     * @summary getJobsForDAO
+     * @tags jobs
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @param {string} page.query.required - Enter a page no.
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getJobsForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
@@ -82,6 +129,15 @@ export class JobsController {
         }
     };
 
+    /**
+     * GET /api/jobs/publiclist
+     * @summary getPublicJobs
+     * @tags jobs
+     * @security BasicAuth
+     * @param {string} page.query.required - Enter a page no.
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getPublicJobs = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const page: string = req.query.page ? (req.query.page as string) : '1';
@@ -100,6 +156,15 @@ export class JobsController {
         }
     };
 
+    /**
+     * DELETE /api/jobs/delete/{jobId}
+     * @summary deleteJob
+     * @tags jobs
+     * @security BasicAuth
+     * @param {string} jobId.path - Enter a jobId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_JOB}/job/delete/${req.params.jobId}`);
@@ -109,6 +174,22 @@ export class JobsController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} listProTas
+     * @property {Array<string>} userDAOIds.required - The userDAOIds
+     * @property {JobFilter} filter.required - The filter
+     */
+
+    /**
+     * POST /api/jobs/list/projects/member
+     * @summary listProjectJobsForMember
+     * @tags jobs
+     * @security BasicAuth
+     * @param {listProTas} request.body.required
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     listProjectJobsForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const user_dao_ids: string[] = req.body.userDAOIds;
@@ -126,6 +207,15 @@ export class JobsController {
         }
     };
 
+    /**
+     * POST /api/jobs/list/tasks/member
+     * @summary listProjectJobsForMember
+     * @tags jobs
+     * @security BasicAuth
+     * @param {listProTas} request.body.required
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     listTaskJobsForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const user_dao_ids: string[] = req.body.userDAOIds;

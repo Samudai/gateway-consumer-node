@@ -5,6 +5,15 @@ import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../..
 import { Comment } from './utils/types';
 
 export class CommentsController {
+    /**
+     * POST /api/comment/create
+     * @summary createComment
+     * @tags comment
+     * @security BasicAuth
+     * @param {Comment} request.body.required - Comment type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createComment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const comment: Comment = req.body.comment;
@@ -19,6 +28,15 @@ export class CommentsController {
         }
     };
 
+    /**
+     * GET /api/comment/list/{linkId}
+     * @summary listComment
+     * @tags comment
+     * @security BasicAuth
+     * @param {string} linkId.path - Enter a linkId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listComment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { linkId } = req.params;
@@ -31,6 +49,15 @@ export class CommentsController {
         }
     };
 
+    /**
+     * POST /api/comment/update
+     * @summary updateComment
+     * @tags comment
+     * @security BasicAuth
+     * @param {Comment} request.body.required - Comment type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateComment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const comment: Comment = req.body.comment;
@@ -45,6 +72,15 @@ export class CommentsController {
         }
     };
 
+    /**
+     * DELETE /api/comment/delete/{commentId}
+     * @summary deleteComment
+     * @tags comment
+     * @security BasicAuth
+     * @param {string} commentId.path - Enter a commentId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteComment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const { commentId } = req.params;

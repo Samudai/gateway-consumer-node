@@ -7,6 +7,15 @@ import { Project } from '../projectController/utils/types';
 import { Form } from './utils/types';
 
 export class FormController {
+    /**
+     * POST /api/form/deal/create
+     * @summary createForm
+     * @tags form
+     * @security BasicAuth
+     * @param {Form} request.body.required
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createForm = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const form: Form = req.body.form;
@@ -43,6 +52,15 @@ export class FormController {
         }
     };
 
+    /**
+     * POST /api/form/deal/update
+     * @summary updateForm
+     * @tags form
+     * @security BasicAuth
+     * @param {Form} request.body.required
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateForm = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const form: Form = req.body.form;
@@ -55,6 +73,15 @@ export class FormController {
         }
     };
 
+    /**
+     * GET /api/form/deal/get/dao/{daoId}
+     * @summary getFormByDAO
+     * @tags form
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getFormByDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.params.daoId;
@@ -65,6 +92,15 @@ export class FormController {
         }
     };
 
+    /**
+     * DELETE /api/form/deal/delete/{formId}
+     * @summary deleteForm
+     * @tags form
+     * @security BasicAuth
+     * @param {string} formId.path - Enter a formId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteForm = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const form_id = req.params.formId;
@@ -75,6 +111,15 @@ export class FormController {
         }
     };
 
+    /**
+     * GET /api/form/deal/get/{formId}
+     * @summary getFormById
+     * @tags form
+     * @security BasicAuth
+     * @param {string} formId.path - Enter a formId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getFormById = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const form_id = req.params.formId;
@@ -85,6 +130,14 @@ export class FormController {
         }
     };
 
+    /**
+     * GET /api/form/deal/support
+     * @summary getSupportQuestions
+     * @tags form
+     * @security BasicAuth
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getSupportQuestions = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const response = await axios.get(`${process.env.SERVICE_FORMS}/deal/questions/support`);

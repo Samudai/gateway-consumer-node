@@ -1,3 +1,8 @@
+/**
+ * TwitterResponse Type
+ * @typedef {TwitterResponse} TwitterResponse
+ *
+ */
 export type TwitterResponse = {
     id: string;
     name: string;

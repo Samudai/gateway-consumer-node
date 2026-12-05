@@ -5,6 +5,15 @@ import { CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { Activity } from './utils/types';
 
 export class ActivityController {
+    /**
+     * POST /api/activity/add
+     * @summary createActivity
+     * @tags activity
+     * @security BasicAuth
+     * @param {Activity} request.body.required - Activity type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createActivity = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const activity: Activity = req.body.activity;
@@ -18,6 +27,15 @@ export class ActivityController {
         }
     };
 
+    /**
+     * GET /api/activity/dao/{daoId}
+     * @summary getActivityByDAO
+     * @tags activity
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - Activity success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getActivityByDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -28,6 +46,16 @@ export class ActivityController {
         }
     };
 
+    /**
+     * GET /api/activity/action/{daoId}/{action}
+     * @summary getActivitybyActionForDAO
+     * @tags activity
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @param {string} action.path - Enter an Action
+     * @return {object} 200 - Activity success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getActivitybyActionForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -39,6 +67,16 @@ export class ActivityController {
         }
     };
 
+    /**
+     * GET /api/activity/member/{daoId}/{memberId}
+     * @summary getActivitybyMemberForDAO
+     * @tags activity
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @param {string} memberId.path - Enter a Member Id
+     * @return {object} 200 - Activity success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getActivitybyMemberForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -50,6 +88,16 @@ export class ActivityController {
         }
     };
 
+    /**
+     * GET /api/activity/visibility/{daoId}/{visibility}
+     * @summary getActivityByVisibility
+     * @tags activity
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @param {string} visibility.path - Enter visibility - enum:PUBLIC,PRIVATE
+     * @return {object} 200 - Activity success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getActivityByVisibility = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const visibility = req.params.visibility;
@@ -63,6 +111,15 @@ export class ActivityController {
         }
     };
 
+    /**
+     * GET /api/activity/project/{projectId}
+     * @summary getActivityByProject
+     * @tags activity
+     * @security BasicAuth
+     * @param {string} projectId.path - Enter a project id
+     * @return {object} 200 - Activity success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getActivityByProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const projectId = req.params.projectId;
@@ -73,6 +130,15 @@ export class ActivityController {
         }
     };
 
+    /**
+     * GET /api/activity/task/{taskId}
+     * @summary getActivityByTask
+     * @tags activity
+     * @security BasicAuth
+     * @param {string} taskId.path - Enter a task id
+     * @return {object} 200 - Activity success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getActivityByTask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const taskId = req.params.taskId;
@@ -83,6 +149,15 @@ export class ActivityController {
         }
     };
 
+    /**
+     * GET /api/activity/discussion/{discussionId}
+     * @summary getDiscussionActivity
+     * @tags activity
+     * @security BasicAuth
+     * @param {string} discussionId.path - Enter a discussion id
+     * @return {object} 200 - Activity success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getDiscussionActivity = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const discussionId = req.params.discussionId;
@@ -93,6 +168,15 @@ export class ActivityController {
         }
     };
 
+    /**
+     * GET /api/activity/get/member/{memberId}
+     * @summary getActivityForMember
+     * @tags activity
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a member id
+     * @return {object} 200 - Activity success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getActivityForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;

@@ -6,6 +6,23 @@ export class GithubController {
     serviceGithub = `${process.env.SERVICE_PLUGIN}/plugins/github`;
     serviceGithubApp = `${process.env.SERVICE_PLUGIN}/plugins/githubapp`;
 
+    /**
+     * A type
+     * @typedef {object} authGit
+     * @property {string} member_id - The member_id
+     * @property {string} code - The code
+     * @property {string} redirectUri - The redirectUri
+     */
+
+    /**
+     * POST /api/plugin/github/auth
+     * @summary auth
+     * @tags plugin
+     * @security BasicAuth
+     * @param {authGit} request.body.required - authGit type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     auth = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.body.member_id;
@@ -70,6 +87,26 @@ export class GithubController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} appAuth
+     * @property {string} dao_id - The dao_id
+     * @property {string} code - The code
+     * @property {number} installation_id - The installation_id
+     * @property {string} setup_action - The setup_action
+     * @property {string} state - The state
+     * @property {string} redirectUri - The redirectUri
+     */
+
+    /**
+     * POST /api/plugin/githubapp/auth
+     * @summary appauth
+     * @tags plugin
+     * @security BasicAuth
+     * @param {appAuth} request.body.required - appAuth type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     appauth = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.body.dao_id;
@@ -106,6 +143,15 @@ export class GithubController {
         }
     };
 
+    /**
+     * GET /api/plugin/github/exists/{memberId}
+     * @summary memberExists
+     * @tags plugin
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     memberExists = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.params.memberId;
@@ -129,6 +175,15 @@ export class GithubController {
         }
     };
 
+    /**
+     * GET /api/plugin/githubapp/exists/{daoId}
+     * @summary daoExists
+     * @tags plugin
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     daoExists = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.params.daoId;
@@ -152,6 +207,15 @@ export class GithubController {
         }
     };
 
+    /**
+     * GET /api/plugin/githubapp/getrepos/{daoId}
+     * @summary getRepos
+     * @tags plugin
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getRepos = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.params.daoId;
@@ -175,6 +239,22 @@ export class GithubController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} fechIss
+     * @property {string} dao_id.required - The dao_id
+     * @property {Array<string>} github_repos - The github_repos
+     */
+
+    /**
+     * POST /api/plugin/githubapp/fetchissues
+     * @summary fetchIssues
+     * @tags plugin
+     * @security BasicAuth
+     * @param {fechIss} request.body.required - fechIss type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     fetchIssues = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.body.dao_id;
@@ -202,6 +282,15 @@ export class GithubController {
         }
     };
 
+    /**
+     * POST /api/plugin/githubapp/fetchpullrequests
+     * @summary fetchPullRequests
+     * @tags plugin
+     * @security BasicAuth
+     * @param {fechIss} request.body.required - fechIss type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     fetchPullRequests = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.body.dao_id;
@@ -229,6 +318,15 @@ export class GithubController {
         }
     };
 
+    /**
+     * DELETE /api/plugin/github/delete/{memberId}
+     * @summary deleteGithubForMember
+     * @tags plugin
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteGithubForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.params.memberId;
@@ -252,6 +350,15 @@ export class GithubController {
         }
     };
 
+    /**
+     * DELETE /api/plugin/githubapp/delete/{daoId}
+     * @summary deleteGithubApp
+     * @tags plugin
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteGithubApp = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id = req.params.daoId;

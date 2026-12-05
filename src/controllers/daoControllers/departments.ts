@@ -5,6 +5,22 @@ import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Res
 import { DAOOnboardingFlowStep } from '../../utils/enums';
 
 export class DAODepartmentController {
+    /**
+     * A type
+     * @typedef {object} createDepartmentOnboarding
+     * @property {string} dao_id.required - The dao_id
+     * @property {Array<string>} departments.required - The departments
+     */
+
+    /**
+     * POST /api/dao/department/onboarding/createbulk
+     * @summary createDepartmentOnboarding
+     * @tags dao
+     * @security BasicAuth
+     * @param {createDepartmentOnboarding} request.body.required - createDepartmentOnboarding type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createDepartmentOnboarding = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.body.daoId;
@@ -28,6 +44,22 @@ export class DAODepartmentController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} createDepartment
+     * @property {string} dao_id.required - The dao_id
+     * @property {string} department.required - The departments
+     */
+
+    /**
+     * POST /api/dao/department/create
+     * @summary createDepartment
+     * @tags dao
+     * @security BasicAuth
+     * @param {createDepartment} request.body.required - createDepartment type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createDepartment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.body.daoId;
@@ -42,6 +74,15 @@ export class DAODepartmentController {
         }
     };
 
+    /**
+     * GET /api/dao/department/get/{daoId}
+     * @summary listDepartmentForDAO
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listDepartmentForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;
@@ -52,6 +93,15 @@ export class DAODepartmentController {
         }
     };
 
+    /**
+     * DELETE /api/dao/department/get/{daoId}
+     * @summary deleteDepartment
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} departmentId.path - Enter a departmentId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteDepartment = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const departmentId = req.params.departmentId;

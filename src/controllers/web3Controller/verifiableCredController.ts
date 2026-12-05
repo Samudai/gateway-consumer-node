@@ -4,6 +4,24 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 
 export class VerifiableCredController {
+    /**
+     * A type
+     * @typedef {object} addVerC
+     * @property {string} memberId - The memberId
+     * @property {string} did - The did
+     * @property {string} streamId - The streamId
+     * @property {string} verifiableCredential - The verifiableCredential
+     */
+
+    /**
+     * POST /api/web3/verifiablecred/add
+     * @summary addVerifiableCred
+     * @tags web3
+     * @security BasicAuth
+     * @param {addVerC} request.body.required - addVerC type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     addVerifiableCred = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.body.memberId;
@@ -22,6 +40,15 @@ export class VerifiableCredController {
         }
     };
 
+    /**
+     * GET /api/web3/verifiablecred/get/{memberId}
+     * @summary getVerifiableCred
+     * @tags web3
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getVerifiableCred = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id: string = req.params.memberId;

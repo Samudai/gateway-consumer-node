@@ -7,6 +7,15 @@ import { FetchMemberType } from '../memberController/utils/enums';
 import { MemberDiscord } from '../memberController/utils/types';
 
 export class DiscordController {
+    /**
+     * GET /api/discord/get/events/byguild/{guildId}
+     * @summary getEventsByGuildId
+     * @tags discord
+     * @security BasicAuth
+     * @param {string} guildId.path - Enter a guildId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getEventsByGuildId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const guildId: string = req.params.guildId;
@@ -17,6 +26,15 @@ export class DiscordController {
         }
     };
 
+    /**
+     * GET /api/discord/get/events/bymember/{memberId}
+     * @summary getEventsByMemberId
+     * @tags discord
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getEventsByMemberId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -39,6 +57,15 @@ export class DiscordController {
         }
     };
 
+    /**
+     * GET /api/discord/get/guilds/{memberId}
+     * @summary getMemberGuildsForOnboarding
+     * @tags discord
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getMemberGuildsForOnboarding = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.params.memberId;

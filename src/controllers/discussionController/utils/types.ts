@@ -1,6 +1,11 @@
 import { IMember } from '../../projectController/utils/types';
 import { DiscussionCategory, MessageType } from './enums';
 
+/**
+ * Discussion Type
+ * @typedef {Discussion} Discussion
+ *
+ */
 export type Discussion = {
     discussion_id?: string;
     dao_id: string;
@@ -19,6 +24,11 @@ export type Discussion = {
     updated_at?: string;
 };
 
+/**
+ * Participant Type
+ * @typedef {Participant} Participant
+ *
+ */
 export type Participant = {
     id: number;
     discussion_id: string;
@@ -27,6 +37,11 @@ export type Participant = {
     created_at?: string;
 };
 
+/**
+ * Message Type
+ * @typedef {Message} Message
+ *
+ */
 export type Message = {
     message_id: string;
     discussion_id: string;
@@ -41,6 +56,11 @@ export type Message = {
     updated_at?: string;
 };
 
+/**
+ * MessageResponse Type
+ * @typedef {MessageResponse} MessageResponse
+ *
+ */
 export type MessageResponse = {
     message_id: string;
     discussion_id: string;
@@ -56,6 +76,12 @@ export type MessageResponse = {
     created_at?: string;
     updated_at?: string;
 };
+
+/**
+ * DiscussionResponse Type
+ * @typedef {DiscussionResponse} DiscussionResponse
+ *
+ */
 export type DiscussionResponse = {
     discussion_id: string;
     dao_id: string;

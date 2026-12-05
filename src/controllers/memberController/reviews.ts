@@ -4,6 +4,15 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { CreateSuccess, DeleteSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 
 export class MemberReviewController {
+    /**
+     * POST /api/member/review/create
+     * @summary createReview
+     * @tags member
+     * @security BasicAuth
+     * @param {string} request.body.required - createReview type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createReview = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const review = req.body.review;
@@ -16,6 +25,15 @@ export class MemberReviewController {
         }
     };
 
+    /**
+     * GET /api/member/review/get/{memberId}
+     * @summary listReview
+     * @tags member
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listReview = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -26,6 +44,15 @@ export class MemberReviewController {
         }
     };
 
+    /**
+     * GET /api/member/review/get/{reviewerId}
+     * @summary listByReviewerId
+     * @tags member
+     * @security BasicAuth
+     * @param {string} reviewerId.path - Enter a reviewerId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listByReviewerId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const reviewerId = req.params.reviewerId;
@@ -36,6 +63,15 @@ export class MemberReviewController {
         }
     };
 
+    /**
+     * DELETE /api/member/review/delete/{reviewId}
+     * @summary deleteReview
+     * @tags member
+     * @security BasicAuth
+     * @param {string} reviewerId.path - Enter a reviewerId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteReview = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const reviewId = req.params.reviewId;

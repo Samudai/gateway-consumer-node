@@ -4,6 +4,11 @@ export interface MemberSocial {
     [key: string]: string;
 }
 
+/**
+ * Member Type
+ * @typedef {Member} Member
+ *
+ */
 // Member
 export type Member = {
     member_id: string;
@@ -27,6 +32,11 @@ export type Member = {
     updated_at?: string;
 };
 
+/**
+ * MemberResponse Type
+ * @typedef {MemberResponse} MemberResponse
+ *
+ */
 export type MemberResponse = {
     member_id: string;
     username: string;
@@ -55,6 +65,11 @@ export type MemberResponse = {
     updated_at?: string;
 };
 
+/**
+ * MemberDiscord Type
+ * @typedef {MemberDiscord} MemberDiscord
+ *
+ */
 // MemberDiscord
 export type MemberDiscord = {
     discord_user_id: string;
@@ -72,6 +87,11 @@ export type MemberDiscord = {
     verified: boolean;
 };
 
+/**
+ * Wallet Type
+ * @typedef {Wallet} Wallet
+ *
+ */
 //Wallets
 export type Wallet = {
     id: string;
@@ -81,6 +101,11 @@ export type Wallet = {
     default: boolean;
 };
 
+/**
+ * Chain Type
+ * @typedef {Chain} Chain
+ *
+ */
 export type Chain = {
     id: string;
     network: string;
@@ -90,6 +115,11 @@ export type Chain = {
     currency: string;
 };
 
+/**
+ * WalletView Type
+ * @typedef {WalletView} WalletView
+ *
+ */
 export type WalletView = {
     wallet_id: string;
     wallet_address: string;
@@ -97,8 +127,12 @@ export type WalletView = {
     default: boolean;
 };
 
+/**
+ * Social Type
+ * @typedef {Social} Social
+ *
+ */
 //Socials
-
 export type Social = {
     id: string;
     member_id: string;
@@ -109,6 +143,11 @@ export type Social = {
     updated_at?: string;
 };
 
+/**
+ * Onboarding Type
+ * @typedef {Onboarding} Onboarding
+ *
+ */
 export type Onboarding = {
     member_id: string;
     admin: boolean;
@@ -116,10 +155,20 @@ export type Onboarding = {
     invite_code: string;
 };
 
+/**
+ * MemberFilter Type
+ * @typedef {MemberFilter} MemberFilter
+ *
+ */
 export type MemberFilter = {
     skills: string[];
 };
 
+/**
+ * ConnectionRequest Type
+ * @typedef {ConnectionRequest} ConnectionRequest
+ *
+ */
 //Connections
 export type ConnectionRequest = {
     id: string;
@@ -131,6 +180,11 @@ export type ConnectionRequest = {
     updated_at?: string;
 };
 
+/**
+ * Connection Type
+ * @typedef {Connection} Connection
+ *
+ */
 export type Connection = {
     member: Member;
     id: string;
@@ -139,8 +193,12 @@ export type Connection = {
     status: InviteStatus;
 };
 
+/**
+ * Clan Type
+ * @typedef {Clan} Clan
+ *
+ */
 //Clans
-
 export type Clan = {
     clan_id: string;
     name: string;
@@ -152,6 +210,11 @@ export type Clan = {
     updated_at?: string;
 };
 
+/**
+ * ClanMember Type
+ * @typedef {ClanMember} ClanMember
+ *
+ */
 export type ClanMember = {
     clan_id: string;
     member_id: string;
@@ -163,6 +226,11 @@ export type ClanMember = {
     created_at?: string;
 };
 
+/**
+ * ClanView Type
+ * @typedef {ClanView} ClanView
+ *
+ */
 export type ClanView = {
     clan_id: string;
     name: string;
@@ -176,6 +244,11 @@ export type ClanView = {
     updated_at?: string;
 };
 
+/**
+ * ClanInvite Type
+ * @typedef {ClanInvite} ClanInvite
+ *
+ */
 export type ClanInvite = {
     id: string;
     clan_id: string;
@@ -188,23 +261,43 @@ export type ClanInvite = {
     updated_at?: string;
 };
 
+/**
+ * ClanMemberInfo Type
+ * @typedef {ClanMemberInfo} ClanMemberInfo
+ *
+ */
 export type ClanMemberInfo = {
     member_id: string;
     username: string;
     profile_picture: string;
 };
 
+/**
+ * ClanProjectInfo Type
+ * @typedef {ClanProjectInfo} ClanProjectInfo
+ *
+ */
 export type ClanProjectInfo = {
     project_id: string;
     title: string;
     progress?: number;
 };
 
+/**
+ * ClanBountyInfo Type
+ * @typedef {ClanBountyInfo} ClanBountyInfo
+ *
+ */
 export type ClanBountyInfo = {
     value: number;
     data: number[];
 };
 
+/**
+ * ClanResponse Type
+ * @typedef {ClanResponse} ClanResponse
+ *
+ */
 export type ClanResponse = {
     clan_id: string;
     name: string;
@@ -231,11 +324,21 @@ export type ClanResponse = {
     updated_at?: string;
 };
 
+/**
+ * MemberFetch Type
+ * @typedef {MemberFetch} MemberFetch
+ *
+ */
 export type MemberFetch = {
     type: FetchMemberType;
     value: string;
 };
 
+/**
+ * GuildForMember Type
+ * @typedef {GuildForMember} GuildForMember
+ *
+ */
 export type GuildForMember = {
     id: string;
     bot: boolean;
@@ -249,6 +352,11 @@ export type GuildForMember = {
     guild_data: GuildData[];
 };
 
+/**
+ * GuildData Type
+ * @typedef {GuildData} GuildData
+ *
+ */
 export type GuildData = {
     id: string;
     name: string;
@@ -264,17 +372,32 @@ export type GuildData = {
     features: string[];
 };
 
+/**
+ * MapDiscordParams Type
+ * @typedef {MapDiscordParams} MapDiscordParams
+ *
+ */
 export type MapDiscordParams = {
     member_id: string;
     guild_info: GuildInfo[];
 };
 
+/**
+ * GuildInfo Type
+ * @typedef {GuildInfo} GuildInfo
+ *
+ */
 export type GuildInfo = {
     guild_id: string;
     discord_roles: string[];
     joined_at: string;
 };
 
+/**
+ * Review Type
+ * @typedef {Review} Review
+ *
+ */
 export type Review = {
     id: string;
     member_id: string;
@@ -283,6 +406,11 @@ export type Review = {
     rating: number;
 };
 
+/**
+ * MemberReviewResponse Type
+ * @typedef {MemberReviewResponse} MemberReviewResponse
+ *
+ */
 export type MemberReviewResponse = {
     id: string;
     member_id: string;
@@ -297,6 +425,11 @@ export type MemberReviewResponse = {
     profile_picture: string;
 };
 
+/**
+ * MemberReward Type
+ * @typedef {MemberReward} MemberReward
+ *
+ */
 export type MemberReward = {
     member_id: string;
     dao_id: string;

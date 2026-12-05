@@ -27,6 +27,15 @@ export class MemberWalletController {
         }
     };
 
+    /**
+     * POST /api/member/wallet/create
+     * @summary createWallet
+     * @tags member
+     * @security BasicAuth
+     * @param {Wallet} request.body.required - Wallet type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createWallet = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const wallet: Wallet = req.body.wallet;
@@ -39,6 +48,15 @@ export class MemberWalletController {
         }
     };
 
+    /**
+     * POST /api/member/wallet/update
+     * @summary updateWallet
+     * @tags member
+     * @security BasicAuth
+     * @param {Wallet} request.body.required - Wallet type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateWallet = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const wallet: Wallet = req.body.wallet;
@@ -51,6 +69,16 @@ export class MemberWalletController {
         }
     };
 
+    /**
+     * DELETE /api/member/wallet/delete/{memberId}/{walletAddress}
+     * @summary deleteWalletForMember
+     * @tags member
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @param {string} walletAddress.path - Enter a walletAddress
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteWalletForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -62,6 +90,15 @@ export class MemberWalletController {
         }
     };
 
+    /**
+     * GET /api/member/wallet/default/{memberId}
+     * @summary getDefaultWallet
+     * @tags member
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getDefaultWallet = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;

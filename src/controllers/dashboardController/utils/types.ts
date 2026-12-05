@@ -1,5 +1,10 @@
 import { WidgetList } from './enums';
 
+/**
+ * Dashboard Type
+ * @typedef {Dashboard} Dashboard
+ *
+ */
 export type Dashboard = {
     dashboard_id?: string;
     dao_id: string;
@@ -12,17 +17,32 @@ export type Dashboard = {
     updated_at?: string;
 };
 
+/**
+ * DefaultDashboard Type
+ * @typedef {DefaultDashboard} DefaultDashboard
+ *
+ */
 export type DefaultDashboard = {
     dashboard_id: string;
     dao_id: string;
     member_id: string;
 };
 
+/**
+ * DashboardName Type
+ * @typedef {DashboardName} DashboardName
+ *
+ */
 export type DashboardName = {
     dashboard_name: string;
     dashboard_id: string;
 };
 
+/**
+ * DashboardWidget Type
+ * @typedef {DashboardWidget} DashboardWidget
+ *
+ */
 export type DashboardWidget = {
     dashboard_widget_id: number;
     dashboard_id: string;
@@ -39,6 +59,11 @@ export type DashboardWidget = {
     updated_at?: string;
 };
 
+/**
+ * DashboardResponse Type
+ * @typedef {DashboardResponse} DashboardResponse
+ *
+ */
 export type DashboardResponse = {
     dashboard_id: string;
     dao_id: string;

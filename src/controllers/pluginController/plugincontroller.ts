@@ -5,6 +5,15 @@ import { PluginType } from './utils/enums';
 import { Plugin } from './utils/types';
 
 export class PluginController {
+    /**
+     * GET /api/plugin/list/dao/{linkId}
+     * @summary getPluginListForDAO
+     * @tags plugin
+     * @security BasicAuth
+     * @param {string} linkId.path - Enter a linkId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getPluginListForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const link_id = req.params.linkId;
@@ -110,6 +119,15 @@ export class PluginController {
         }
     };
 
+    /**
+     * GET /api/plugin/list/member/{memberId}
+     * @summary getPluginListForMember
+     * @tags plugin
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getPluginListForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.params.memberId;

@@ -5,6 +5,15 @@ import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../..
 import { ConnectionRequest } from './utils/types';
 
 export class MemberConnectionController {
+    /**
+     * POST /api/member/connection/create
+     * @summary createConnection
+     * @tags member
+     * @security BasicAuth
+     * @param {Connection} request.body.required - Connection type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createConnection = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const connection = req.body.connection;
@@ -18,6 +27,15 @@ export class MemberConnectionController {
         }
     };
 
+    /**
+     * GET /api/member/connection/sender/{memberId}
+     * @summary listbySender
+     * @tags member
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listbySender = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -28,6 +46,15 @@ export class MemberConnectionController {
         }
     };
 
+    /**
+     * GET /api/member/connection/receiver/{memberId}
+     * @summary listbyReceiver
+     * @tags member
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listbyReceiver = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -38,6 +65,15 @@ export class MemberConnectionController {
         }
     };
 
+    /**
+     * GET /api/member/connection/list/{memberId}
+     * @summary getConnectionsByMemberId
+     * @tags member
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getConnectionsByMemberId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -48,6 +84,15 @@ export class MemberConnectionController {
         }
     };
 
+    /**
+     * POST /api/member/connection/update
+     * @summary updateConnection
+     * @tags member
+     * @security BasicAuth
+     * @param {ConnectionRequest} request.body.required - ConnectionRequest type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateConnection = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const connection: ConnectionRequest = req.body.connection;
@@ -60,6 +105,16 @@ export class MemberConnectionController {
         }
     };
 
+    /**
+     * DELETE /api/member/connection/delete/{senderId}/{receiverId}
+     * @summary deleteConnection
+     * @tags member
+     * @security BasicAuth
+     * @param {string} senderId.path - Enter a senderId
+     * @param {string} receiverId.path - Enter a receiverId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteConnection = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const senderId = req.params.senderId;
@@ -73,6 +128,16 @@ export class MemberConnectionController {
         }
     };
 
+    /**
+     * GET /api/member/connection/status/{viewerId}/{memberId}
+     * @summary getConnectionStatus
+     * @tags member
+     * @security BasicAuth
+     * @param {string} viewerId.path - Enter a viewerId
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getConnectionStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const viewerId = req.params.viewerId;

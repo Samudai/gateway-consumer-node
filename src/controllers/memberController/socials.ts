@@ -5,6 +5,15 @@ import { CreateSuccess, DeleteSuccess, FetchSuccess, UpdateSuccess } from '../..
 import { Social } from './utils/types';
 
 export class MemberSocialsController {
+    /**
+     * POST /api/member/social/create
+     * @summary createMemberSocial
+     * @tags member
+     * @security BasicAuth
+     * @param {Array<Social>} request.body.required - Socials type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createMemberSocial = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const socials: Social[] = req.body.socials;
@@ -25,6 +34,15 @@ export class MemberSocialsController {
         }
     };
 
+    /**
+     * GET /api/member/social/get/{memberId}
+     * @summary getMemberSocial
+     * @tags member
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getMemberSocial = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -35,6 +53,15 @@ export class MemberSocialsController {
         }
     };
 
+    /**
+     * POST /api/member/social/update
+     * @summary updateMemberSocial
+     * @tags member
+     * @security BasicAuth
+     * @param {Array<Social>} request.body.required - Socials type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateMemberSocial = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const socials: Social[] = req.body.socials;
@@ -47,6 +74,15 @@ export class MemberSocialsController {
         }
     };
 
+    /**
+     * DELETE /api/member/social/delete/{socialId}
+     * @summary deleteMemberSocial
+     * @tags member
+     * @security BasicAuth
+     * @param {string} socialId.path - Enter a socialId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteMemberSocial = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const socialId = req.params.socialId;

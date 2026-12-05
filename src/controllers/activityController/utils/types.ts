@@ -1,5 +1,11 @@
 import { ActionType, Visibility } from './enums';
 
+/**
+ * Activity Type
+ * @typedef {Activity} Activity
+ *
+ */
+
 export type Activity = {
     dao_id: string;
     member_id: string;

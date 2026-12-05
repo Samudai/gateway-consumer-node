@@ -22,6 +22,14 @@ export class TagController {
     //   }
     // };
 
+    /**
+     * GET /api/tag/list/job
+     * @summary getTagListForJob
+     * @tags tag
+     * @security BasicAuth
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getTagListForJob = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/tag/list/job`);
@@ -31,6 +39,14 @@ export class TagController {
         }
     };
 
+    /**
+     * GET /api/tag/list/bounty
+     * @summary getTagListForBounty
+     * @tags tag
+     * @security BasicAuth
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getTagListForBounty = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_JOB}/tag/list/bounty`);

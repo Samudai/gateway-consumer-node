@@ -4,6 +4,22 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { AddSuccess } from '../../lib/helper/Responsehandler';
 
 export class OnboardingController {
+    /**
+     * A type
+     * @typedef {object} Onboard
+     * @property {string} linkId.required - The link id
+     * @property {string} stepId.required - The step id
+     * @property {object} value - A value
+     */
+    /**
+     * POST /api/onboarding/add
+     * @summary addStep
+     * @tags activity
+     * @security BasicAuth
+     * @param {Onboard} request.body.required - Onboard type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     addStep = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const link_id: string = req.body.linkId;

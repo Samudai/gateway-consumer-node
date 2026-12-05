@@ -5,6 +5,15 @@ import { AddSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { Analytics } from './utils/types';
 
 export class DAOAnalyticsController {
+    /**
+     * POST /api/dao/analytics/dao/add
+     * @summary addAnalytics
+     * @tags dao
+     * @security BasicAuth
+     * @param {Analytics} request.body.required - Analytics type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     addAnalytics = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const analytics: Analytics = req.body.analytics;
@@ -23,6 +32,15 @@ export class DAOAnalyticsController {
         }
     };
 
+    /**
+     * GET /api/dao/analytics/dao/{daoId}
+     * @summary getAnalyticsForDAO
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} daoId.path - Enter a daoId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getAnalyticsForDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const daoId = req.params.daoId;

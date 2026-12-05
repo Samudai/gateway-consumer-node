@@ -13,6 +13,15 @@ import {
 } from './utils/types';
 
 export class TaskFormResponseController {
+    /**
+     * POST /api/taskformresponse/create
+     * @summary createTaskFormResponse
+     * @tags taskform
+     * @security BasicAuth
+     * @param {TaskFormResponse} request.body.required - TaskFormResponse type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createTaskFormResponse = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const formResponseTask: TaskFormResponse = req.body.formResponseTask;
@@ -25,6 +34,15 @@ export class TaskFormResponseController {
         }
     };
 
+    /**
+     * GET /api/taskformresponse/get/project/{projectId}
+     * @summary getAllResponseForProject
+     * @tags taskform
+     * @security BasicAuth
+     * @param {string} projectId.path.required - Enter a projectId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getAllResponseForProject = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const projectId = req.params.projectId;
@@ -40,6 +58,15 @@ export class TaskFormResponseController {
         }
     };
 
+    /**
+     * GET /api/taskformresponse/get/{responseId}
+     * @summary getTaskFormResponse
+     * @tags taskform
+     * @security BasicAuth
+     * @param {string} responseId.path.required - Enter a responseId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getTaskFormResponse = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const responseId = req.params.responseId;
@@ -62,6 +89,23 @@ export class TaskFormResponseController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} upTFCol
+     * @property {string} response_id.required - The response_id
+     * @property {string} col.required - The col
+     * @property {string} updated_by.required - The updated_by
+     */
+
+    /**
+     * POST /api/taskformresponse/update/column
+     * @summary updateTaskFormResponseColumn
+     * @tags taskform
+     * @security BasicAuth
+     * @param {upTFCol} request.body.required - upTFCol type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateTaskFormResponseColumn = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const response_id = req.body.response_id;
@@ -78,6 +122,15 @@ export class TaskFormResponseController {
         }
     };
 
+    /**
+     * POST /api/taskformresponse/update/column/bulk
+     * @summary updateTaskFormResponseColumnBulk
+     * @tags taskform
+     * @security BasicAuth
+     * @param {Array<UpdateResponseColumn>} request.body.required - UpdateResponseColumn type array
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateTaskFormResponseColumnBulk = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const taskFormResponses: UpdateResponseColumn[] = req.body.taskFormResponses;
@@ -102,6 +155,15 @@ export class TaskFormResponseController {
         }
     };
 
+    /**
+     * POST /api/taskformresponse/update/position
+     * @summary updateTaskFormResponsePosition
+     * @tags taskform
+     * @security BasicAuth
+     * @param {UpdateResponsePosition} request.body.required - UpdateResponsePosition type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateTaskFormResponsePosition = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const updatedPosition: UpdateResponsePosition = req.body.taskResponsePosition;
@@ -117,6 +179,22 @@ export class TaskFormResponseController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} upTFRep
+     * @property {string} discussion_id.required - The discussion_id
+     * @property {string} response_id.required - The response_id
+     */
+
+    /**
+     * POST /api/taskformresponse/update/discussion
+     * @summary updateTaskFormResponseColumn
+     * @tags taskform
+     * @security BasicAuth
+     * @param {upTFRep} request.body.required - upTFRep type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateTaskFormResponseDiscussion = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const discussion_id = req.body.discussion_id;
@@ -131,6 +209,15 @@ export class TaskFormResponseController {
         }
     };
 
+    /**
+     * GET /api/taskformresponse/byformresponse/{formResponseId}
+     * @summary getTaskFormResponsebyFormResponseId
+     * @tags taskform
+     * @security BasicAuth
+     * @param {string} formResponseId.path.required - Enter a formResponseId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getTaskFormResponsebyFormResponseId = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const form_response_id = req.params.formResponseId;

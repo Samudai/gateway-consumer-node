@@ -1,3 +1,8 @@
+/**
+ * UniversalSearchResponse Type
+ * @typedef {UniversalSearchResponse} UniversalSearchResponse
+ *
+ */
 export type UniversalSearchResponse = {
     id: string;
     name: string;

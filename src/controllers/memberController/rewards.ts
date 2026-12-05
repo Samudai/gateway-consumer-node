@@ -5,6 +5,15 @@ import { FetchSuccess, UniversalSuccess } from '../../lib/helper/Responsehandler
 import { MemberReward } from './utils/types';
 
 export class MemberRewardController {
+    /**
+     * POST /api/member/reward/create
+     * @summary createReward
+     * @tags member
+     * @security BasicAuth
+     * @param {MemberReward} request.body.required - MemberReward type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createReward = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const reward: MemberReward = req.body.reward;
@@ -17,6 +26,17 @@ export class MemberRewardController {
         }
     };
 
+    /**
+     * GET /api/member/reward/get/{memberId}
+     * @summary getRewardsForMember
+     * @tags member
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @param {string} dao_id.query - Enter a dao_id query
+     * @param {string} type.query - Enter a type query
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getRewardsForMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const member_id = req.params.memberId;

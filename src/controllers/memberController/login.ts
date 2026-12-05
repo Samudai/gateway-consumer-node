@@ -20,6 +20,24 @@ export class LoginController {
     //     .send(nonce);
     // };
 
+    /**
+     * A type
+     * @typedef {object} loginTyp
+     * @property {string} walletAddress.required - The walletAddress
+     * @property {number} chainId.required - The chainId
+     * @property {Member} member.required - The Member
+     * @property {string} inviteCode - The inviteCode
+     */
+
+    /**
+     * POST /api/member/login
+     * @summary login
+     * @tags member
+     * @security BasicAuth
+     * @param {loginTyp} request.body.required - loginTyp type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     login = async (req: Request, res: Response, next: NextFunction) => {
         const walletAddress: string = req.body.walletAddress;
         const chainId: number = req.body.chainId;
@@ -189,6 +207,15 @@ export class LoginController {
         }
     };
 
+    /**
+     * POST /api/member/demo/login
+     * @summary demoLogin
+     * @tags member
+     * @security BasicAuth
+     * @param {loginTyp} request.body.required - loginTyp type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     demoLogin = async (req: Request, res: Response, next: NextFunction) => {
         const walletAddress: string = req.body.walletAddress;
         const chainId: number = req.body.chainId;

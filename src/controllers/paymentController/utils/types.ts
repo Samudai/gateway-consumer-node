@@ -1,5 +1,10 @@
 import { PaymentStatus, ProviderType } from './enum';
 
+/**
+ * IMember Type
+ * @typedef {IMember} IMember
+ *
+ */
 export interface IMember {
     member_id: string;
     username: string;
@@ -7,6 +12,11 @@ export interface IMember {
     name?: string;
 }
 
+/**
+ * Payment Type
+ * @typedef {Payment} Payment
+ *
+ */
 export type Payment = {
     dao_id: string;
     payment_id: string;
@@ -56,6 +66,11 @@ export type Payment = {
 //     updated_at?: string;
 // };
 
+/**
+ * Provider Type
+ * @typedef {Provider} Provider
+ *
+ */
 export type Provider = {
     id?: number;
     dao_id: string;

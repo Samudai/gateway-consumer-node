@@ -124,7 +124,7 @@ export class ProjectManagementRouter {
 
         //Comments
         this.commentRouter.post('/create', requireVerifyAuth, this.commentController.createComment);
-        this.commentRouter.get('/list/linkId', requireVerifyAuth, this.commentController.listComment);
+        this.commentRouter.get('/list/:linkId', requireVerifyAuth, this.commentController.listComment);
         this.commentRouter.post('/update', requireVerifyAuth, this.commentController.updateComment);
         this.commentRouter.delete('/delete/:commentId', requireVerifyAuth, this.commentController.deleteComment);
 

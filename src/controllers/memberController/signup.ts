@@ -8,6 +8,23 @@ import { Project } from '../projectController/utils/types';
 import { GuildForMember, GuildInfo, MapDiscordParams, Member, MemberDiscord, Onboarding, Social } from './utils/types';
 
 export class SignupController {
+    /**
+     * A type
+     * @typedef {object} linkDis
+     * @property {string} memberId.required - The memberId
+     * @property {string} code.required - The code
+     * @property {string} redirectUri.required - The redirectUri
+     */
+
+    /**
+     * POST /api/member/linkdiscord
+     * @summary linkDiscord
+     * @tags member
+     * @security BasicAuth
+     * @param {linkDis} request.body.required - linkDis type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     linkDiscord = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.body.memberId;
@@ -105,6 +122,15 @@ export class SignupController {
         }
     };
 
+    /**
+     * GET /api/member/listadminguilds/{memberId}
+     * @summary listAdminGuilds
+     * @tags member
+     * @security BasicAuth
+     * @param {string} memberId.path - Enter a memberId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     listAdminGuilds = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const memberId = req.params.memberId;
@@ -115,6 +141,23 @@ export class SignupController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} compOnb
+     * @property {Member} member.required - The member
+     * @property {Array<Social>} socials.required - The socials
+     * @property {Onboarding} onBoarding.required - The onBoarding
+     */
+
+    /**
+     * POST /api/member/completeOnboarding
+     * @summary completeMemberOnboarding
+     * @tags member
+     * @security BasicAuth
+     * @param {compOnb} request.body.required - linkDis type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     completeMemberOnboarding = async (req: Request, res: Response, next: NextFunction) => {
         //uodate member
         try {

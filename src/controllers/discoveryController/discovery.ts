@@ -5,6 +5,16 @@ import { CreateSuccess, FetchSuccess } from '../../lib/helper/Responsehandler';
 import { DAOEvent, DiscoverDAOResponse, DiscoverMemberResponse, MemberEvent } from './utils/types';
 
 export class DiscoveryController {
+    /**
+     * GET /api/discovery/dao
+     * @summary discoverDAO
+     * @tags discovery
+     * @security BasicAuth
+     * @param {string} query.query.required  - Enter a query
+     * @param {string} page.query.required  - Enter a page no.
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     discoverDAO = async (req: Request, res: Response, next: NextFunction) => {
         try {
             // todo: optimize this
@@ -47,6 +57,17 @@ export class DiscoveryController {
         }
     };
 
+    /**
+     * GET /api/discovery/member
+     * @summary discoverMember
+     * @tags discovery
+     * @security BasicAuth
+     * @param {string} query.query.required  - Enter a query
+     * @param {string} page.query.required  - Enter a page no.
+     * @param {string} skills.query.required  - Enter skills
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     discoverMember = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const query: string = req.query.query?.toString() ? req.query.query.toString() : '';
@@ -86,6 +107,15 @@ export class DiscoveryController {
         }
     };
 
+    /**
+     * POST /api/discovery/dao/event/create
+     * @summary createDAOEvent
+     * @tags discovery
+     * @security BasicAuth
+     * @param {DAOEvent} request.body.required - DAOEvent type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createDAOEvent = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const event: DAOEvent = req.body.event;
@@ -98,6 +128,15 @@ export class DiscoveryController {
         }
     };
 
+    /**
+     * POST /api/discovery/member/event/create
+     * @summary createMemberEvent
+     * @tags discovery
+     * @security BasicAuth
+     * @param {MemberEvent} request.body.required - MemberEvent type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createMemberEvent = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const event: MemberEvent = req.body.event;

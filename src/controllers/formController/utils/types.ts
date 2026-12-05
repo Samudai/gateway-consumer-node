@@ -1,5 +1,10 @@
 import { FormType, QuestionType } from './enums';
 
+/**
+ * Form Type
+ * @typedef {Form} Form
+ *
+ */
 export type Form = {
     form_id: string;
     dao_id: string;
@@ -12,12 +17,22 @@ export type Form = {
     updated_at?: string;
 };
 
+/**
+ * Question Type
+ * @typedef {Question} Question
+ *
+ */
 export type Question = {
     question: string;
     type: QuestionType;
     select: string[];
 };
 
+/**
+ * FormResponse Type
+ * @typedef {FormResponse} FormResponse
+ *
+ */
 export type FormResponse = {
     response_id: string;
     form_id: string;
@@ -27,6 +42,11 @@ export type FormResponse = {
     created_at?: string;
 };
 
+/**
+ * Response Type
+ * @typedef {Response} Response
+ *
+ */
 export type Response = {
     question: string;
     type: QuestionType;

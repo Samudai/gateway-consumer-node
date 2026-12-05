@@ -3,6 +3,15 @@ import { NextFunction, Request, Response } from 'express';
 import { SubTask } from './utils/types';
 
 export class SubTaskController {
+    /**
+     * POST /api/subtask/create
+     * @summary createSubtask
+     * @tags subtask
+     * @security BasicAuth
+     * @param {SubTask} request.body.required - SubTask type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     createSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const subtask: SubTask = req.body.subtask;
@@ -23,6 +32,15 @@ export class SubTaskController {
         }
     };
 
+    /**
+     * POST /api/subtask/update
+     * @summary updateSubtask
+     * @tags subtask
+     * @security BasicAuth
+     * @param {SubTask} request.body.required - SubTask type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const subtask: SubTask = req.body.subtask;
@@ -43,6 +61,15 @@ export class SubTaskController {
         }
     };
 
+    /**
+     * GET /api/subtask/allsubtask/{taskId}
+     * @summary getAllSubtasks
+     * @tags subtask
+     * @security BasicAuth
+     * @param {string} taskId.path.required - Enter a taskId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getAllSubtasks = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/allsubtask/${req.params.taskId}`);
@@ -59,6 +86,15 @@ export class SubTaskController {
         }
     };
 
+    /**
+     * GET /api/subtask/{subtaskId}
+     * @summary getSubtask
+     * @tags subtask
+     * @security BasicAuth
+     * @param {string} subtaskId.path.required - Enter a subtaskId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     getSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.get(`${process.env.SERVICE_PROJECT}/subtask/${req.params.subtaskId}`);
@@ -75,6 +111,15 @@ export class SubTaskController {
         }
     };
 
+    /**
+     * DELETE /api/subtask/{subtaskId}
+     * @summary deleteSubtask
+     * @tags subtask
+     * @security BasicAuth
+     * @param {string} subtaskId.path.required - Enter a subtaskId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteSubtask = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const result = await axios.delete(`${process.env.SERVICE_PROJECT}/subtask/${req.params.subtaskId}`);
@@ -91,6 +136,22 @@ export class SubTaskController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} upSubT
+     * @property {string} subtaskId.required - The subtaskId
+     * @property {boolean} completed.required - The completed
+     */
+
+    /**
+     * POST /api/subtask/update/status
+     * @summary updateSubtaskStatus
+     * @tags subtask
+     * @security BasicAuth
+     * @param {upSubT} request.body.required - upSubT type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     updateSubtaskStatus = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const subtask_id: string = req.body.subtaskId;

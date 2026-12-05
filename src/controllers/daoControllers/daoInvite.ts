@@ -4,6 +4,22 @@ import ErrorException from '../../errors/exceptionHandlerHelper';
 import { AddSuccess, CreateSuccess, DeleteSuccess } from '../../lib/helper/Responsehandler';
 
 export class DAOInviteController {
+    /**
+     * A type
+     * @typedef {object} InviteCreate
+     * @property {string} daoId.required - The dao id
+     * @property {string} created_by.required - The created_by timezone
+     */
+
+    /**
+     * POST /api/dao/invite/create
+     * @summary create
+     * @tags dao
+     * @security BasicAuth
+     * @param {InviteCreate} request.body.required - InviteCreate type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const dao_id: string = req.body.dao_id;
@@ -18,6 +34,15 @@ export class DAOInviteController {
         }
     };
 
+    /**
+     * DELETE /api/dao/invite/delete/{inviteId}
+     * @summary deleteInvite
+     * @tags dao
+     * @security BasicAuth
+     * @param {string} inviteId.path - Enter an inviteId
+     * @return {object} 200 - A success response - application/json
+     * @return {object} 500 - Internal error response
+     */
     deleteInvite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const inviteId = req.params.inviteId;
@@ -29,6 +54,22 @@ export class DAOInviteController {
         }
     };
 
+    /**
+     * A type
+     * @typedef {object} addMemberInvite
+     * @property {string} invite_code.required - The invite_code
+     * @property {string} member_id.required - The member_id
+     */
+
+    /**
+     * POST /api/dao/invite/add/member
+     * @summary addMemberByInvite
+     * @tags dao
+     * @security BasicAuth
+     * @param {addMemberInvite} request.body.required - addMemberInvite type
+     * @return {object} 200 - success response object
+     * @return {object} 500 - Internal error response
+     */
     addMemberByInvite = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const invite_code = req.body.invite_code;
